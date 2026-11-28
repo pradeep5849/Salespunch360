@@ -1,0 +1,216 @@
+import { createHmac } from "node:crypto";
+import { afterEach, beforeEach, expect, it, vi } from "vitest";
+const m = vi.hoisted(() => ({
+  order: vi.fn(),
+  verify: vi.fn(),
+  activate: vi.fn(),
+}));
+vi.mock("@/lib/db", () => ({ db: { billingOrder: { findUnique: m.order } } }));
+vi.mock("@/lib/billing/cashfree-verification", () => ({
+  verifyCashfreePayment: m.verify,
+}));
+vi.mock("@/lib/billing/service", () => ({
+  activateVerifiedPayment: m.activate,
+}));
+import { POST } from "./route";
+const id = "11111111-1111-4111-8111-111111111111";
+const secret = "isolated-webhook-test-secret-not-production";
+const sample = {
+  type: "PAYMENT_SUCCESS_WEBHOOK",
+  data: {
+    order: { order_id: "order_OFR_2" },
+    payment: {
+      cf_payment_id: "1453002795",
+      payment_amount: 1,
+      payment_currency: "INR",
+      payment_status: "SUCCESS",
+    },
+  },
+};
+function signed(
+  body: unknown = sample,
+  options: {
+    timestamp?: string;
+    tamper?: boolean;
+    key?: string;
+    headers?: Record<string, string>;
+  } = {},
+) {
+  const raw = typeof body === "string" ? body : JSON.stringify(body);
+  const timestamp = options.timestamp ?? String(Date.now());
+  const signature = createHmac("sha256", options.key ?? secret)
+    .update(timestamp + raw)
+    .digest("base64");
+  return new Request(
+    "https://www.salespunch360.com/api/billing/cashfree/webhook",
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "x-webhook-timestamp": timestamp,
+        "x-webhook-signature": signature,
+        ...options.headers,
+      },
+      body: raw + (options.tamper ? " " : ""),
+    },
+  );
+}
+beforeEach(() => {
+  vi.resetAllMocks();
+  vi.stubEnv("CASHFREE_ENV", "production");
+  vi.stubEnv("CASHFREE_APP_ID", "isolated-webhook-app-id");
+  vi.stubEnv("CASHFREE_SECRET_KEY", secret);
+  vi.spyOn(console, "info").mockImplementation(() => {});
+  vi.spyOn(console, "warn").mockImplementation(() => {});
+  vi.spyOn(console, "error").mockImplementation(() => {});
+});
+afterEach(() => {
+  vi.unstubAllEnvs();
+  vi.restoreAllMocks();
+});
+it("acknowledges a signed Cashfree 2023-08-01 sample without database/gateway/activation", async () => {
+  const response = await POST(signed());
+  expect(response.status).toBe(200);
+  expect(await response.json()).toMatchObject({
+    code: "NON_LOCAL_ORDER_IGNORED",
+  });
+  expect(m.order).not.toHaveBeenCalled();
+  expect(m.verify).not.toHaveBeenCalled();
+  expect(m.activate).not.toHaveBeenCalled();
+});
+it.each(["PAYMENT_FAILED_WEBHOOK", "PAYMENT_USER_DROPPED_WEBHOOK"])(
+  "acknowledges signed sample %s without mutation",
+  async (type) => {
+    expect((await POST(signed({ ...sample, type }))).status).toBe(200);
+    expect(m.order).not.toHaveBeenCalled();
+    expect(m.activate).not.toHaveBeenCalled();
+  },
+);
+it.each<NonNullable<Parameters<typeof signed>[1]>>([
+  { tamper: true },
+  { key: "wrong-merchant-secret" },
+  { timestamp: String(Date.now() - 600000) },
+  { timestamp: "invalid" },
+  { headers: { "x-webhook-signature": "" } },
+  { headers: { "x-webhook-timestamp": "" } },
+])(
+  "never exempts samples from real HMAC/replay checks: %o",
+  async (options) => {
+    expect((await POST(signed(sample, options))).status).toBe(401);
+    expect(m.order).not.toHaveBeenCalled();
+    expect(m.verify).not.toHaveBeenCalled();
+    expect(m.activate).not.toHaveBeenCalled();
+  },
+);
+it("rejects unsigned dashboard-looking test objects", async () => {
+  const response = await POST(
+    new Request("https://www.salespunch360.com/api/billing/cashfree/webhook", {
+      method: "POST",
+      body: JSON.stringify({ data: { test_object: true } }),
+    }),
+  );
+  expect(response.status).toBe(401);
+  expect(await response.json()).toMatchObject({
+    code: "SIGNATURE_HEADERS_MISSING",
+  });
+  expect(m.order).not.toHaveBeenCalled();
+  expect(m.activate).not.toHaveBeenCalled();
+});
+it("acknowledges a signed unknown UUID without gateway verification or activation", async () => {
+  m.order.mockResolvedValue(null);
+  const response = await POST(
+    signed({ ...sample, data: { ...sample.data, order: { order_id: id } } }),
+  );
+  expect(response.status).toBe(200);
+  expect(await response.json()).toMatchObject({
+    code: "UNKNOWN_ORDER_IGNORED",
+  });
+  expect(m.verify).not.toHaveBeenCalled();
+  expect(m.activate).not.toHaveBeenCalled();
+});
+it("real local success still requires independent verification and activation", async () => {
+  const order = { id, paymentEnvironment: "production" };
+  const verified = {
+    providerPaymentId: "cashfree_live_1453002795",
+    amount: "1.00",
+    orderId: id,
+  };
+  m.order.mockResolvedValue(order);
+  m.verify.mockResolvedValue(verified);
+  const response = await POST(
+    signed({ ...sample, data: { ...sample.data, order: { order_id: id } } }),
+  );
+  expect(response.status).toBe(200);
+  expect(m.verify).toHaveBeenCalledWith(order);
+  expect(m.activate).toHaveBeenCalledWith(verified);
+});
+it("a valid signature is insufficient when the remote state is unconfirmed", async () => {
+  m.order.mockResolvedValue({ id });
+  m.verify.mockResolvedValue(null);
+  expect(
+    (
+      await POST(
+        signed({
+          ...sample,
+          data: { ...sample.data, order: { order_id: id } },
+        }),
+      )
+    ).status,
+  ).toBe(503);
+  expect(m.activate).not.toHaveBeenCalled();
+});
+it("returns a retryable configuration failure without accepting any event", async () => {
+  vi.stubEnv("CASHFREE_SECRET_KEY", "");
+  expect((await POST(signed())).status).toBe(503);
+  expect(m.order).not.toHaveBeenCalled();
+});
+it("classifies authenticated malformed JSON as 400, not an unavailable server", async () => {
+  expect((await POST(signed("{"))).status).toBe(400);
+  expect(m.order).not.toHaveBeenCalled();
+});
+it("enforces both declared and actual payload limits", async () => {
+  expect(
+    (await POST(signed(sample, { headers: { "content-length": "65537" } })))
+      .status,
+  ).toBe(413);
+  expect((await POST(signed("x".repeat(65537)))).status).toBe(413);
+  expect(m.order).not.toHaveBeenCalled();
+});
+it("rejects an invalid signed envelope rather than treating every signed object as a test", async () => {
+  expect(await POST(signed({ data: { test_object: true } }))).toHaveProperty(
+    "status",
+    400,
+  );
+});
+it("logs only a generated request ID, fixed outcome and duration, never headers, payloads or exceptions", async () => {
+  m.order.mockRejectedValue(new Error("PRIVATE_DATABASE_ERROR"));
+  const response = await POST(
+    signed({
+      ...sample,
+      data: {
+        ...sample.data,
+        order: { order_id: id },
+        customer_details: { customer_email: "private@example.invalid" },
+      },
+    }),
+  );
+  const result = await response.json();
+  expect(result.code).toBe("PROCESSING_FAILED");
+  expect(response.headers.get("x-request-id")).toBe(result.requestId);
+  expect(response.headers.get("cache-control")).toBe("no-store");
+  const log = JSON.parse(vi.mocked(console.error).mock.calls[0][0]);
+  expect(log).toMatchObject({
+    category: "CASHFREE_WEBHOOK",
+    code: "PROCESSING_FAILED",
+    correlationId: result.requestId,
+  });
+  const text = JSON.stringify(log);
+  for (const privateValue of [
+    secret,
+    id,
+    "PRIVATE_DATABASE_ERROR",
+    "private@example.invalid",
+    "1453002795",
+  ])
+    expect(text).not.toContain(privateValue);
+});
