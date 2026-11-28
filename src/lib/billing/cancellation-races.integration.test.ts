@@ -103,8 +103,26 @@ describe.skipIf(!url)("real database payment/cancellation races", () => {
       () => "STARTED",
       (e) => e.message,
     );
-    release.resolve();
+    // Observe a real PostgreSQL lock wait, not just promise scheduling.
+    let blocked = false;
+    try {
+      for (let attempt = 0; attempt < 100; attempt++) {
+        const rows = await m.client.$queryRaw<Array<{ blocked: bigint }>>`
+          SELECT count(*) AS blocked FROM pg_stat_activity
+          WHERE datname = current_database() AND pid <> pg_backend_pid()
+            AND wait_event_type = 'Lock' AND query LIKE '%UPDATE%billing_orders%'
+        `;
+        if (Number(rows[0].blocked) > 0) {
+          blocked = true;
+          break;
+        }
+        await new Promise((resolve) => setTimeout(resolve, 20));
+      }
+    } finally {
+      release.resolve();
+    }
     await cancelling;
+    expect(blocked).toBe(true);
     expect(await checkout).toBe("ORDER_NOT_PAYABLE");
     expect(m.gateway).not.toHaveBeenCalled();
     expect(
