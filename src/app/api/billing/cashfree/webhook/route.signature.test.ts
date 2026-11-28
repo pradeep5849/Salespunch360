@@ -86,17 +86,41 @@ it.each(["PAYMENT_FAILED_WEBHOOK", "PAYMENT_USER_DROPPED_WEBHOOK"])(
     expect(m.activate).not.toHaveBeenCalled();
   },
 );
-it.each<NonNullable<Parameters<typeof signed>[1]>>([
-  { tamper: true },
-  { key: "wrong-merchant-secret" },
-  { timestamp: String(Date.now() - 600000) },
-  { timestamp: "invalid" },
-  { headers: { "x-webhook-signature": "" } },
-  { headers: { "x-webhook-timestamp": "" } },
+it.each<{ options: NonNullable<Parameters<typeof signed>[1]>; code: string }>([
+  { options: { tamper: true }, code: "SIGNATURE_MISMATCH" },
+  { options: { key: "wrong-merchant-secret" }, code: "SIGNATURE_MISMATCH" },
+  {
+    options: { timestamp: String(Date.now() - 600000) },
+    code: "TIMESTAMP_EXPIRED",
+  },
+  {
+    options: { timestamp: String(Date.now() + 600000) },
+    code: "TIMESTAMP_EXPIRED",
+  },
+  { options: { timestamp: "invalid" }, code: "TIMESTAMP_FORMAT_INVALID" },
+  {
+    options: { headers: { "x-webhook-signature": "" } },
+    code: "SIGNATURE_FORMAT_INVALID",
+  },
+  {
+    options: { headers: { "x-webhook-signature": "invalid" } },
+    code: "SIGNATURE_FORMAT_INVALID",
+  },
+  {
+    options: { headers: { "x-webhook-timestamp": "" } },
+    code: "TIMESTAMP_FORMAT_INVALID",
+  },
 ])(
-  "never exempts samples from real HMAC/replay checks: %o",
-  async (options) => {
-    expect((await POST(signed(sample, options))).status).toBe(401);
+  "returns and logs $code without accessing payment authorities",
+  async ({ options, code }) => {
+    const response = await POST(signed(sample, options));
+    expect(response.status).toBe(401);
+    const result = await response.json();
+    expect(result).toMatchObject({ code });
+    expect(JSON.parse(vi.mocked(console.warn).mock.calls[0][0])).toMatchObject({
+      code,
+      correlationId: result.requestId,
+    });
     expect(m.order).not.toHaveBeenCalled();
     expect(m.verify).not.toHaveBeenCalled();
     expect(m.activate).not.toHaveBeenCalled();
@@ -111,7 +135,7 @@ it("rejects unsigned dashboard-looking test objects", async () => {
   );
   expect(response.status).toBe(401);
   expect(await response.json()).toMatchObject({
-    code: "SIGNATURE_HEADERS_MISSING",
+    code: "TIMESTAMP_FORMAT_INVALID",
   });
   expect(m.order).not.toHaveBeenCalled();
   expect(m.activate).not.toHaveBeenCalled();

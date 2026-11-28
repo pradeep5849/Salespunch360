@@ -88,21 +88,39 @@ export function fetchCashfreeOrder(id: string) {
 export function fetchCashfreePayments(id: string) {
   return request(orderPath(id) + "/payments");
 }
-export function verifyCashfreeWebhook(
+export type CashfreeWebhookRejection =
+  | "TIMESTAMP_FORMAT_INVALID"
+  | "TIMESTAMP_EXPIRED"
+  | "SIGNATURE_FORMAT_INVALID"
+  | "SIGNATURE_MISMATCH";
+
+// Classify the first failed guard; never log or return signing material.
+export function cashfreeWebhookRejection(
   rawBody: string,
   timestamp: string,
   signature: string,
-) {
-  if (
-    !/^\d{13}$/.test(timestamp) ||
-    Math.abs(Date.now() - Number(timestamp)) > 300000 ||
-    !/^[A-Za-z0-9+/]{43}=$/.test(signature)
-  )
-    return false;
+): CashfreeWebhookRejection | null {
+  if (!/^\d{13}$/.test(timestamp)) return "TIMESTAMP_FORMAT_INVALID";
+  // Preserve the existing symmetric five-minute replay/clock-skew window.
+  if (Math.abs(Date.now() - Number(timestamp)) > 300000)
+    return "TIMESTAMP_EXPIRED";
+  if (!/^[A-Za-z0-9+/]{43}=$/.test(signature))
+    return "SIGNATURE_FORMAT_INVALID";
   const { secret } = cashfreeConfig();
   const expected = createHmac("sha256", secret)
     .update(timestamp + rawBody)
     .digest();
   const actual = Buffer.from(signature, "base64");
-  return actual.length === expected.length && timingSafeEqual(actual, expected);
+  return actual.length === expected.length && timingSafeEqual(actual, expected)
+    ? null
+    : "SIGNATURE_MISMATCH";
+}
+
+// Keep boolean callers (including the sandbox wrapper) compatible.
+export function verifyCashfreeWebhook(
+  rawBody: string,
+  timestamp: string,
+  signature: string,
+) {
+  return cashfreeWebhookRejection(rawBody, timestamp, signature) === null;
 }
