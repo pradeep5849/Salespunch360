@@ -57,3 +57,17 @@ Official references:
 - https://www.cashfree.com/docs/payments/online/webhooks/troubleshooting
 - https://www.cashfree.com/docs/payments/online/webhooks/signature-verification
 - https://www.cashfree.com/docs/api-reference/payments/latest/payments/webhooks
+
+## Follow-up: signature rejection diagnostics (29 November 2026 IST)
+
+Hostinger logs confirm two requests reached the deployed handler at 03:47:44 and 03:49:49 IST (2026-11-28 22:17:44 and 22:19:49 UTC). Both returned the old generic `SIGNATURE_INVALID`. These requests therefore were not blocked before the app by CDN or session authentication. The historical logs do not contain enough data to reclassify them retrospectively.
+
+The verifier now reports the first failed guard in order: timestamp format, timestamp window, signature format, then HMAC mismatch. All four return 401 and stop before database, gateway verification and subscription activation. The boolean `verifyCashfreeWebhook` wrapper remains compatible for existing callers. Only failure classification changes; timestamp bounds, signature format, raw-body concatenation, SHA-256, Base64 decoding and constant-time comparison remain the same.
+
+Official Cashfree documentation specifies Base64(HMAC-SHA256(PG merchant secret, exact timestamp header + exact raw body)). The implementation follows this formula, with signature verification before JSON parsing. A synthetic fixed vector independently calculated using Python verifies decimal formatting and UTF-8 byte preservation. The application's five-minute freshness check is an additional retained replay/clock control, not an inference from the payload's `event_time`.
+
+The official configuration/troubleshooting documentation describes a dashboard POST connectivity test but does not establish whether that test always generates a fresh timestamp. Static timestamps in documentation examples are not evidence of live dashboard behavior. Do not assume dashboard probes are fresh, unsigned, or exempt: use the new outcome on the next test. A stale/future dashboard timestamp must still be rejected, even with valid HMAC. No window extension, timestamp substitution, test-marker exception or signature bypass is added.
+
+The owner confirmed that `CASHFREE_ENV=production` and the App ID/secret are a matching pair from the same production Payment Gateway merchant account as the configured webhook. A metadata-only Hostinger check independently confirmed the three keys are present and values are masked. Credential values were not retrieved, compared, printed, changed or regenerated; merchant consistency is owner-confirmed rather than independently proven by the masked API. No real payment was initiated.
+
+After deploying this follow-up, click Test once and correlate its response/request ID and exact time with the `CASHFREE_WEBHOOK` log. Historical `SIGNATURE_INVALID` outcomes alone cannot prove HMAC mismatch or expiry. No checkout, pricing, activation, Android, analytics or CDN change is part of this follow-up.

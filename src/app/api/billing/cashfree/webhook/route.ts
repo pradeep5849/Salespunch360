@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { db } from "@/lib/db";
-import { verifyCashfreeWebhook } from "@/lib/billing/cashfree-client";
+import { cashfreeWebhookRejection } from "@/lib/billing/cashfree-client";
 import { cashfreeAvailable } from "@/lib/billing/cashfree-config";
 import { verifyCashfreePayment } from "@/lib/billing/cashfree-verification";
 import { activateVerifiedPayment } from "@/lib/billing/service";
@@ -43,13 +43,8 @@ export async function POST(request: Request) {
     const timestamp = request.headers.get("x-webhook-timestamp") ?? "";
     const signature = request.headers.get("x-webhook-signature") ?? "";
     // Dashboard probes and unknown orders never bypass HMAC or replay checks.
-    if (!verifyCashfreeWebhook(raw, timestamp, signature))
-      return reply(
-        401,
-        !timestamp || !signature
-          ? "SIGNATURE_HEADERS_MISSING"
-          : "SIGNATURE_INVALID",
-      );
+    const rejection = cashfreeWebhookRejection(raw, timestamp, signature);
+    if (rejection) return reply(401, rejection);
     let body: unknown;
     try {
       body = JSON.parse(raw);

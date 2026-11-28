@@ -8,7 +8,7 @@ const m = vi.hoisted(() => ({
 }));
 vi.mock("@/lib/db", () => ({ db: { billingOrder: { findUnique: m.order } } }));
 vi.mock("@/lib/billing/cashfree-client", () => ({
-  verifyCashfreeWebhook: m.signature,
+  cashfreeWebhookRejection: m.signature,
 }));
 vi.mock("@/lib/billing/cashfree-config", () => ({
   cashfreeAvailable: m.available,
@@ -45,7 +45,7 @@ const request = (body: unknown = payload) =>
 beforeEach(() => {
   vi.resetAllMocks();
   m.available.mockReturnValue(true);
-  m.signature.mockReturnValue(true);
+  m.signature.mockReturnValue(null);
   m.order.mockResolvedValue({ id, paymentEnvironment: "production" });
   m.verify.mockResolvedValue({
     provider: "CASHFREE",
@@ -69,7 +69,7 @@ it("passes repeated notifications through the existing transactional idempotency
   expect(m.activate).toHaveBeenCalledTimes(2);
 });
 it("rejects invalid signatures before database or gateway access", async () => {
-  m.signature.mockReturnValue(false);
+  m.signature.mockReturnValue("SIGNATURE_MISMATCH");
   expect((await POST(request())).status).toBe(401);
   expect(m.order).not.toHaveBeenCalled();
 });
