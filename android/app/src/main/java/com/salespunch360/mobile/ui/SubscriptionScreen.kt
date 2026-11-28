@@ -48,7 +48,7 @@ import kotlinx.serialization.decodeFromString
   "SUBSCRIPTION"->{SubscriptionSummaryPage(data){page=null};return}
   "BILLING"->{BillingActionsPage(data,{page=null}){page=it};return}
   null->Unit
-  else->{SubscriptionActionPage(data,page!!,{page="BILLING"},{fromCart=false;checkout=it},loadingMore,loadMore,reload);return}
+  else->{SubscriptionActionPage(data,page!!,{page="BILLING"},{fromCart=false;checkout=it},loadingMore,loadMore,reviewPending);return}
  }
  LazyColumn(Modifier.fillMaxSize().padding(horizontal=14.dp),contentPadding=PaddingValues(vertical=12.dp),verticalArrangement=Arrangement.spacedBy(12.dp)){
   item{BillingMeasurementConsent()}
@@ -98,8 +98,8 @@ import kotlinx.serialization.decodeFromString
 
 private fun billingHistoryTime(value:String?):String=if(value==null)"Not recorded" else runCatching{java.time.OffsetDateTime.parse(value).atZoneSameInstant(java.time.ZoneId.of("Asia/Kolkata")).format(java.time.format.DateTimeFormatter.ofPattern("d MMM yyyy, h:mm a"))+" IST"}.getOrDefault(value)
 @Composable private fun BillingHistoryOrder(order:MobileBillingOrder,orderChanged:()->Unit,onlinePaymentAvailable:Boolean){
- val context=LocalContext.current;val api=remember{ApiClient(SecureSession(context))};val scope=rememberCoroutineScope();var confirmCancel by remember(order.id){mutableStateOf(false)};var cancelBusy by remember(order.id){mutableStateOf(false)};var cancelError by remember(order.id){mutableStateOf<String?>(null)}
- if(confirmCancel)AlertDialog(onDismissRequest={if(!cancelBusy)confirmCancel=false},title={Text("Cancel this unpaid order?")},text={Column(verticalArrangement=Arrangement.spacedBy(6.dp)){Text("Order ${order.id.take(8).uppercase()} · ${periodLabel(order.billingPeriod)} · ${order.currency} ${order.totalAmount}");Text("Admin ${order.adminSeats} · Manager ${order.managerSeats} · Sales ${order.salesSeats} · Telecaller ${order.telecallerSeats?.toString()?:"Not recorded"} · Account packages ${order.accountPackages}");Text("Cancel this request before reviewing a different selection. An already paid order cannot be canceled here.");cancelError?.let{Text(it,color=MaterialTheme.colorScheme.error)}}},confirmButton={Button({cancelBusy=true;cancelError=null;scope.launch{try{api.cancelPendingBillingOrder(order.id);confirmCancel=false;orderChanged()}catch(e:Exception){cancelError=when((e as? ApiException)?.code){"PAYMENT_RECONCILIATION_REQUIRED"->"Check the previous payment attempt before cancelling. Do not pay again until its status is confirmed.";"ORDER_NOT_PENDING"->"This order is no longer pending. Refresh Payment History.";"NOT_FOUND"->"This order is no longer available.";else->"The order could not be canceled. Reload its status and try again."}}finally{cancelBusy=false}}},enabled=!cancelBusy){Text(if(cancelBusy)"Canceling…" else "Cancel unpaid order")}},dismissButton={TextButton({confirmCancel=false},enabled=!cancelBusy){Text("Keep order")}})
+ val context=LocalContext.current;val api=remember{ApiClient(SecureSession(context))};val scope=rememberCoroutineScope();var paymentBusy by remember(order.id){mutableStateOf(false)};var confirmCancel by remember(order.id){mutableStateOf(false)};var cancelBusy by remember(order.id){mutableStateOf(false)};var cancelError by remember(order.id){mutableStateOf<String?>(null)}
+ if(confirmCancel)AlertDialog(onDismissRequest={if(!cancelBusy)confirmCancel=false},title={Text("Cancel this unpaid order?")},text={Column(verticalArrangement=Arrangement.spacedBy(6.dp)){Text("Order ${order.id.take(8).uppercase()} · ${periodLabel(order.billingPeriod)} · ${order.currency} ${order.totalAmount}");Text("Admin ${order.adminSeats} · Manager ${order.managerSeats} · Sales ${order.salesSeats} · Telecaller ${order.telecallerSeats?.toString()?:"Not recorded"} · Account packages ${order.accountPackages}");Text("We will check existing payment attempts and terminate an eligible unpaid order. Cancellation completes only after Cashfree confirms safe reconciliation. Paid or unresolved orders cannot be cancelled here.");cancelError?.let{Text(it,color=MaterialTheme.colorScheme.error)}}},confirmButton={Button({cancelBusy=true;cancelError=null;scope.launch{try{api.cancelPendingBillingOrder(order.id);confirmCancel=false;orderChanged()}catch(e:Exception){cancelError=billingCancellationError((e as? ApiException)?.code)}finally{cancelBusy=false}}},enabled=!cancelBusy){Text(if(cancelBusy)"Canceling…" else "Cancel unpaid order")}},dismissButton={TextButton({confirmCancel=false},enabled=!cancelBusy){Text("Keep order")}})
 
  var details by remember(order.id){mutableStateOf(false)}
  OutlinedCard(Modifier.fillMaxWidth()){Column(Modifier.padding(12.dp),verticalArrangement=Arrangement.spacedBy(6.dp)){
@@ -110,8 +110,8 @@ private fun billingHistoryTime(value:String?):String=if(value==null)"Not recorde
   Text("Telecaller target: ${order.telecallerSeats?.toString()?:"Not recorded"}")
   Text("Provider: ${order.provider.replace('_',' ')}",style=MaterialTheme.typography.bodySmall,color=SalesMuted)
   if(order.status=="PAID" && order.payments.any{(it.providerPaymentId.startsWith("cashfree_sandbox_")||it.providerPaymentId.startsWith("cashfree_live_"))&&it.status=="CAPTURED"}) CashfreeReceiptButton(order.id)
-  if(order.status=="PENDING" && onlinePaymentAvailable) CashfreePaymentControls(order.id,orderChanged)
-  if(order.status=="PENDING"&&order.canCancel)OutlinedButton({cancelError=null;confirmCancel=true},enabled=!cancelBusy){Text("Cancel unpaid order")}
+  if(onlinePaymentAvailable && billingCheckoutVisible(order.status,confirmCancel,cancelBusy)) CashfreePaymentControls(order.id,orderChanged){paymentBusy=it}
+  if(order.status=="PENDING"&&order.canCancel)OutlinedButton({cancelError=null;confirmCancel=true},enabled=billingCancelEnabled(order.status,order.canCancel,cancelBusy,paymentBusy)){Text("Cancel unpaid order")}
   OutlinedButton({details=!details}){Text(if(details)"Hide payment details" else "Order / payment details")}
   if(details){
    Text("Order reference: ${order.id}");Text("Order paid at: ${billingHistoryTime(order.paidAt)}")
@@ -182,7 +182,7 @@ private fun periodLabel(value:String)=when(value){"SIX_MONTH"->"6 Month";"YEARLY
  }
 }
 
-@Composable private fun CashfreePaymentControls(orderId:String,orderChanged:()->Unit){
+@Composable private fun CashfreePaymentControls(orderId:String,orderChanged:()->Unit,onBusyChanged:(Boolean)->Unit){
  if(BuildConfig.PLAY_DISTRIBUTION){Text("Subscription purchases are unavailable in this distribution.");return}
  val context=LocalContext.current
  val api=remember{ApiClient(SecureSession(context))}
@@ -191,18 +191,18 @@ private fun periodLabel(value:String)=when(value){"SIX_MONTH"->"6 Month";"YEARLY
  var recovery by remember(orderId){mutableStateOf(false)}
  var message by remember(orderId){mutableStateOf<String?>(null)}
  Text("Secure payment via Cashfree. Test mode, when enabled, is identified on the checkout screen.")
- Button({busy=true;message=null;scope.launch{
+ Button({busy=true;onBusyChanged(true);message=null;scope.launch{
   try{
    val session=api.cashfreeCheckout(orderId,"start",BillingAnalytics.allowed(context))["paymentSessionId"]?.jsonPrimitive?.contentOrNull ?: error("Missing session")
    scope.launch{BillingAnalytics.event(context,api,orderId,"begin_checkout")}
    val url=android.net.Uri.parse(cashfreeCheckoutUrl(session))
    context.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW,url))
-  }catch(e:Exception){message="Unable to open checkout."}finally{busy=false}
+  }catch(e:Exception){message="Unable to open checkout."}finally{busy=false;onBusyChanged(false)}
  }},enabled=!busy){Text("Pay Now – Cashfree")}
  TextButton({recovery=!recovery},enabled=!busy){Text("Already completed payment?")}
- if(recovery)OutlinedButton({busy=true;scope.launch{
+ if(recovery)OutlinedButton({busy=true;onBusyChanged(true);scope.launch{
   try{val verified=api.cashfreeCheckout(orderId,"verify")["verified"]?.jsonPrimitive?.content=="true";message=if(verified)"Payment verified." else "Payment not confirmed yet.";if(verified){scope.launch{BillingAnalytics.event(context,api,orderId,"purchase")};orderChanged()}}
-  catch(e:Exception){message="Unable to check payment."}finally{busy=false}
+  catch(e:Exception){message="Unable to check payment."}finally{busy=false;onBusyChanged(false)}
  }},enabled=!busy){Text("Check payment status")}
  message?.let{Text(it)}
 }

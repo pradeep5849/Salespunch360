@@ -234,9 +234,17 @@ describe.skipIf(!enabled)("real PostgreSQL conversion receipts", () => {
         expiresAt: new Date(Date.now() + 3600000),
       },
     });
-    await expect(cancelPendingOrderForActor(actor, id)).rejects.toThrow(
-      "PAYMENT_RECONCILIATION_REQUIRED",
-    );
+    // The fixture gateway is deliberately uncertain; never contact live Cashfree.
+    const gateway = vi
+      .spyOn(globalThis, "fetch")
+      .mockRejectedValueOnce(new Error("FIXTURE_GATEWAY_UNCERTAIN"));
+    try {
+      await expect(cancelPendingOrderForActor(actor, id)).rejects.toThrow(
+        "PAYMENT_RECONCILIATION_REQUIRED",
+      );
+    } finally {
+      gateway.mockRestore();
+    }
     const verified = {
       provider: "CASHFREE",
       providerPaymentId: "cashfree_live_" + Date.now(),
