@@ -111,7 +111,14 @@ export function cashfreeWebhookRejection(
   timestamp: string,
   signature: string,
 ): CashfreeWebhookRejection | null {
-  if (!/^\d{13}$/.test(timestamp)) return "TIMESTAMP_FORMAT_INVALID";
+  if (!/^\d{13}$/.test(timestamp)) {
+    console.warn("CASHFREE_WEBHOOK_TIMESTAMP_SHAPE", {
+      present: timestamp.length > 0,
+      length: timestamp.length,
+      digitsOnly: /^\d+$/.test(timestamp),
+    });
+    return "TIMESTAMP_FORMAT_INVALID";
+  }
   // Preserve the existing symmetric five-minute replay/clock-skew window.
   if (Math.abs(Date.now() - Number(timestamp)) > 300000)
     return "TIMESTAMP_EXPIRED";
