@@ -13,8 +13,8 @@ export default async function Page({
   const order = await billingOrderForCurrentCompany(query.order);
   return (
     <main className="billing-content">
-      <section className="billing-card">
-        <h1>Cancel unpaid order</h1>
+      <section className="billing-card" style={{maxWidth:480,margin:"16px auto",display:"grid",gap:16,padding:20}}>
+        <h1 style={{fontSize:"1.5rem",margin:0}}>Cancel unpaid order</h1>
         <p>
           Order {order.id} · {order.currency} {order.totalAmount.toFixed(2)} ·{" "}
           {order.status}
@@ -33,7 +33,7 @@ export default async function Page({
               safe reconciliation. A captured or unresolved payment cannot be
               cancelled here.
             </p>
-            <form action={cancelPendingOrderAction}>
+            <form action={cancelPendingOrderAction} style={{display:"grid",gap:16}}>
               <input type="hidden" name="orderId" value={order.id} />
               <label>
                 <input
@@ -45,7 +45,7 @@ export default async function Page({
                 I confirm cancellation of this unpaid order. Do not pay against
                 it after cancellation.
               </label>
-              <button type="submit">Confirm cancellation</button>
+              <button type="submit" style={{background:"#b91c1c",color:"#fff",border:0,borderRadius:8,padding:"12px 16px",fontWeight:600,minHeight:44}}>Confirm cancellation</button>
             </form>
           </>
         ) : (
@@ -55,7 +55,7 @@ export default async function Page({
               : "This order cannot be cancelled."}
           </p>
         )}
-        <Link href="/workspace/billing/history">
+        <Link href="/workspace/billing/history" style={{textAlign:"center",padding:12,border:"1px solid currentColor",borderRadius:8}}>
           Keep order / Back to Payment History
         </Link>
       </section>
