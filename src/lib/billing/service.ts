@@ -1,3 +1,4 @@
+import {cancelPendingOrderInCompany} from "./pending-order-cancellation";
 import { configuredCashfreeEnvironment, assertCashfreeOrderEnvironment, cashfreeConfig, isCashfreeProvider } from "./cashfree-config";
 import {bindCartOrderInTx} from "./cart";
 import {scheduleFieldJobs} from "@/lib/field-jobs/service";
@@ -76,16 +77,7 @@ export async function cancelCurrentCompanyPendingOrder(orderId:string){
  return cancelPendingOrderForActor(u,orderId);
 }
 export async function cancelPendingOrderForActor(u:{id:string;companyId:string},orderId:string){
- return db.$transaction(async tx=>{
-  await lockBillingCompany(tx,u.companyId);
-  const order=await tx.billingOrder.findFirst({where:{id:orderId,companyId:u.companyId}});
-  if(!order)throw new Error("NOT_FOUND");
-  if(order.status!=="PENDING")throw new Error("ORDER_NOT_PENDING");
-  if(order.providerOrderId)throw new Error("PAYMENT_RECONCILIATION_REQUIRED");
-  const result=await tx.billingOrder.updateMany({where:{id:order.id,companyId:u.companyId,status:"PENDING",providerOrderId:null},data:{status:"CANCELLED"}});
-  if(result.count!==1)throw new Error("ORDER_NOT_PENDING");
-  await tx.billingAuditEvent.create({data:{companyId:u.companyId,actorUserId:u.id,type:"ORDER_CANCELLED",entityId:order.id,reason:"Explicit cancellation confirmed by company administrator"}});
- });
+ return cancelPendingOrderInCompany(u,orderId);
 }
 
 export async function billingHubContext(){const user=await billingUser();return{backHref:user.company.productEdition==="SALESPUNCH360_ACCOUNT"?"/workspace/account":"/workspace"}}

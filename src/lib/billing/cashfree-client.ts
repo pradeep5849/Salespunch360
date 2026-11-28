@@ -4,10 +4,11 @@ async function request(
   path: string,
   body?: unknown,
   idempotencyKey?: string,
+  method?: "PATCH",
 ): Promise<unknown> {
   const { appId, secret, apiUrl } = cashfreeConfig();
   const response = await fetch(apiUrl + path, {
-    method: body === undefined ? "GET" : "POST",
+    method: method ?? (body === undefined ? "GET" : "POST"),
     headers: {
       "x-client-id": appId,
       "x-client-secret": secret,
@@ -88,6 +89,16 @@ export function fetchCashfreeOrder(id: string) {
 export function fetchCashfreePayments(id: string) {
   return request(orderPath(id) + "/payments");
 }
+// Uses the same explicit environment, credentials and API version as other PG calls.
+export function terminateCashfreeOrder(id: string) {
+  return request(
+    orderPath(id),
+    { order_status: "TERMINATED" },
+    undefined,
+    "PATCH",
+  );
+}
+
 export type CashfreeWebhookRejection =
   | "TIMESTAMP_FORMAT_INVALID"
   | "TIMESTAMP_EXPIRED"

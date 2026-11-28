@@ -1,4 +1,5 @@
 "use server";
+import { cancellationMessages } from "@/lib/billing/cancellation-feedback";
 import { cashfreeAvailable } from "@/lib/billing/cashfree-config";
 import {requirePermissionForMutation} from "@/lib/auth/authorization";
 import {readBillingCart,cartSelectionSchema} from "@/lib/billing/cart";
@@ -14,9 +15,20 @@ export async function overrideSubscriptionAction(form:FormData){await mutationGu
 
 
 export async function cancelPendingOrderAction(form:FormData){
- await mutationGuard('billing-order-cancel',10);
- if(form.get('confirmCancellation')!=='yes')throw new Error('CONFIRMATION_REQUIRED');
- await cancelCurrentCompanyPendingOrder(String(form.get('orderId')??''));
+ const orderId=String(form.get('orderId')??'');
+ let failure:string|null=null;
+ try {
+  await mutationGuard('billing-order-cancel',10);
+  if(form.get('confirmCancellation')!=='yes')throw new Error('CONFIRMATION_REQUIRED');
+  await cancelCurrentCompanyPendingOrder(orderId);
+ } catch(error) {
+  const code=error instanceof Error?error.message:'';
+  failure=Object.hasOwn(cancellationMessages,code)?code:'CANCELLATION_UNAVAILABLE';
+  logBillingFailure('CANCEL_PENDING_ORDER','reconcile',error);
+ }
  revalidatePath('/workspace/billing');
- redirect('/workspace/billing');
+ revalidatePath('/workspace/billing/history');
+ revalidatePath('/workspace/billing/cart');
+ if(failure)redirect(`/workspace/billing/cancel?order=${encodeURIComponent(orderId)}&error=${encodeURIComponent(failure)}`);
+ redirect('/workspace/billing/history');
 }
