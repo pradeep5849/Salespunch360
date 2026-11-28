@@ -35,6 +35,9 @@ export async function cancelPendingOrderInCompany(
             )
           )
             throw error;
+          // Record only allowlisted diagnostic codes, never gateway payloads or credentials.
+          const code = error instanceof Error && /^(CASHFREE_REQUEST_FAILED_[1-5]\d{2}|PAYMENT_RECONCILIATION_REQUIRED|CASHFREE_UNAVAILABLE|CASHFREE_CONFIGURATION_INVALID)$/.test(error.message) ? error.message : "UNCLASSIFIED_GATEWAY_FAILURE";
+          console.warn("CASHFREE_CANCELLATION_RECONCILE", { code });
           // Includes 404 after an uncertain create/timeout: absence is not finality.
           throw new Error("PAYMENT_RECONCILIATION_REQUIRED");
         }
