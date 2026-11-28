@@ -1,36 +1,65 @@
+import { randomUUID } from "node:crypto";
 import { db } from "@/lib/db";
 import { verifyCashfreeWebhook } from "@/lib/billing/cashfree-client";
 import { cashfreeAvailable } from "@/lib/billing/cashfree-config";
 import { verifyCashfreePayment } from "@/lib/billing/cashfree-verification";
 import { activateVerifiedPayment } from "@/lib/billing/service";
+import { logEvent } from "@/lib/logging";
 import { z } from "zod";
+
 const eventSchema = z.object({
-  type: z.string(),
+  type: z.string().min(1).max(100),
   data: z.object({
-    order: z.object({ order_id: z.string().uuid() }),
+    // Cashfree's 2023-08-01 examples use IDs such as order_OFR_2.
+    // Only our UUID orders can proceed to subscription activation below.
+    order: z.object({ order_id: z.string().regex(/^[A-Za-z0-9_-]{3,45}$/) }),
     payment: z.unknown().optional(),
   }),
 });
 export async function POST(request: Request) {
-  if (!cashfreeAvailable()) return new Response(null, { status: 503 });
+  const correlationId = randomUUID();
+  const started = Date.now();
+  function reply(status: number, code: string) {
+    logEvent(status >= 500 ? "error" : status >= 400 ? "warn" : "info", {
+      category: "CASHFREE_WEBHOOK",
+      correlationId,
+      code,
+      durationMs: Date.now() - started,
+    });
+    return Response.json(
+      { code, requestId: correlationId },
+      {
+        status,
+        headers: { "Cache-Control": "no-store", "X-Request-ID": correlationId },
+      },
+    );
+  }
+  if (!cashfreeAvailable()) return reply(503, "CONFIGURATION_UNAVAILABLE");
   try {
     if (Number(request.headers.get("content-length") ?? 0) > 65536)
-      return new Response(null, { status: 413 });
+      return reply(413, "PAYLOAD_TOO_LARGE");
     const raw = await request.text();
-    if (Buffer.byteLength(raw) > 65536)
-      return new Response(null, { status: 413 });
-    if (
-      !verifyCashfreeWebhook(
-        raw,
-        request.headers.get("x-webhook-timestamp") ?? "",
-        request.headers.get("x-webhook-signature") ?? "",
-      )
-    )
-      return new Response(null, { status: 401 });
-    const event = eventSchema.safeParse(JSON.parse(raw));
-    if (!event.success) return new Response(null, { status: 400 });
+    if (Buffer.byteLength(raw) > 65536) return reply(413, "PAYLOAD_TOO_LARGE");
+    const timestamp = request.headers.get("x-webhook-timestamp") ?? "";
+    const signature = request.headers.get("x-webhook-signature") ?? "";
+    // Dashboard probes and unknown orders never bypass HMAC or replay checks.
+    if (!verifyCashfreeWebhook(raw, timestamp, signature))
+      return reply(
+        401,
+        !timestamp || !signature
+          ? "SIGNATURE_HEADERS_MISSING"
+          : "SIGNATURE_INVALID",
+      );
+    let body: unknown;
+    try {
+      body = JSON.parse(raw);
+    } catch {
+      return reply(400, "INVALID_JSON");
+    }
+    const event = eventSchema.safeParse(body);
+    if (!event.success) return reply(400, "INVALID_EVENT");
     if (event.data.type !== "PAYMENT_SUCCESS_WEBHOOK")
-      return new Response(null, { status: 200 });
+      return reply(200, "EVENT_IGNORED");
     const checkedPayment = z
       .object({
         cf_payment_id: z.union([z.string(), z.number()]),
@@ -39,14 +68,19 @@ export async function POST(request: Request) {
         payment_status: z.literal("SUCCESS"),
       })
       .safeParse(event.data.data.payment);
-    if (!checkedPayment.success) return new Response(null, { status: 400 });
+    if (!checkedPayment.success) return reply(400, "INVALID_PAYMENT");
     const payment = checkedPayment.data;
+    // Signed provider samples and notifications for another integration are
+    // acknowledged without querying a UUID column, contacting Cashfree, or
+    // mutating any payment/subscription. Acknowledgement is not fulfilment.
+    const localId = z.string().uuid().safeParse(event.data.data.order.order_id);
+    if (!localId.success) return reply(200, "NON_LOCAL_ORDER_IGNORED");
     const order = await db.billingOrder.findUnique({
-      where: { id: event.data.data.order.order_id },
+      where: { id: localId.data },
     });
-    if (!order) return new Response(null, { status: 404 });
+    if (!order) return reply(200, "UNKNOWN_ORDER_IGNORED");
     const verified = await verifyCashfreePayment(order);
-    if (!verified) return new Response(null, { status: 503 });
+    if (!verified) return reply(503, "PAYMENT_NOT_CONFIRMED");
     if (
       String(payment.cf_payment_id) !==
         verified.providerPaymentId.replace(/^cashfree_(sandbox|live)_/, "") ||
@@ -56,16 +90,16 @@ export async function POST(request: Request) {
       ) > 0.000001 ||
       payment.payment_amount.toFixed(2) !== verified.amount
     )
-      return new Response(null, { status: 400 });
+      return reply(400, "PAYMENT_MISMATCH");
     await activateVerifiedPayment(verified);
-    return new Response(null, { status: 200 });
+    return reply(200, "PAYMENT_PROCESSED");
   } catch (error) {
-    return new Response(null, {
-      status:
-        error instanceof Error &&
-        error.message === "PAYMENT_ENVIRONMENT_MISMATCH"
-          ? 409
-          : 503,
-    });
+    if (
+      error instanceof Error &&
+      error.message === "PAYMENT_ENVIRONMENT_MISMATCH"
+    )
+      return reply(409, "PAYMENT_ENVIRONMENT_MISMATCH");
+    // Do not log exception messages, headers, raw payloads, or customer data.
+    return reply(503, "PROCESSING_FAILED");
   }
 }
