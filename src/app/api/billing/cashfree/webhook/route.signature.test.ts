@@ -86,7 +86,7 @@ it.each(["PAYMENT_FAILED_WEBHOOK", "PAYMENT_USER_DROPPED_WEBHOOK"])(
     expect(m.activate).not.toHaveBeenCalled();
   },
 );
-it.each([
+it.each<NonNullable<Parameters<typeof signed>[1]>>([
   { tamper: true },
   { key: "wrong-merchant-secret" },
   { timestamp: String(Date.now() - 600000) },
