@@ -37,7 +37,7 @@ class MobileAuthClient(context:Context,private val session:SecureSession){
         .retryOnConnectionFailure(true)
         .build()
 
-    suspend fun login(identifier:String,password:String,rememberMe:Boolean):Bootstrap=withContext(Dispatchers.IO){
+    suspend fun login(identifier:String,password:String,rememberMe:Boolean):Bootstrap?=withContext(Dispatchers.IO){
         val payload=DeviceLoginRequest(identifier,password,identity.id,identity.name,rememberMe)
         val request=Request.Builder()
             .url(BuildConfig.API_BASE_URL+"api/v1/mobile/auth/login")
@@ -49,6 +49,11 @@ class MobileAuthClient(context:Context,private val session:SecureSession){
             if(!response.isSuccessful){
                 val code=runCatching{json.parseToJsonElement(raw).jsonObject["error"]?.jsonPrimitive?.content}.getOrNull()
                 throw MobileLoginFailure(response.code,code)
+            }
+            val root=json.parseToJsonElement(raw).jsonObject
+            if(root["phoneVerificationRequired"]?.jsonPrimitive?.content=="true"){
+                session.save(root.getValue("accessToken").jsonPrimitive.content,root.getValue("userId").jsonPrimitive.content,rememberMe)
+                return@withContext null
             }
             val login=json.decodeFromString<LoginResponse>(raw)
             session.save(login.accessToken,login.bootstrap.user.id,rememberMe)

@@ -26,6 +26,60 @@ class RegistrationClient(private val session: SecureSession) {
         .build()
     private val media = "application/json".toMediaType()
 
+    data class FirstUsePhoneStatus(val required: Boolean, val enabled: Boolean, val phone: String?)
+
+    private suspend fun phoneRequest(path: String, payload: String? = null): kotlinx.serialization.json.JsonObject = withContext(Dispatchers.IO) {
+        val token = session.token() ?: throw ApiException(401, "UNAUTHORIZED")
+        val builder = Request.Builder().url(BuildConfig.API_BASE_URL + path)
+            .header("Authorization", "Bearer " + token)
+        if (payload == null) builder.get() else builder.post(payload.toRequestBody(media))
+        http.newCall(builder.build()).execute().use { response ->
+            val root = json.parseToJsonElement(response.body?.string() ?: "{}").jsonObject
+            if (!response.isSuccessful) throw ApiException(response.code, root["error"]?.jsonPrimitive?.content)
+            root
+        }
+    }
+
+    suspend fun firstUsePhoneStatus(): FirstUsePhoneStatus {
+        val root = phoneRequest("api/v1/mobile/auth/verify-phone")
+        return FirstUsePhoneStatus(root.getValue("required").jsonPrimitive.content.toBooleanStrict(),
+            root.getValue("enabled").jsonPrimitive.content.toBooleanStrict(),
+            root["phone"]?.jsonPrimitive?.content?.takeUnless { it == "null" })
+    }
+
+    suspend fun reserveFirstUsePhone(phone: String) {
+        val payload = buildJsonObject { put("phone", phone) }
+        val root = phoneRequest("api/v1/mobile/auth/verify-phone/reserve", payload.toString())
+        if (root["allowed"]?.jsonPrimitive?.content != "true") throw ApiException(503, "OTP_UNAVAILABLE")
+    }
+
+    suspend fun confirmFirstUsePhone(phone: String, proof: String) {
+        val payload = buildJsonObject { put("phone", phone); put("idToken", proof) }
+        val root = phoneRequest("api/v1/mobile/phone-otp/confirm", payload.toString())
+        if (root["verified"]?.jsonPrimitive?.content != "true") throw ApiException(503, "OTP_UNAVAILABLE")
+    }
+
+    suspend fun phoneConfig(): Pair<Boolean, Boolean> = withContext(Dispatchers.IO) {
+        val request = Request.Builder().url(BuildConfig.API_BASE_URL + "api/v1/mobile/auth/phone-config").get().build()
+        http.newCall(request).execute().use { response ->
+            if (!response.isSuccessful) throw ApiException(response.code, "OTP_UNAVAILABLE")
+            val root = json.parseToJsonElement(response.body?.string() ?: "{}").jsonObject
+            Pair(root.getValue("registrationRequired").jsonPrimitive.content.toBooleanStrict(),
+                root.getValue("nativeOtpEnabled").jsonPrimitive.content.toBooleanStrict())
+        }
+    }
+
+    suspend fun reservePhoneOtp(phone: String) = withContext(Dispatchers.IO) {
+        val payload = buildJsonObject { put("phone", phone) }
+        val request = Request.Builder().url(BuildConfig.API_BASE_URL + "api/v1/mobile/auth/phone-otp/reserve")
+            .post(payload.toString().toRequestBody(media)).build()
+        http.newCall(request).execute().use { response ->
+            val root = json.parseToJsonElement(response.body?.string() ?: "{}").jsonObject
+            if (!response.isSuccessful || root["allowed"]?.jsonPrimitive?.content != "true")
+                throw ApiException(response.code, root["error"]?.jsonPrimitive?.content)
+        }
+    }
+
     suspend fun register(
         productEdition: String,
         companyName: String,
@@ -34,6 +88,8 @@ class RegistrationClient(private val session: SecureSession) {
         adminPassword: String,
         confirmPassword: String,
         logo:RegistrationLogo?=null,
+        adminPhone: String? = null,
+        firebasePhoneToken: String? = null,
     ): Bootstrap = withContext(Dispatchers.IO) {
         val payload = buildJsonObject {
             put("productEdition", productEdition)
@@ -43,6 +99,8 @@ class RegistrationClient(private val session: SecureSession) {
             put("adminPassword", adminPassword)
             put("confirmPassword", confirmPassword)
             put("legalConsent", true)
+            adminPhone?.let { put("adminPhone", it) }
+            firebasePhoneToken?.let { put("firebasePhoneToken", it) }
         }
         val request = Request.Builder()
             .url(BuildConfig.API_BASE_URL + "api/v1/mobile/auth/register")

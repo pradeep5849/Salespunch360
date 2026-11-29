@@ -64,6 +64,18 @@ import kotlinx.coroutines.launch
  var logo by remember{mutableStateOf<RegistrationLogo?>(null)};var logoUri by remember{mutableStateOf<android.net.Uri?>(null)};var passwordVisible by remember{mutableStateOf(false)};var confirmationVisible by remember{mutableStateOf(false)}
  var product by remember{mutableStateOf("SALESPUNCH360")};var company by remember{mutableStateOf("")};var name by remember{mutableStateOf("")};var email by remember{mutableStateOf("")};var password by remember{mutableStateOf("")};var confirm by remember{mutableStateOf("")};var accepted by remember{mutableStateOf(false)};var attempted by remember{mutableStateOf(false)};var submitting by remember{mutableStateOf(false)};var message by remember{mutableStateOf<String?>(null)}
  val context=LocalContext.current;val uriHandler=LocalUriHandler.current;val scope=rememberCoroutineScope();val client=remember(context){RegistrationClient(SecureSession(context.applicationContext))}
+ var phone by remember { mutableStateOf("") }
+ var phoneProof by remember { mutableStateOf<String?>(null) }
+ var phoneConfig by remember { mutableStateOf<Pair<Boolean, Boolean>?>(null) }
+ var configError by remember { mutableStateOf(false) }
+ var configAttempt by remember { mutableStateOf(0) }
+ LaunchedEffect(configAttempt) {
+    configError = false
+    try { phoneConfig = client.phoneConfig() }
+    catch (e: kotlinx.coroutines.CancellationException) { throw e }
+    catch (_: Exception) { configError = true }
+ }
+ val otpReady = phoneConfig?.let { (required, enabled) -> !required || (enabled && phoneProof != null) } == true
  val logoPicker=rememberLauncherForActivityResult(ActivityResultContracts.GetContent()){uri->if(uri!=null)scope.launch{try{val selected=withContext(Dispatchers.IO){val mime=context.contentResolver.getType(uri).orEmpty();require(mime in listOf("image/jpeg","image/png","image/webp"));val bytes=context.contentResolver.openInputStream(uri)?.use{input->val output=java.io.ByteArrayOutputStream();val buffer=ByteArray(8192);var count:Int;while(input.read(buffer).also{count=it}!=-1){require(output.size()+count<=5*1024*1024);output.write(buffer,0,count)};output.toByteArray()}?:throw java.io.IOException("Image unavailable");require(bytes.isNotEmpty());RegistrationLogo(bytes,mime)};logo=selected;logoUri=uri;message=null}catch(_:Exception){message="Choose a JPEG, PNG or WebP image up to 5 MB."}}}
  val validCompany=company.trim().length>=2;val validName=name.trim().length>=2;val validEmail=Patterns.EMAIL_ADDRESS.matcher(email.trim()).matches();val strongPassword=password.length>=12&&password.any(Char::isLowerCase)&&password.any(Char::isUpperCase)&&password.any(Char::isDigit);val passwordsMatch=password==confirm&&confirm.isNotEmpty();val fieldsEntered=company.isNotBlank()&&name.isNotBlank()&&email.isNotBlank()&&password.isNotBlank()&&confirm.isNotBlank()
  fun edit(){message=null}
@@ -76,6 +88,23 @@ import kotlinx.coroutines.launch
   Text("Company logo (optional)");logoUri?.let{AsyncImage(model=it,contentDescription="Company logo preview",modifier=Modifier.size(96.dp))};Row{TextButton({logoPicker.launch("image/*")},enabled=!submitting){Text("Choose logo")};if(logo!=null)TextButton({logo=null;logoUri=null},enabled=!submitting){Text("Remove logo")}};Text("JPEG, PNG or WebP · maximum 5 MB",style=MaterialTheme.typography.bodySmall)
   OutlinedTextField(name,{name=it;edit()},Modifier.fillMaxWidth(),label={Text("Full name")},singleLine=true,enabled=!submitting,isError=attempted&&!validName,supportingText={if(attempted&&!validName)Text("Enter at least 2 characters")})
   OutlinedTextField(email,{email=it;edit()},Modifier.fillMaxWidth(),label={Text("Email address")},singleLine=true,enabled=!submitting,isError=attempted&&!validEmail,supportingText={if(attempted&&!validEmail)Text("Enter a valid email address")},keyboardOptions=KeyboardOptions(keyboardType=KeyboardType.Email))
+  if (phoneConfig?.first == true && phoneConfig?.second == true) {
+    RegistrationPhoneOtp(phone, { phone = it; phoneProof = null }, { phoneProof = it }, !submitting) { number, allowed, failed ->
+        scope.launch {
+            try { client.reservePhoneOtp(number); allowed() }
+            catch (e: kotlinx.coroutines.CancellationException) { throw e }
+            catch (e: ApiException) { failed(if (e.code == "SMS_LIMIT_REACHED" || e.code == "RATE_LIMITED") "OTP limit reached. Please try again later." else "OTP unavailable. Please try again.") }
+            catch (_: Exception) { failed("Unable to connect. Please try again.") }
+        }
+    }
+  } else if (phoneConfig?.first == true) {
+    Text("Mobile verification is temporarily unavailable in the app. Please register on the website.")
+  } else if (configError) {
+    Text("Unable to load registration settings.")
+    TextButton({ configAttempt++ }) { Text("Retry") }
+  } else if (phoneConfig == null) {
+    Text("Checking registration settings…")
+  }
   OutlinedTextField(password,{password=it;edit()},Modifier.fillMaxWidth(),label={Text("Password")},singleLine=true,enabled=!submitting,visualTransformation=if(passwordVisible)VisualTransformation.None else PasswordVisualTransformation(),trailingIcon={IconButton({passwordVisible=!passwordVisible}){Icon(if(passwordVisible)Icons.Default.VisibilityOff else Icons.Default.Visibility,if(passwordVisible)"Hide password" else "Show password")}},isError=attempted&&!strongPassword,supportingText={Text(if(attempted&&!strongPassword)"Use at least 12 characters with uppercase, lowercase and a number" else "At least 12 characters, with uppercase, lowercase and a number")})
   OutlinedTextField(confirm,{confirm=it;edit()},Modifier.fillMaxWidth(),label={Text("Confirm password")},singleLine=true,enabled=!submitting,visualTransformation=if(confirmationVisible)VisualTransformation.None else PasswordVisualTransformation(),trailingIcon={IconButton({confirmationVisible=!confirmationVisible}){Icon(if(confirmationVisible)Icons.Default.VisibilityOff else Icons.Default.Visibility,if(confirmationVisible)"Hide confirmed password" else "Show confirmed password")}},isError=attempted&&!passwordsMatch,supportingText={if(attempted&&!passwordsMatch)Text("Passwords do not match")})
   Row(verticalAlignment=Alignment.Top){
@@ -90,14 +119,14 @@ import kotlinx.coroutines.launch
   message?.let{MessageBanner(it){message=null}}
   Button(onClick={
    attempted=true
-   if(!validCompany||!validName||!validEmail||!strongPassword||!passwordsMatch||!accepted)return@Button
+   if(!validCompany||!validName||!validEmail||!strongPassword||!passwordsMatch||!accepted||!otpReady)return@Button
    scope.launch{
     submitting=true;message=null
-    try{client.register(product,company,name,email,password,confirm,logo);onRegistered()}
+    try{client.register(product,company,name,email,password,confirm,logo,phone.takeIf { phoneConfig?.first == true },phoneProof);onRegistered()}
     catch(error:Exception){message=registrationMessage(error)}
     finally{submitting=false}
    }
-  },Modifier.fillMaxWidth().heightIn(min=48.dp),enabled=!submitting&&accepted&&fieldsEntered){if(submitting)CircularProgressIndicator(Modifier.size(22.dp),strokeWidth=2.dp)else Text("Start my free trial")}
+  },Modifier.fillMaxWidth().heightIn(min=48.dp),enabled=!submitting&&accepted&&fieldsEntered&&otpReady){if(submitting)CircularProgressIndicator(Modifier.size(22.dp),strokeWidth=2.dp)else Text("Start my free trial")}
  }
 }
 
