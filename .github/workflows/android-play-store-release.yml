@@ -111,18 +111,30 @@ jobs:
 
           unzip -p "$APK" | strings > "$APK_STRINGS"
           grep -Fq "https://www.salespunch360.com/" "$APK_STRINGS"
-          if grep -Eiq '10\.0\.2\.2|localhost' "$APK_STRINGS"; then
-            python3 - "$APK" <<'PY'
+          # Reject emulator addresses and actual localhost endpoints, not bare
+          # hostname constants used by networking libraries.
+          python3 - "$APK" SalesPunch360-play-release.aab <<'PY'
           import re, sys, zipfile
-          with zipfile.ZipFile(sys.argv[1]) as apk:
-              for entry in apk.infolist():
-                  data = apk.read(entry)
-                  for match in re.finditer(rb'10\.0\.2\.2|localhost', data, re.I):
-                      print(f"Development host marker: {entry.filename} offset={match.start()} marker={match.group().decode()}")
+          forbidden = re.compile(rb'10\.0\.2\.2|(?:https?|wss?)://(?:[^/\s\x00@]+@)?(?:localhost\.?|127\.0\.0\.1|\[::1\])(?=[:/\s\x00?#]|$)|localhost:[0-9]+', re.I)
+          for filename in sys.argv[1:]:
+              with zipfile.ZipFile(filename) as archive:
+                  for entry in archive.infolist():
+                      data = archive.read(entry)
+                      match = forbidden.search(data)
+                      if match:
+                          raise SystemExit(f"Forbidden development endpoint in {filename}: {entry.filename} offset={match.start()}")
           PY
-            echo "The final APK contains a forbidden development host." >&2
-            exit 1
-          fi
+          # Verify the generated release configuration, not merely a URL
+          # appearing somewhere in a dependency.
+          python3 - <<'PY'
+          import pathlib, re
+          files = list(pathlib.Path("android/app/build/generated").rglob("BuildConfig.java"))
+          release = [p for p in files if "release" in p.parts and "com/salespunch360/mobile" in p.as_posix()]
+          assert len(release) == 1, "Expected exactly one release BuildConfig"
+          config = release[0].read_text()
+          assert re.search(r'API_BASE_URL\s*=\s*"https://www\.salespunch360\.com/";', config), "Wrong release API endpoint"
+          assert re.search(r'PLAY_DISTRIBUTION\s*=\s*true;', config), "Not a Play distribution build"
+          PY
 
           "$ANDROID_SDK_ROOT/cmdline-tools/latest/bin/apkanalyzer" manifest print "$APK" > "$MANIFEST"
           grep -Eq 'android:usesCleartextTraffic="false"|usesCleartextTraffic="false"' "$MANIFEST"
