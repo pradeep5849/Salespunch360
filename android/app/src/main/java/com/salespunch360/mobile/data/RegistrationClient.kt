@@ -26,6 +26,27 @@ class RegistrationClient(private val session: SecureSession) {
         .build()
     private val media = "application/json".toMediaType()
 
+    suspend fun phoneConfig(): Pair<Boolean, Boolean> = withContext(Dispatchers.IO) {
+        val request = Request.Builder().url(BuildConfig.API_BASE_URL + "api/v1/mobile/auth/phone-config").get().build()
+        http.newCall(request).execute().use { response ->
+            if (!response.isSuccessful) throw ApiException(response.code, "OTP_UNAVAILABLE")
+            val root = json.parseToJsonElement(response.body?.string() ?: "{}").jsonObject
+            Pair(root.getValue("registrationRequired").jsonPrimitive.content.toBooleanStrict(),
+                root.getValue("nativeOtpEnabled").jsonPrimitive.content.toBooleanStrict())
+        }
+    }
+
+    suspend fun reservePhoneOtp(phone: String) = withContext(Dispatchers.IO) {
+        val payload = buildJsonObject { put("phone", phone) }
+        val request = Request.Builder().url(BuildConfig.API_BASE_URL + "api/v1/mobile/auth/phone-otp/reserve")
+            .post(payload.toString().toRequestBody(media)).build()
+        http.newCall(request).execute().use { response ->
+            val root = json.parseToJsonElement(response.body?.string() ?: "{}").jsonObject
+            if (!response.isSuccessful || root["allowed"]?.jsonPrimitive?.content != "true")
+                throw ApiException(response.code, root["error"]?.jsonPrimitive?.content)
+        }
+    }
+
     suspend fun register(
         productEdition: String,
         companyName: String,
