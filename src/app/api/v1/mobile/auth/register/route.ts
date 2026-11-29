@@ -78,6 +78,11 @@ export async function POST(request: Request) {
       return mobileJson({ error: "RATE_LIMITED" }, 429);
     }
 
+    if (process.env.PHONE_VERIFICATION_ENABLED === "true" && process.env.MOBILE_PHONE_VERIFICATION_ENABLED !== "true")
+      return mobileJson({ error: "PHONE_VERIFICATION_UNAVAILABLE" }, 503);
+    if (process.env.FIRST_USE_PHONE_VERIFICATION_ENABLED === "true" && process.env.PHONE_VERIFICATION_ENABLED !== "true")
+      return mobileJson({ error: "PHONE_VERIFICATION_UNAVAILABLE" }, 503);
+
     const logo = logoFile ? await processCompanyLogo(logoFile) : undefined;
     const { user } = logo
       ? await registerCompany(parsed.data, logo)
@@ -116,6 +121,8 @@ export async function POST(request: Request) {
     if (error instanceof Error && error.message === "REGISTRATION_CONFLICT") {
       return mobileJson({ error: "EMAIL_IN_USE" }, 409);
     }
+    if (error instanceof Error && ["INVALID_PHONE_PROOF", "INVALID_PHONE_NUMBER", "PHONE_VERIFICATION_REQUIRED"].includes(error.message))
+      return mobileJson({ error: error.message }, 400);
     return mobileUnexpected("MOBILE_REGISTRATION", error);
   }
 }
