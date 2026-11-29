@@ -238,3 +238,24 @@ it("logs only a generated request ID, fixed outcome and duration, never headers,
   ])
     expect(text).not.toContain(privateValue);
 });
+
+it("accepts a fresh seconds timestamp signed with the original raw body", async () => {
+  const timestamp = String(Math.floor(Date.now() / 1000));
+  const raw = JSON.stringify(sample, null, 2);
+  const response = await POST(signed(raw, { timestamp }));
+  expect(response.status).toBe(200);
+  expect(m.activate).not.toHaveBeenCalled();
+});
+it.each([-600, 600])("rejects seconds timestamp outside replay window: %s", async (offset) => {
+  const timestamp = String(Math.floor(Date.now() / 1000) + offset);
+  const response = await POST(signed(sample, { timestamp }));
+  expect(response.status).toBe(401);
+  expect(await response.json()).toMatchObject({ code: "TIMESTAMP_EXPIRED" });
+  expect(m.activate).not.toHaveBeenCalled();
+});
+it("rejects a tampered body signed with a seconds timestamp", async () => {
+  const timestamp = String(Math.floor(Date.now() / 1000));
+  const response = await POST(signed(sample, { timestamp, tamper: true }));
+  expect(response.status).toBe(401);
+  expect(await response.json()).toMatchObject({ code: "SIGNATURE_MISMATCH" });
+});
