@@ -26,7 +26,7 @@ afterEach(() => {
 it.each([
   "",
   "invalid",
-  "1795903200",
+  "179590320",
   "17959032000000",
   "1795903200000.0",
   " 1795903200000",
@@ -38,6 +38,12 @@ it.each([
   );
   expect(verifyCashfreeWebhook(raw, timestamp, signature(timestamp))).toBe(
     false,
+  );
+});
+it.each([-301, 0, 301])("validates Unix seconds at offset %s", (delta) => {
+  const timestamp = String(now / 1000 + delta);
+  expect(cashfreeWebhookRejection(raw, timestamp, signature(timestamp))).toBe(
+    delta === 0 ? null : "TIMESTAMP_EXPIRED",
   );
 });
 it.each([-300001, 300001, -86400000, 86400000])(

@@ -66,8 +66,18 @@ export async function reconcileCashfreeCancellation(order: Order) {
   )
     throw new Error("PAYMENT_RECONCILIATION_REQUIRED");
   // A PATCH acknowledgement (including TERMINATION_REQUESTED) is not finality.
-  const finalState = checkedOrder(await fetchCashfreeOrder(order.id), order);
+  let finalState = checkedOrder(await fetchCashfreeOrder(order.id), order);
   checkedPayments(await fetchCashfreePayments(order.id), order);
-  if (finalState !== "TERMINATED" && finalState !== "EXPIRED")
-    throw new Error("PAYMENT_RECONCILIATION_REQUIRED");
+  // One bounded retry for asynchronous termination, within the transaction timeout.
+  if (finalState === "TERMINATION_REQUESTED") {
+    await new Promise<void>((resolve) => setTimeout(resolve, 750));
+    finalState = checkedOrder(await fetchCashfreeOrder(order.id), order);
+    checkedPayments(await fetchCashfreePayments(order.id), order);
+  }
+  if (finalState === "TERMINATED" || finalState === "EXPIRED") return;
+  // Termination may be asynchronous. Never mark an acknowledged request as cancelled.
+  if (finalState === "TERMINATION_REQUESTED") {
+    console.warn("CASHFREE_CANCELLATION_TERMINATION_PENDING");
+  }
+  throw new Error("PAYMENT_RECONCILIATION_REQUIRED");
 }
