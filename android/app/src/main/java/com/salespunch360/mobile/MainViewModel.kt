@@ -68,7 +68,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
             _state.value = AppState(AppStatus.SIGNED_OUT, submitting = true)
             try {
                 val bootstrap = auth.login(email.trim(), password, rememberMe)
-                if (applyBootstrap(bootstrap)) PushNotifications.register(getApplication())
+                if (bootstrap == null) { validateSession() } else if (applyBootstrap(bootstrap)) PushNotifications.register(getApplication())
             } catch (error: CancellationException) {
                 throw error
             } catch (error: Exception) {
@@ -81,6 +81,13 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     fun validateSession() = viewModelScope.launch {
         _state.value = _state.value.copy(status = AppStatus.STARTING, message = null)
         try {
+            val phoneStatus = phoneClient.firstUsePhoneStatus()
+            if (phoneStatus.required) {
+                TrackingService.stop(getApplication())
+                pauseSalesLocal(session.userId())
+                _state.value = AppState(status = AppStatus.PHONE_VERIFICATION, phoneStatus = phoneStatus)
+                return@launch
+            }
             val bootstrap = api.bootstrap()
             if (applyBootstrap(bootstrap)) PushNotifications.register(getApplication())
         } catch (error: CancellationException) {
