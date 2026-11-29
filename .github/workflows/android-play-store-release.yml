@@ -127,6 +127,9 @@ jobs:
                                   # Only print the matched host and class/method, not arbitrary string contents.
                                   match = pattern.search(line)
                                   print(f"{name}: {cls}; {method}; host={match.group()}")
+                                  # Reveal only loopback URL literals, never unrelated configuration.
+                                  for endpoint in re.findall(r'(?:https?|wss?)://(?:localhost\\.?|127\\.0\\.1|10\\.0\\.2\\.2|\\[::1\\])(?::[0-9]+)?', line, re.I):
+                                      print(f"Loopback URL: {endpoint}")
                           if proc.wait():
                               raise SystemExit("DEX disassembly failed")
           PY
