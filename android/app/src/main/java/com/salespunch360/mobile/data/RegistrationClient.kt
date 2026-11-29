@@ -34,6 +34,8 @@ class RegistrationClient(private val session: SecureSession) {
         adminPassword: String,
         confirmPassword: String,
         logo:RegistrationLogo?=null,
+        adminPhone: String? = null,
+        firebasePhoneToken: String? = null,
     ): Bootstrap = withContext(Dispatchers.IO) {
         val payload = buildJsonObject {
             put("productEdition", productEdition)
@@ -43,6 +45,8 @@ class RegistrationClient(private val session: SecureSession) {
             put("adminPassword", adminPassword)
             put("confirmPassword", confirmPassword)
             put("legalConsent", true)
+            adminPhone?.let { put("adminPhone", it) }
+            firebasePhoneToken?.let { put("firebasePhoneToken", it) }
         }
         val request = Request.Builder()
             .url(BuildConfig.API_BASE_URL + "api/v1/mobile/auth/register")
