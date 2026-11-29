@@ -31,7 +31,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - name: Check out exact dispatched commit
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           ref: ${{ github.sha }}
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
@@ -72,7 +72,7 @@ jobs:
           test "$APPROVED_HEAD" = "$GITHUB_SHA"
           test "$AUTHORIZATION" = APPLY_11_TESTED_READINESS_FIXES_WITHOUT_BACKUP
           test "$ACKNOWLEDGE_NO_BACKUP" = true
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           ref: ${{ github.sha }}
           fetch-depth: 0
