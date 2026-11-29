@@ -27,6 +27,7 @@ internal fun RegistrationPhoneOtp(
     onPhoneChange: (String) -> Unit,
     onProof: (String?) -> Unit,
     enabled: Boolean,
+    editablePhone: Boolean = true,
     authorizeSend: (String, () -> Unit, (String) -> Unit) -> Unit
 ) {
     val activity = LocalContext.current.otpActivity()
@@ -54,7 +55,7 @@ internal fun RegistrationPhoneOtp(
     }
     OutlinedTextField(phone, { onProof(null); onPhoneChange(it) }, Modifier.fillMaxWidth(),
         label = { Text("Mobile number with country code") }, singleLine = true,
-        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone), enabled = enabled && !busy)
+        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone), enabled = enabled && !busy && editablePhone)
     if (verified) Text("Mobile number verified", color = MaterialTheme.colorScheme.primary)
     else {
         Button(onClick = {
