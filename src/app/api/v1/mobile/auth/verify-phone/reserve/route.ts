@@ -9,7 +9,7 @@ export async function POST(request: Request) {
   if (process.env.FIRST_USE_PHONE_VERIFICATION_ENABLED !== "true" || process.env.MOBILE_PHONE_VERIFICATION_ENABLED !== "true")
     return NextResponse.json({ error: "NOT_ENABLED" }, { status: 503 });
   let principal;
-  try { principal = await authenticateMobileToken(request.headers.get("authorization")); }
+  try { principal = await authenticateMobileToken(request.headers.get("authorization"), new Date(), true); }
   catch { return NextResponse.json({ error: "UNAUTHORIZED" }, { status: 401 }); }
   try {
     const user = await db.user.findUnique({ where: { id: principal.id }, select: { role: true, companyId: true, phone: true, phoneVerifiedAt: true } });
