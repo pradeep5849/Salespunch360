@@ -62,6 +62,15 @@ fun SalesPunchAppRoot(vm: MainViewModel = viewModel(), deepLink: String? = null)
 
     CompanyBranchPresentationProvider(bootstrap?.company?.branchUiEnabled?:true,bootstrap?.user?.salesRole==MobileRole.PRIMARY_ADMIN){
     when (state.status) {
+        AppStatus.PHONE_VERIFICATION -> {
+            val phoneStatus = state.phoneStatus
+            if (phoneStatus != null) {
+                LoadingScreen("Mobile verification required")
+                FirstUsePhoneDialog(phoneStatus, vm.phoneClient, { vm.validateSession() }, { vm.logout() })
+            } else {
+                RetryScreen("Unable to check mobile verification.", vm::validateSession, vm::logout)
+            }
+        }
         AppStatus.STARTING -> LoadingScreen("Securing your session…")
         AppStatus.SIGNED_OUT -> if (showSignUp) {
             NativeRegistrationScreen(
