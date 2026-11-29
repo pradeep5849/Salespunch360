@@ -145,18 +145,49 @@ jobs:
 
           unzip -p "$APK" | strings > "$APK_STRINGS"
           grep -Fq "https://www.salespunch360.com/" "$APK_STRINGS"
-          # Reject emulator addresses and actual localhost endpoints, not bare
-          # hostname constants used by networking libraries.
+          # Inspect executable DEX references by class, rather than treating
+          # dependency string-pool entries as application network configuration.
           python3 - "$APK" SalesPunch360-play-release.aab <<'PY'
-          import re, sys, zipfile
+          import os, pathlib, re, subprocess, sys, tempfile, zipfile
           forbidden = re.compile(rb'10\.0\.2\.2|(?:https?|wss?)://(?:[^/\s\x00@]+@)?(?:localhost\.?|127\.0\.0\.1|\[::1\])(?=[:/\s\x00?#]|$)|localhost:[0-9]+', re.I)
+          loopback = re.compile(r'localhost|10\.0\.2\.2|127\.0\.0\.1|\[::1\]', re.I)
+          allowed = {
+              ("Lcom/google/android/gms/internal/firebase-auth-api/zzaft;", "<init>"),
+              ("Lcom/google/android/gms/internal/firebase-auth-api/zzaic;", "<init>"),
+              ("Lcom/google/android/recaptcha/internal/zzic;", "zzb"),
+          }
+          tool = pathlib.Path(os.environ["ANDROID_SDK_ROOT"]) / "build-tools/35.0.0/dexdump"
           for filename in sys.argv[1:]:
-              with zipfile.ZipFile(filename) as archive:
+              with zipfile.ZipFile(filename) as archive, tempfile.TemporaryDirectory() as tmp:
                   for entry in archive.infolist():
                       data = archive.read(entry)
-                      match = forbidden.search(data)
-                      if match:
-                          raise SystemExit(f"Forbidden development endpoint in {filename}: {entry.filename} offset={match.start()}")
+                      if not re.fullmatch(r'(?:[^/]+/dex/)?classes[0-9]*\.dex', entry.filename):
+                          if forbidden.search(data):
+                              raise SystemExit(f"Forbidden endpoint in {filename}: {entry.filename}")
+                          continue
+                      dex = pathlib.Path(tmp) / "scan.dex"
+                      dex.write_bytes(data)
+                      cls = method = ""
+                      observed = 0
+                      with subprocess.Popen([str(tool), "-d", str(dex)], stdout=subprocess.PIPE, text=True, errors="replace") as proc:
+                          for line in proc.stdout:
+                              m = re.search(r"Class descriptor\s*:\s*'([^']+)'", line)
+                              if m:
+                                  cls, method = m.group(1), ""
+                                  continue
+                              m = re.match(r"\s*name\s*:\s*'([^']+)'", line)
+                              if m:
+                                  method = m.group(1)
+                                  continue
+                              if loopback.search(line):
+                                  if (cls, method) not in allowed or re.search(r'10\.0\.2\.2|127\.0\.0\.1|\[::1\]', line):
+                                      raise SystemExit(f"Unexpected loopback reference: {filename} {entry.filename} {cls} {method}")
+                                  observed += 1
+                                  print(f"Known Google dependency loopback reference: {cls} {method}")
+                          if proc.wait():
+                              raise SystemExit("DEX disassembly failed")
+                      if forbidden.search(data) and not observed:
+                          raise SystemExit(f"Unattributed endpoint in {filename}: {entry.filename}")
           PY
           # Verify the generated release configuration, not merely a URL
           # appearing somewhere in a dependency.
