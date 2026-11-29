@@ -3,6 +3,7 @@ package com.salespunch360.mobile
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import com.salespunch360.mobile.data.RegistrationClient
 import com.salespunch360.mobile.data.ApiClient
 import com.salespunch360.mobile.data.ApiException
 import com.salespunch360.mobile.data.Bootstrap
@@ -26,7 +27,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.withContext
 
-enum class AppStatus { STARTING, SIGNED_OUT, AUTHENTICATED, RECOVERABLE_ERROR }
+enum class AppStatus { STARTING, SIGNED_OUT, AUTHENTICATED, PHONE_VERIFICATION, RECOVERABLE_ERROR }
 
 data class AppState(
     val status: AppStatus = AppStatus.STARTING,
@@ -36,11 +37,13 @@ data class AppState(
     val accountSessionEpoch: Int = 0,
     val message: String? = null,
     val submitting: Boolean = false,
+    val phoneStatus: RegistrationClient.FirstUsePhoneStatus? = null,
 )
 
 class MainViewModel(app: Application) : AndroidViewModel(app) {
     private val session = SecureSession(app)
     private val api = ApiClient(session)
+    val phoneClient = RegistrationClient(session)
     private val auth = MobileAuthClient(app, session)
     private val workspacePreference = WorkspacePreferenceStore(app)
     private val _state = MutableStateFlow(AppState())
@@ -194,6 +197,13 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     private suspend fun applyBootstrap(bootstrap: Bootstrap, forcedWorkspace: Workspace? = null): Boolean {
+        val phoneStatus = phoneClient.firstUsePhoneStatus()
+        if (phoneStatus.required) {
+            TrackingService.stop(getApplication())
+            pauseSalesLocal(session.userId())
+            _state.value = AppState(status = AppStatus.PHONE_VERIFICATION, phoneStatus = phoneStatus)
+            return false
+        }
         val authorized = validatedWorkspaces(bootstrap)
         if (authorized.isEmpty()) {
             secureSignOut("This account no longer has an authorized mobile workspace.")
