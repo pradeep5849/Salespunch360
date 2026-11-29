@@ -112,6 +112,14 @@ jobs:
           unzip -p "$APK" | strings > "$APK_STRINGS"
           grep -Fq "https://www.salespunch360.com/" "$APK_STRINGS"
           if grep -Eiq '10\.0\.2\.2|localhost' "$APK_STRINGS"; then
+            python3 - "$APK" <<'PY'
+          import re, sys, zipfile
+          with zipfile.ZipFile(sys.argv[1]) as apk:
+              for entry in apk.infolist():
+                  data = apk.read(entry)
+                  for match in re.finditer(rb'10\.0\.2\.2|localhost', data, re.I):
+                      print(f"Development host marker: {entry.filename} offset={match.start()} marker={match.group().decode()}")
+          PY
             echo "The final APK contains a forbidden development host." >&2
             exit 1
           fi
