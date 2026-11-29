@@ -100,6 +100,37 @@ jobs:
               assert len(values) == 1 and values[0].replace(":", "").upper() == expected[key].replace(":", "").upper(), "Bundle signer mismatch"
           PY
 
+      - name: Attribute development endpoint references to DEX classes
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os, pathlib, re, subprocess, tempfile, zipfile
+          pattern = re.compile(r'localhost|10\.0\.2\.2|127\.0\.0\.1', re.I)
+          tool = pathlib.Path(os.environ["ANDROID_SDK_ROOT"]) / "build-tools/35.0.0/dexdump"
+          with tempfile.TemporaryDirectory() as tmp:
+              with zipfile.ZipFile("SalesPunch360-production-test.apk") as apk:
+                  for name in apk.namelist():
+                      if not re.fullmatch(r"classes[0-9]*\.dex", name):
+                          continue
+                      dex = pathlib.Path(tmp) / name
+                      dex.write_bytes(apk.read(name))
+                      cls = method = "unknown"
+                      with subprocess.Popen([str(tool), "-d", str(dex)], stdout=subprocess.PIPE, text=True, errors="replace") as proc:
+                          for line in proc.stdout:
+                              if "Class descriptor" in line:
+                                  cls = line.strip()
+                                  method = "unknown"
+                              elif re.match(r"\s*name\s*:", line):
+                                  method = line.strip()
+                              elif pattern.search(line):
+                                  # Only print the matched host and class/method, not arbitrary string contents.
+                                  match = pattern.search(line)
+                                  print(f"{name}: {cls}; {method}; host={match.group()}")
+                          if proc.wait():
+                              raise SystemExit("DEX disassembly failed")
+          PY
+
       - name: Verify production connection and network security
         shell: bash
         run: |
