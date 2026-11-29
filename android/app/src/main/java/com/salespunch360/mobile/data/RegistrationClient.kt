@@ -47,6 +47,12 @@ class RegistrationClient(private val session: SecureSession) {
             root["phone"]?.jsonPrimitive?.content?.takeUnless { it == "null" })
     }
 
+    suspend fun reserveFirstUsePhone(phone: String) {
+        val payload = buildJsonObject { put("phone", phone) }
+        val root = phoneRequest("api/v1/mobile/auth/verify-phone/reserve", payload.toString())
+        if (root["allowed"]?.jsonPrimitive?.content != "true") throw ApiException(503, "OTP_UNAVAILABLE")
+    }
+
     suspend fun confirmFirstUsePhone(phone: String, proof: String) {
         val payload = buildJsonObject { put("phone", phone); put("idToken", proof) }
         val root = phoneRequest("api/v1/mobile/phone-otp/confirm", payload.toString())
