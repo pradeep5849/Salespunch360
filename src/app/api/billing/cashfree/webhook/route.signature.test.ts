@@ -200,12 +200,18 @@ it("enforces both declared and actual payload limits", async () => {
   expect((await POST(signed("x".repeat(65537)))).status).toBe(413);
   expect(m.order).not.toHaveBeenCalled();
 });
-it("rejects an invalid signed envelope rather than treating every signed object as a test", async () => {
-  expect(await POST(signed({ data: { test_object: true } }))).toHaveProperty(
-    "status",
-    400,
-  );
-});
+it.each([{}, { data: { test_object: true } }, { type: "TEST" }])(
+  "acknowledges authenticated dashboard probes without payment mutation",
+  async (payload) => {
+    const response = await POST(signed(payload));
+    expect(response.status).toBe(200);
+    expect(await response.json()).toMatchObject({ code: "WEBHOOK_ENDPOINT_VERIFIED" });
+    expect(m.order).not.toHaveBeenCalled();
+    expect(m.verify).not.toHaveBeenCalled();
+    expect(m.activate).not.toHaveBeenCalled();
+  },
+);
+
 it("logs only a generated request ID, fixed outcome and duration, never headers, payloads or exceptions", async () => {
   m.order.mockRejectedValue(new Error("PRIVATE_DATABASE_ERROR"));
   const response = await POST(

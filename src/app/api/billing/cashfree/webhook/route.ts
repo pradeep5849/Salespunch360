@@ -51,6 +51,15 @@ export async function POST(request: Request) {
     } catch {
       return reply(400, "INVALID_JSON");
     }
+    // A signed dashboard connectivity probe does not contain payment fields.
+    if (body && typeof body === "object" && !Array.isArray(body)) {
+      const probe = body as {
+        type?: unknown;
+        data?: { order?: { order_id?: unknown } };
+      };
+      if (!probe.type || !probe.data?.order?.order_id)
+        return reply(200, "WEBHOOK_ENDPOINT_VERIFIED");
+    }
     const event = eventSchema.safeParse(body);
     if (!event.success) return reply(400, "INVALID_EVENT");
     if (event.data.type !== "PAYMENT_SUCCESS_WEBHOOK")
