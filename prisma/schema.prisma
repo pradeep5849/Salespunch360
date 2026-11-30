@@ -418,6 +418,7 @@ enum BillingRole {
   MANAGER
   SALES
   ACCOUNT_PACKAGE
+  TELECALLER
 }
 
 enum PaidSubscriptionStatus {
