@@ -6,8 +6,8 @@ import {db} from "@/lib/db";
 import {requirePermission} from "@/lib/auth/authorization";
 import {quoteBillingOrder,createBillingOrder,createMobileBillingOrder} from "./service";
 import {orderRequestSchema} from "./validation";
-import {TELECALLER_PRICE_SCHEDULE_INR,type TelecallerBillingPeriod} from "./sales-pricing";
-import {telecallerBillingState} from "./telecaller";
+import {type TelecallerBillingPeriod} from "./sales-pricing";
+import {telecallerBillingState,telecallerPriceFor} from "./telecaller";
 import {prorateToExpiry} from "./math";
 
 const TELECALLER_AUDIT_REASON="UNIFIED_TELECALLER_TARGET";
@@ -21,7 +21,7 @@ export async function telecallerQuoteForCompany(companyId:string,period:Telecall
   client.companySubscription.findFirst({where:{companyId,status:"ACTIVE",startsAt:{lte:now},endsAt:{gt:now},OR:[{managerSeats:{gt:0}},{salesSeats:{gt:0}}]},select:{startsAt:true,endsAt:true},orderBy:{endsAt:"desc"}}),
  ]);
  if(targetSeats<state.used)throw new Error("TELECALLER_SEATS_BELOW_USAGE");
- const unit=new Prisma.Decimal(TELECALLER_PRICE_SCHEDULE_INR[period]);
+ const unit=targetSeats===0?new Prisma.Decimal(0):await telecallerPriceFor(client,period);
  if(purchasePurpose==="RENEWAL"||!salesTerm)return{currentSeats:state.limit,targetSeats,unitPrice:unit,subtotal:unit.mul(targetSeats),prorated:false,coTermEndsAt:null as Date|null};
  const added=Math.max(0,targetSeats-state.limit),subtotal=prorateToExpiry(unit.mul(added),now,salesTerm.startsAt,salesTerm.endsAt);
  return{currentSeats:state.limit,targetSeats,unitPrice:unit,subtotal,prorated:true,coTermEndsAt:salesTerm.endsAt};
