@@ -80,7 +80,7 @@ import kotlinx.coroutines.launch
  val validCompany=company.trim().length>=2;val validName=name.trim().length>=2;val validEmail=Patterns.EMAIL_ADDRESS.matcher(email.trim()).matches();val strongPassword=password.length>=12&&password.any(Char::isLowerCase)&&password.any(Char::isUpperCase)&&password.any(Char::isDigit);val passwordsMatch=password==confirm&&confirm.isNotEmpty();val fieldsEntered=company.isNotBlank()&&name.isNotBlank()&&email.isNotBlank()&&password.isNotBlank()&&confirm.isNotBlank()
  fun edit(){message=null}
  Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).imePadding().navigationBarsPadding().padding(24.dp),verticalArrangement=Arrangement.spacedBy(12.dp)){
-  TextButton(onClick={if(!submitting)onBack()},contentPadding=PaddingValues(0.dp),enabled=!submitting){Text("← Back to sign in")}
+  TextButton(onClick={if(!submitting)onBack()},contentPadding=PaddingValues(0.dp),enabled=!submitting){Text("← Back")}
   Text("Create your workspace",style=MaterialTheme.typography.headlineSmall,fontWeight=FontWeight.Bold);Text("Start your SalesPunch360 free trial.")
   Text("Choose product",style=MaterialTheme.typography.titleMedium)
   listOf("SALESPUNCH360" to "Sales Tracking").forEach{(value,label)->FilterChip(selected=product==value,onClick={product=value;edit()},label={Text(label)},enabled=!submitting)}
@@ -99,6 +99,8 @@ import kotlinx.coroutines.launch
     }
   } else if (phoneConfig?.first == true) {
     Text("Mobile verification is temporarily unavailable in the app. Please register on the website.")
+    TextButton({ uriHandler.openUri("https://www.salespunch360.com/register") }) { Text("Register on website") }
+    TextButton({ configAttempt++ }) { Text("Retry mobile verification") }
   } else if (configError) {
     Text("Unable to load registration settings.")
     TextButton({ configAttempt++ }) { Text("Retry") }
@@ -141,4 +143,33 @@ private fun registrationMessage(error:Exception)=when(error){
  }
  is IOException->"You're offline. Reconnect and try again."
  else->"Unable to create your account. Please try again."
+}
+
+@Composable
+fun PublicWelcomeScreen(onSignIn: () -> Unit, onRegister: () -> Unit) {
+    val uri = LocalUriHandler.current
+    Column(
+        Modifier.fillMaxSize().background(SalesPale).verticalScroll(rememberScrollState())
+            .navigationBarsPadding().padding(24.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(16.dp)
+    ) {
+        Image(painterResource(R.drawable.salespunch360_logo), "SalesPunch360",
+            Modifier.fillMaxWidth().heightIn(max = 150.dp), contentScale = ContentScale.Fit)
+        Text("Manage your field workforce smarter", style = MaterialTheme.typography.headlineMedium,
+            fontWeight = FontWeight.Bold, color = SalesNavy, textAlign = TextAlign.Center)
+        Text("Track. Punch. Perform.", color = SalesMuted, textAlign = TextAlign.Center)
+        Surface(shape = RoundedCornerShape(18.dp), color = Color.White,
+            border = BorderStroke(1.dp, SalesLine), modifier = Modifier.fillMaxWidth()) {
+            Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                Text("Field force tracking", fontWeight = FontWeight.Bold, color = SalesNavy)
+                Text("Attendance and location tracking")
+                Text("Customer visits and team activity")
+                Text("Sales and workforce reports")
+            }
+        }
+        Button(onRegister, Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text("Start My Free Trial") }
+        OutlinedButton(onSignIn, Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text("Sign In") }
+        TextButton({ uri.openUri("https://www.salespunch360.com") }) { Text("View Plans & Pricing") }
+    }
 }
