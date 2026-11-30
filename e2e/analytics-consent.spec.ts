@@ -393,6 +393,8 @@ test("narrow viewport and doubled text can expand without clipping controls or f
     .getByRole("button", { name: "Analytics only", exact: true })
     .click();
   await expect(banner).toHaveCount(0);
+  await expect(footer.locator("details")).not.toHaveAttribute("open", "");
+  await openPreferences(page);
   await expect(footer.getByRole("status")).toHaveText(
     "Analytics is on. Advertising measurement is off.",
   );
@@ -422,3 +424,18 @@ test("DNT keeps both initial and detailed advertising grants disabled", async ({
   ).toBeDisabled();
   expect(seen.scripts).toHaveLength(0);
 });
+
+for (const choice of ["Reject optional", "Analytics only", "Accept all cookies"]) {
+  test(`preferences close after ${choice} and stay closed on reload`, async ({page}) => {
+    await fixture(page);
+    await page.goto(canonical + "/");
+    const footer = await openPreferences(page);
+    await footer.getByRole("button", {name:choice, exact:true}).click();
+    await expect(footer.locator("details")).not.toHaveAttribute("open", "");
+    await expect(footer.getByRole("button", {name:choice, exact:true})).toBeHidden();
+    await page.reload();
+    await expect(footer.locator("summary")).toBeVisible();
+    await expect(footer.locator("details")).not.toHaveAttribute("open", "");
+    await expect(page.getByRole("complementary", {name:"Cookie consent"})).toHaveCount(0);
+  });
+}
