@@ -39,7 +39,7 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun SalesPunchAppRoot(vm: MainViewModel = viewModel(), deepLink: String? = null) {
-    var showSignUp by rememberSaveable { mutableStateOf(false) }
+    var authPage by rememberSaveable { mutableStateOf("welcome") }
     val state = vm.state.collectAsStateWithLifecycle().value
     val context = LocalContext.current
     val bootstrap = state.bootstrap
@@ -50,6 +50,9 @@ fun SalesPunchAppRoot(vm: MainViewModel = viewModel(), deepLink: String? = null)
             Workspace.SALES in validatedWorkspaces(it)
     } == true
 
+    LaunchedEffect(state.status) {
+        if (state.status == AppStatus.AUTHENTICATED) authPage = "welcome"
+    }
     LaunchedEffect(deepLink) {
         if (deepLink != null) vm.handleDeepLink(deepLink)
     }
@@ -72,13 +75,16 @@ fun SalesPunchAppRoot(vm: MainViewModel = viewModel(), deepLink: String? = null)
             }
         }
         AppStatus.STARTING -> LoadingScreen("Securing your session…")
-        AppStatus.SIGNED_OUT -> if (showSignUp) {
+        AppStatus.SIGNED_OUT -> if (authPage == "register") {
             NativeRegistrationScreen(
-                onBack = { showSignUp = false },
-                onRegistered = { showSignUp = false; vm.validateSession() },
+                onBack = { authPage = "welcome" },
+                onRegistered = { authPage = "welcome"; vm.validateSession() },
             )
+        } else if (authPage == "login") {
+            androidx.activity.compose.BackHandler(enabled = !state.submitting) { authPage = "welcome" }
+            LoginScreen(state.message, state.submitting, vm::clearMessage, vm::login) { authPage = "register" }
         } else {
-            LoginScreen(state.message, state.submitting, vm::clearMessage, vm::login) { showSignUp = true }
+            PublicWelcomeScreen({ authPage = "login" }, { authPage = "register" })
         }
         AppStatus.RECOVERABLE_ERROR -> RetryScreen(
             state.message ?: "Unable to connect",
