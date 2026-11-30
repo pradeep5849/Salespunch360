@@ -12,15 +12,14 @@ vi.mock('@/lib/db',()=>({db:new Proxy({},{get:(_,key)=>{
 }})}));
 import {createUnifiedMobileSalesTeamOrder,createUnifiedSalesTeamOrder} from './unified-sales-team';
 import {createMobileBillingOrder} from './service';
-import {TELECALLER_PRICE_SCHEDULE_INR} from './sales-pricing';
 const databaseUrl=process.env.BILLING_ATOMIC_TEST_DATABASE_URL;
 const parsed=new URL(databaseUrl??'postgresql://unused:unused@127.0.0.1/unused_ci');
 if(databaseUrl&&(!['127.0.0.1','localhost'].includes(parsed.hostname)||!parsed.pathname.endsWith('_ci')))throw new Error('ISOLATED_LOCAL_CI_DATABASE_REQUIRED');
 const client=new PrismaClient({datasourceUrl:databaseUrl??parsed.toString()});
 let actor:{id:string;companyId:string};
 const request=(key=randomUUID())=>({billingPeriod:'SIX_MONTH' as const,adminSeats:0,managerSeats:0,salesSeats:1,accountPackages:0,telecallerSeats:3,idempotencyKey:key});
-const total=new Prisma.Decimal(100).plus(new Prisma.Decimal(TELECALLER_PRICE_SCHEDULE_INR.SIX_MONTH).mul(3));
-beforeAll(async()=>{if(!databaseUrl)return;await client.billingPrice.updateMany({where:{effectiveUntil:null},data:{effectiveUntil:new Date()}});await client.billingPrice.createMany({data:(['ADMIN','MANAGER','SALES'] as const).map(role=>({role,period:'SIX_MONTH' as const,amount:100,currency:'INR'}))});});
+const total=new Prisma.Decimal(100).plus(new Prisma.Decimal(725).mul(3));
+beforeAll(async()=>{if(!databaseUrl)return;await client.billingPrice.updateMany({where:{effectiveUntil:null},data:{effectiveUntil:new Date()}});await client.billingPrice.createMany({data:(['ADMIN','MANAGER','SALES','TELECALLER'] as const).map(role=>({role,period:'SIX_MONTH' as const,amount:role==='TELECALLER'?725:100,currency:'INR'}))});});
 beforeEach(async()=>{if(!databaseUrl)return;fixture.failMarker=false;const companyId=randomUUID(),id=randomUUID();await client.company.create({data:{id:companyId,name:'Atomic billing fixture',slug:`atomic-${companyId}`,productEdition:'SALESPUNCH360',teamStructure:'SALES_ONLY'}});await client.user.create({data:{id,companyId,name:'Owner',email:`${id}@example.invalid`,passwordHash:'local-fixture',role:'COMPANY_ADMIN',salesRole:'PRIMARY_ADMIN',salesAccessActive:true}});actor={id,companyId};fixture.actor={...actor,role:'COMPANY_ADMIN',salesRole:'PRIMARY_ADMIN',salesAccessActive:true,accountAccessActive:false,isActive:true,accountRole:null};});
 afterAll(async()=>{await client.$disconnect()});
 it.skipIf(!databaseUrl)('commits base order, Telecaller amount and one marker together',async()=>{const order=await createUnifiedMobileSalesTeamOrder(actor,request());expect(order.totalAmount.equals(total)).toBe(true);expect(await client.billingAuditEvent.count({where:{companyId:actor.companyId,entityId:order.id,type:'ORDER_CREATED'}})).toBe(2)});
