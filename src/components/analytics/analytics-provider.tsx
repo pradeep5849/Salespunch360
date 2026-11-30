@@ -50,6 +50,7 @@ export function AnalyticsProvider() {
   const [ready, setReady] = useState(false);
   const [consent, setConsent] = useState<TrackingConsent>(DENIED_CONSENT);
   const bannerRef = useRef<HTMLElement>(null);
+  const preferencesRef = useRef<HTMLDetailsElement>(null);
   const [bannerHeight, setBannerHeight] = useState(0);
   const lastPage = useRef<string | null>(null);
   const signupChecked = useRef(false);
@@ -187,6 +188,7 @@ export function AnalyticsProvider() {
     document.cookie = `${CONSENT_COOKIE}=${consentValue(value)}; Path=/; Max-Age=15552000; SameSite=Lax${window.location.protocol === "https:" ? "; Secure" : ""}`;
     setConsent(value);
     setVisible(false);
+    if (preferencesRef.current) preferencesRef.current.open = false;
     if (!value.analytics) {
       applyConsent(DENIED_CONSENT);
       clearAnalyticsCookies();
@@ -228,7 +230,7 @@ export function AnalyticsProvider() {
         style={visible ? { paddingBottom: bannerHeight + 12 } : undefined}
         aria-label="Cookie preferences"
       >
-        <details className="analytics-preferences">
+        <details ref={preferencesRef} className="analytics-preferences">
           <summary>Cookie preferences</summary>
           <div className="analytics-preferences__content">
             <p>
