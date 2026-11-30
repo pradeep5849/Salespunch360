@@ -3,7 +3,7 @@ import { randomUUID } from "node:crypto";
 import { Prisma } from "@prisma/client";
 import { db } from "@/lib/db";
 import { requireGlobalSuperAdminForMutation, requireGlobalSuperAdmin, requirePermission, requirePermissionForMutation } from "@/lib/auth/authorization";
-import { TELECALLER_PRICE_SCHEDULE_INR, type TelecallerBillingPeriod } from "./sales-pricing";
+import { type TelecallerBillingPeriod } from "./sales-pricing";
 
 export const TELECALLER_ORDER_PROVIDER = "TELECALLER_PACKAGE" as const;
 
@@ -41,8 +41,10 @@ export type TelecallerBillingOrderRow = {
 
 const telecallerDesignationSql = Prisma.sql`upper(replace(coalesce(designation,''),' ',''))='TELECALLER'`;
 
-function priceFor(period: TelecallerBillingPeriod) {
-  return new Prisma.Decimal(TELECALLER_PRICE_SCHEDULE_INR[period]);
+export async function telecallerPriceFor(client: Prisma.TransactionClient, period: TelecallerBillingPeriod) {
+  const price=await client.billingPrice.findFirst({where:{role:'TELECALLER',period,currency:'INR',effectiveUntil:null}});
+  if(!price)throw new Error('PRICING_UNAVAILABLE');
+  return price.amount;
 }
 
 async function activeSubscription(tx: Prisma.TransactionClient | typeof db, companyId: string, now = new Date()) {
@@ -132,7 +134,7 @@ export async function getTelecallerBillingOverviewForCompany(companyId: string) 
       SELECT id,"companyId","createdByUserId","billingPeriod","addedSeats","targetSeats","unitPrice",subtotal,"totalAmount",status,"paymentReference","coTermStartsAt","coTermEndsAt","paidAt","expiresAt","createdAt"
       FROM "telecaller_billing_orders" WHERE "companyId"=${companyId}::uuid ORDER BY "createdAt" DESC LIMIT 20`),
   ]);
-  return {...state, orders, prices: TELECALLER_PRICE_SCHEDULE_INR};
+  return {...state, orders, prices: {SIX_MONTH:Number(await telecallerPriceFor(db,'SIX_MONTH')),YEARLY:Number(await telecallerPriceFor(db,'YEARLY'))}};
 }
 
 export async function createTelecallerBillingOrder(input: { addedSeats: number; billingPeriod: TelecallerBillingPeriod }) {
@@ -149,7 +151,7 @@ export async function createTelecallerBillingOrder(input: { addedSeats: number; 
     if (!salesTerm) throw new Error("SALES_SUBSCRIPTION_REQUIRED");
     const state=await telecallerBillingState(tx,companyId,now),current=state.subscription;
     const period = salesTerm.billingPeriod;
-    const basePrice = priceFor(period);
+    const basePrice = await telecallerPriceFor(tx,period);
     const startsAt = now;
     const endsAt = salesTerm.endsAt;
     const fullMs = Math.max(1, salesTerm.endsAt.getTime() - salesTerm.startsAt.getTime());
