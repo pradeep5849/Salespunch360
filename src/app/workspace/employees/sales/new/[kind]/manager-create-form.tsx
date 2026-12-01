@@ -64,7 +64,7 @@ export function ManagerCreateForm({ branches }: { branches: Branch[] }) {
         </select>
         {fieldError("branchAccessScope") ? <span className="form-error">{fieldError("branchAccessScope")}</span> : null}
       </label>
-      <fieldset>
+      <fieldset data-branch-ui>
         <legend>Selected Branches</legend>
         {branches.length ? branches.map((branch) => (
           <label key={branch.id} data-branch-ui>
