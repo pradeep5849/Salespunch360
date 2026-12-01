@@ -225,52 +225,54 @@ export function AnalyticsProvider() {
           </div>
         </aside>
       )}
-      <footer
-        className="analytics-preferences-footer"
-        style={visible ? { paddingBottom: bannerHeight + 12 } : undefined}
-        aria-label="Cookie preferences"
-      >
-        <details ref={preferencesRef} className="analytics-preferences">
-          <summary>Cookie preferences</summary>
-          <div className="analytics-preferences__content">
-            <p>
-              Choose optional analytics and advertising measurement. Customer
-              records, names, phone numbers and emails are not sent. Advertising
-              personalization stays off.
-            </p>
-            <p role="status">
-              {privacySignal
-                ? "Your browser privacy setting keeps optional tracking off."
-                : !consent.analytics
-                  ? "Optional cookies are off."
-                  : consent.advertising
-                    ? "Analytics and advertising measurement are on."
-                    : "Analytics is on. Advertising measurement is off."}
-            </p>
-            <div className="analytics-preferences__actions">
-              <button type="button" onClick={() => choose(DENIED_CONSENT)}>
-                Reject optional
-              </button>
-              <button
-                type="button"
-                disabled={privacySignal}
-                onClick={() => choose({ analytics: true, advertising: false })}
-              >
-                Analytics only
-              </button>
-              <button
-                type="button"
-                className="analytics-consent__accept"
-                disabled={privacySignal}
-                onClick={() => choose({ analytics: true, advertising: true })}
-              >
-                Accept all cookies
-              </button>
+      {(visible || pathname === "/privacy") && (
+        <footer
+          className="analytics-preferences-footer"
+          style={visible ? { paddingBottom: bannerHeight + 12 } : undefined}
+          aria-label="Cookie preferences"
+        >
+          <details ref={preferencesRef} className="analytics-preferences">
+            <summary>Cookie preferences</summary>
+            <div className="analytics-preferences__content">
+              <p>
+                Choose optional analytics and advertising measurement. Customer
+                records, names, phone numbers and emails are not sent. Advertising
+                personalization stays off.
+              </p>
+              <p role="status">
+                {privacySignal
+                  ? "Your browser privacy setting keeps optional tracking off."
+                  : !consent.analytics
+                    ? "Optional cookies are off."
+                    : consent.advertising
+                      ? "Analytics and advertising measurement are on."
+                      : "Analytics is on. Advertising measurement is off."}
+              </p>
+              <div className="analytics-preferences__actions">
+                <button type="button" onClick={() => choose(DENIED_CONSENT)}>
+                  Reject optional
+                </button>
+                <button
+                  type="button"
+                  disabled={privacySignal}
+                  onClick={() => choose({ analytics: true, advertising: false })}
+                >
+                  Analytics only
+                </button>
+                <button
+                  type="button"
+                  className="analytics-consent__accept"
+                  disabled={privacySignal}
+                  onClick={() => choose({ analytics: true, advertising: true })}
+                >
+                  Accept all cookies
+                </button>
+              </div>
+              <a href="/privacy">Privacy Policy</a>
             </div>
-            <a href="/privacy">Privacy Policy</a>
-          </div>
-        </details>
-      </footer>
+          </details>
+        </footer>
+      )}
     </>
   );
 }
