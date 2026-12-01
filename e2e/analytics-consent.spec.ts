@@ -137,7 +137,7 @@ test("rejecting optional cookies persists without loading analytics", async ({
     page
       .getByRole("contentinfo", { name: "Cookie preferences", exact: true })
       .locator("summary"),
-  ).toBeVisible();
+  ).toHaveCount(0);
   await expect(
     page.getByRole("button", { name: "Analytics only", exact: true }),
   ).toHaveCount(0);
@@ -164,7 +164,7 @@ test("GPC prevents loading analytics and disables optional grant buttons", async
     }),
   );
   const seen = await fixture(page);
-  await page.goto(canonical + "/");
+  await page.goto(canonical + "/privacy");
   await openPreferences(page);
   await expect(
     page.getByRole("button", { name: "Analytics only", exact: true }),
@@ -326,7 +326,7 @@ test("accept-all persists, loads the tag once and retains advertising personaliz
     page
       .getByRole("contentinfo", { name: "Cookie preferences", exact: true })
       .locator("summary"),
-  ).toBeVisible();
+  ).toHaveCount(0);
   await expect(
     page.getByRole("complementary", { name: "Cookie consent" }),
   ).toHaveCount(0);
@@ -352,7 +352,7 @@ for (const [value, description] of [
       },
     ]);
     const seen = await fixture(page);
-    await page.goto(canonical + "/");
+    await page.goto(canonical + "/privacy");
     const footer = await openPreferences(page);
     await expect(
       page.getByRole("complementary", { name: "Cookie consent" }),
@@ -393,7 +393,8 @@ test("narrow viewport and doubled text can expand without clipping controls or f
     .getByRole("button", { name: "Analytics only", exact: true })
     .click();
   await expect(banner).toHaveCount(0);
-  await expect(footer.locator("details")).not.toHaveAttribute("open", "");
+  await expect(footer).toHaveCount(0);
+  await page.goto(canonical + "/privacy");
   await openPreferences(page);
   await expect(footer.getByRole("status")).toHaveText(
     "Analytics is on. Advertising measurement is off.",
@@ -415,6 +416,7 @@ test("DNT keeps both initial and detailed advertising grants disabled", async ({
     banner.getByRole("button", { name: "Accept all cookies" }),
   ).toBeDisabled();
   await banner.getByRole("button", { name: "Reject optional" }).click();
+  await page.goto(canonical + "/privacy");
   const footer = await openPreferences(page);
   await expect(
     footer.getByRole("button", { name: "Analytics only" }),
@@ -431,9 +433,15 @@ for (const choice of ["Reject optional", "Analytics only", "Accept all cookies"]
     await page.goto(canonical + "/");
     const footer = await openPreferences(page);
     await footer.getByRole("button", {name:choice, exact:true}).click();
-    await expect(footer.locator("details")).not.toHaveAttribute("open", "");
-    await expect(footer.getByRole("button", {name:choice, exact:true})).toBeHidden();
+    await expect(footer).toHaveCount(0);
     await page.reload();
+    await expect(footer).toHaveCount(0);
+    for (const path of ["/about", "/pricing", "/login", "/register"]) {
+      await page.goto(canonical + path);
+      await expect(footer).toHaveCount(0);
+      await expect(page.getByRole("complementary", { name: "Cookie consent" })).toHaveCount(0);
+    }
+    await page.goto(canonical + "/privacy");
     await expect(footer.locator("summary")).toBeVisible();
     await expect(footer.locator("details")).not.toHaveAttribute("open", "");
     await expect(page.getByRole("complementary", {name:"Cookie consent"})).toHaveCount(0);
