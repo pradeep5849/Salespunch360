@@ -51,7 +51,7 @@ describe("final UI correction contract",()=>{
   expect(billingActions).toContain('/workspace/billing/add-sales-team');
   expect(billingActions).toContain('>Add Account Team</Link>');
   expect(billingActions).toContain('/workspace/billing/add-account-team');
-  expect(billingActions).toContain('>Renewal</Link>');
+  expect(billingActions).toContain("subscriptionStatus==='TRIAL'?'Buy Subscription':'Renewal'");
   expect(billingActions).toContain('/workspace/billing/renewal');
   expect(accountTeam).toContain('title="Add Account Team"');
   expect(androidBilling).toContain('Text("Billing & Subscription",');
@@ -61,6 +61,7 @@ describe("final UI correction contract",()=>{
   expect(androidBilling).toContain('BillingActionsPage');
   expect(androidBilling).toContain('Text("Add Sales Team")');
   expect(androidBilling).toContain('Text("Add Account Team")');
-  expect(androidBilling).toContain('Text("Renewal")');
+  expect(androidBilling).toContain('data.firstPurchase');
+  expect(androidBilling).toContain('"Buy Subscription" else "Renewal"');
  });
 });
