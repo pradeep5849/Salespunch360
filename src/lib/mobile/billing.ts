@@ -42,7 +42,7 @@ export async function mobileBillingContext(p:MobilePrincipal,page=1){
  const accountCurrent=accountSubs[0]??null;
  const telecallerTargets=await orderTelecallerTargets(companyId,orders.map(order=>order.id));
  return{
-  hasSales,hasAccount,isPlus,teamStructure:company.teamStructure,
+  hasSales,hasAccount,isPlus,teamStructure:company.teamStructure,firstPurchase:company.subscriptionStatus==='TRIAL'&&!entitlement?.paidActive&&!accountCurrent,
   prices:prices.map(x=>({...x,amount:x.amount.toFixed(2)})),
   orders:orders.map(x=>({...x,canCancel:x.status==="PENDING",totalAmount:x.totalAmount.toFixed(2),telecallerSeats:telecallerTargets.get(x.id)??null,payments:x.payments.map(payment=>({...payment,amount:payment.amount.toFixed(2)}))})),
   onlinePaymentAvailable:cashfreeAvailable(),salesSeatUsers,orderPage:safePage,orderTotalPages:Math.max(1,Math.ceil(orderCount/pageSize)),hasMoreOrders:safePage*pageSize<orderCount,
