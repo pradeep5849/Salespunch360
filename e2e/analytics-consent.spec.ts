@@ -428,12 +428,14 @@ test("DNT keeps both initial and detailed advertising grants disabled", async ({
 });
 
 for (const choice of ["Reject optional", "Analytics only", "Accept all cookies"]) {
-  test(`preferences close after ${choice} and stay closed on reload`, async ({page}) => {
+  test(`preferences close after ${choice} and stay closed on reload`, async ({page, context}) => {
     await fixture(page);
     await page.goto(canonical + "/");
     const footer = await openPreferences(page);
     await footer.getByRole("button", {name:choice, exact:true}).click();
     await expect(footer).toHaveCount(0);
+    const expected = choice === "Reject optional" ? "v1:0:0" : choice === "Analytics only" ? "v1:1:0" : "v1:1:1";
+    await expect.poll(async () => (await context.cookies(canonical)).find(cookie => cookie.name === "sp360_analytics_consent")?.value).toBe(expected);
     await page.reload();
     await expect(footer).toHaveCount(0);
     for (const path of ["/about", "/pricing", "/login", "/register"]) {
