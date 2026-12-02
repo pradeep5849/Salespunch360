@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 // Next may still be prefetching links when an assertion completes. Drain proxy handlers before closing the page.
+test.use({ serviceWorkers: "block" });
 test.afterEach(async ({ page }) => {
   await page.unrouteAll({ behavior: "wait" });
 });
@@ -439,11 +440,16 @@ for (const choice of ["Reject optional", "Analytics only", "Accept all cookies"]
     await expect.poll(async () => (await context.cookies(canonical)).find(cookie => cookie.name === "sp360_analytics_consent")?.value).toBe(expected);
     await page.reload();
     await expect(footer).toHaveCount(0);
-    for (const path of ["/about", "/pricing", "/login", "/register"]) {
-      await page.goto(canonical + path);
-      await expect(page.getByRole("heading").first()).toBeVisible();
-      await expect(footer).toHaveCount(0);
-      await expect(page.getByRole("complementary", {name:"Cookie consent"})).toHaveCount(0);
+    for (const path of ["/about", "/pricing", "/sign-in", "/register"]) {
+      await test.step(`Retain consent on ${path}`, async () => {
+        const response = await page.goto(canonical + path);
+        expect(response?.ok()).toBe(true);
+        await expect(page).toHaveURL(canonical + path);
+        await expect(page.getByRole("heading").first()).toBeVisible();
+        await expect.poll(() => page.evaluate(() => document.cookie.split(";").map(v => v.trim()).find(v => v.startsWith("sp360_analytics_consent=")))).toBe(`sp360_analytics_consent=${expected}`);
+        await expect(footer).toHaveCount(0);
+        await expect(page.getByRole("complementary", {name:"Cookie consent"})).toHaveCount(0);
+      });
     }
     await page.goto(canonical + "/privacy");
     await expect(footer.locator("summary")).toBeVisible();
