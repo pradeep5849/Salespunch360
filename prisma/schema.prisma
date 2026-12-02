@@ -863,6 +863,8 @@ model Company {
 }
 
 model User {
+  analyticsConsent String?
+  analyticsConsentUpdatedAt DateTime?
   webPushDevices WebPushDevice[]
   saleReturnRevisions SaleReturnRevision[] @relation("SaleReturnRevisionCreator")
   reportFavourites AccountReportFavourite[]
