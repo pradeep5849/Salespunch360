@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import {
   analyticsWindow,
@@ -54,6 +54,8 @@ export function AnalyticsProvider() {
   const [bannerHeight, setBannerHeight] = useState(0);
   const lastPage = useRef<string | null>(null);
   const signupChecked = useRef(false);
+  const accountConsent = useRef(false);
+  const consentRevision = useRef(0);
   useEffect(() => {
     if (
       process.env.NODE_ENV !== "production" ||
@@ -184,7 +186,7 @@ export function AnalyticsProvider() {
     observer.observe(banner);
     return () => observer.disconnect();
   }, [visible, enabledHost]);
-  function choose(value: TrackingConsent) {
+  const applyChoice = useCallback((value: TrackingConsent) => {
     document.cookie = `${CONSENT_COOKIE}=${consentValue(value)}; Path=/; Max-Age=15552000; SameSite=Lax${window.location.protocol === "https:" ? "; Secure" : ""}`;
     setConsent(value);
     setVisible(false);
@@ -194,6 +196,58 @@ export function AnalyticsProvider() {
       clearAnalyticsCookies();
       lastPage.current = null;
     }
+  }, []);
+  useEffect(() => {
+    if (!enabledHost) return;
+    const controller = new AbortController();
+    const revision = ++consentRevision.current;
+    const privatePage = pathname?.startsWith("/workspace") || pathname?.startsWith("/admin");
+    if (privatePage) {
+      applyConsent(DENIED_CONSENT);
+      document.cookie = `${CONSENT_COOKIE}=; Path=/; Max-Age=0; SameSite=Lax; Secure`;
+    }
+    void fetch("/api/analytics/consent", { cache: "no-store", signal: controller.signal })
+      .then(async (response) => {
+        if (controller.signal.aborted || revision !== consentRevision.current) return;
+        if (response.status === 401 && !privatePage) { accountConsent.current = false; return; }
+        if (!response.ok) throw new Error("Consent unavailable");
+        const data = await response.json();
+        if (controller.signal.aborted || revision !== consentRevision.current) return;
+        accountConsent.current = true;
+        const value = privacySignal ? DENIED_CONSENT : data.consent;
+        if (value && typeof value.analytics === "boolean" && typeof value.advertising === "boolean") {
+          applyChoice(value);
+        } else {
+          applyConsent(DENIED_CONSENT);
+          document.cookie = `${CONSENT_COOKIE}=; Path=/; Max-Age=0; SameSite=Lax; Secure`;
+          setConsent(DENIED_CONSENT);
+          setVisible(true);
+        }
+      }).catch(() => {
+        if (controller.signal.aborted || revision !== consentRevision.current) return;
+        if (privatePage || accountConsent.current) {
+          applyConsent(DENIED_CONSENT);
+          setConsent(DENIED_CONSENT);
+          setVisible(true);
+        }
+      });
+    return () => controller.abort();
+  }, [enabledHost, pathname, privacySignal, applyChoice]);
+  function choose(value: TrackingConsent) {
+    const revision = ++consentRevision.current;
+    if (!accountConsent.current && !pathname?.startsWith("/workspace") && !pathname?.startsWith("/admin")) {
+      applyChoice(value);
+      return;
+    }
+    applyChoice(DENIED_CONSENT);
+    void fetch("/api/analytics/consent", {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(value),
+    }).then((response) => {
+      if (!response.ok) throw new Error("Consent unavailable");
+      if (revision === consentRevision.current) applyChoice(value);
+    }).catch(() => {
+      if (revision === consentRevision.current) setVisible(true);
+    });
   }
   if (!enabledHost) return null;
   return (
@@ -225,7 +279,7 @@ export function AnalyticsProvider() {
           </div>
         </aside>
       )}
-      <footer
+      {(visible || pathname === "/privacy") && <footer
         className="analytics-preferences-footer"
         style={visible ? { paddingBottom: bannerHeight + 12 } : undefined}
         aria-label="Cookie preferences"
@@ -270,7 +324,7 @@ export function AnalyticsProvider() {
             <a href="/privacy">Privacy Policy</a>
           </div>
         </details>
-      </footer>
+      </footer>}
     </>
   );
 }
