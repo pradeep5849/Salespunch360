@@ -225,7 +225,7 @@ export function AnalyticsProvider() {
           </div>
         </aside>
       )}
-      <footer
+      {(visible || pathname === "/privacy") && <footer
         className="analytics-preferences-footer"
         style={visible ? { paddingBottom: bannerHeight + 12 } : undefined}
         aria-label="Cookie preferences"
@@ -270,7 +270,7 @@ export function AnalyticsProvider() {
             <a href="/privacy">Privacy Policy</a>
           </div>
         </details>
-      </footer>
+      </footer>}
     </>
   );
 }
