@@ -285,12 +285,45 @@ private fun periodLabel(value:String)=when(value){"SIX_MONTH"->"6 Month";"YEARLY
 
 @Composable private fun BillingMeasurementConsent(){
  val context=LocalContext.current
- var open by remember{mutableStateOf(!BillingAnalytics.decided(context))}
- TextButton({open=!open}){Text("Privacy choices")}
+ val session=remember{SecureSession(context)}
+ val owner=session.userId()
+ val token=session.token()
+ val api=remember(token){ApiClient(session,token)}
+ val scope=rememberCoroutineScope()
+ var open by remember(owner){mutableStateOf(!BillingAnalytics.decided(context))}
+ var busy by remember(owner){mutableStateOf(true)}
+ var error by remember(owner){mutableStateOf<String?>(null)}
+ LaunchedEffect(owner,token){
+  BillingAnalytics.clear(context)
+  busy=true
+  try{
+   if(owner!=null&&token!=null){
+    val consent=api.readAnalyticsConsent()["consent"] as? JsonObject
+    if(session.userId()==owner&&session.token()==token){
+     val analytics=consent?.get("analytics")?.jsonPrimitive?.contentOrNull?.toBooleanStrictOrNull()
+     val ads=consent?.get("advertising")?.jsonPrimitive?.contentOrNull?.toBooleanStrictOrNull()
+     if(analytics!=null&&ads!=null){BillingAnalytics.choose(context,analytics,ads);open=false}else open=true
+    }
+   }
+  }catch(e:kotlinx.coroutines.CancellationException){throw e}catch(e:Exception){error="Unable to restore privacy choices. Optional tracking is off.";open=true}finally{busy=false}
+ }
+ fun save(analytics:Boolean,ads:Boolean){
+  if(busy||owner==null||token==null)return
+  busy=true;error=null;BillingAnalytics.clear(context)
+  scope.launch{
+   try{
+    api.saveAnalyticsConsent(analytics,ads)
+    if(session.userId()==owner&&session.token()==token){BillingAnalytics.choose(context,analytics,ads);open=false}
+   }catch(e:kotlinx.coroutines.CancellationException){throw e}catch(e:Exception){error="Unable to save privacy choices. Optional tracking is off.";open=true}finally{busy=false}
+  }
+ }
+ TextButton({open=!open},enabled=!busy){Text("Privacy choices")}
+ if(busy)CircularProgressIndicator()
  if(open)Column{
   Text("Optional subscription measurement. No customer names, email or phone numbers are sent. Advertising personalization stays off.")
-  TextButton({BillingAnalytics.choose(context,false,false);open=false}){Text("Reject optional")}
-  TextButton({BillingAnalytics.choose(context,true,false);open=false}){Text("Analytics only")}
-  TextButton({BillingAnalytics.choose(context,true,true);open=false}){Text("Analytics and advertising measurement")}
+  error?.let{Text(it,color=MaterialTheme.colorScheme.error)}
+  TextButton({save(false,false)},enabled=!busy){Text("Reject optional")}
+  TextButton({save(true,false)},enabled=!busy){Text("Analytics only")}
+  TextButton({save(true,true)},enabled=!busy){Text("Analytics and advertising measurement")}
  }
 }
