@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import {
   analyticsWindow,
@@ -186,6 +186,17 @@ export function AnalyticsProvider() {
     observer.observe(banner);
     return () => observer.disconnect();
   }, [visible, enabledHost]);
+  const applyChoice = useCallback((value: TrackingConsent) => {
+    document.cookie = `${CONSENT_COOKIE}=${consentValue(value)}; Path=/; Max-Age=15552000; SameSite=Lax${window.location.protocol === "https:" ? "; Secure" : ""}`;
+    setConsent(value);
+    setVisible(false);
+    if (preferencesRef.current) preferencesRef.current.open = false;
+    if (!value.analytics) {
+      applyConsent(DENIED_CONSENT);
+      clearAnalyticsCookies();
+      lastPage.current = null;
+    }
+  }, []);
   useEffect(() => {
     if (!enabledHost) return;
     const controller = new AbortController();
@@ -221,9 +232,7 @@ export function AnalyticsProvider() {
         }
       });
     return () => controller.abort();
-  // applyChoice only uses stable setters and refs.
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [enabledHost, pathname, privacySignal]);
+  }, [enabledHost, pathname, privacySignal, applyChoice]);
   function choose(value: TrackingConsent) {
     const revision = ++consentRevision.current;
     if (!accountConsent.current && !pathname?.startsWith("/workspace") && !pathname?.startsWith("/admin")) {
@@ -239,17 +248,6 @@ export function AnalyticsProvider() {
     }).catch(() => {
       if (revision === consentRevision.current) setVisible(true);
     });
-  }
-  function applyChoice(value: TrackingConsent) {
-    document.cookie = `${CONSENT_COOKIE}=${consentValue(value)}; Path=/; Max-Age=15552000; SameSite=Lax${window.location.protocol === "https:" ? "; Secure" : ""}`;
-    setConsent(value);
-    setVisible(false);
-    if (preferencesRef.current) preferencesRef.current.open = false;
-    if (!value.analytics) {
-      applyConsent(DENIED_CONSENT);
-      clearAnalyticsCookies();
-      lastPage.current = null;
-    }
   }
   if (!enabledHost) return null;
   return (
