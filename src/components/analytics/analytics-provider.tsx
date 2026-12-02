@@ -69,12 +69,8 @@ export function AnalyticsProvider() {
         !!privacy.globalPrivacyControl || navigator.doNotTrack === "1",
       );
       setConsent(current);
-      let savedLocally = false;
-      try {
-        savedLocally = Number(localStorage.getItem(CONSENT_COOKIE)) > Date.now();
-      } catch { /* Storage may be unavailable. */ }
       setVisible(
-        !savedLocally && !document.cookie
+        !document.cookie
           .split(";")
           .some((value) => value.trim().startsWith(CONSENT_COOKIE + "=")),
       );
@@ -190,9 +186,6 @@ export function AnalyticsProvider() {
   }, [visible, enabledHost]);
   function choose(value: TrackingConsent) {
     document.cookie = `${CONSENT_COOKIE}=${consentValue(value)}; Path=/; Max-Age=15552000; SameSite=Lax${window.location.protocol === "https:" ? "; Secure" : ""}`;
-    try {
-      localStorage.setItem(CONSENT_COOKIE, String(Date.now() + 15552000000));
-    } catch { /* Cookie remains the primary consent store. */ }
     setConsent(value);
     setVisible(false);
     if (preferencesRef.current) preferencesRef.current.open = false;
@@ -232,7 +225,7 @@ export function AnalyticsProvider() {
           </div>
         </aside>
       )}
-      {(visible || pathname === "/privacy") && (
+      {(visible || window.location.pathname === "/privacy") && (
         <footer
           className="analytics-preferences-footer"
           style={visible ? { paddingBottom: bannerHeight + 12 } : undefined}
