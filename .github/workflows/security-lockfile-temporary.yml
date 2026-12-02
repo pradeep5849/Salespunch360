@@ -1,0 +1,38 @@
+name: Temporary security lockfile
+on:
+  push:
+    branches: [fix/npm-security-dec02]
+permissions:
+  contents: read
+jobs:
+  regenerate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify versions and update overrides
+        run: |
+          npm view @fastify/busboy@3.2.7 version
+          npm view websocket-driver@0.8.3 version
+          npm view minimatch@11.0.8 version
+          npm view fast-xml-parser@5.12.1 version
+          node <<'JS'
+          const fs = require('fs');
+          const p = JSON.parse(fs.readFileSync('package.json'));
+          const versions = {'@fastify/busboy':'3.2.7','websocket-driver':'0.8.3','minimatch':'11.0.8','fast-xml-parser':'5.12.1'};
+          function update(o) { for (const k of Object.keys(o)) { if (typeof o[k] === 'object') update(o[k]); else if (versions[k]) o[k] = versions[k]; } }
+          update(p.overrides);
+          p.overrides['@fastify/busboy'] = versions['@fastify/busboy'];
+          fs.writeFileSync('package.json', JSON.stringify(p,null,2)+'\n');
+          JS
+      - run: npm install --package-lock-only --ignore-scripts
+      - uses: actions/upload-artifact@v4
+        with:
+          name: security-lockfile
+          path: |
+            package.json
+            package-lock.json
+      - run: npm ci
+      - run: npm audit --audit-level=moderate
