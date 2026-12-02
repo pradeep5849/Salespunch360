@@ -34,6 +34,10 @@ async function openPreferences(page: Page) {
     name: "Cookie preferences",
     exact: true,
   });
+  if (!(await footer.isVisible())) {
+    await page.goto(canonical + "/privacy");
+    await expect(footer).toBeVisible();
+  }
   const details = footer.locator("details");
   if (!(await details.evaluate((node) => (node as HTMLDetailsElement).open))) {
     await footer.locator("summary").click();
@@ -137,7 +141,7 @@ test("rejecting optional cookies persists without loading analytics", async ({
     page
       .getByRole("contentinfo", { name: "Cookie preferences", exact: true })
       .locator("summary"),
-  ).toBeVisible();
+  ).toHaveCount(0);
   await expect(
     page.getByRole("button", { name: "Analytics only", exact: true }),
   ).toHaveCount(0);
@@ -326,7 +330,7 @@ test("accept-all persists, loads the tag once and retains advertising personaliz
     page
       .getByRole("contentinfo", { name: "Cookie preferences", exact: true })
       .locator("summary"),
-  ).toBeVisible();
+  ).toHaveCount(0);
   await expect(
     page.getByRole("complementary", { name: "Cookie consent" }),
   ).toHaveCount(0);
@@ -393,7 +397,7 @@ test("narrow viewport and doubled text can expand without clipping controls or f
     .getByRole("button", { name: "Analytics only", exact: true })
     .click();
   await expect(banner).toHaveCount(0);
-  await expect(footer.locator("details")).not.toHaveAttribute("open", "");
+  await expect(footer).toHaveCount(0);
   await openPreferences(page);
   await expect(footer.getByRole("status")).toHaveText(
     "Analytics is on. Advertising measurement is off.",
@@ -431,11 +435,9 @@ for (const choice of ["Reject optional", "Analytics only", "Accept all cookies"]
     await page.goto(canonical + "/");
     const footer = await openPreferences(page);
     await footer.getByRole("button", {name:choice, exact:true}).click();
-    await expect(footer.locator("details")).not.toHaveAttribute("open", "");
-    await expect(footer.getByRole("button", {name:choice, exact:true})).toBeHidden();
+    await expect(footer).toHaveCount(0);
     await page.reload();
-    await expect(footer.locator("summary")).toBeVisible();
-    await expect(footer.locator("details")).not.toHaveAttribute("open", "");
+    await expect(footer).toHaveCount(0);
     await expect(page.getByRole("complementary", {name:"Cookie consent"})).toHaveCount(0);
   });
 }
