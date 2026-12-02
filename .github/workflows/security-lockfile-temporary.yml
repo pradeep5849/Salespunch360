@@ -17,6 +17,7 @@ jobs:
           npm view @fastify/busboy@3.2.7 version
           npm view websocket-driver@0.8.3 version
           npm view minimatch@11.0.8 version
+          npm view glob@14.0.6 version
           npm view fast-xml-parser@5.12.1 version
           node <<'JS'
           const fs = require('fs');
@@ -24,6 +25,10 @@ jobs:
           const versions = {'@fastify/busboy':'3.2.7','websocket-driver':'0.8.3','minimatch':'11.0.8','fast-xml-parser':'5.12.1'};
           function update(o) { for (const k of Object.keys(o)) { if (typeof o[k] === 'object') update(o[k]); else if (versions[k]) o[k] = versions[k]; } }
           update(p.overrides);
+          p.overrides['glob@>=9 <14'] = '14.0.6';
+          for (const k of ['google-gax','@google-cloud/firestore-api','rimraf@>=4']) { const o = p.overrides[k]; const g = o.rimraf ? o.rimraf.glob : o.glob; g['.'] = '14.0.6'; }
+          p.overrides['@google-cloud/firestore-api'].minimatch = '11.0.8';
+          p.overrides['@google-cloud/firestore-api'].glob = {'.':'14.0.6','minimatch':'11.0.8'};
           p.overrides['@fastify/busboy'] = versions['@fastify/busboy'];
           fs.writeFileSync('package.json', JSON.stringify(p,null,2)+'\n');
           JS
