@@ -9,11 +9,22 @@ import kotlinx.serialization.json.*
 /** Both native and web obtain the same atomic server purchase claim. Never log raw customer records. */
 object BillingAnalytics {
  private fun prefs(context:Context)=context.getSharedPreferences("billing_measurement",Context.MODE_PRIVATE)
- fun decided(context:Context)=prefs(context).contains("analytics")
- fun allowed(context:Context)=!BuildConfig.DEBUG&&prefs(context).getBoolean("analytics",false)
+ private fun owner(context:Context)=runCatching{SecureSession(context).userId()}.getOrNull()
+ private fun valid(context:Context):Boolean {
+  val id=owner(context)?:return false
+  val age=System.currentTimeMillis()-prefs(context).getLong("updated",0L)
+  return prefs(context).getString("owner",null)==id&&age in 0L until 15552000000L
+ }
+ fun decided(context:Context)=valid(context)&&prefs(context).contains("analytics")
+ fun allowed(context:Context)=!BuildConfig.DEBUG&&decided(context)&&prefs(context).getBoolean("analytics",false)
  fun advertising(context:Context)=allowed(context)&&prefs(context).getBoolean("advertising",false)
  fun choose(context:Context,analytics:Boolean,ads:Boolean){
-  prefs(context).edit().putBoolean("analytics",analytics).putBoolean("advertising",analytics&&ads).apply()
+  val id=owner(context)?:return
+  prefs(context).edit().putString("owner",id).putLong("updated",System.currentTimeMillis()).putBoolean("analytics",analytics).putBoolean("advertising",analytics&&ads).apply()
+  restore(context)
+ }
+ fun clear(context:Context){
+  prefs(context).edit().clear().apply()
   restore(context)
  }
  fun restore(context:Context){runCatching{
