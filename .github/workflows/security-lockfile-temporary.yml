@@ -1,7 +1,7 @@
 name: Temporary security lockfile
 on:
-  push:
-    branches: [fix/npm-security-dec02]
+  pull_request:
+    branches: [main]
 permissions:
   contents: read
 jobs:
