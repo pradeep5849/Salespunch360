@@ -5,7 +5,10 @@ import Image from "next/image";
 import Link from "next/link";
 import {DownloadExcel,reportQueryWasRun} from "@/components/workspace/download-excel";
 import { checkInReport } from "@/lib/reports/check-ins";
-import { reportActor } from "@/lib/reports/scope";
+import {db} from "@/lib/db";
+import {operationalBranchContext} from "@/lib/branches/operational-scope";
+import {parseReportFilters,reportUuid} from "@/lib/reports/validation";
+import { reportActor,reportEmployeeOptions } from "@/lib/reports/scope";
 import type { SearchParams } from "@/lib/reports/validation";
 import { dateTime,distance,duration,Filters,Summary } from "../report-ui";
 import styles from "../sales-report-cards.module.css";
@@ -20,10 +23,15 @@ export default async function Page({searchParams}:{searchParams:Promise<SearchPa
  const actor=await reportActor();
  const selectedDate=one(raw.date)||"";
  const effectiveRaw=actor.salesRole==="SALES"&&selectedDate?{...raw,start:selectedDate,end:selectedDate}:raw;
+ if(!reportQueryWasRun(effectiveRaw)){
+ const branches=await operationalBranchContext(actor,reportUuid(raw,"branchId"));
+ const [employees,customers]=await Promise.all([reportEmployeeOptions(actor),db.customer.findMany({where:{companyId:actor.companyId,branchId:branches.branchId},select:{id:true,name:true},orderBy:{name:"asc"}})]);
+ return <main className={styles.salesPage}><header className={styles.heading}><h1>Check-in Report</h1><p>Select filters to generate the report.</p></header><RelatedReports/><Filters filters={parseReportFilters(raw)} employees={employees} showEmployee={actor.salesRole!=="SALES"}><label>Customer<select name="customerId"><option value="">All Customers</option>{customers.map(c=><option key={c.id} value={c.id}>{c.name}</option>)}</select></label><label>Status<select name="status">{["ALL","ACTIVE","COMPLETED"].map(v=><option key={v}>{v}</option>)}</select></label><label>Sentiment<select name="sentiment">{["ALL","POSITIVE","NEUTRAL","NEGATIVE"].map(v=><option key={v}>{v}</option>)}</select></label></Filters></main>;
+ }
  const r=await checkInReport(effectiveRaw,false,actor);
  if(actor.salesRole==="SALES")return <SalesCheckInReport r={r} selectedDate={selectedDate} raw={raw}/>;
  return <main className={styles.salesPage}>
-  <header className={styles.heading}><h1>Check-in Report</h1><p>Recent check-ins from all authorized users are shown by default. Select an employee and date range when you need a specific report.</p></header>
+  <header className={styles.heading}><h1>Check-in Report</h1><p>Showing check-ins matching your selected filters.</p></header>
   <RelatedReports/>
   <section className={styles.searchCard}>
    <DownloadExcel report="check-ins" params={raw} ready={reportQueryWasRun(raw)}/>
