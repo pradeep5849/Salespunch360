@@ -83,7 +83,6 @@ class AccountReportViewModel(app: Application) : AndroidViewModel(app) {
         reportJob?.cancel()
         exportJob?.cancel()
         _state.value = _state.value.copy(report = report, data = null, appliedFilters = emptyMap(), export = null, loading = false, error = null)
-        if (report != null) run()
     }
 
     fun dates(from: String, to: String) {
