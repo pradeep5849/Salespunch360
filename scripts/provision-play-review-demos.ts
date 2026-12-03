@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import { Prisma, AccountModule, type Role } from "@prisma/client";
 import { db } from "@/lib/db";
 import { hashPassword } from "@/lib/auth/password";
@@ -36,6 +37,9 @@ async function main() {
         salesSeats: hasSales ? 10 : 0, accountPackages: hasAccounts ? 5 : 0,
         startsAt: now, endsAt: end,
       } });
+      if (hasSales) {
+        await tx.$executeRaw`INSERT INTO telecaller_subscriptions (id,"companyId",status,"billingPeriod",seats,"startsAt","endsAt") VALUES (${randomUUID()}::uuid,${company.id}::uuid,'ACTIVE','YEARLY',2,${now},${end})`;
+      }
       const users = new Map<string, string>();
       for (const [roleIndex, entry] of config.roles.entries()) {
         const owner = entry.salesRole === "PRIMARY_ADMIN" || (!hasSales && entry.accountRole === "ACCOUNT_ADMIN");
