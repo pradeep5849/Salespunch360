@@ -86,11 +86,9 @@ fun ReportsScreen(
  var rawLimit by remember(activeType){mutableIntStateOf(40)}
  var deviceDetails by remember{mutableStateOf<JsonObject?>(null)}
 
- LaunchedEffect(showMenu,initialType){if(showMenu&&initialType==null)vm.load("attendance")}
- LaunchedEffect(activeType){activeType?.let{vm.load(it)}}
+ LaunchedEffect(activeType){activeType?.let{vm.open(it)}}
 
  if(showMenu&&selected==null){
-  if(state.report==null){Box(Modifier.fillMaxSize(),contentAlignment=Alignment.Center){CircularProgressIndicator()};return}
   LazyColumn(
    Modifier.fillMaxSize().padding(horizontal=16.dp),
    contentPadding=PaddingValues(vertical=12.dp),
