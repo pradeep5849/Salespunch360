@@ -12,7 +12,7 @@ import java.time.LocalDate
 import java.time.ZoneId
 
 data class ReportsState(
- val loading:Boolean=true,
+ val loading:Boolean=false,
  val exporting:Boolean=false,
  val deletingVisit:Boolean=false,
  val type:String="attendance",
@@ -35,8 +35,10 @@ class ReportsViewModel(app:Application):AndroidViewModel(app){
  private val _state=MutableStateFlow(ReportsState())
  val state:StateFlow<ReportsState> = _state
 
+ fun open(type:String){_state.value=ReportsState(type=type)}
  fun load(type:String=_state.value.type,page:Int=1)=viewModelScope.launch{
   val current=_state.value
+  if(current.start.isBlank()||(type!="gps"&&current.end.isBlank())){_state.value=current.copy(loading=false,message="Select the report dates first.");return@launch}
   val today=LocalDate.now(ZoneId.of("Asia/Kolkata")).toString()
   val requestStart=if(type=="gps")current.start.ifBlank{today} else current.start
   val requestEnd=if(type=="gps")current.end.ifBlank{requestStart} else current.end
@@ -72,7 +74,7 @@ class ReportsViewModel(app:Application):AndroidViewModel(app){
 
  fun exportExcel()=viewModelScope.launch{
   val current=_state.value
-  if(current.exporting)return@launch
+  if(current.exporting||current.report==null)return@launch
   _state.value=current.copy(exporting=true,export=null,message=null)
   _state.value=try{
    current.copy(exporting=false,export=api.reportExcel(current.type,current.start.ifBlank{null},current.end.ifBlank{null},current.employeeId,current.customerId,current.status,current.sentiment,current.leadFilters,current.geofenceFilters))
@@ -97,6 +99,6 @@ class ReportsViewModel(app:Application):AndroidViewModel(app){
  fun setGeofenceSearch(v:String){_state.value=_state.value.copy(geofenceFilters=_state.value.geofenceFilters.copy(q=v))}
  fun reset(){
   _state.value=_state.value.copy(start="",end="",employeeId=null,customerId=null,status="ALL",sentiment="ALL",page=1,leadFilters=LeadReportFilters(),geofenceFilters=GeofenceReportFilters())
-  load()
+  _state.value=_state.value.copy(report=null,loading=false,export=null,message=null)
  }
 }
