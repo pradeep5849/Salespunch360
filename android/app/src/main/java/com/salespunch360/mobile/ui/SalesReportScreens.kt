@@ -50,7 +50,7 @@ fun SalesReportScreen(type:String,vm:ReportsViewModel=viewModel()){
   vm.setCustomer(null)
   vm.setStatus("ALL")
   vm.setSentiment("ALL")
-  vm.load(type)
+  vm.open(type)
  }
  when(type){
   "check-ins"->SalesCheckInReport(state,vm)
@@ -116,7 +116,7 @@ private fun SalesCheckInReport(state:ReportsState,vm:ReportsViewModel){
        modifier=Modifier.weight(1f),
       ){Text("Search")}
       OutlinedButton(
-       onClick={searchDate="";filtered=false;vm.setStart("");vm.setEnd("");vm.load("check-ins")},
+       onClick={searchDate="";filtered=false;vm.reset()},
        enabled=!state.loading,
        modifier=Modifier.weight(1f),
       ){Text("Clear")}
