@@ -21,6 +21,13 @@ export async function notifySalesAdmins(tx:NotificationTx,input:Omit<SalesNotifi
  return Promise.all(recipients.map(({id})=>createSalesNotification(tx,{...input,recipientUserId:id})));
 }
 
+/** Field activity is visible to admins and the active supervising manager only. */
+export async function notifyFieldSupervisors(tx:NotificationTx,input:Omit<SalesNotificationInput,"recipientUserId">){
+ const actor=input.actorUserId?await tx.user.findFirst({where:{id:input.actorUserId,companyId:input.companyId,isActive:true,salesAccessActive:true,salesRole:"SALES"},select:{managerId:true}}):null;
+ const recipients=await tx.user.findMany({where:{companyId:input.companyId,isActive:true,salesAccessActive:true,OR:[{salesRole:{in:["PRIMARY_ADMIN","ADMIN"]}},...(actor?.managerId?[{id:actor.managerId,salesRole:"MANAGER" as const}]:[])]},select:{id:true}});
+ return Promise.all(recipients.map(({id})=>createSalesNotification(tx,{...input,recipientUserId:id})));
+}
+
 export async function listSalesNotificationsForActor(actor:{id:string;companyId:string},take=50,page:unknown=1){
  const window=pageWindow({page,pageSize:Math.min(Math.max(take,1),100)});
  const where={companyId:actor.companyId,recipientUserId:actor.id};
