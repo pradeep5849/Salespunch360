@@ -1,5 +1,7 @@
 import {latestAttendanceDayEnd} from "@/lib/reports/attendance-day";
 import {DownloadExcel,reportQueryWasRun} from "@/components/workspace/download-excel";
+import {reportActor,attendanceEmployeeOptions} from "@/lib/reports/scope";
+import {parseReportFilters} from "@/lib/reports/validation";
 import { attendanceReport } from "@/lib/reports/attendance";
 import type { SearchParams } from "@/lib/reports/validation";
 import { dateTime,distance,duration,Filters,Pagination,ReportHeader,Summary } from "../report-ui";
@@ -12,7 +14,12 @@ const dayLabel=(key:string)=>new Intl.DateTimeFormat("en-IN",{timeZone:INDIA_TIM
 const workDuration=(ms:number)=>`${Math.floor(ms/3600000)}h ${Math.floor((ms%3600000)/60000)}m`;
 
 export default async function Page({searchParams}:{searchParams:Promise<SearchParams>}){
- const raw=await searchParams,r=await attendanceReport(raw),query={...raw,start:r.filters.startText,end:r.filters.endText};
+ const raw=await searchParams;
+ if(!reportQueryWasRun(raw)){
+  const actor=await reportActor("SALES_ATTENDANCE"),employees=await attendanceEmployeeOptions(actor),filters=parseReportFilters(raw);
+  return <main className="reports-content"><ReportHeader title="Attendance Report" description="Select dates and employees to generate the report."/><Filters filters={filters} employees={employees} showEmployee={actor.salesRole!=="SALES"}/></main>;
+ }
+ const r=await attendanceReport(raw),query={...raw,start:r.filters.startText,end:r.filters.endText};
  if(r.actor.salesRole==="SALES")return <AttendanceCards query={query} r={r} title="My Attendance" description="Today’s work hours and attendance sessions are shown first." pastLabel="Past Attendance · Last 35 Days"/>;
  const selected=r.filters.employeeId?r.employees.find(employee=>employee.id===r.filters.employeeId):null;
  if(selected)return <main className={styles.salesPage}>
