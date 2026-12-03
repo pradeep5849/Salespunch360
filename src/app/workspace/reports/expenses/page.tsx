@@ -1,3 +1,5 @@
+import {reportActor,reportEmployeeOptions} from "@/lib/reports/scope";
+import {parseReportFilters} from "@/lib/reports/validation";
 import {DownloadExcel,reportQueryWasRun} from "@/components/workspace/download-excel";
 import {expenseReport} from "@/lib/reports/expenses";
 import type {SearchParams} from "@/lib/reports/validation";
@@ -7,7 +9,7 @@ import {reviewDailyTravelAction} from "@/app/actions/travel";
 const money=(v:{toFixed(n:number):string}|null)=>v?"₹"+v.toFixed(2):"—";
 
 export default async function Page({searchParams}:{searchParams:Promise<SearchParams>}){
- const raw=await searchParams,r=await expenseReport(raw);
+ const raw=await searchParams;if(!reportQueryWasRun(raw)){const actor=await reportActor(),employees=await reportEmployeeOptions(actor);return <main className="reports-content"><ReportHeader title="Expense Report" description="Select filters to generate the report."/><Filters filters={parseReportFilters(raw)} employees={employees} showEmployee={actor.salesRole!=="SALES"}></Filters></main>}const r=await expenseReport(raw);
  const pending=r.rows.filter(x=>x.status==="PENDING").length,approved=r.rows.filter(x=>x.status==="APPROVED").length,rejected=r.rows.filter(x=>x.status==="REJECTED").length;
  return <main className="reports-content">
   <ReportHeader title="Expense Report" description="Daily travel uses validated GPS movement only while attendance is active. Each user's ₹/km rate and Manual/Auto approval setting are applied separately."/>
