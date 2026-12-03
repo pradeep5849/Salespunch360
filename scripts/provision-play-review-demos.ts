@@ -29,17 +29,18 @@ async function main() {
         accountSettings: hasAccounts ? { create: { baseCurrency: "INR", businessType: "OTHER_MIXED", enabledModules: Object.values(AccountModule) } } : undefined,
         ledgerAccounts: hasAccounts ? { create: DEFAULT_LEDGER_ACCOUNTS } : undefined,
       } });
-      await tx.branch.create({ data: { companyId: company.id, name: "Head Office", code: "HO", isPrimary: true } });
+      const branch = await tx.branch.create({ data: { companyId: company.id, name: "Head Office", code: "HO", isPrimary: true } });
       await tx.companySubscription.create({ data: {
         companyId: company.id, status: "ACTIVE", billingPeriod: "YEARLY",
         adminSeats: hasSales ? 5 : 0, managerSeats: hasSales ? 5 : 0,
         salesSeats: hasSales ? 10 : 0, accountPackages: hasAccounts ? 5 : 0,
         startsAt: now, endsAt: end,
       } });
+      const users = new Map<string, string>();
       for (const [roleIndex, entry] of config.roles.entries()) {
         const owner = entry.salesRole === "PRIMARY_ADMIN" || (!hasSales && entry.accountRole === "ACCOUNT_ADMIN");
         const role: Role = owner ? "COMPANY_ADMIN" : entry.salesRole === "ADMIN" ? "FIELD_ADMIN" : entry.salesRole === "MANAGER" ? "MANAGER" : entry.salesRole === "SALES" ? "SALES" : "ACCOUNT_USER";
-        await tx.user.create({ data: {
+        const user = await tx.user.create({ data: {
           companyId: company.id, name: entry.name,
           email: config.slug + "." + entry.key + "@example.invalid",
           passwordHash: hashes[index][roleIndex], role,
@@ -50,6 +51,29 @@ async function main() {
           managerType: entry.managerType, designation: entry.designation,
           emailVerifiedAt: now,
         } });
+        users.set(entry.key, user.id);
+      }
+      const companyId = company.id, branchId = branch.id;
+      const ownerId = users.get("primary-admin") ?? users.get("account-admin");
+      if (!ownerId) throw new Error("Missing demo owner");
+      const employeeId = users.get("sales-employee");
+      const managerId = users.get("sales-manager");
+      if (employeeId && managerId) await tx.user.update({where:{id:employeeId},data:{managerId}});
+      const customers = [];
+      for (const name of ["Demo Retail Store", "Demo Office Supplies", "Demo Design Studio"]) {
+        customers.push(await tx.customer.create({data:{companyId,branchId,name,isAccountCustomer:hasAccounts,assignedUserId:employeeId,notes:"Fictional reviewer sample"}}));
+      }
+      if (hasSales && employeeId) {
+        for (const [i, customer] of customers.entries()) {
+          const lead = await tx.lead.create({data:{companyId,branchId,customerId:customer.id,assignedUserId:employeeId,createdByUserId:ownerId,title:"Demo enquiry - "+customer.name,estimatedValue:15000*(i+1)}});
+          await tx.followUpTask.create({data:{companyId,branchId,leadId:lead.id,assignedUserId:employeeId,createdByUserId:ownerId,dueDate:now,notes:"Review sample enquiry"}});
+        }
+      }
+      if (hasAccounts) {
+        await tx.vendor.createMany({data:["Demo Wholesale Supplier","Demo Services Supplier"].map(name=>({companyId,name}))});
+        const unit = await tx.accountUnit.create({data:{companyId,name:"Piece",symbol:"pcs"}});
+        await tx.accountProduct.createMany({data:[{companyId,unitId:unit.id,name:"Demo Office Chair",code:"DEMO-01",salePrice:4500,costPrice:3000},{companyId,unitId:unit.id,name:"Demo Desk",code:"DEMO-02",salePrice:8500,costPrice:6000}]});
+        await tx.project.create({data:{companyId,branchId,customerId:customers[0].id,projectNumber:"DEMO-001",name:"Demo Office Setup",projectValue:75000,createdById:ownerId,projectManagerId:users.get("project-manager")}});
       }
     }
   }, { isolationLevel: Prisma.TransactionIsolationLevel.Serializable, timeout: 60000 });
