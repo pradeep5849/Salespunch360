@@ -108,23 +108,40 @@ export async function getEmployeeManagementContextForCompany(companyId: string) 
 }
 
 async function createEmployeeForCompany(companyId: string, salesRole: "MANAGER" | "SALES", raw: unknown, adminId:string) {
+  let stage = "validation";
+  try {
   const data = salesRole === "MANAGER" ? createManagerSchema.parse(raw) : createSalesSchema.parse(raw);
+  stage = "password_hash";
   const passwordHash = await hashPassword(data.password);
-  try{return await db.$transaction(async (tx) => {
+  stage = "transaction";
+  return await db.$transaction(async (tx) => {
+    stage = "admin_readiness";
     await enforceAdminReadiness(tx,companyId,adminId);
+    stage = "company_lock";
     const company = await lockAndLoadCompany(tx, companyId);
     if (company.teamStructure === "SALES_ONLY" && salesRole === "MANAGER") throw new EmployeePolicyError("MANAGERS_DISABLED");
+    stage = "seat_validation";
     await enforceAvailableSeat(tx, companyId, salesRole);
+    stage = "phone_uniqueness";
     await assertSalesEmployeePhoneUnique(tx,companyId,data.phone);
     const requestedManagerId = "managerId" in data && typeof data.managerId === "string" ? data.managerId : undefined;
     if (company.teamStructure === "SALES_ONLY" && requestedManagerId) throw new EmployeePolicyError("MANAGERS_DISABLED");
+    stage = "manager_validation";
     const managerId = salesRole === "SALES" ? await loadAssignableManager(tx, companyId, requestedManagerId) : null;
+    stage = "branch_validation";
     const branchIds=await validateBranches(tx,companyId,data.branchAccessScope,data.branchIds);
+    stage = "user_create";
     return tx.user.create({
       data: { companyId, ...employeeRoleDimensions(salesRole), isActive: true, salesAccessActive: hasSalesWorkspace(company.productEdition), name: data.name, email: data.email, phone: data.phone, employeeCode: data.employeeCode, designation: data.designation, dateOfJoining: data.dateOfJoining, passwordHash, managerId, managerType: salesRole === "MANAGER" ? ("managerType" in data ? data.managerType : "FIELD_MANAGER") : null,branchAccessScope:data.branchAccessScope,branchAccesses:branchIds.length?{create:branchIds.map(branchId=>({branchId}))}:undefined },
       select: employeeSelect,
     });
-  });}catch(error){normalizeEmployeeCreateError(error)}
+  });} catch (error) {
+    if (!(error instanceof EmployeePolicyError) && !isEmployeeEmailUniqueError(error)) {
+      const code = error instanceof Prisma.PrismaClientKnownRequestError && /^P\d{4}$/.test(error.code) ? error.code : undefined;
+      console.error(JSON.stringify({ category: "EMPLOYEE_CREATE", role: salesRole, stage, code: code ?? "UNEXPECTED_ERROR", errorType: error instanceof Prisma.PrismaClientValidationError ? "PRISMA_VALIDATION" : error instanceof Prisma.PrismaClientKnownRequestError ? "PRISMA_REQUEST" : "OTHER" }));
+    }
+    normalizeEmployeeCreateError(error);
+  }
 }
 
 export async function createManager(input: CreateManagerInput) { const actor=await requireSalesUserAdmin(true); return createEmployeeForCompany(actor.companyId,"MANAGER",input,actor.id); }
