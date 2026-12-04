@@ -17,6 +17,7 @@ The original reports comparison found 54 failures also present on unchanged main
 | Travel mutations moved inside transactions and reconcile snapshots under Primary Admin settings authority | Mock the transaction methods and reconciliation collaborator, assert current SALES_SETTINGS authority and history reconciliation; keep denied roles/ineligible targets rejected. |
 | Account user creation now requires a phone; native registration is Sales-only | Correct valid fixtures; retain strict schemas and add unsupported Account mobile-registration rejection. |
 | UI components were extracted and renewal labels now depend on trial state | Assert the actual PriceEditor role/period submission and Buy Subscription/Renewal conditional labels, retaining route/navigation checks. |
+| Security-header per-file branch coverage | Add executable nonce and Cashfree destination-isolation tests for sandbox, production, disabled and legacy boolean modes; keep the existing 80% branch threshold and production policy unchanged. |
 | Global formatting gate | Apply Prettier to the previously failing Analytics browser test; formatting only, no analytics behavior change. |
 
 ## Validation
