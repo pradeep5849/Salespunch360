@@ -1,5 +1,6 @@
 {
-  "baselineCommit": "d4ef8cf2d87da70630f22c4dd770aaea6827701f",
+  "baselineCommit": "5b32879c9f17ee465bebed562c927194d4f7ca82",
+  "reportsCommit": "0e9f852e32b1e4688b35398aa19ea19487283b24",
   "baseline": {
     "numTotalTests": 5256,
     "numPassedTests": 4901,
@@ -7,17 +8,17 @@
     "numPendingTests": 292
   },
   "reports": {
-    "numTotalTests": 5318,
-    "numPassedTests": 4998,
+    "numTotalTests": 5386,
+    "numPassedTests": 5040,
     "numFailedTests": 54,
-    "numPendingTests": 266
+    "numPendingTests": 292
   },
   "newFailures": [],
   "changedSignatures": [],
   "resolvedFailures": [
     {
       "file": "lib/reports/attendance-history.test.ts",
-      "test": "uses complete-day history for an Admin selected employee while retaining employee scope"
+      "test": "does not replace the Excel ceiling with the Sales default 500-row cap"
     },
     {
       "file": "lib/reports/attendance-history.test.ts",
@@ -25,19 +26,19 @@
     },
     {
       "file": "lib/reports/attendance-history.test.ts",
-      "test": "returns all 501 sessions of a selected day instead of a page-partial total and reaches older days"
-    },
-    {
-      "file": "lib/reports/expenses-read-only.test.ts",
-      "test": "does not calculate or create an expense when no saved snapshot exists"
-    },
-    {
-      "file": "lib/reports/attendance-history.test.ts",
       "test": "retains record paging for Excel and the unselected team overview"
     },
     {
       "file": "lib/reports/attendance-history.test.ts",
-      "test": "does not replace the Excel ceiling with the Sales default 500-row cap"
+      "test": "returns all 501 sessions of a selected day instead of a page-partial total and reaches older days"
+    },
+    {
+      "file": "lib/reports/attendance-history.test.ts",
+      "test": "uses complete-day history for an Admin selected employee while retaining employee scope"
+    },
+    {
+      "file": "lib/reports/expenses-read-only.test.ts",
+      "test": "does not calculate or create an expense when no saved snapshot exists"
     },
     {
       "file": "lib/reports/expenses-read-only.test.ts",
@@ -45,11 +46,11 @@
     },
     {
       "file": "lib/reports/expenses-read-only.test.ts",
-      "test": "uses saved daily distance/rate/amount without reading a truncated GPS source or writing"
+      "test": "repeated reads retain the original saved rate rather than current company rate"
     },
     {
       "file": "lib/reports/expenses-read-only.test.ts",
-      "test": "repeated reads retain the original saved rate rather than current company rate"
+      "test": "uses saved daily distance/rate/amount without reading a truncated GPS source or writing"
     }
   ],
   "remainingFailures": [

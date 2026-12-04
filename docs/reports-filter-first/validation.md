@@ -24,29 +24,39 @@ No schema migrations, production variables, payment, Firebase, signing or analyt
 ## Verified locally
 
 - Type checking and ESLint passed; strict production build passed, including all 178 existing migrations, migration-history verification and runtime-schema verification against a disposable local PostgreSQL instance.
-- 239 focused report, role/cohort, GPS, metadata, export and mobile status tests passed, including the real check-in integration cases; zero skips in this focused run.
-- Six production-build browser scenarios passed across mobile and desktop. Each platform opens every one of the 68 destinations without generated data/exports, then tests single/multiple/All, Excel, draft invalidation, Reset and Web/native metadata/isolation.
-- Five existing financial browser scenarios passed with explicit generation: profit withdrawal, report periods, cash/bank tabs, bank statements, stock detail/summary/low-stock calculations and exports. Existing financial assertions were preserved; 41 existing direct report openings were adapted to Generate.
+- 248 focused report, role/cohort, GPS, metadata, export and mobile status tests passed, including the real check-in integration cases; zero skips in this focused run.
+- 62 production-build browser scenarios passed across mobile and desktop. Six new filter-first scenarios open every one of the 68 destinations, then test single/multiple/All, Excel, draft invalidation, Reset and Web/native metadata/isolation. The 56 existing report scenarios retain their financial calculation, source-navigation, date, permission and CSV/Excel/PDF assertions.
+- Existing financial assertions were preserved; 41 existing direct report openings were adapted to Generate. Financial and personal-target ranges retain valid multi-year windows; the existing Sales range cap remains unchanged.
 - Dependency risk check passed with registry access (zero temporary development findings).
 - Global formatting check is blocked by the unchanged `e2e/analytics-consent.spec.ts`; report files were formatted. Unrelated analytics code was left untouched.
 
 ## Full regression comparison
 
-Identical local network/test conditions; separate disposable databases; unchanged main at `d4ef8cf2d87da70630f22c4dd770aaea6827701f`.
+Identical local network/test conditions; separate disposable databases; unchanged latest main at `5b32879c9f17ee465bebed562c927194d4f7ca82` (including PRs #300 and #302).
 
-| Suite | Passed | Failed | Pending/skipped |
-|---|---:|---:|---:|
-| Unchanged main | 4,901 | 63 | 292 |
-| Reports implementation | 4,998 | 54 | 266 |
+| Suite                  | Passed | Failed | Pending/skipped |
+| ---------------------- | -----: | -----: | --------------: |
+| Unchanged main         |  4,901 |     63 |             292 |
+| Reports implementation |  5,038 |     54 |             292 |
+
+The comparison above was executed at final application commit `0e9f852e32b1e4688b35398aa19ea19487283b24`: 5,386 tests total, 5,040 passed, 54 failed, 292 pending/skipped. The separate focused suite passed all 248 tests with zero skips.
 
 **Zero new failures; zero changed failure signatures; nine existing report test failures resolved.** See [baseline-comparison.json](baseline-comparison.json) for exact files, test names and signatures. Remaining failures involve existing OTP, authorization, attendance/travel, employees, cleanup, push, telecalling and billing/UI tests outside this change. Pending integration scenarios retain their repository opt-in database requirements; they are not claimed as passed.
 
-## Additional browser findings
+## Browser findings corrected
 
-The wider 56-scenario financial browser run initially passed 50 scenarios. Three cases on each platform exposed an export route receiving the UI-only `generate` marker, a saved unavailable selection silently becoming All on submission, and a report-hub scenario still expecting automatic execution. Fixes preserve strict business-filter validation and the selected financial dimension; regression tests cover copied generated URLs and unavailable selections. Final results are recorded on the PR after rerunning the corrected build.
+The broad report browser run exposed an export route receiving the UI-only `generate` marker, a saved unavailable selection silently becoming All on submission, and legacy report-hub scenarios still expecting automatic execution. The final corrected build passed all 62 scenarios. Both Web/native financial endpoints remove only `generate`; strict business-filter validation is preserved. Unavailable selections remain selected rather than silently widening their report scope. Native personal-target period filters are retained, and duplicate metadata loading on personal-report navigation is removed.
 
 ## CI and remaining gates
 
-Android debug/release unit tests, lint and release assembly passed for implementation commit `4fb5625a` in Full validation run `47296011910`. The final saved-selection/export corrections receive another exact-commit validation run; live results are recorded in the PR checks and final PR validation report. The repository-wide full Web regression gate remains red on the pre-existing failures above. No tests/security rules/branch protection were disabled or bypassed. Branch-protection administration is not readable by the current GitHub integration (HTTP 403), so no claim is made about an inaccessible mandatory-check configuration.
+Android debug/release unit tests, lint and release assembly passed for implementation commit `748b51ea` in [Full validation run 47340082270](https://github.com/pradeep5849/Salespunch360/actions/runs/47340082270). Targeted validation and desktop/mobile Production build Lighthouse also passed at that commit. Final application source `0e9f852e` passed local ESLint, strict production build (including TypeScript and all migration/schema gates), and both Targeted validation and Production build Lighthouse. Its [Full validation](https://github.com/pradeep5849/Salespunch360/actions/runs/47342210303) completed its Web job with **5,121 passed, 54 failed, 211 skipped** (5,386 total). CI enables additional isolated Account integration cases, so its pass/skip counts differ from the identical-environment local baseline comparison above. Android full regression passed: debug/release unit tests, lintRelease, unsigned release assembly and release configuration verification. Successful automatic checks: [Targeted validation](https://github.com/pradeep5849/Salespunch360/actions/runs/47342181937), and [Production build Lighthouse](https://github.com/pradeep5849/Salespunch360/actions/runs/47342181960). The repository-wide full Web regression gate remains red on the pre-existing failures above. No tests/security rules/branch protection were disabled or bypassed. Branch-protection administration is not readable by the current GitHub integration (HTTP 403), so no claim is made about an inaccessible mandatory-check configuration.
 
 Deployment remains pending: required checks must pass and the owner must explicitly approve merging. No Hostinger production configuration was changed. Android instrumentation on a physical device was not performed; native validation uses repository unit tests, lint and release compilation.
+
+## Completion and coverage limits
+
+Implementation requirements are complete for the existing report surfaces: initial filter-only display, applicable blank dates, independent scoped metadata, authorized single/multiple/All selections, preserved report dimensions, Generate/Reset, applied-filter exports, and cancellation/stale-result guards on both platforms. No large report dataset is requested before explicit generation; filter-option metadata is intentionally loaded independently.
+
+Automated coverage includes all catalogue destinations for initial rendering, four Sales role variants, shared cohort/permission/company boundaries, native ViewModel lifecycle, report-service calculations and existing financial browser cases. This is not a claim of manual testing of every role/report/filter combination or physical-device Android instrumentation. Existing export availability and platform-specific report presentations are preserved rather than adding new export formats or redesigning screens.
+
+Pending release requirements: a green repository-wide validation gate, resolution of pre-existing unrelated test/format failures, and explicit owner merge approval. Deployment and production smoke checks must follow an approved merge; none occurred in this task.
