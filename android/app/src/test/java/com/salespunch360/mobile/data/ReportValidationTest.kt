@@ -2,6 +2,7 @@ package com.salespunch360.mobile.data
 import org.junit.Assert.*
 import org.junit.Test
 class ReportValidationTest {
+ @Test fun personalTargetPeriodIsOptionalButNeverPartiallyOrReverselyApplied(){assertNull(reportDateError("targets","",""));assertNotNull(reportDateError("targets","2026-11-01",""));assertNotNull(reportDateError("targets","2026-11-02","2026-11-01"));assertNull(reportDateError("targets","2026-11-01","2026-11-02"))}
  @Test fun blankDatesDoNotGenerate(){assertNotNull(reportDateError("attendance","",""));assertNotNull(reportDateError("leads","2026-01-01",""))}
  @Test fun invalidAndReversedDatesAreRejected(){assertNotNull(reportDateError("expenses","2026-02-30","2026-03-01"));assertNotNull(reportDateError("check-ins","2026-02-02","2026-02-01"))}
  @Test fun validRangesAndGpsDayAreAccepted(){assertNull(reportDateError("attendance","2026-01-01","2026-01-02"));assertNull(reportDateError("gps","2026-01-01",""))}

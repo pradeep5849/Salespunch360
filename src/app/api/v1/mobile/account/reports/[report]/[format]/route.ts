@@ -11,13 +11,14 @@ export async function GET(
 ) {
   try {
     const p = await c.params,
-      u = new URL(r.url),
-      x = await mobileAccountReportExport(
-        await authenticateMobileToken(r.headers.get("authorization")),
-        p.report,
-        p.format,
-        Object.fromEntries(u.searchParams),
-      );
+      u = new URL(r.url);
+    u.searchParams.delete("generate");
+    const x = await mobileAccountReportExport(
+      await authenticateMobileToken(r.headers.get("authorization")),
+      p.report,
+      p.format,
+      Object.fromEntries(u.searchParams),
+    );
     return new Response(x.bytes, {
       headers: {
         "Content-Type": x.mime,

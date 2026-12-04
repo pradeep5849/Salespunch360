@@ -44,7 +44,7 @@ private val salesReportZone=ZoneId.of("Asia/Kolkata")
 fun SalesReportScreen(type:String,vm:ReportsViewModel=viewModel()){
  val state=vm.state.collectAsStateWithLifecycle().value
  LaunchedEffect(type){
-  vm.open(type)
+  if(type=="check-ins"||type=="attendance")vm.open(type)
  }
  when(type){
   "check-ins"->SalesCheckInReport(state,vm)

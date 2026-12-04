@@ -4,7 +4,7 @@ import java.time.LocalDate
 
 /** Targets are current-month/lifetime metrics; GPS is a single calendar day. */
 fun reportDateError(type:String,start:String,end:String):String? {
- if(type=="targets")return null
+ if(type=="targets"&&start.isBlank()&&end.isBlank())return null
  return try {
   val from=LocalDate.parse(start)
   val to=if(type=="gps")from else LocalDate.parse(end)

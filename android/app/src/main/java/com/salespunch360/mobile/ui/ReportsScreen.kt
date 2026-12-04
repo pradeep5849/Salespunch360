@@ -409,9 +409,9 @@ internal fun ReportFilters(state:com.salespunch360.mobile.ReportsState,vm:Report
   return
  }
  Column(verticalArrangement=Arrangement.spacedBy(6.dp)){
-  if(state.type!="targets")Row(horizontalArrangement=Arrangement.spacedBy(8.dp)){
-   DateField("Start",state.start,vm::setStart,Modifier.weight(1f))
-   DateField("End",state.end,vm::setEnd,Modifier.weight(1f))
+  if(state.type!="targets"||role==MobileRole.SALES)Row(horizontalArrangement=Arrangement.spacedBy(8.dp)){
+   DateField(if(state.type=="targets")"From Date (optional)" else "From Date",state.start,vm::setStart,Modifier.weight(1f))
+   DateField(if(state.type=="targets")"To Date (optional)" else "To Date",state.end,vm::setEnd,Modifier.weight(1f))
   }
   if(role!=MobileRole.SALES)ReportEmployeePicker(state,vm)
   if(state.type=="advanced-check-ins")OutlinedTextField(value=state.geofenceFilters.q,onValueChange=vm::setGeofenceSearch,label={Text("Customer name")},singleLine=true,modifier=Modifier.fillMaxWidth())
