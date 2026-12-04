@@ -12,7 +12,7 @@ export async function POST(request: Request) {
   try { principal = await authenticateMobileToken(request.headers.get("authorization"), new Date(), true); }
   catch { return NextResponse.json({ error: "UNAUTHORIZED" }, { status: 401 }); }
   try {
-    const user = await db.user.findUnique({ where: { id: principal.id }, select: { role: true, companyId: true, phone: true, phoneVerifiedAt: true } });
+    const user = await db.user.findUnique({ where: { id: principal.id }, select: { id: true, role: true, companyId: true, phone: true, phoneVerifiedAt: true } });
     const body = await request.json().catch(() => null);
     if (!user || user.companyId !== principal.companyId || !requiresFirstUsePhoneVerification(user) || !user.phone || body?.phone !== user.phone)
       return NextResponse.json({ error: "INVALID_PHONE_NUMBER" }, { status: 400 });

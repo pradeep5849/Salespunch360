@@ -11,7 +11,7 @@ export default async function VerifyMobilePage() {
   if (!user) redirect("/sign-in");
   const state = await db.user.findUnique({
     where: { id: user.id },
-    select: { role: true, companyId: true, phone: true, phoneVerifiedAt: true },
+    select: { id: true, role: true, companyId: true, phone: true, phoneVerifiedAt: true },
   });
   if (!state || !requiresFirstUsePhoneVerification(state)) redirect("/workspace");
   return (
