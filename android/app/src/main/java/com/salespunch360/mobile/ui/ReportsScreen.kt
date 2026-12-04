@@ -492,7 +492,7 @@ private fun reportTime(value:String)=runCatching{
 
 @Composable
 fun ReportExportControls(state:com.salespunch360.mobile.ReportsState,vm:ReportsViewModel){
- val supported=state.type in setOf("attendance","check-ins","advanced-check-ins","leads","gps","geofence","targets")
+ val supported=state.type in setOf("attendance","check-ins","advanced-check-ins","leads","gps","geofence","targets","expenses")
  if(!supported)return
  val context=LocalContext.current
  val scope=rememberCoroutineScope()

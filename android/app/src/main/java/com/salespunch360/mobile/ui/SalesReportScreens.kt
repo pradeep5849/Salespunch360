@@ -75,7 +75,6 @@ private fun SalesCheckInReport(state:ReportsState,vm:ReportsViewModel){
    Text("All your check-ins, latest first. Search a particular day below.",style=MaterialTheme.typography.bodySmall,color=SalesMuted)
   }
   item{ReportFilters(state,vm,com.salespunch360.mobile.data.MobileRole.SALES)}
-  item{ReportExportControls(state,vm)}
   if(state.loading)item{LinearProgressIndicator(Modifier.fillMaxWidth())}
   state.message?.let{item{ContentCard("Report unavailable",it)}}
   if(state.report!=null&&!state.loading&&state.message==null&&rows.isEmpty())item{ContentCard("No check-ins","No check-ins match the selected filters.")}
@@ -160,7 +159,6 @@ private fun SalesAttendanceReport(state:ReportsState,vm:ReportsViewModel){
    Text("Today’s attendance is shown first.",style=MaterialTheme.typography.bodySmall,color=SalesMuted)
   }
   item{ReportFilters(state,vm,com.salespunch360.mobile.data.MobileRole.SALES)}
-  item{ReportExportControls(state,vm)}
   if(state.loading)item{LinearProgressIndicator(Modifier.fillMaxWidth())}
   state.message?.let{item{ContentCard("Report unavailable",it)}}
   if(state.report!=null)item{

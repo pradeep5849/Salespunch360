@@ -73,7 +73,7 @@ function SalesCheckInReport({r,raw}:{r:CheckInResult;selectedDate:string;raw:Sea
  return <main className={styles.salesPage}>
   <header className={styles.heading}><h1>Check-in Report</h1><p>All your check-ins, latest first. Search any particular day using the date below.</p></header>
   <RelatedReports/>
-  <Filters filters={r.filters} showEmployee={false}/><DownloadExcel report="check-ins" params={raw} ready/>
+  <Filters filters={r.filters} showEmployee={false}/>
   <ReportResults>
   <CheckInCards rows={r.rows}/>
   {r.totalPages>1&&<nav className={styles.pager} aria-label="Check-in report pages">{page>1&&<Link href={salesPageHref(page-1)}>Previous</Link>}<span>Page {page} of {r.totalPages}</span>{page<r.totalPages&&<Link href={salesPageHref(page+1)}>Next</Link>}</nav>}
