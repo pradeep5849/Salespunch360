@@ -197,11 +197,11 @@ describe.skipIf(!url)("A086/A087 private Sale attachments commit boundary", () =
   });
 
   it("rolls back a file-bearing correction completely when its new upload fails",async()=>{
-    const saved=await save(),beforeObjects=objects.size,before=await client.commercialDocument.findUniqueOrThrow({where:{id:saved.id}}),beforeJournals=await client.journalEntry.count({where:{companyId}}),series=await client.numberingSeries.findMany({where:{companyId}}),correction={...raw(),lines:[{lineType:"CUSTOM",itemName:"Changed",quantity:"1",rate:"80",taxRate:"0"}]};
+    const saved=await save(),beforeObjects=objects.size,before=await client.commercialDocument.findUniqueOrThrow({where:{id:saved.id}}),beforeJournals=await client.journalEntry.count({where:{companyId}}),series=await client.numberingSeries.findMany({where:{companyId},orderBy:{id:"asc"}}),correction={...raw(),lines:[{lineType:"CUSTOM",itemName:"Changed",quantity:"1",rate:"80",taxRate:"0"}]};
     put.mockImplementationOnce(async(key,bytes)=>{objects.set(key,Buffer.from(bytes));throw new Error("correction storage unavailable")});
     await expect(replacePostedSaleForActor(actor,saved.id,correction,[pdf("support.pdf")])).rejects.toThrow("correction storage unavailable");
     expect(objects.size).toBe(beforeObjects);expect(await client.commercialDocument.findUniqueOrThrow({where:{id:saved.id}})).toEqual(before);
-    expect(await client.journalEntry.count({where:{companyId}})).toBe(beforeJournals);expect(await client.numberingSeries.findMany({where:{companyId}})).toEqual(series);
+    expect(await client.journalEntry.count({where:{companyId}})).toBe(beforeJournals);expect(await client.numberingSeries.findMany({where:{companyId},orderBy:{id:"asc"}})).toEqual(series);
     expect(await client.accountOperationalAudit.count({where:{companyId,eventType:"SALE_AMENDED",entityId:saved.id}})).toBe(0);
     const recovered=await replacePostedSaleForActor(actor,saved.id,correction,[pdf("support.pdf")]);expect(await listSaleAttachmentsForActor(actor,recovered.id)).toHaveLength(2);
   });
