@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/public/marketing-ui";
 import Link from "next/link";
+import { AccountDeletionForm } from "@/components/public/account-deletion-form";
 
 export const metadata: Metadata = {
   title: "Request account deletion",
@@ -12,12 +13,13 @@ export default function DeleteAccountPage() {
   return (
     <>
       <PageHero eyebrow="Privacy" title="Request account deletion" copy="SalesPunch360 account and associated data deletion requests." />
+      <section className="form-card-public"><AccountDeletionForm /></section>
       <section className="legal">
         <h2>Company creators and primary administrators</h2>
         <p>If you created your company account, you can request its deletion even if you no longer have access to the app.</p>
         <ol>
-          <li>Open the <Link href="/contact">SalesPunch360 contact form</Link>.</li>
-          <li>State that you are requesting company account deletion and provide your company name and registered email address.</li>
+          <li>Complete the account deletion request form above.</li>
+          <li>Provide your company name and registered email address.</li>
           <li>We will contact you to verify your identity and authority, confirm the scope of deletion and explain any applicable retention requirements before processing the request.</li>
         </ol>
         <p>Do not send passwords or one-time verification codes. Submitting a request does not immediately delete any data.</p>
@@ -28,7 +30,7 @@ export default function DeleteAccountPage() {
         <h2>Retention</h2>
         <p>Financial, tax, security and dispute-related records may need to be retained for applicable legal or legitimate recordkeeping obligations. We will explain the applicable retention periods and any exceptions when confirming your request. Uninstalling the app does not delete server-side data.</p>
         <p>See our <Link href="/privacy">Privacy Policy</Link> for more information.</p>
-        <p><Link href="/contact">Submit an account deletion request</Link></p>
+        
       </section>
     </>
   );
