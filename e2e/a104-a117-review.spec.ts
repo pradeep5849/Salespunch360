@@ -53,6 +53,9 @@ test.beforeAll(async () => {
   const branch = await db.branch.create({
     data: { companyId, name: "Review branch", code: "MAIN", isPrimary: true },
   });
+  await db.branch.create({
+    data: { companyId, name: "Second review branch", code: "SECOND" },
+  });
   await db.accountSettings.create({ data: { companyId, enabledModules: [] } });
   await db.financialYear.create({
     data: {

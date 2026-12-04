@@ -190,6 +190,14 @@ test.beforeEach(async () => {
       isPrimary: true,
     },
   });
+  // These scenarios exercise explicit branch selection; single-branch companies intentionally hide it.
+  await db.branch.create({
+    data: {
+      companyId,
+      name: "Secondary validation branch",
+      code: "VALIDATION-SECONDARY",
+    },
+  });
   await db.user.create({
     data: {
       id: userId,
@@ -2181,7 +2189,7 @@ test("A088 backup downloads settings and accounting snapshots with tenant isolat
     checksum = createHash("sha256").update(bytes).digest("hex");
   expect(response.headers()["x-content-sha256"]).toBe(checksum);
   const bundle = JSON.parse(bytes.toString());
-  expect(bundle.manifest.formatVersion).toBe(2);
+  expect(bundle.manifest.formatVersion).toBe(4);
   expect(bundle.data.id).toBe(companyId);
   expect(bundle.data.accountSettings.companyId).toBe(companyId);
   expect(
@@ -2243,7 +2251,7 @@ test("A088 backup downloads settings and accounting snapshots with tenant isolat
   const record = await db.accountBackupRecord.findFirstOrThrow({
     where: { companyId, checksum },
   });
-  expect(record.manifest).toMatchObject({ formatVersion: 2 });
+  expect(record.manifest).toMatchObject({ formatVersion: 4 });
   expect(
     await db.accountingAuditEvent.count({
       where: { companyId, eventType: "BACKUP_GENERATED", entityId: record.id },
@@ -2269,7 +2277,7 @@ test("A088 backup downloads settings and accounting snapshots with tenant isolat
     expect(fullResponse.status()).toBe(200);
     const fullBytes = await fullResponse.body(),
       full = JSON.parse(fullBytes.toString());
-    expect(full.manifest.formatVersion).toBe(3);
+    expect(full.manifest.formatVersion).toBe(4);
     expect(full.privateFiles).toEqual(
       expect.arrayContaining([
         expect.objectContaining({
@@ -2324,37 +2332,42 @@ test("A088 backup downloads settings and accounting snapshots with tenant isolat
       name: "Enable auto backup",
       exact: true,
     });
-    for (const enabled of [true, false]) {
-      await auto.setChecked(enabled);
-      await page
-        .getByRole("spinbutton", {
-          name: "Automatic Backup Interval (days)",
-          exact: true,
-        })
-        .fill("5");
-      await page
-        .getByRole("spinbutton", {
-          name: "Manual Backup Reminder (days)",
-          exact: true,
-        })
-        .fill("3");
-      await page.getByRole("button", { name: "Save", exact: true }).click();
-      await expect(
-        page.getByText("Saved successfully", { exact: true }),
-      ).toBeVisible();
-      await page.reload();
-      await expect(auto).toBeChecked({ checked: enabled });
-      expect(
-        (await db.accountSettings.findUniqueOrThrow({ where: { companyId } }))
-          .transactionDefaults,
-      ).toMatchObject({
-        backupSettings: {
-          autoBackup: enabled,
-          intervalDays: 5,
-          manualReminderDays: 3,
-        },
-      });
-    }
+    await expect(auto).toBeDisabled();
+    await expect(auto).not.toBeChecked();
+    await expect(
+      page.getByText(/Connect Google Drive before enabling auto backup/),
+    ).toBeVisible();
+    const interval = Number(
+      await page.locator('input[name="intervalDays"]').inputValue(),
+    );
+    const { saveBackupSettings } =
+      await import("../src/lib/account/backup-settings");
+    await expect(
+      saveBackupSettings(
+        { id: userId, companyId, accountRole: "ACCOUNT_ADMIN" },
+        { autoBackup: true, intervalDays: 5, manualReminderDays: 3 },
+      ),
+    ).rejects.toThrow(/GOOGLE_DRIVE_BACKUP_NOT_(CONFIGURED|CONNECTED)/);
+    await page
+      .getByRole("spinbutton", { name: "Manual Backup Reminder", exact: true })
+      .fill("3");
+    await page.getByRole("button", { name: "Save", exact: true }).click();
+    await expect(
+      page.getByText("Saved successfully", { exact: true }),
+    ).toBeVisible();
+    await page.reload();
+    await expect(auto).toBeDisabled();
+    await expect(auto).not.toBeChecked();
+    expect(
+      (await db.accountSettings.findUniqueOrThrow({ where: { companyId } }))
+        .transactionDefaults,
+    ).toMatchObject({
+      backupSettings: {
+        autoBackup: false,
+        intervalDays: interval,
+        manualReminderDays: 3,
+      },
+    });
     await page.goto("/workspace/account/utilities/backup");
     const manualDownload = page.waitForEvent("download");
     await page
@@ -13386,6 +13399,16 @@ test("A090 GST report uses saved monetary and calendar display without changing 
     await page.goto(
       `/workspace/account/tax/reports?from=2026-10-01&to=2026-10-31&branchId=${branchId}`,
     );
+    await expect(page).toHaveURL(/reports\/gst-party\?/);
+    await expect(page.locator('input[name="from"]')).toHaveValue("2026-10-01");
+    await expect(page.locator('input[name="to"]')).toHaveValue("2026-10-31");
+    await expect(
+      page.getByRole("link", { name: "CSV", exact: true }),
+    ).toHaveCount(0);
+    await openGeneratedAccountReport(
+      page,
+      `/workspace/account/reports/tax?from=2026-10-01&to=2026-10-31&branchId=${branchId}`,
+    );
     const row = page
       .getByRole("row")
       .filter({ has: page.getByRole("cell", { name: number, exact: true }) });
@@ -13405,10 +13428,10 @@ test("A090 GST report uses saved monetary and calendar display without changing 
       }),
     ).toBeVisible();
     await expect(row).not.toContainText("₹");
-    await expect(page.getByLabel("From date", { exact: true })).toHaveValue(
+    await expect(page.getByLabel("From", { exact: true })).toHaveValue(
       "2026-10-01",
     );
-    await expect(page.getByLabel("To date", { exact: true })).toHaveValue(
+    await expect(page.getByLabel("To / As of", { exact: true })).toHaveValue(
       "2026-10-31",
     );
     await expect(page.getByLabel("Branch", { exact: true })).toHaveValue(
@@ -13496,6 +13519,10 @@ test("A058 purchase preview resolves inclusive master cost and matches saved dra
     await page
       .getByRole("combobox", { name: /^Vendor/ })
       .selectOption(vendor.id);
+    await page.getByLabel("Issue date", { exact: true }).fill("2026-10-13");
+    await page
+      .getByLabel("Accounting date", { exact: true })
+      .fill("2026-10-13");
     await page
       .getByLabel("Vendor invoice number", { exact: true })
       .fill("PRICING-1");
@@ -26918,7 +26945,7 @@ test("A090 remaining asset inventory accounting and backup displays honor zero a
       await page.goto("/workspace/account/settings/backup");
       const download = page.getByRole("link", {
         name: new RegExp(
-          `Download backup.*${expectedDate.replaceAll("/", "\\/")}`,
+          `Download previous server archive.*${expectedDate.replaceAll("/", "\\/")}`,
         ),
       });
       await expect(download).toHaveAttribute(

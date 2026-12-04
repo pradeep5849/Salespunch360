@@ -63,9 +63,7 @@ test("public download configuration navigation and empty social states are acces
     page.getByRole("status").filter({ hasText: "Google Play download" }),
   ).toHaveCount(2);
   await expect(page.locator(".footer-app a.app-download")).toHaveCount(0);
-  await expect(page.locator(".footer-socials")).toContainText(
-    "Facebook link unavailable",
-  );
+  await expect(page.locator(".footer-socials a")).toHaveCount(0);
   if ((page.viewportSize()?.width ?? 0) < 700) {
     const toggle = page.locator("button.menu-toggle");
     await toggle.click();
