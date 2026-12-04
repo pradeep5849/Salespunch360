@@ -190,14 +190,33 @@ test.beforeEach(async () => {
       isPrimary: true,
     },
   });
-  // These scenarios exercise explicit branch selection; single-branch companies intentionally hide it.
-  await db.branch.create({
-    data: {
-      companyId,
-      name: "Secondary validation branch",
-      code: "VALIDATION-SECONDARY",
-    },
-  });
+  // Explicit branch-control scenarios use a multi-branch company. Other scenarios retain single-branch coverage.
+  const branchControlScenarios = new Set([
+    "A092 branch creation, duplicate recovery, edit landing and deactivation protections work",
+    "A089 quotation fields reopen and stay with their own revision and public PDF",
+    "A064 money account form labels and company-wide creation provide feedback",
+    "A064 transfer form uses compatible active accounts and posts one balanced transfer",
+    "A067 loan identity creation opens scoped detail and ledger statement",
+    "A064 bank metadata validates, edits and controls selected invoice output",
+    "A065 asset funding and capital repayment preserve asset cost and scoped navigation",
+    "A064 name-only bank can add full optional details later",
+    "A082 quotation live totals agree with saved server calculation",
+    "A082 inline party creation preserves estimate draft and required fields",
+    "A082 party balance is exact scoped recoverable and ignores stale selections",
+    "A082 quotation rounding survives web preview edit PDF and native update without ledger writes",
+    "A082 inclusive quotation mode agrees across preview saved PDF edit and native requests",
+    "A082 first Save keeps selected quotation files atomic and retry-safe",
+    "A082 expandable quotation terms retain hidden values through save new and edit",
+    "A080 Sale Order conversion confirms once in Web and authenticated mobile without journals",
+  ]);
+  if (branchControlScenarios.has(test.info().title))
+    await db.branch.create({
+      data: {
+        companyId,
+        name: "Secondary validation branch",
+        code: "VALIDATION-SECONDARY",
+      },
+    });
   await db.user.create({
     data: {
       id: userId,
