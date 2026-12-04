@@ -44,7 +44,7 @@ class ReportLifecycleTest {
   var response:Continuation<JsonObject>?=null
   doAnswer{invocation->
    @Suppress("UNCHECKED_CAST")
-   val continuation=invocation.arguments.last() as Continuation<JsonObject>
+   val continuation=invocation.rawArguments.last() as Continuation<JsonObject>
    response=continuation;COROUTINE_SUSPENDED
   }.`when`(api).report("attendance","2026-01-01","2026-01-02",null,null,"ALL","ALL",1,LeadReportFilters(),GeofenceReportFilters(),emptyList())
   val vm=ReportsViewModel(app,api);vm.open("attendance");vm.setStart("2026-01-01");vm.setEnd("2026-01-02")

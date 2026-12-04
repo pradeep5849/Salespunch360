@@ -8,5 +8,5 @@ export function DownloadExcel({report,params,ready=false}:{report:string;params:
   if(!ready)return null;
   const query=new URLSearchParams();
   appendReportQuery(query,params,["page"]);
-  return <ReportResults><a className="download-excel" href={`/api/reports/${report}/excel?${query}`}>Download Excel</a></ReportResults>;
+  return <ReportResults notice={false}><a className="download-excel" href={`/api/reports/${report}/excel?${query}`}>Download Excel</a></ReportResults>;
 }

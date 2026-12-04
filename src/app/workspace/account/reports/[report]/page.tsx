@@ -169,7 +169,7 @@ export default async function Page({
           </>}
           {report === "stock-summary" && <Select name="stockLevel" label="Stock level" value={q.stockLevel} rows={[{id:"AVAILABLE",name:"Available"},{id:"LOW",name:"Low"},{id:"NEGATIVE",name:"Negative"}]}/>}
         </ReportForm>
-        {generated&&data.columns.length>0&&<ReportResults><div>
+        {generated&&data.columns.length>0&&<ReportResults notice={false}><div>
           <a href={`/api/account/reports/${report}/csv?${query}`}>CSV</a> ·{" "}
           <a href={`/api/account/reports/${report}/xlsx?${query}`}>Excel</a> ·{" "}
           <a href={`/api/account/reports/${report}/pdf?${query}`}>PDF</a>

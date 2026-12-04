@@ -25,12 +25,20 @@ function SessionScope({ children }: { children: ReactNode }) {
     </Session.Provider>
   );
 }
-export function ReportResults({ children }: { children: ReactNode }) {
+export function ReportResults({
+  children,
+  notice = true,
+}: {
+  children: ReactNode;
+  notice?: boolean;
+}) {
   const { dirty } = useContext(Session);
   return dirty ? (
-    <p role="status">
-      Filters changed. Generate Report to see updated results.
-    </p>
+    notice ? (
+      <p role="status">
+        Filters changed. Generate Report to see updated results.
+      </p>
+    ) : null
   ) : (
     <>{children}</>
   );
@@ -81,8 +89,9 @@ export function ReportForm({
       className={className}
       onSubmit={submit}
       onChangeCapture={(event) => {
-        if (event.target instanceof HTMLInputElement)
-          event.target.setCustomValidity("");
+        event.currentTarget
+          .querySelectorAll("input")
+          .forEach((input) => input.setCustomValidity(""));
         invalidate();
       }}
     >

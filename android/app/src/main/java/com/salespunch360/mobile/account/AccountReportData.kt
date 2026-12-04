@@ -44,6 +44,7 @@ fun accountReportRequestFilters(options:JsonObject,report:String,candidates:Map<
  val source=if(report=="day-book"&&day.isNotBlank())candidates+mapOf("from" to day,"to" to day) else candidates
  return source.filter{(key,value)->
   value.isNotBlank()&&key in known&&
+  (key!="from"||report !in setOf("stock-category","stock-summary","low-stock-summary","item-serial","item-batch"))&&
   (report!="day-book"||key in setOf("from","to","branchId"))&&
   (!lifetime||key=="branchId"||key=="projectId")&&
   (key !in setOf("orderType","orderStatus")||report in setOf("order-transactions","order-items"))&&

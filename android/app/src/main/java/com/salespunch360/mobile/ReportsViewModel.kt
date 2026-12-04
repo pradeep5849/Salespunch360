@@ -68,15 +68,17 @@ class ReportsViewModel @JvmOverloads constructor(app:Application,private val api
 
  fun deleteOwnVisit(visitId:String,revision:String)=viewModelScope.launch{
   if(_state.value.deletingVisit)return@launch
+  val request=generation
+  val current=_state.value
   _state.value=_state.value.copy(deletingVisit=true,message=null)
   try{
    api.deleteOwnVisit(visitId,revision)
-   load(_state.value.type,_state.value.page).join()
+   if(request==generation&&_state.value.report!=null)load(current.type,current.page).join()
    _state.value=_state.value.copy(deletingVisit=false,message="Check-in deleted. Attendance and travel are unchanged.")
   }catch(e:Exception){
    if(e is kotlinx.coroutines.CancellationException)throw e
    // A lost response may follow a commit. Refresh rather than replaying deletion.
-   load(_state.value.type,_state.value.page).join()
+   if(request==generation&&_state.value.report!=null)load(current.type,current.page).join()
    _state.value=_state.value.copy(deletingVisit=false,message=if(e is ApiException&&e.code=="VISIT_LINKED")"This check-in is linked and cannot be deleted." else "Deletion was not confirmed. Review the refreshed check-ins before trying again.")
   }
  }

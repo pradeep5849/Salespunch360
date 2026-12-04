@@ -105,15 +105,13 @@ test.afterAll(async () => {
   await db.$disconnect();
 });
 async function signIn(page: Page) {
-  await page
-    .context()
-    .addCookies([
-      {
-        name: "sp360_session",
-        value: sessionCookie,
-        url: "http://127.0.0.1:3000",
-      },
-    ]);
+  await page.context().addCookies([
+    {
+      name: "sp360_session",
+      value: sessionCookie,
+      url: "http://127.0.0.1:3000",
+    },
+  ]);
 }
 test("all 68 report destinations open as filters without a generated export", async ({
   page,
@@ -177,7 +175,7 @@ test("single, multiple, All, filtered export, dirty invalidation and Reset", asy
   const response = await page.request.get((await link.getAttribute("href"))!);
   expect(response.status()).toBe(200);
   const workbook = new ExcelJS.Workbook();
-  await workbook.xlsx.load(await response.body());
+  await workbook.xlsx.load(new Uint8Array(await response.body()).buffer);
   const cells = JSON.stringify(workbook.worksheets[0].getSheetValues());
   expect(cells).toContain("Employee One");
   expect(cells).toContain("Employee Two");
