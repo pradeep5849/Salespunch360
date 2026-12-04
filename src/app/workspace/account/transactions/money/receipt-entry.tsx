@@ -11,6 +11,7 @@ import { saveSettlementWithFeedback } from "@/app/actions/commercial";
 import {
   receiptCents,
   receiptLinkReview,
+  receiptDiscountReview,
   type ReceiptLink,
 } from "@/lib/account/receipt-link-review";
 import { useDisplayPreferences } from "@/components/account/display-preferences";
@@ -86,6 +87,9 @@ export function ReceiptEntry(p: Props) {
     [notes, setNotes] = useState(draft?.notes ?? "");
   const [accountId, setAccount] = useState(draft?.moneyAccountId ?? ""),
     [key, setKey] = useState(() => crypto.randomUUID());
+  const [discountMode, setDiscountMode] = useState(false),
+    [discount, setDiscount] = useState(""),
+    [discountInvoice, setDiscountInvoice] = useState("");
   const [links, setLinks] = useState<ReceiptLink[]>([]),
     [editLinks, setEditLinks] = useState<ReceiptLink[]>([]),
     [editAmount, setEditAmount] = useState("");
@@ -139,7 +143,21 @@ export function ReceiptEntry(p: Props) {
   const limits = new Map(
     docs.map((row) => [`document:${row.id}`, row.outstanding]),
   );
-  const allocation = receiptLinkReview(amount, links, limits),
+  const discountReview = receiptDiscountReview(
+    amount,
+    discount,
+    `document:${discountInvoice}`,
+    limits,
+  );
+  const allocation = discountMode
+      ? !p.discountEnabled
+        ? {
+            ...discountReview,
+            error:
+              "Payment discounts are disabled. Turn off discount mode before saving.",
+          }
+        : discountReview
+      : receiptLinkReview(amount, links, limits),
     editing = receiptLinkReview(editAmount, editLinks, limits);
   const selectedAccount = accounts.find(
     (row) =>
@@ -151,7 +169,7 @@ export function ReceiptEntry(p: Props) {
   );
   const isFull =
     (receiptCents(amount) ?? BigInt(0)) > BigInt(0) &&
-    linked === receiptCents(amount);
+    (discountMode ? Boolean(discountInvoice) : linked === receiptCents(amount));
   const type = p.allowedTypes.includes("CUSTOMER_RECEIPT")
     ? "CUSTOMER_RECEIPT"
     : "CUSTOMER_ADVANCE";
@@ -174,10 +192,18 @@ export function ReceiptEntry(p: Props) {
     transactionDate: date,
     billingName,
     notes,
-    allocations: links.map((row) => ({
-      documentId: row.target.slice(9),
-      amount: row.amount,
-    })),
+    allocations: discountMode
+      ? [
+          {
+            documentId: discountInvoice,
+            amount: discountReview.settlementAmount,
+            discountAmount: discountReview.discountAmount,
+          },
+        ]
+      : links.map((row) => ({
+          documentId: row.target.slice(9),
+          amount: row.amount,
+        })),
   };
   const availableCustomers = customers.filter(
     (row) =>
@@ -193,6 +219,8 @@ export function ReceiptEntry(p: Props) {
     setProject("");
     setBillingName(customers.find((row) => row.id === id)?.name ?? "");
     setLinks([]);
+    setDiscountInvoice("");
+    setDiscount("");
     setKey(crypto.randomUUID());
   }
   async function save(form: FormData) {
@@ -224,6 +252,9 @@ export function ReceiptEntry(p: Props) {
       attempted.current = null;
       if (submitted.get("saveMode") === "new") {
         setAmount("");
+        setDiscountMode(false);
+        setDiscountInvoice("");
+        setDiscount("");
         setParty("");
         setProject("");
         setBillingName("");
@@ -303,6 +334,8 @@ export function ReceiptEntry(p: Props) {
                   setParty("");
                   setBillingName("");
                   setLinks([]);
+                  setDiscountInvoice("");
+                  setDiscount("");
                   setAccount("");
                   setKey(crypto.randomUUID());
                 }}
@@ -378,7 +411,72 @@ export function ReceiptEntry(p: Props) {
               onChange={(e) => setAmount(e.target.value)}
             />
           </label>
-          {partyId && type === "CUSTOMER_RECEIPT" && (
+          {type === "CUSTOMER_RECEIPT" &&
+            (p.discountEnabled || discountMode) && (
+              <>
+                <label>
+                  <input
+                    type="checkbox"
+                    checked={discountMode}
+                    onChange={(event) => {
+                      if (event.target.checked && !p.discountEnabled) return;
+                      setDiscountMode(event.target.checked);
+                      setDiscountInvoice(
+                        links.length === 1 ? links[0].target.slice(9) : "",
+                      );
+                      setDiscount("");
+                      setLinks([]);
+                    }}
+                  />
+                  Apply payment discount
+                </label>
+                {discountMode && (
+                  <>
+                    <label>
+                      Invoice
+                      <select
+                        aria-label="Invoice"
+                        required
+                        value={discountInvoice}
+                        onChange={(event) =>
+                          setDiscountInvoice(event.target.value)
+                        }
+                      >
+                        <option value="">Select invoice</option>
+                        {docs.map((doc) => (
+                          <option key={doc.id} value={doc.id}>
+                            {doc.documentNumber} · Outstanding{" "}
+                            {formatMoney(doc.outstanding, display)}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                    <label>
+                      Payment Discount
+                      <input
+                        type="number"
+                        min="0"
+                        step="0.01"
+                        value={discount}
+                        onChange={(event) => setDiscount(event.target.value)}
+                      />
+                    </label>
+                    <p>
+                      Cash received plus discount settles the selected invoice.
+                      Use Link without discount mode for multiple invoices or
+                      unused credit.
+                    </p>
+                    {!discountReview.error && (
+                      <p>
+                        Applied to invoice:{" "}
+                        {formatMoney(discountReview.settlementAmount, display)}
+                      </p>
+                    )}
+                  </>
+                )}
+              </>
+            )}
+          {partyId && type === "CUSTOMER_RECEIPT" && !discountMode && (
             <button
               type="button"
               onClick={() => {
@@ -650,6 +748,8 @@ export function ReceiptEntry(p: Props) {
                   setProject("");
                   setBillingName(row.name);
                   setLinks([]);
+                  setDiscountInvoice("");
+                  setDiscount("");
                 } else {
                   const row = await createReceiptMoneyAccount({
                     branchId,

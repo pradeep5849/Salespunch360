@@ -1715,36 +1715,45 @@ test("A103 payment discount settles 100 with 90 cash and preserves journal and p
       ],
     });
     await postCommercialDocumentForActor(actor, { documentId: invoice.id });
+    const cashAccount = await createMoneyAccountForActor(actor, {
+      name: "Discount receipt cash",
+      type: "CASH",
+      branchId,
+      creationRequestKey: randomUUID(),
+    });
     await signInSettings(page);
     await page.goto(
       "/workspace/account/transactions/money?type=CUSTOMER_RECEIPT",
     );
-    await page.getByLabel("Customer", { exact: true }).selectOption(customerId);
     await page
-      .getByLabel("Allocation target", { exact: false })
-      .selectOption(`document:${invoice.id}`);
+      .getByLabel("Customer Name", { exact: true })
+      .selectOption(customerId);
+    await page.getByLabel("Received", { exact: true }).fill("90");
     await page
-      .getByLabel("Payment mode", { exact: false })
-      .selectOption("CASH");
-    await page.getByLabel("Amount", { exact: true }).fill("90");
+      .getByRole("checkbox", { name: "Apply payment discount", exact: true })
+      .check();
+    await page
+      .getByRole("combobox", { name: "Invoice", exact: true })
+      .selectOption(invoice.id);
+    await page
+      .getByRole("combobox", { name: "Payment Type", exact: true })
+      .selectOption(cashAccount.id);
     await page.getByLabel("Payment Discount", { exact: true }).fill("11");
-    await page
-      .getByRole("button", { name: "Post transaction", exact: true })
-      .click();
+    await page.getByRole("button", { name: "Save", exact: true }).click();
     await expect(page.locator("form").getByRole("alert")).toHaveText(
       "Cash received plus payment discount cannot exceed the invoice balance.",
     );
     expect(
       await db.accountSettlement.count({ where: { companyId, amount: "90" } }),
     ).toBe(0);
-    await expect(page.getByLabel("Amount", { exact: true })).toHaveValue("90");
+    await expect(page.getByLabel("Received", { exact: true })).toHaveValue(
+      "90",
+    );
     await page.getByLabel("Payment Discount", { exact: true }).fill("10");
     const postedPaymentRequest = JSON.parse(
       await page.locator('input[name="payload"]').inputValue(),
     );
-    await page
-      .getByRole("button", { name: "Post transaction", exact: true })
-      .click();
+    await page.getByRole("button", { name: "Save", exact: true }).click();
     await expect
       .poll(
         async () =>
@@ -1769,7 +1778,7 @@ test("A103 payment discount settles 100 with 90 cash and preserves journal and p
       throw new Error("Posted cash receipt requires a journal");
     expect(
       receipt.journalEntry.lines
-        .find((row) => row.ledgerAccount.systemKey === "CASH")
+        .find((row) => row.ledgerAccountId === cashAccount.ledgerAccountId)
         ?.debit.toString(),
     ).toBe("90");
     expect(

@@ -155,7 +155,7 @@ class CustomerReceiptViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch {
             try {
                 val result=if(current.type!="APPLY_ADVANCE"&&current.evidenceFiles.isNotEmpty())api.createPaymentWithAttachments(receiptPayload(current),current.evidenceFiles)else api.createCustomerReceipt(receiptPayload(current))
-                _state.value = current.copy(saved=if(!saveAndNew&&current.type!="APPLY_ADVANCE")ReceiptRow(result.str("id"),result.str("settlementNumber"),current.date,current.amount,current.mode,result.str("type").ifBlank{current.type})else null,uncertain=false,saving=false,customerId=if(saveAndNew)""else current.customerId,projectId=if(saveAndNew)""else current.projectId,notes="",amount="",discountAmount="",invoiceId="",advanceId="",links=emptyMap(),requestKey=UUID.randomUUID().toString(),evidenceFiles=emptyList(),billingName="",billingAddress="",chequeNumber="",message=if(current.type!="APPLY_ADVANCE"&&current.mode=="CHEQUE")"Cheque saved as pending; it posts only when cleared."else if(current.type=="APPLY_ADVANCE")"Advance applied by the server." else "Customer payment posted by the server.")
+                _state.value = current.copy(saved=if(!saveAndNew&&current.type!="APPLY_ADVANCE")ReceiptRow(result.str("id"),result.str("settlementNumber"),current.date,current.amount,current.mode,result.str("type").ifBlank{current.type})else null,uncertain=false,saving=false,multipleLinks=if(saveAndNew)true else current.multipleLinks,customerId=if(saveAndNew)""else current.customerId,projectId=if(saveAndNew)""else current.projectId,notes="",amount="",discountAmount="",invoiceId="",advanceId="",links=emptyMap(),requestKey=UUID.randomUUID().toString(),evidenceFiles=emptyList(),billingName="",billingAddress="",chequeNumber="",message=if(current.type!="APPLY_ADVANCE"&&current.mode=="CHEQUE")"Cheque saved as pending; it posts only when cleared."else if(current.type=="APPLY_ADVANCE")"Advance applied by the server." else "Customer payment posted by the server.")
                 refresh()
             } catch(e:Exception){_state.value=current.copy(saving=false,uncertain=e !is ApiException||e.status>=500,error=errorText(e))}
         }
@@ -177,6 +177,7 @@ internal fun receiptValidation(s:ReceiptState):String? {
  if(runCatching{java.time.LocalDate.parse(s.date)}.isFailure)return "Enter a valid date in YYYY-MM-DD format."
  if(s.type!="APPLY_ADVANCE"&&s.moneyAccountId.isBlank())return "Select a saved payment account."
  if(s.branchId.isBlank()||s.customerId.isBlank())return "Select a branch and customer."
+ if(s.type=="CUSTOMER_RECEIPT"&&!s.discountEnabled&&s.discountAmount.isNotBlank()&&s.discountAmount.toBigDecimalOrNull()?.signum()!=0)return "Payment discounts are disabled. Clear the discount before saving."
  val discount=if(s.type=="CUSTOMER_RECEIPT"&&s.discountEnabled)s.discountAmount.ifBlank{"0"}.toBigDecimalOrNull() else java.math.BigDecimal.ZERO
  if(discount==null||discount.signum()<0||discount.scale()>2||(s.type=="CUSTOMER_RECEIPT"&&s.discountEnabled&&!Regex("\\d{1,16}(\\.\\d{1,2})?").matches(s.discountAmount.ifBlank{"0"})))return "Enter a payment discount with up to two decimal places."
  if(s.type=="CUSTOMER_RECEIPT"&&s.multipleLinks){

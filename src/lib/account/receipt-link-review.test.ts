@@ -41,3 +41,44 @@ describe("receipt link review", () => {
     );
   });
 });
+
+import { receiptDiscountReview } from "./receipt-link-review";
+describe("single invoice receipt discount", () => {
+  const limits = new Map([["document:invoice", "100.00"]]);
+  it("settles 100 with 90 cash plus 10 discount without unused credit", () => {
+    expect(
+      receiptDiscountReview("90", "10", "document:invoice", limits),
+    ).toEqual({
+      error: null,
+      unused: BigInt(0),
+      settlementAmount: "100.00",
+      discountAmount: "10",
+    });
+  });
+  it("rejects excessive settlement, missing/foreign targets and invalid amounts", () => {
+    expect(
+      receiptDiscountReview("90", "11", "document:invoice", limits).error,
+    ).toBe(
+      "Cash received plus payment discount cannot exceed the invoice balance.",
+    );
+    for (const [cash, discount, target] of [
+      ["90", "10", "document:foreign"],
+      ["0", "100", "document:invoice"],
+      ["90", "-1", "document:invoice"],
+      ["90", "1.001", "document:invoice"],
+      ["90", "NaN", "document:invoice"],
+    ])
+      expect(
+        receiptDiscountReview(cash, discount, target, limits).error,
+      ).toBeTruthy();
+  });
+  it("keeps exact cents and supports partial single-invoice settlement", () => {
+    expect(
+      receiptDiscountReview("59.30", "0.70", "document:invoice", limits),
+    ).toMatchObject({
+      error: null,
+      settlementAmount: "60.00",
+      unused: BigInt(0),
+    });
+  });
+});
