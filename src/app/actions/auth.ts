@@ -13,6 +13,7 @@ import {canUseWebLogin} from "@/lib/auth/workspace-policy";
 import {assertTrustedOrigin,consumeRateLimit,requestFingerprint} from "@/lib/security/request";
 import {authenticatedHome} from "@/lib/auth/routing";
 import { cookies } from "next/headers";
+import { requiresFirstUsePhoneVerification } from "@/lib/auth/first-use-phone-policy";
 
 export type SignInState = { error?: string };
 
@@ -34,7 +35,7 @@ export async function signIn(_: SignInState, formData: FormData): Promise<SignIn
   }
   await createSession(user.id, formData.get("remember") === "true", user.passwordHash);
   if (user.companyId) await queueLoginAnalytics(user.id,user.companyId);
-  if (process.env.FIRST_USE_PHONE_VERIFICATION_ENABLED === "true" && user.companyId && user.role !== "SUPER_ADMIN" && !user.phoneVerifiedAt) {
+  if (requiresFirstUsePhoneVerification(user)) {
     return redirect("/verify-mobile");
   }
   if(user.role==="SUPER_ADMIN")return redirect("/admin");

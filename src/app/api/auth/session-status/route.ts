@@ -7,7 +7,7 @@ export async function GET() {
   try {
     const user = await getAuthenticatedUser();
     const phoneState = user && process.env.FIRST_USE_PHONE_VERIFICATION_ENABLED === "true" && user.companyId && user.role !== "SUPER_ADMIN"
-      ? await db.user.findUnique({ where: { id: user.id }, select: { role: true, companyId: true, phone: true, phoneVerifiedAt: true } })
+      ? await db.user.findUnique({ where: { id: user.id }, select: { id: true, role: true, companyId: true, phone: true, phoneVerifiedAt: true } })
       : null;
     if (user && process.env.FIRST_USE_PHONE_VERIFICATION_ENABLED === "true" && user.companyId && user.role !== "SUPER_ADMIN" && !phoneState) {
       throw new Error("Authenticated account state unavailable");
