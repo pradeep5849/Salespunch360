@@ -44,18 +44,12 @@ private val salesReportZone=ZoneId.of("Asia/Kolkata")
 fun SalesReportScreen(type:String,vm:ReportsViewModel=viewModel()){
  val state=vm.state.collectAsStateWithLifecycle().value
  LaunchedEffect(type){
-  vm.setStart("")
-  vm.setEnd("")
-  vm.setEmployee(null)
-  vm.setCustomer(null)
-  vm.setStatus("ALL")
-  vm.setSentiment("ALL")
   vm.open(type)
  }
  when(type){
   "check-ins"->SalesCheckInReport(state,vm)
   "attendance"->SalesAttendanceReport(state,vm)
-  else->ReportsScreen(initialType=type,showMenu=false)
+  else->ReportsScreen(initialType=type,showMenu=false,vm=vm)
  }
 }
 
@@ -70,21 +64,6 @@ private fun SalesCheckInReport(state:ReportsState,vm:ReportsViewModel){
  if(linkedLeadsState.detail!=null){LeadsScreen(vm=linkedLeadsVm);return}
  val rows=state.report?.get("rows")?.jsonArray?:JsonArray(emptyList())
  val totalPages=state.report?.get("totalPages")?.jsonPrimitive?.intOrNull?:1
- var searchDate by rememberSaveable{mutableStateOf("")}
- var filtered by rememberSaveable{mutableStateOf(false)}
- var pickerOpen by remember{mutableStateOf(false)}
-
- if(pickerOpen){
-  val pickerState=rememberDatePickerState(initialSelectedDateMillis=searchDate.takeIf{it.isNotBlank()}?.let{runCatching{LocalDate.parse(it).atStartOfDay(ZoneOffset.UTC).toInstant().toEpochMilli()}.getOrNull()})
-  DatePickerDialog(
-   onDismissRequest={pickerOpen=false},
-   confirmButton={TextButton({
-    pickerState.selectedDateMillis?.let{millis->searchDate=Instant.ofEpochMilli(millis).atZone(ZoneOffset.UTC).toLocalDate().toString()}
-    pickerOpen=false
-   }){Text("Select")}},
-   dismissButton={TextButton({pickerOpen=false}){Text("Cancel")}},
-  ){DatePicker(state=pickerState)}
- }
 
  LazyColumn(
   Modifier.fillMaxSize().padding(horizontal=16.dp),
@@ -95,38 +74,11 @@ private fun SalesCheckInReport(state:ReportsState,vm:ReportsViewModel){
    Text("Check-in Report",style=MaterialTheme.typography.headlineSmall,fontWeight=FontWeight.Bold,color=SalesInk)
    Text("All your check-ins, latest first. Search a particular day below.",style=MaterialTheme.typography.bodySmall,color=SalesMuted)
   }
-  item{
-   Card(
-    Modifier.fillMaxWidth(),
-    shape=RoundedCornerShape(16.dp),
-    colors=CardDefaults.cardColors(containerColor=Color.White),
-    border=BorderStroke(1.dp,SalesLine),
-   ){
-    Column(Modifier.padding(14.dp),verticalArrangement=Arrangement.spacedBy(10.dp)){
-     Text("Search check-ins by date",fontWeight=FontWeight.Bold,color=SalesInk)
-     OutlinedButton({pickerOpen=true},Modifier.fillMaxWidth()){
-      Icon(Icons.Default.CalendarMonth,null)
-      Spacer(Modifier.width(8.dp))
-      Text(if(searchDate.isBlank())"Select date" else salesReportDateLabel(searchDate))
-     }
-     Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(8.dp)){
-      Button(
-       onClick={vm.setStart(searchDate);vm.setEnd(searchDate);filtered=true;vm.load("check-ins")},
-       enabled=searchDate.isNotBlank()&&!state.loading,
-       modifier=Modifier.weight(1f),
-      ){Text("Search")}
-      OutlinedButton(
-       onClick={searchDate="";filtered=false;vm.reset()},
-       enabled=!state.loading,
-       modifier=Modifier.weight(1f),
-      ){Text("Clear")}
-     }
-    }
-   }
-  }
+  item{ReportFilters(state,vm,com.salespunch360.mobile.data.MobileRole.SALES)}
+  item{ReportExportControls(state,vm)}
   if(state.loading)item{LinearProgressIndicator(Modifier.fillMaxWidth())}
   state.message?.let{item{ContentCard("Report unavailable",it)}}
-  if(!state.loading&&state.message==null&&rows.isEmpty())item{ContentCard("No check-ins",if(filtered)"No check-ins were found for this date." else "No check-ins are available yet.")}
+  if(state.report!=null&&!state.loading&&state.message==null&&rows.isEmpty())item{ContentCard("No check-ins","No check-ins match the selected filters.")}
   items(rows,key={it.jsonObject.salesText("id")?:it.toString()}){item->
    val row=item.jsonObject
    val id=row.salesText("id")
@@ -207,9 +159,11 @@ private fun SalesAttendanceReport(state:ReportsState,vm:ReportsViewModel){
    Text("My Attendance",style=MaterialTheme.typography.headlineSmall,fontWeight=FontWeight.Bold,color=SalesInk)
    Text("Today’s attendance is shown first.",style=MaterialTheme.typography.bodySmall,color=SalesMuted)
   }
+  item{ReportFilters(state,vm,com.salespunch360.mobile.data.MobileRole.SALES)}
+  item{ReportExportControls(state,vm)}
   if(state.loading)item{LinearProgressIndicator(Modifier.fillMaxWidth())}
   state.message?.let{item{ContentCard("Report unavailable",it)}}
-  item{
+  if(state.report!=null)item{
    if(pageStart!=null&&pageEnd!=null)Text("Complete attendance days: $pageStart to $pageEnd",style=MaterialTheme.typography.bodySmall,color=SalesMuted)
    Row(horizontalArrangement=Arrangement.spacedBy(8.dp)){
     OutlinedButton({vm.load("attendance",state.page-1)},enabled=state.page>1&&!state.loading){Text("Previous")}
@@ -217,7 +171,7 @@ private fun SalesAttendanceReport(state:ReportsState,vm:ReportsViewModel){
     OutlinedButton({vm.load("attendance",state.page+1)},enabled=state.page<totalPages&&!state.loading){Text("Next")}
    }
   }
-  if(!state.loading&&state.message==null){
+  if(state.report!=null&&!state.loading&&state.message==null){
    if(showToday){
    item{
     Card(

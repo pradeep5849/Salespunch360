@@ -7,9 +7,9 @@ import com.salespunch360.mobile.data.*
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.CancellationException
 import kotlinx.serialization.json.*
-import java.time.LocalDate
-import java.time.ZoneId
 
 data class ReportsState(
  val loading:Boolean=false,
@@ -20,6 +20,10 @@ data class ReportsState(
  val start:String="",
  val end:String="",
  val employeeId:String?=null,
+ val employeeIds:List<String> = emptyList(),
+ val options:JsonObject=buildJsonObject{},
+ val optionsLoading:Boolean=false,
+ val optionsError:String?=null,
  val customerId:String?=null,
  val status:String="ALL",
  val sentiment:String="ALL",
@@ -35,26 +39,32 @@ class ReportsViewModel(app:Application):AndroidViewModel(app){
  private val _state=MutableStateFlow(ReportsState())
  val state:StateFlow<ReportsState> = _state
 
- fun open(type:String){_state.value=ReportsState(type=type)}
- fun load(type:String=_state.value.type,page:Int=1)=viewModelScope.launch{
+ private var reportJob:Job?=null
+ private var exportJob:Job?=null
+ private var optionsJob:Job?=null
+ private var generation=0L
+ private var optionsGeneration=0L
+ private fun invalidate(){generation++;reportJob?.cancel();exportJob?.cancel();_state.value=_state.value.copy(loading=false,exporting=false,report=null,export=null,message=null,page=1)}
+ fun open(type:String){
+  invalidate();optionsJob?.cancel();val request=++optionsGeneration
+  _state.value=ReportsState(type=type,optionsLoading=true)
+  optionsJob=viewModelScope.launch{try{val options=api.reportFilterOptions(type);if(request==optionsGeneration)_state.value=_state.value.copy(options=options,optionsLoading=false)}catch(e:CancellationException){throw e}catch(e:Exception){if(request==optionsGeneration)_state.value=_state.value.copy(optionsLoading=false,optionsError=apiMessage(e,"Report filter options couldn't be loaded."))}}
+ }
+ fun load(type:String=_state.value.type,page:Int=1):Job {
+  if(_state.value.loading)return reportJob?:viewModelScope.launch{}
   val current=_state.value
-  if(current.start.isBlank()||(type!="gps"&&current.end.isBlank())){_state.value=current.copy(loading=false,message="Select the report dates first.");return@launch}
-  val today=LocalDate.now(ZoneId.of("Asia/Kolkata")).toString()
-  val requestStart=if(type=="gps")current.start.ifBlank{today} else current.start
-  val requestEnd=if(type=="gps")current.end.ifBlank{requestStart} else current.end
-  val base=current.copy(loading=true,type=type,page=page,start=requestStart,end=requestEnd,message=null)
-  _state.value=base
-  _state.value=try{
-   val report=api.report(type,requestStart.ifBlank{null},requestEnd.ifBlank{null},current.employeeId,current.customerId,current.status,current.sentiment,page,current.leadFilters,current.geofenceFilters)
-   val filters=report["filters"]?.jsonObject
-   base.copy(
-    loading=false,
-    report=report,
-    start=filters?.get("startText")?.jsonPrimitive?.contentOrNull?:requestStart,
-    end=filters?.get("endText")?.jsonPrimitive?.contentOrNull?:requestEnd,
-    page=page,
-   )
-  }catch(e:Exception){base.copy(loading=false,message=apiMessage(e,"Report couldn't be loaded."))}
+  if(current.optionsLoading||current.optionsError!=null){_state.value=current.copy(message="Wait for report filter options, or reopen the report to retry.");return viewModelScope.launch{}}
+  val dateError=com.salespunch360.mobile.data.reportDateError(type,current.start,current.end)
+  if(dateError!=null){_state.value=current.copy(message=dateError);return viewModelScope.launch{}}
+  val request=++generation
+  exportJob?.cancel()
+  _state.value=current.copy(loading=true,type=type,page=page,report=null,export=null,exporting=false,message=null)
+  return viewModelScope.launch{
+   try{
+    val report=api.report(type,current.start.ifBlank{null},current.end.ifBlank{null},current.employeeId,current.customerId,current.status,current.sentiment,page,current.leadFilters,current.geofenceFilters,current.employeeIds)
+    if(request==generation)_state.value=_state.value.copy(loading=false,report=report,page=page)
+   }catch(e:CancellationException){throw e}catch(e:Exception){if(request==generation)_state.value=_state.value.copy(loading=false,message=apiMessage(e,"Report couldn't be loaded."))}
+  }.also{reportJob=it}
  }
 
  fun deleteOwnVisit(visitId:String,revision:String)=viewModelScope.launch{
@@ -72,33 +82,35 @@ class ReportsViewModel(app:Application):AndroidViewModel(app){
   }
  }
 
- fun exportExcel()=viewModelScope.launch{
+ fun exportExcel(){
   val current=_state.value
-  if(current.exporting||current.report==null)return@launch
+  if(current.exporting||current.loading||current.report==null)return
+  val request=generation
   _state.value=current.copy(exporting=true,export=null,message=null)
-  _state.value=try{
-   current.copy(exporting=false,export=api.reportExcel(current.type,current.start.ifBlank{null},current.end.ifBlank{null},current.employeeId,current.customerId,current.status,current.sentiment,current.leadFilters,current.geofenceFilters))
-  }catch(e:Exception){
-   current.copy(exporting=false,message=if(e is ApiException&&e.code=="REPORT_TOO_LARGE")"More than 10,000 rows match. Narrow the filters and try again." else apiMessage(e,"Excel export couldn't be downloaded."))
-  }
+  exportJob=viewModelScope.launch{try{
+   val bytes=api.reportExcel(current.type,current.start.ifBlank{null},current.end.ifBlank{null},current.employeeId,current.customerId,current.status,current.sentiment,current.leadFilters,current.geofenceFilters,current.employeeIds)
+   if(request==generation)_state.value=_state.value.copy(exporting=false,export=bytes)
+  }catch(e:CancellationException){throw e}catch(e:Exception){if(request==generation)_state.value=_state.value.copy(exporting=false,message=apiMessage(e,"Excel export couldn't be downloaded."))}}
  }
 
  fun consumeExport(){_state.value=_state.value.copy(export=null)}
- fun setStart(v:String){_state.value=_state.value.copy(start=v)}
- fun setEnd(v:String){_state.value=_state.value.copy(end=v)}
- fun setEmployee(v:String?){_state.value=_state.value.copy(employeeId=v)}
- fun setCustomer(v:String?){_state.value=_state.value.copy(customerId=v)}
- fun setStatus(v:String){_state.value=_state.value.copy(status=v)}
- fun setSentiment(v:String){_state.value=_state.value.copy(sentiment=v)}
- fun setLeadStage(v:String){_state.value=_state.value.copy(leadFilters=_state.value.leadFilters.copy(stage=v))}
- fun setLeadSource(v:String){_state.value=_state.value.copy(leadFilters=_state.value.leadFilters.copy(source=v))}
- fun setLeadFollowUp(v:String){_state.value=_state.value.copy(leadFilters=_state.value.leadFilters.copy(followUp=v))}
- fun setLeadSearch(v:String){_state.value=_state.value.copy(leadFilters=_state.value.leadFilters.copy(q=v))}
- fun setGeofenceAction(v:String){_state.value=_state.value.copy(geofenceFilters=_state.value.geofenceFilters.copy(action=v))}
- fun setGeofenceType(v:String){_state.value=_state.value.copy(geofenceFilters=_state.value.geofenceFilters.copy(eventType=v))}
- fun setGeofenceSearch(v:String){_state.value=_state.value.copy(geofenceFilters=_state.value.geofenceFilters.copy(q=v))}
+ fun setStart(v:String){invalidate();_state.value=_state.value.copy(start=v)}
+ fun setEnd(v:String){invalidate();_state.value=_state.value.copy(end=v)}
+ fun setEmployee(v:String?){setEmployees(listOfNotNull(v))}
+ fun setEmployees(v:List<String>){invalidate();_state.value=_state.value.copy(employeeIds=v,employeeId=v.singleOrNull())}
+ fun setCustomer(v:String?){invalidate();_state.value=_state.value.copy(customerId=v)}
+ fun setStatus(v:String){invalidate();_state.value=_state.value.copy(status=v)}
+ fun setSentiment(v:String){invalidate();_state.value=_state.value.copy(sentiment=v)}
+ fun setLeadStage(v:String){invalidate();_state.value=_state.value.copy(leadFilters=_state.value.leadFilters.copy(stage=v))}
+ fun setLeadSource(v:String){invalidate();_state.value=_state.value.copy(leadFilters=_state.value.leadFilters.copy(source=v))}
+ fun setLeadFollowUp(v:String){invalidate();_state.value=_state.value.copy(leadFilters=_state.value.leadFilters.copy(followUp=v))}
+ fun setLeadSearch(v:String){invalidate();_state.value=_state.value.copy(leadFilters=_state.value.leadFilters.copy(q=v))}
+ fun setGeofenceAction(v:String){invalidate();_state.value=_state.value.copy(geofenceFilters=_state.value.geofenceFilters.copy(action=v))}
+ fun setGeofenceType(v:String){invalidate();_state.value=_state.value.copy(geofenceFilters=_state.value.geofenceFilters.copy(eventType=v))}
+ fun setGeofenceSearch(v:String){invalidate();_state.value=_state.value.copy(geofenceFilters=_state.value.geofenceFilters.copy(q=v))}
  fun reset(){
-  _state.value=_state.value.copy(start="",end="",employeeId=null,customerId=null,status="ALL",sentiment="ALL",page=1,leadFilters=LeadReportFilters(),geofenceFilters=GeofenceReportFilters())
+  invalidate()
+  _state.value=_state.value.copy(start="",end="",employeeId=null,employeeIds=emptyList(),customerId=null,status="ALL",sentiment="ALL",page=1,leadFilters=LeadReportFilters(),geofenceFilters=GeofenceReportFilters())
   _state.value=_state.value.copy(report=null,loading=false,export=null,message=null)
  }
 }

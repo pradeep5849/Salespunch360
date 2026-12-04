@@ -23,7 +23,7 @@ import kotlinx.serialization.json.*
 fun AdminTargetAnalysisScreen(state:ReportsState,vm:ReportsViewModel,onBack:(()->Unit)?=null){
  val report=state.report
  val rows=report?.get("rows")?.jsonArray?:JsonArray(emptyList())
- val employees=report?.get("employees")?.jsonArray?:JsonArray(emptyList())
+ val employees=state.options["employees"]?.jsonArray?:JsonArray(emptyList())
  val summary=report?.get("summary")?.jsonObject
  LazyColumn(
   Modifier.fillMaxSize().padding(horizontal=16.dp),
@@ -38,9 +38,9 @@ fun AdminTargetAnalysisScreen(state:ReportsState,vm:ReportsViewModel,onBack:(()-
   item{
    OutlinedCard(Modifier.fillMaxWidth(),shape=RoundedCornerShape(16.dp),border=BorderStroke(1.dp,SalesLine)){
     Column(Modifier.padding(12.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
-     TargetEmployeeDropdown(state.employeeId,employees,vm::setEmployee)
+     ReportEmployeePicker(state,vm)
      Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(8.dp)){
-      Button({vm.load("targets")},enabled=!state.loading,modifier=Modifier.weight(1f)){Text("View Report")}
+      Button({vm.load("targets")},enabled=!state.loading,modifier=Modifier.weight(1f)){Text("Generate Report")}
       OutlinedButton(vm::reset,enabled=!state.loading){Text("Reset")}
      }
     }
@@ -48,7 +48,7 @@ fun AdminTargetAnalysisScreen(state:ReportsState,vm:ReportsViewModel,onBack:(()-
   }
   if(state.loading)item{LinearProgressIndicator(Modifier.fillMaxWidth())}
   state.message?.let{item{ContentCard("Report unavailable",it)}}
-  if(!state.loading&&state.message==null){
+  if(report!=null&&!state.loading&&state.message==null){
    item{
     FlowRow(horizontalArrangement=Arrangement.spacedBy(8.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
      TargetMetric("Leads Created Target",summary?.get("checkInsTarget")?.jsonPrimitive?.intOrNull?:0)

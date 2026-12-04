@@ -130,7 +130,7 @@ fun ReportsScreen(
    Text(title,style=MaterialTheme.typography.headlineSmall,fontWeight=FontWeight.Bold)
   }
   item{ReportFilters(state,vm,effectiveRole)}
-  if(state.type=="gps"){
+  if(state.type=="gps"&&report!=null){
    item{
     GpsOptions(
      includeEvents=gpsIncludeEvents,
@@ -147,10 +147,12 @@ fun ReportsScreen(
   item{ReportExportControls(state,vm)}
   if(state.loading)item{LinearProgressIndicator(Modifier.fillMaxWidth())}
   state.message?.let{item{ContentCard("Report message",it)}}
+  if(report==null&&!state.loading)item{Text("Choose filters and tap Generate Report.")}
 
   report?.let{r->
    if(state.type=="gps"){
     item{GpsSummary(r)}
+    (r["employeeReports"] as? JsonArray)?.forEach{person->item{val row=person.jsonObject;GpsSummary(row)}}
     item{GpsRouteMap(r,gpsIncludeEvents,gpsShowGeofence)}
 
     if(gpsRawData){
@@ -241,7 +243,7 @@ private fun ExpenseReportRow(row:JsonObject){
 }
 
 @Composable
-private fun SummaryCards(summary:JsonObject?){
+internal fun SummaryCards(summary:JsonObject?){
  if(summary==null)return
  FlowRow(horizontalArrangement=Arrangement.spacedBy(8.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
   summary.entries.filterNot{it.key in setOf("firstVisits","repeatVisits")&&it.value.jsonPrimitive.intOrNull==0}.forEach{(k,v)->StatusChip("${prettyLabel(k)} ${value(v)}")}
@@ -390,31 +392,32 @@ private fun ReportRow(row:JsonObject,vm:ReportsViewModel,deleting:Boolean){
 }
 
 @Composable
-private fun ReportFilters(state:com.salespunch360.mobile.ReportsState,vm:ReportsViewModel,role:MobileRole){
- val employees=state.report?.get("employees")?.jsonArray?:JsonArray(emptyList())
- val customers=state.report?.get("customers")?.jsonArray?:JsonArray(emptyList())
+internal fun ReportFilters(state:com.salespunch360.mobile.ReportsState,vm:ReportsViewModel,role:MobileRole){
+ val customers=state.options["customers"]?.jsonArray?:JsonArray(emptyList())
  if(state.type=="gps"){
   Column(verticalArrangement=Arrangement.spacedBy(8.dp)){
    DateField("Date",state.start,vm::setStart,Modifier.fillMaxWidth())
-   if(role!=MobileRole.SALES)EmployeeDropdown(state.employeeId,employees,vm::setEmployee)
+   if(role!=MobileRole.SALES)ReportEmployeePicker(state,vm)
    Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(8.dp)){
-    Button({vm.load()},Modifier.weight(1f)){Text("View Report")}
+    Button({vm.load()},Modifier.weight(1f),enabled=!state.loading&&!state.optionsLoading){Text("Generate Report")}
     OutlinedButton(vm::reset){Text("Reset")}
    }
   }
   return
  }
  Column(verticalArrangement=Arrangement.spacedBy(6.dp)){
-  Row(horizontalArrangement=Arrangement.spacedBy(8.dp)){
+  if(state.type!="targets")Row(horizontalArrangement=Arrangement.spacedBy(8.dp)){
    DateField("Start",state.start,vm::setStart,Modifier.weight(1f))
    DateField("End",state.end,vm::setEnd,Modifier.weight(1f))
   }
-  CycleFilter("Employee",state.employeeId,employees,vm::setEmployee)
+  if(role!=MobileRole.SALES)ReportEmployeePicker(state,vm)
+  if(state.type=="advanced-check-ins")OutlinedTextField(value=state.geofenceFilters.q,onValueChange=vm::setGeofenceSearch,label={Text("Customer name")},singleLine=true,modifier=Modifier.fillMaxWidth())
   if(state.type=="geofence"){
    OutlinedTextField(value=state.geofenceFilters.q,onValueChange=vm::setGeofenceSearch,label={Text("Customer name")},singleLine=true,modifier=Modifier.fillMaxWidth())
    ChoiceRow("Action",state.geofenceFilters.action,listOf("ALL","ATTENDANCE_START","CUSTOMER_CHECK_IN"),vm::setGeofenceAction)
    ChoiceRow("Breach type",state.geofenceFilters.eventType,listOf("ALL","OUTSIDE_RADIUS","INSUFFICIENT_ACCURACY"),vm::setGeofenceType)
   }
+  if(state.type=="attendance")ChoiceRow("Status",state.status,listOf("ALL","COMPLETED","OPEN"),vm::setStatus)
   if(state.type=="leads"){
    OutlinedTextField(value=state.leadFilters.q,onValueChange=vm::setLeadSearch,label={Text("Search leads")},singleLine=true,modifier=Modifier.fillMaxWidth())
    ChoiceRow("Stage",state.leadFilters.stage,listOf("ALL","NEW","QUALIFIED","PROPOSAL","NEGOTIATION","WON","LOST"),vm::setLeadStage)
@@ -427,7 +430,7 @@ private fun ReportFilters(state:com.salespunch360.mobile.ReportsState,vm:Reports
    ChoiceRow("Sentiment",state.sentiment,listOf("ALL","POSITIVE","NEUTRAL","NEGATIVE"),vm::setSentiment)
   }
   Row(horizontalArrangement=Arrangement.spacedBy(8.dp)){
-   Button({vm.load()}){Text("Apply")}
+   Button({vm.load()},enabled=!state.loading&&!state.optionsLoading){Text("Generate Report")}
    OutlinedButton(vm::reset){Text("Reset")}
   }
  }
@@ -460,7 +463,7 @@ private fun EmployeeDropdown(selected:String?,options:JsonArray,change:(String?)
 }
 
 @Composable
-private fun CycleFilter(label:String,selected:String?,options:JsonArray,change:(String?)->Unit){
+internal fun CycleFilter(label:String,selected:String?,options:JsonArray,change:(String?)->Unit){
  if(options.isEmpty())return
  val name=options.firstOrNull{it.jsonObject.text("id")==selected}?.jsonObject?.text("name")?:"All permitted ${label.lowercase()}s"
  OutlinedButton({val i=options.indexOfFirst{it.jsonObject.text("id")==selected};change(if(i+1>=options.size)null else options[i+1].jsonObject.text("id"))},Modifier.fillMaxWidth()){Text("$label: $name")}

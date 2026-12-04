@@ -1,3 +1,4 @@
+import { selectedEmployeeIds } from "./selection";
 import { z } from "zod";
 import { REPORT_DEFAULT_DAYS, REPORT_DEFAULT_PAGE_SIZE, REPORT_MAX_DAYS, REPORT_MAX_PAGE_SIZE, REPORT_TIME_ZONE } from "./config";
 
@@ -16,7 +17,7 @@ export function indiaDateBoundary(value: string, end = false) {
 
 export type SearchParams = Record<string, string | string[] | undefined>;
 const one = (v: string | string[] | undefined) => Array.isArray(v) ? v[0] : v;
-export function reportUuid(raw:SearchParams,key:"employeeId"|"customerId"|"branchId"){const value=one(raw[key]);if(value===undefined)return undefined;const parsed=z.string().guid().safeParse(value);if(!parsed.success)throw new ReportValidationError("INVALID_INPUT");return parsed.data}
+export function reportUuid(raw:SearchParams,key:"employeeId"|"customerId"|"branchId"){const value=one(raw[key]);if(value===undefined||value==="")return undefined;const parsed=z.string().guid().safeParse(value);if(!parsed.success)throw new ReportValidationError("INVALID_INPUT");return parsed.data}
 export function parseReportFilters(raw: SearchParams, now = new Date(), maxPageSize=REPORT_MAX_PAGE_SIZE) {
   const today = new Intl.DateTimeFormat("en-CA", { timeZone: REPORT_TIME_ZONE }).format(now);
   const defaultStart = new Date(indiaDateBoundary(today).getTime() - (REPORT_DEFAULT_DAYS - 1) * 86400000);
@@ -29,6 +30,6 @@ export function parseReportFilters(raw: SearchParams, now = new Date(), maxPageS
   const page = z.coerce.number().int().min(1).catch(1).parse(one(raw.page));
   const requestedSize = one(raw.pageSize);
   const pageSize = requestedSize === undefined ? REPORT_DEFAULT_PAGE_SIZE : z.coerce.number().int().min(1).max(maxPageSize).parse(requestedSize);
-  const employeeId=reportUuid(raw,"employeeId");reportUuid(raw,"customerId");reportUuid(raw,"branchId");
-  return { start, endExclusive, startText, endText, page, pageSize, employeeId, q: one(raw.q)?.trim() || undefined };
+  const employeeIds=selectedEmployeeIds(raw), employeeId=employeeIds?.length===1?employeeIds[0]:undefined;reportUuid(raw,"customerId");reportUuid(raw,"branchId");
+  return { start, endExclusive, startText, endText, page, pageSize, employeeId, employeeIds, q: one(raw.q)?.trim() || undefined };
 }

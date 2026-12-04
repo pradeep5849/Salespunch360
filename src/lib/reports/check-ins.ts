@@ -6,7 +6,7 @@ import { parseReportFilters, reportUuid, type SearchParams } from "./validation"
 import { reportActor, reportEmployeeOptions, resolveEmployeeScope, type ReportActor } from "./scope";
 
 export async function checkInReport(raw:SearchParams, advanced=false,providedActor?:ReportActor,exportMode=false) {
-  const actor=providedActor??await reportActor(), filters=parseReportFilters(raw,undefined,exportMode?10000:undefined), userIds=await resolveEmployeeScope(actor,filters.employeeId), branches=await operationalBranchContext(actor,reportUuid(raw,"branchId"));
+  const actor=providedActor??await reportActor(), filters=parseReportFilters(raw,undefined,exportMode?10000:undefined), userIds=await resolveEmployeeScope(actor,filters.employeeIds??filters.employeeId), branches=await operationalBranchContext(actor,reportUuid(raw,"branchId"));
   const status=raw.status === "COMPLETED" || raw.status === "ACTIVE" ? raw.status : "ALL",sentiment=raw.sentiment==="POSITIVE"||raw.sentiment==="NEUTRAL"||raw.sentiment==="NEGATIVE"?raw.sentiment:"ALL",customerId=reportUuid(raw,"customerId");
   const salesUnfiltered=actor.salesRole==="SALES"&&raw.start===undefined&&raw.end===undefined;
   const where:Prisma.CustomerVisitWhereInput={companyId:actor.companyId,branchId:branches.branchId,userId:{in:userIds},...(salesUnfiltered?{}:{checkedInAt:{gte:filters.start,lt:filters.endExclusive}}),...(status==="COMPLETED"?{checkedOutAt:{not:null}}:status==="ACTIVE"?{checkedOutAt:null}:{}),...(sentiment!=="ALL"?{checkoutSentiment:sentiment}:{}),...(customerId?{customerId}:{}),...(advanced&&filters.q?{customer:{name:{contains:filters.q,mode:"insensitive"}}}:{})};

@@ -1,0 +1,10 @@
+package com.salespunch360.mobile.data
+import org.junit.Assert.*
+import org.junit.Test
+class ReportValidationTest {
+ @Test fun blankDatesDoNotGenerate(){assertNotNull(reportDateError("attendance","",""));assertNotNull(reportDateError("leads","2026-01-01",""))}
+ @Test fun invalidAndReversedDatesAreRejected(){assertNotNull(reportDateError("expenses","2026-02-30","2026-03-01"));assertNotNull(reportDateError("check-ins","2026-02-02","2026-02-01"))}
+ @Test fun validRangesAndGpsDayAreAccepted(){assertNull(reportDateError("attendance","2026-01-01","2026-01-02"));assertNull(reportDateError("gps","2026-01-01",""))}
+ @Test fun lifetimeAndCurrentMonthReportsNeedNoArtificialDates(){assertNull(reportDateError("targets","",""));assertNull(accountReportDateError("projects","",""));assertNull(accountReportDateError("budget-vs-actual","",""))}
+ @Test fun accountAsOfNeedsOnlyEndDate(){assertNotNull(accountReportDateError("stock-summary","",""));assertNull(accountReportDateError("stock-summary","","2026-01-01"));assertNotNull(accountReportDateError("sale-report","","2026-01-01"))}
+}

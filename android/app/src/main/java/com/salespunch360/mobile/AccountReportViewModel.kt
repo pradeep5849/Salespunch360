@@ -18,8 +18,8 @@ data class AccountReportState(
     val loading: Boolean = false,
     val favouriteSaving:Boolean=false,
     val report: String? = null,
-    val from: String = com.salespunch360.mobile.account.accountReportFinancialYearStart().toString(),
-    val to: String = com.salespunch360.mobile.account.accountReportToday().toString(),
+    val from: String = "",
+    val to: String = "",
     val branchId: String = "",
     val projectId: String = "",
     val ledgerId: String = "",
@@ -74,22 +74,29 @@ class AccountReportViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun context(query:String) {
+        invalidate()
         val q=android.net.Uri.parse("https://internal.invalid/?$query")
         _state.value=_state.value.copy(classificationSide=q.getQueryParameter("classificationSide").orEmpty(),orderType=q.getQueryParameter("orderType").orEmpty(),orderStatus=q.getQueryParameter("orderStatus").orEmpty(),loanId=q.getQueryParameter("loanId").orEmpty(),itemSearch=q.getQueryParameter("itemSearch").orEmpty(),stockLevel=q.getQueryParameter("stockLevel").orEmpty(),moneyAccountId=q.getQueryParameter("moneyAccountId").orEmpty(),categoryId=q.getQueryParameter("categoryId").orEmpty(),itemStatus=q.getQueryParameter("itemStatus").orEmpty(),accountType=q.getQueryParameter("accountType").orEmpty(),branchId=q.getQueryParameter("branchId").orEmpty(),from=q.getQueryParameter("from")?:_state.value.from,to=q.getQueryParameter("to")?:q.getQueryParameter("asOf")?:_state.value.to)
     }
     fun choose(report: String?) {
-        requestGeneration++
-        appliedRequest = null
-        reportJob?.cancel()
-        exportJob?.cancel()
-        _state.value = _state.value.copy(report = report, data = null, appliedFilters = emptyMap(), export = null, loading = false, error = null)
+        invalidate()
+        _state.value = _state.value.copy(report = report)
     }
+    private fun invalidate(){
+        requestGeneration++
+        appliedRequest=null
+        reportJob?.cancel();exportJob?.cancel()
+        _state.value=_state.value.copy(data=null,appliedFilters=emptyMap(),export=null,loading=false,error=null)
+    }
+    fun reset(){invalidate();_state.value=AccountReportState(report=_state.value.report,options=_state.value.options)}
 
     fun dates(from: String, to: String) {
+        invalidate()
         _state.value = _state.value.copy(from = from, to = to)
     }
 
     fun filter(key: String, value: String) {
+        invalidate()
         _state.value = when (key) {
             "branch" -> _state.value.copy(branchId = value)
             "project" -> _state.value.copy(projectId = value)
@@ -126,7 +133,10 @@ class AccountReportViewModel(app: Application) : AndroidViewModel(app) {
 
     fun run() {
         val report = _state.value.report ?: return
-        reportJob?.cancel()
+        if(_state.value.loading)return
+        val dateError=com.salespunch360.mobile.data.accountReportDateError(report,_state.value.from,_state.value.to)
+        if(dateError!=null){_state.value=_state.value.copy(error=dateError);return}
+        invalidate()
         val generation = ++requestGeneration
         val requestFilters = filters(report)
         reportJob = viewModelScope.launch {

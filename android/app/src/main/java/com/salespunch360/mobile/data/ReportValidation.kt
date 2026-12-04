@@ -1,0 +1,18 @@
+package com.salespunch360.mobile.data
+
+import java.time.LocalDate
+
+/** Targets are current-month/lifetime metrics; GPS is a single calendar day. */
+fun reportDateError(type:String,start:String,end:String):String? {
+ if(type=="targets")return null
+ return try {
+  val from=LocalDate.parse(start)
+  val to=if(type=="gps")from else LocalDate.parse(end)
+  if(to<from)"To Date must be on or after From Date." else null
+ }catch(_:Exception){"Select valid report dates first."}
+}
+fun accountReportDateError(report:String,from:String,to:String):String? = when(report){
+ "projects","budget-vs-actual"->null
+ "day-book","stock-category","stock-summary","low-stock-summary","item-serial","item-batch"->reportDateError("gps",to,to)
+ else->reportDateError("range",from,to)
+}

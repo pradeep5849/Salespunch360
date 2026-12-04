@@ -1,3 +1,5 @@
+import {ReportResults} from "@/components/workspace/report-session";
+import {draftReportFilters,requireReportDates} from "@/lib/reports/request";
 import {DeleteOwnVisit} from "./delete-visit";
 import {ReportVisitDetails} from "./visit-details";
 import {reportPageHref as pageHref} from "@/lib/reports/page-href";
@@ -7,8 +9,8 @@ import {DownloadExcel,reportQueryWasRun} from "@/components/workspace/download-e
 import { checkInReport } from "@/lib/reports/check-ins";
 import {db} from "@/lib/db";
 import {operationalBranchContext} from "@/lib/branches/operational-scope";
-import {parseReportFilters,reportUuid} from "@/lib/reports/validation";
-import { reportActor,reportEmployeeOptions } from "@/lib/reports/scope";
+import {reportUuid} from "@/lib/reports/validation";
+import { reportActor } from "@/lib/reports/scope";
 import type { SearchParams } from "@/lib/reports/validation";
 import { dateTime,distance,duration,Filters,Summary } from "../report-ui";
 import styles from "../sales-report-cards.module.css";
@@ -25,10 +27,10 @@ export default async function Page({searchParams}:{searchParams:Promise<SearchPa
  const effectiveRaw=actor.salesRole==="SALES"&&selectedDate?{...raw,start:selectedDate,end:selectedDate}:raw;
  if(!reportQueryWasRun(effectiveRaw)){
  const branches=await operationalBranchContext(actor,reportUuid(raw,"branchId"));
- const [employees,customers]=await Promise.all([reportEmployeeOptions(actor),db.customer.findMany({where:{companyId:actor.companyId,branchId:branches.branchId},select:{id:true,name:true},orderBy:{name:"asc"}})]);
- return <main className={styles.salesPage}><header className={styles.heading}><h1>Check-in Report</h1><p>Select filters to generate the report.</p></header><RelatedReports/><Filters filters={parseReportFilters(raw)} employees={employees} showEmployee={actor.salesRole!=="SALES"}><label>Customer<select name="customerId"><option value="">All Customers</option>{customers.map(c=><option key={c.id} value={c.id}>{c.name}</option>)}</select></label><label>Status<select name="status">{["ALL","ACTIVE","COMPLETED"].map(v=><option key={v}>{v}</option>)}</select></label><label>Sentiment<select name="sentiment">{["ALL","POSITIVE","NEUTRAL","NEGATIVE"].map(v=><option key={v}>{v}</option>)}</select></label></Filters></main>;
+ const customers=await db.customer.findMany({where:{companyId:actor.companyId,branchId:branches.branchId},select:{id:true,name:true},orderBy:{name:"asc"}});
+ return <main className={styles.salesPage}><header className={styles.heading}><h1>Check-in Report</h1><p>Select filters to generate the report.</p></header><RelatedReports/><Filters filters={draftReportFilters(raw)} showEmployee={actor.salesRole!=="SALES"}><label>Customer<select name="customerId"><option value="">All Customers</option>{customers.map(c=><option key={c.id} value={c.id}>{c.name}</option>)}</select></label><label>Status<select name="status">{["ALL","ACTIVE","COMPLETED"].map(v=><option key={v}>{v}</option>)}</select></label><label>Sentiment<select name="sentiment">{["ALL","POSITIVE","NEUTRAL","NEGATIVE"].map(v=><option key={v}>{v}</option>)}</select></label></Filters></main>;
  }
- const r=await checkInReport(effectiveRaw,false,actor);
+ requireReportDates(effectiveRaw);const r=await checkInReport(effectiveRaw,false,actor);
  if(actor.salesRole==="SALES")return <SalesCheckInReport r={r} selectedDate={selectedDate} raw={raw}/>;
  return <main className={styles.salesPage}>
   <header className={styles.heading}><h1>Check-in Report</h1><p>Showing check-ins matching your selected filters.</p></header>
@@ -41,10 +43,10 @@ export default async function Page({searchParams}:{searchParams:Promise<SearchPa
     <label>Sentiment<select name="sentiment" defaultValue={r.sentiment}><option value="ALL">All</option><option value="POSITIVE">Positive</option><option value="NEUTRAL">Neutral</option><option value="NEGATIVE">Negative</option></select></label>
    </Filters>
   </section>
-  <Summary items={[{label:'Total check-ins',value:r.summary.total},{label:'Completed',value:r.summary.completed},{label:'Active',value:r.summary.pending},{label:'Leads generated',value:r.summary.leadsGenerated}]}/>
+  <ReportResults><Summary items={[{label:'Total check-ins',value:r.summary.total},{label:'Completed',value:r.summary.completed},{label:'Active',value:r.summary.pending},{label:'Leads generated',value:r.summary.leadsGenerated}]}/>
   <CheckInCards rows={r.rows} showEmployee/>
   {r.totalPages>1&&<nav className={styles.pager} aria-label="Check-in report pages">{r.filters.page>1&&<Link href={pageHref(raw,r.filters.page-1)}>Previous</Link>}<span>Page {r.filters.page} of {r.totalPages}</span>{r.filters.page<r.totalPages&&<Link href={pageHref(raw,r.filters.page+1)}>Next</Link>}</nav>}
- </main>
+ </ReportResults></main>
 }
 
 type CheckInResult=Awaited<ReturnType<typeof checkInReport>>;
@@ -65,22 +67,17 @@ function CheckInCards({rows,showEmployee=false}:{rows:CheckInResult['rows'];show
  </article>)}</section>;
 }
 
-function SalesCheckInReport({r,selectedDate,raw}:{r:CheckInResult;selectedDate:string;raw:SearchParams}){
+function SalesCheckInReport({r,raw}:{r:CheckInResult;selectedDate:string;raw:SearchParams}){
  const page=r.filters.page;
  const salesPageHref=(next:number)=>pageHref(raw,next);
  return <main className={styles.salesPage}>
   <header className={styles.heading}><h1>Check-in Report</h1><p>All your check-ins, latest first. Search any particular day using the date below.</p></header>
   <RelatedReports/>
-  <form className={styles.searchCard}>
-   <div className={styles.searchRow}>
-    <label>Search check-ins by date<input type="date" name="date" defaultValue={selectedDate}/></label>
-    <button className={styles.primary}>Search</button>
-    <Link className={styles.secondary} href="?">Clear</Link>
-   </div>
-  </form>
+  <Filters filters={r.filters} showEmployee={false}/><DownloadExcel report="check-ins" params={raw} ready/>
+  <ReportResults>
   <CheckInCards rows={r.rows}/>
   {r.totalPages>1&&<nav className={styles.pager} aria-label="Check-in report pages">{page>1&&<Link href={salesPageHref(page-1)}>Previous</Link>}<span>Page {page} of {r.totalPages}</span>{page<r.totalPages&&<Link href={salesPageHref(page+1)}>Next</Link>}</nav>}
- </main>
+ </ReportResults></main>
 }
 
 export function VisitTable({rows}:{rows:CheckInResult['rows']}){if(!rows.length)return <div className="empty-state">No check-ins match the selected filters and date range.</div>;return <div className="report-table-wrap"><table className="report-table"><thead><tr><th>Employee / customer</th><th>Check-in / checkout</th><th>Status / duration</th><th>Visit details</th><th>Check-in address / coordinates</th><th>Leads</th></tr></thead><tbody>{rows.map(v=><tr key={v.id}><td><strong>{v.user.name}</strong><small>{v.user.salesRole} · {v.leadId?<Link href={`/workspace/leads/${v.leadId}`}>{v.contactName||v.customer?.name||"Contact"}</Link>:v.contactName||v.customer?.name||"Contact"}</small></td><td>{dateTime(v.checkedInAt)}<small>{dateTime(v.checkedOutAt)}</small></td><td>{v.checkedOutAt?'COMPLETED':'ACTIVE'}<small>{duration(v.durationMs)}</small></td><td>{v.visitNotes||'—'}<p>Phone: {v.contactPhone?.trim()||'Not recorded'}</p><ReportVisitDetails row={v}/>{v.canDelete&&<DeleteOwnVisit visitId={v.id} revision={v.updatedAt.toISOString()}/>}<small>{v.visitKind?`${v.visitKind} · `:''}{v.checkoutSentiment||'No sentiment'} · {v.checkoutRemarks||'No remarks'}</small></td><td>{v.checkInAddress||`${v.checkInLatitude.toFixed(5)}, ${v.checkInLongitude.toFixed(5)}`}<small>{v.checkOutLatitude?.toFixed(5)||'—'}, {v.checkOutLongitude?.toFixed(5)||'—'} · Ref. {distance(v.referenceDistanceMeters)}</small></td><td>{v.leadId?<Link href={`/workspace/leads/${v.leadId}`}>Open lead</Link>:v._count.sourceLeads}</td></tr>)}</tbody></table></div>}

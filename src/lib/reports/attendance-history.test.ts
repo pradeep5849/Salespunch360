@@ -1,7 +1,7 @@
 import {beforeEach,expect,it,vi} from 'vitest';
 const m=vi.hoisted(()=>({find:vi.fn(),count:vi.fn(),scope:vi.fn(),branch:vi.fn()}));
 vi.mock('@/lib/db',()=>({db:{attendance:{findMany:m.find,count:m.count}}}));
-vi.mock('./scope',()=>({reportActor:vi.fn(),reportEmployeeOptions:async()=>[],resolveEmployeeScope:m.scope}));
+vi.mock('./scope',()=>({reportActor:vi.fn(),reportEmployeeOptions:async()=>[],attendanceEmployeeOptions:async()=>[],resolveEmployeeScope:m.scope,resolveAttendanceEmployeeScope:m.scope}));
 vi.mock('@/lib/branches/operational-scope',()=>({operationalBranchContext:m.branch}));
 import {attendanceReport} from './attendance';
 import {attendanceHistoryPage} from './attendance-history-page';
