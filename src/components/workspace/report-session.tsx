@@ -169,6 +169,14 @@ function ReportEmployeeOptions({
         disabled={loading || !!error}
       >
         <option value="">All Employees</option>
+        {!loading &&
+          picked
+            .filter((id) => !options.some((option) => option.id === id))
+            .map((id) => (
+              <option value={id} key={id}>
+                Unavailable employee — change selection
+              </option>
+            ))}
         {options.map((employee) => (
           <option key={employee.id} value={employee.id}>
             {employee.name}

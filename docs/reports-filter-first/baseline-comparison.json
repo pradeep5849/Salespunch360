@@ -1,0 +1,327 @@
+{
+  "baselineCommit": "d4ef8cf2d87da70630f22c4dd770aaea6827701f",
+  "baseline": {
+    "numTotalTests": 5256,
+    "numPassedTests": 4901,
+    "numFailedTests": 63,
+    "numPendingTests": 292
+  },
+  "reports": {
+    "numTotalTests": 5318,
+    "numPassedTests": 4998,
+    "numFailedTests": 54,
+    "numPendingTests": 266
+  },
+  "newFailures": [],
+  "changedSignatures": [],
+  "resolvedFailures": [
+    {
+      "file": "lib/reports/attendance-history.test.ts",
+      "test": "uses complete-day history for an Admin selected employee while retaining employee scope"
+    },
+    {
+      "file": "lib/reports/attendance-history.test.ts",
+      "test": "rejects oversized history instead of returning a silent partial day"
+    },
+    {
+      "file": "lib/reports/attendance-history.test.ts",
+      "test": "returns all 501 sessions of a selected day instead of a page-partial total and reaches older days"
+    },
+    {
+      "file": "lib/reports/expenses-read-only.test.ts",
+      "test": "does not calculate or create an expense when no saved snapshot exists"
+    },
+    {
+      "file": "lib/reports/attendance-history.test.ts",
+      "test": "retains record paging for Excel and the unselected team overview"
+    },
+    {
+      "file": "lib/reports/attendance-history.test.ts",
+      "test": "does not replace the Excel ceiling with the Sales default 500-row cap"
+    },
+    {
+      "file": "lib/reports/expenses-read-only.test.ts",
+      "test": "keeps company/branch/employee/date scope on saved approvals"
+    },
+    {
+      "file": "lib/reports/expenses-read-only.test.ts",
+      "test": "uses saved daily distance/rate/amount without reading a truncated GPS source or writing"
+    },
+    {
+      "file": "lib/reports/expenses-read-only.test.ts",
+      "test": "repeated reads retain the original saved rate rather than current company rate"
+    }
+  ],
+  "remainingFailures": [
+    {
+      "file": "app/admin/billing/f3kl-ui.regression.test.ts",
+      "test": "F3KL platform billing UI keeps dynamic ADMIN/MANAGER/SALES price versioning",
+      "signature": "AssertionError: expected 'import {platformBilling} from \\'@/lib\u2026' to contain 'r.prices.filter'"
+    },
+    {
+      "file": "app/api/auth/phone-otp/confirm/route.test.ts",
+      "test": "authenticated Firebase phone confirmation allows reverification of the same UID and number",
+      "signature": "AssertionError: expected 403 to be 200 // Object.is equality"
+    },
+    {
+      "file": "app/api/auth/phone-otp/confirm/route.test.ts",
+      "test": "authenticated Firebase phone confirmation binds a valid verified identity",
+      "signature": "AssertionError: expected 403 to be 200 // Object.is equality"
+    },
+    {
+      "file": "app/api/auth/phone-otp/confirm/route.test.ts",
+      "test": "authenticated Firebase phone confirmation blocks a changed phone even if Firebase returns the same UID",
+      "signature": "AssertionError: expected 403 to be 409 // Object.is equality"
+    },
+    {
+      "file": "app/api/auth/phone-otp/confirm/route.test.ts",
+      "test": "authenticated Firebase phone confirmation blocks phone identity changes without recovery",
+      "signature": "AssertionError: expected 403 to be 409 // Object.is equality"
+    },
+    {
+      "file": "app/api/auth/phone-otp/confirm/route.test.ts",
+      "test": "authenticated Firebase phone confirmation rate limits repeated phone confirmation attempts",
+      "signature": "AssertionError: expected 403 to be 429 // Object.is equality"
+    },
+    {
+      "file": "app/api/auth/phone-otp/confirm/route.test.ts",
+      "test": "authenticated Firebase phone confirmation rejects Firebase verification failures",
+      "signature": "AssertionError: expected 403 to be 400 // Object.is equality"
+    },
+    {
+      "file": "app/api/auth/phone-otp/confirm/route.test.ts",
+      "test": "authenticated Firebase phone confirmation rejects a phone verified by another user even with a different Firebase UID",
+      "signature": "AssertionError: expected 403 to be 409 // Object.is equality"
+    },
+    {
+      "file": "app/api/auth/phone-otp/confirm/route.test.ts",
+      "test": "authenticated Firebase phone confirmation rejects an identity already owned by another user",
+      "signature": "AssertionError: expected 403 to be 409 // Object.is equality"
+    },
+    {
+      "file": "app/api/auth/phone-otp/confirm/route.test.ts",
+      "test": "authenticated Firebase phone confirmation rejects malformed phone proofs",
+      "signature": "AssertionError: expected 403 to be 400 // Object.is equality"
+    },
+    {
+      "file": "app/api/auth/phone-otp/confirm/route.test.ts",
+      "test": "authenticated Firebase phone confirmation rejects platform administrators from the employee confirmation endpoint",
+      "signature": "AssertionError: expected 403 to be 401 // Object.is equality"
+    },
+    {
+      "file": "app/api/auth/phone-otp/reserve/route.test.ts",
+      "test": "Firebase SMS reservation API enforces IP-level rate limiting",
+      "signature": "AssertionError: expected 403 to be 429 // Object.is equality"
+    },
+    {
+      "file": "app/api/auth/phone-otp/reserve/route.test.ts",
+      "test": "Firebase SMS reservation API rejects invalid numbers without consuming a reservation",
+      "signature": "AssertionError: expected 403 to be 400 // Object.is equality"
+    },
+    {
+      "file": "app/api/auth/phone-otp/reserve/route.test.ts",
+      "test": "Firebase SMS reservation API reserves a valid send",
+      "signature": "AssertionError: expected 403 to be 200 // Object.is equality"
+    },
+    {
+      "file": "app/api/auth/phone-otp/reserve/route.test.ts",
+      "test": "Firebase SMS reservation API returns retry-after when the phone budget is exhausted",
+      "signature": "AssertionError: expected 403 to be 429 // Object.is equality"
+    },
+    {
+      "file": "app/api/v1/mobile/auth/register/route.test.ts",
+      "test": "invalid images never create a company or session",
+      "signature": "AssertionError: expected { error: 'INVALID_INPUT' } to match object { error: 'LOGO_INVALID' }"
+    },
+    {
+      "file": "app/api/v1/mobile/auth/register/route.test.ts",
+      "test": "retains JSON compatibility when no optional image is selected",
+      "signature": "AssertionError: expected 400 to be 201 // Object.is equality"
+    },
+    {
+      "file": "app/api/v1/mobile/auth/register/route.test.ts",
+      "test": "uses the shared validated logo pipeline in the atomic registration operation",
+      "signature": "AssertionError: expected 400 to be 201 // Object.is equality"
+    },
+    {
+      "file": "app/workspace/employees/page.authorization.test.tsx",
+      "test": "Employee page authorization allows Primary Admin Sales management",
+      "signature": "Error: promise rejected \"TypeError: Cannot read properties of unde\u2026\" instead of resolving"
+    },
+    {
+      "file": "app/workspace/employees/page.authorization.test.tsx",
+      "test": "Employee page authorization loads Sales management but not Account controls for a Sales-only Primary Admin",
+      "signature": "Error: promise rejected \"TypeError: Cannot read properties of unde\u2026\" instead of resolving"
+    },
+    {
+      "file": "app/workspace/employees/page.authorization.test.tsx",
+      "test": "renders bounded page controls retaining server search and role filter",
+      "signature": "TypeError: Cannot read properties of undefined (reading 'findFirst')"
+    },
+    {
+      "file": "app/workspace/final-ui-batch.contract.test.ts",
+      "test": "final UI and subscription batch matches the two-step Billing and Subscription flow on Android",
+      "signature": "AssertionError: expected '@file:OptIn(androidx.compose.foundati\u2026' to contain 'Text(\"Renewal\")'"
+    },
+    {
+      "file": "app/workspace/final-ui-batch.contract.test.ts",
+      "test": "final UI and subscription batch uses a two-button Billing & Subscription hub with separate pages",
+      "signature": "AssertionError: expected 'import Link from \\'next/link\\';\\nimpo\u2026' to contain '>Renewal</Link>'"
+    },
+    {
+      "file": "lib/attendance/overview.security.test.ts",
+      "test": "team attendance scope keeps Company Admin visibility company-wide for employee roles",
+      "signature": "AssertionError: expected \"vi.fn()\" to be called with arguments: [ ObjectContaining{\u2026} ]"
+    },
+    {
+      "file": "lib/attendance/overview.security.test.ts",
+      "test": "team attendance scope scopes a Manager to assigned Sales in the same tenant",
+      "signature": "AssertionError: expected \"vi.fn()\" to be called with arguments: [ ObjectContaining{\u2026} ]"
+    },
+    {
+      "file": "lib/attendance/start.security.test.ts",
+      "test": "web attendance start authority accepts fresh valid zero coordinates",
+      "signature": "Error: promise rejected \"Error: DISABLED { code: 'DISABLED' }\" instead of resolving"
+    },
+    {
+      "file": "lib/attendance/start.security.test.ts",
+      "test": "web attendance start authority allows no location when GPS and geofence are disabled",
+      "signature": "Error: promise rejected \"Error: DISABLED { code: 'DISABLED' }\" instead of resolving"
+    },
+    {
+      "file": "lib/attendance/start.security.test.ts",
+      "test": "web attendance start authority rejects missing location when authoritative company GPS is enabled",
+      "signature": "Error: expected [Function] to throw error including 'GPS_REQUIRED' but got 'DISABLED'"
+    },
+    {
+      "file": "lib/auth/office-manager.test.ts",
+      "test": "Office Manager field-work closure rejects direct web/API and mobile SALES_ATTENDANCE",
+      "signature": "AssertionError: expected true to be false // Object.is equality"
+    },
+    {
+      "file": "lib/auth/s1-access-matrix.test.ts",
+      "test": "S1 final workspace authorization matrix enforces role distinctions and the Manager Only mutation boundary",
+      "signature": "AssertionError: expected true to be false // Object.is equality"
+    },
+    {
+      "file": "lib/mobile/attendance.security.test.ts",
+      "test": "mobile attendance start policy rejects geofenced start without location",
+      "signature": "Error: promise resolved \"{ id: 'attendance', \u2026(2) }\" instead of rejecting"
+    },
+    {
+      "file": "lib/mobile/employees.test.ts",
+      "test": "dispatches paid Telecaller creation separately from field Sales and rejects other admins",
+      "signature": "TypeError: __vite_ssr_import_4__.db.$queryRaw is not a function"
+    },
+    {
+      "file": "lib/mobile/employees.test.ts",
+      "test": "mobile employee administration lists only through the authenticated company boundary without sensitive fields",
+      "signature": "TypeError: __vite_ssr_import_4__.db.$queryRaw is not a function"
+    },
+    {
+      "file": "lib/mobile/employees.test.ts",
+      "test": "mobile employee administration never accepts a client companyId as tenant scope",
+      "signature": "TypeError: __vite_ssr_import_4__.db.$queryRaw is not a function"
+    },
+    {
+      "file": "lib/mobile/employees.test.ts",
+      "test": "mobile employee administration passes Manager and Sales creation to authoritative services with server companyId",
+      "signature": "TypeError: __vite_ssr_import_4__.db.$queryRaw is not a function"
+    },
+    {
+      "file": "lib/mobile/mobile.test.ts",
+      "test": "mobile boundary exposes geofence policy independently from tracking",
+      "signature": "AssertionError: expected false to be true // Object.is equality"
+    },
+    {
+      "file": "lib/push/integration-boundaries.test.ts",
+      "test": "attendance push integration boundaries mobile blocked/failed attendance sends nothing",
+      "signature": "Error: promise resolved \"{ id: 'attendance', \u2026(2) }\" instead of rejecting"
+    },
+    {
+      "file": "lib/push/integration-boundaries.test.ts",
+      "test": "attendance push integration boundaries web end sends and push rejection cannot fail committed attendance",
+      "signature": "Error: promise rejected \"Error: DISABLED { code: 'DISABLED' }\" instead of resolving"
+    },
+    {
+      "file": "lib/push/integration-boundaries.test.ts",
+      "test": "attendance push integration boundaries web start sends only after the transaction resolves",
+      "signature": "Error: DISABLED"
+    },
+    {
+      "file": "lib/telecalling/telecaller-permissions.test.ts",
+      "test": "locked Telecaller permissions cannot use field, GPS, team, settings, target, or billing functions",
+      "signature": "AssertionError: expected true to be false // Object.is equality"
+    },
+    {
+      "file": "lib/tenant-cleanup-database.test.ts",
+      "test": "append-only lead activity tenant purge does not reach marker clearing when lead activity deletion fails, leaving rollback to discard the local marker",
+      "signature": "Error: expected CleanupDatabaseError: TENANT_CLEANUP_DATA\u2026 { \u2026(2) } to match object { stage: 'DELETE_LEAD_ACTIVITIES' }"
+    },
+    {
+      "file": "lib/tenant-cleanup-database.test.ts",
+      "test": "append-only lead activity tenant purge uses the locked Company id for a parameterized transaction-local marker and tenant DELETE",
+      "signature": "CleanupDatabaseError: TENANT_CLEANUP_DATABASE_FAILURE"
+    },
+    {
+      "file": "lib/tenant-cleanup-database.test.ts",
+      "test": "lead visit reference cleanup uses one tenant-scoped atomic UPDATE compatible with leads_source_visit_check",
+      "signature": "CleanupDatabaseError: TENANT_CLEANUP_DATABASE_FAILURE"
+    },
+    {
+      "file": "lib/travel/authorization.test.ts",
+      "test": "travel canonical authorization allows a canonically authorized Primary Admin and fails closed when canonical authorization denies",
+      "signature": "Error: promise rejected \"TypeError: tx.user.findMany is not a func\u2026\" instead of resolving"
+    },
+    {
+      "file": "lib/travel/authorization.test.ts",
+      "test": "travel canonical authorization configures only active, Sales-active same-company Manager or Sales targets",
+      "signature": "TypeError: tx.user.updateMany is not a function"
+    },
+    {
+      "file": "lib/travel/authorization.test.ts",
+      "test": "travel canonical authorization rejects an ineligible current target: cross-company",
+      "signature": "Error: expected [Function] to throw error including 'NOT_FOUND' but got 'tx.user.updateMany is not a function'"
+    },
+    {
+      "file": "lib/travel/authorization.test.ts",
+      "test": "travel canonical authorization rejects an ineligible current target: inactive",
+      "signature": "Error: expected [Function] to throw error including 'NOT_FOUND' but got 'tx.user.updateMany is not a function'"
+    },
+    {
+      "file": "lib/travel/authorization.test.ts",
+      "test": "travel canonical authorization rejects an ineligible current target: legacy role alone",
+      "signature": "Error: expected [Function] to throw error including 'NOT_FOUND' but got 'tx.user.updateMany is not a function'"
+    },
+    {
+      "file": "lib/travel/authorization.test.ts",
+      "test": "travel canonical authorization rejects an ineligible current target: null sales role",
+      "signature": "Error: expected [Function] to throw error including 'NOT_FOUND' but got 'tx.user.updateMany is not a function'"
+    },
+    {
+      "file": "lib/travel/authorization.test.ts",
+      "test": "travel canonical authorization rejects an ineligible current target: suspended",
+      "signature": "Error: expected [Function] to throw error including 'NOT_FOUND' but got 'tx.user.updateMany is not a function'"
+    },
+    {
+      "file": "lib/travel/authorization.test.ts",
+      "test": "travel canonical authorization reviews historical travel through SALES_TRAVEL without current lifecycle filters",
+      "signature": "AssertionError: expected \"vi.fn()\" to be called with arguments: [ 'SALES_TRAVEL' ]"
+    },
+    {
+      "file": "lib/travel/authorization.test.ts",
+      "test": "travel canonical authorization uses SALES_SETTINGS for company reads and mutations",
+      "signature": "TypeError: tx.user.findMany is not a function"
+    },
+    {
+      "file": "lib/users/product-user-management.test.ts",
+      "test": "product-aware Company users accepts Account-only ACCOUNTANT creation",
+      "signature": "AssertionError: expected false to be true // Object.is equality"
+    },
+    {
+      "file": "lib/users/product-user-management.test.ts",
+      "test": "product-aware Company users accepts Account-only PROJECT_MANAGER creation",
+      "signature": "AssertionError: expected false to be true // Object.is equality"
+    }
+  ]
+}

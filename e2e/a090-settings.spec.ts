@@ -16109,6 +16109,9 @@ test("A084 category stock report keeps unit valuation scope and exports aligned"
     await expect(page).toHaveURL(/\/reports\/stock-category\?/, {
       timeout: 30000,
     });
+    await page
+      .getByRole("button", { name: "Generate Report", exact: true })
+      .click();
     await expect(
       page.getByRole("heading", {
         name: "Stock Summary by Item Category",
@@ -16413,6 +16416,9 @@ test("A084 Stock Detail reconciles negative opening and period movements on web 
       .getByRole("link", { name: "Stock Detail Report", exact: true })
       .click();
     await expect(page).toHaveURL(/reports\/stock-detail\?/, { timeout: 30000 });
+    await page
+      .getByRole("button", { name: "Generate Report", exact: true })
+      .click();
     const card = page.locator(".report-table-scroll article").filter({
       has: page.getByRole("heading", { name: pipe.name, exact: true }),
     });
@@ -16678,10 +16684,13 @@ test("A084 Stock Detail reconciles negative opening and period movements on web 
       await page
         .getByRole("link", { name: "Clear item search", exact: true })
         .click();
+      await expect(page.locator('input[name="itemSearch"]')).toHaveValue("");
       await page
         .getByRole("button", { name: "Generate Report", exact: true })
         .click();
-      await expect(page).not.toHaveURL(/itemSearch=/);
+      await expect
+        .poll(() => new URL(page.url()).searchParams.get("itemSearch"))
+        .toBeFalsy();
       await expect(
         page.getByRole("searchbox", { name: "Search items", exact: true }),
       ).toHaveValue("");
@@ -16885,6 +16894,9 @@ test("A084 Bank Statement reconciles opening transfers reversals and scoped nati
     .fill("Bank Statement");
   await page.getByRole("link", { name: "Bank Statement", exact: true }).click();
   await expect(page).toHaveURL(/reports\/bank-statement\?/, { timeout: 30000 });
+  await page
+    .getByRole("button", { name: "Generate Report", exact: true })
+    .click();
   await expect(
     page.getByText("Select a bank account to view its statement.", {
       exact: true,
@@ -22893,6 +22905,7 @@ test("A084 Item Serial Report scopes history search expiry and exports on Web an
     await page
       .getByRole("link", { name: "Clear item search", exact: true })
       .click();
+    await expect(page.locator('input[name="itemSearch"]')).toHaveValue("");
     await page
       .getByRole("button", { name: "Generate Report", exact: true })
       .click();
@@ -23252,6 +23265,7 @@ test("A084 Item Wise Discount Report nets saved lines and filters Web native exp
     await page
       .getByRole("link", { name: "Clear item search", exact: true })
       .click();
+    await expect(page.locator('input[name="itemSearch"]')).toHaveValue("");
     await page
       .getByRole("button", { name: "Generate Report", exact: true })
       .click();
@@ -25898,6 +25912,7 @@ test("A084 HSN SAC saved sales classifications Web native and exports", async ({
     await page
       .getByRole("link", { name: "Clear item search", exact: true })
       .click();
+    await expect(page.locator('input[name="itemSearch"]')).toHaveValue("");
     await page
       .getByRole("button", { name: "Generate Report", exact: true })
       .click();

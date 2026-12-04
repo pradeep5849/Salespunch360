@@ -150,6 +150,19 @@ describe("every Account report is filter-first", () => {
     expect(m.run).not.toHaveBeenCalled();
   });
 });
+it("retains an unavailable saved financial selection instead of broadening it to All", async () => {
+  const selected = "00000000-0000-4000-8000-000000000099";
+  const html = renderToStaticMarkup(
+    await AccountPage({
+      params: Promise.resolve({ report: "invoices" }),
+      searchParams: Promise.resolve({ customerId: selected }),
+    }),
+  );
+  expect(html).toContain(`value="${selected}" selected=""`);
+  expect(html).toContain("Unavailable selection");
+  expect(m.run).not.toHaveBeenCalled();
+});
+
 describe("all Sales report entry points", () => {
   for (const role of ["PRIMARY_ADMIN", "ADMIN", "MANAGER", "SALES"])
     for (const [name, Page] of Object.entries({

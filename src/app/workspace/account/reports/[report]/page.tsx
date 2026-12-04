@@ -213,6 +213,7 @@ function Select({
       {label}
       <select name={name} aria-label={label} defaultValue={value ?? ""}>
         <option value="">All / select</option>
+        {value&&!rows.some(row=>row.id===value)&&<option value={value}>Unavailable selection</option>}
         {rows.map((x) => (
           <option key={x.id} value={x.id}>
             {x.projectNumber ?? x.code ?? ""} {x.name}
