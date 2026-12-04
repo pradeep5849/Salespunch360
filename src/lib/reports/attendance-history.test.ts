@@ -29,7 +29,7 @@ it('makes adjacent India calendar windows without splitting midnight and clamps 
 it('uses complete-day history for an Admin selected employee while retaining employee scope',async()=>{
  const employeeId='00000000-0000-4000-8000-000000000001';const admin={...actor,salesRole:'PRIMARY_ADMIN'} as ReportActor;
  const report=await attendanceReport({start:'2026-11-01',end:'2026-11-14',employeeId},admin);
- expect(report.rows).toHaveLength(501);expect(report.historyPage).toEqual({startText:'2026-11-08',endText:'2026-11-14'});expect(m.scope).toHaveBeenCalledWith(admin,employeeId);
+ expect(report.rows).toHaveLength(501);expect(report.historyPage).toEqual({startText:'2026-11-08',endText:'2026-11-14'});expect(m.scope).toHaveBeenCalledWith(admin,[employeeId]);
 });
 
 it('rejects oversized history instead of returning a silent partial day',async()=>{
