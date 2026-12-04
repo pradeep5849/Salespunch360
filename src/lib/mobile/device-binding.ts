@@ -1,6 +1,7 @@
 import {db} from '@/lib/db';
 import {verifyPassword} from '@/lib/auth/crypto';
 import {requiresMobileDeviceLock} from '@/lib/auth/workspace-policy';
+import {isPlayReviewPrincipal} from '@/lib/auth/play-review-policy';
 import {isMobileEligible} from './auth';
 
 export class MobileDeviceMismatchError extends Error {
@@ -17,7 +18,7 @@ export async function verifyAndBindMobileDevice(identifier:string,password:strin
     },
   });
   if(!user||!isMobileEligible(user,user.company?.productEdition??null)||!(await verifyPassword(user.passwordHash,password)))throw new Error('INVALID_MOBILE_CREDENTIALS');
-  if(!requiresMobileDeviceLock(user)){
+  if(isPlayReviewPrincipal(user)||!requiresMobileDeviceLock(user)){
     await db.$executeRaw`DELETE FROM "mobile_device_bindings" WHERE "userId"=${user.id}::uuid`;
     return;
   }

@@ -22,6 +22,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx prisma generate
+      - name: Scoped Play review identity and authentication regression
+        run: npx vitest run scripts/play-review-demo-config.test.ts src/lib/auth/play-review-policy.test.ts src/lib/auth/play-review-entry-points.test.ts
       - name: Firebase private check-in photo storage regression
         run: npx vitest run src/lib/storage/firebase.test.ts src/lib/storage/firebase-legacy.test.ts
       - name: Billing, entitlement and workflow regression tests
@@ -198,3 +200,8 @@ jobs:
           chmod +x "$task_recovery_tools/pg_dump" "$task_recovery_tools/pg_restore"
           export PATH="$task_recovery_tools:$PATH"
           npx vitest run scripts/recovery-drill.test.ts scripts/recovery-drill.integration.test.ts --maxWorkers=1
+
+      - name: Isolated Play review provisioning and all-role authentication
+        env:
+          PLAY_REVIEW_TEST_DATABASE_URL: postgresql://migration_fixture:ci-only-migration-password@127.0.0.1:5432/migration_rehearsal_ci
+        run: npx vitest run scripts/play-review-provisioning.integration.test.ts --maxWorkers=1

@@ -1,9 +1,11 @@
+import { isPlayReviewPrincipal } from "./play-review-policy";
 /**
  * Shared first-use verification policy for administrator-provisioned accounts.
  * The flag remains off until Web and Android API enforcement and OTP delivery
  * have been completed and tested.
  */
 export type FirstUsePhonePrincipal = {
+  id?: string;
   role: string;
   phoneVerifiedAt: Date | null;
   phone: string | null;
@@ -17,6 +19,7 @@ export function requiresFirstUsePhoneVerification(
   if (!enabled) return false;
   // Platform operators are not company employees.
   if (user.role === "SUPER_ADMIN" || !user.companyId) return false;
+  if (user.id && isPlayReviewPrincipal({ id: user.id, companyId: user.companyId })) return false;
   return user.phoneVerifiedAt === null;
 }
 

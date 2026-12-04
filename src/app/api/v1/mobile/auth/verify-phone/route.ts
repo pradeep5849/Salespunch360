@@ -8,7 +8,7 @@ export async function GET(request: Request) {
     const principal = await authenticateMobileToken(request.headers.get("authorization"), new Date(), true);
     const user = await db.user.findUnique({
       where: { id: principal.id },
-      select: { role: true, companyId: true, phone: true, phoneVerifiedAt: true },
+      select: { id: true, role: true, companyId: true, phone: true, phoneVerifiedAt: true },
     });
     if (!user || user.companyId !== principal.companyId)
       return NextResponse.json({ error: "UNAUTHORIZED" }, { status: 401 });

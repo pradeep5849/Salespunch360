@@ -1,8 +1,9 @@
 import type {Prisma} from '@prisma/client';
 import {requiresMobileDeviceLock} from '@/lib/auth/workspace-policy';
+import {isPlayReviewPrincipal} from '@/lib/auth/play-review-policy';
 export class MobileDeviceMismatchError extends Error {constructor(){super('MOBILE_DEVICE_MISMATCH')}}
-export async function bindMobileDevice(tx:Prisma.TransactionClient,user:Parameters<typeof requiresMobileDeviceLock>[0]&{id:string},deviceId:string,deviceName:string|null){
-  if(!requiresMobileDeviceLock(user)){
+export async function bindMobileDevice(tx:Prisma.TransactionClient,user:Parameters<typeof requiresMobileDeviceLock>[0]&{id:string;companyId?:string|null},deviceId:string,deviceName:string|null){
+  if(isPlayReviewPrincipal({id:user.id,companyId:user.companyId??null})||!requiresMobileDeviceLock(user)){
     await tx.$executeRaw`DELETE FROM "mobile_device_bindings" WHERE "userId"=${user.id}::uuid`;
     return;
   }

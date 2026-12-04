@@ -18,7 +18,7 @@ async function enforceFirstUsePhoneGate(user: AuthenticatedUser, mutation: boole
   if (process.env.FIRST_USE_PHONE_VERIFICATION_ENABLED !== "true" || !user.companyId || user.role === "SUPER_ADMIN") return;
   const state = await db.user.findUnique({
     where: { id: user.id },
-    select: { role: true, companyId: true, phone: true, phoneVerifiedAt: true },
+    select: { id: true, role: true, companyId: true, phone: true, phoneVerifiedAt: true },
   });
   // A missing account record must not bypass mandatory first-use verification.
   if (!state) throw new AuthorizationError();
