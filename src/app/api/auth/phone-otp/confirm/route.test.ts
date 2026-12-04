@@ -42,6 +42,7 @@ const req = (body: unknown, origin = "https://example.invalid") =>
 describe("authenticated Firebase phone confirmation", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    mocks.assertTrustedOrigin.mockResolvedValue(undefined);
     process.env.FIRST_USE_PHONE_VERIFICATION_ENABLED = "true";
     mocks.getAuthenticatedUser.mockResolvedValue({ id: "user-1", companyId: "company-1", role: "EMPLOYEE" });
     mocks.consumeRateLimit.mockResolvedValue(true);
@@ -50,7 +51,7 @@ describe("authenticated Firebase phone confirmation", () => {
       firebaseUid: "firebase-1", phoneNumber: phone, verifiedAt: new Date(),
     });
     mocks.tx.user.findUnique.mockImplementation(async ({ where }: { where: { id?: string } }) =>
-      where.id ? { id: "user-1", companyId: "company-1", phone: null, phoneVerifiedAt: null, firebasePhoneUid: null } : null);
+      where.id ? { id: "user-1", companyId: "company-1", phone, phoneVerifiedAt: null, firebasePhoneUid: null } : null);
     mocks.tx.user.findFirst.mockResolvedValue(null);
     mocks.tx.user.update.mockResolvedValue({ id: "user-1" });
   });
@@ -114,7 +115,15 @@ describe("authenticated Firebase phone confirmation", () => {
       where.id ? { id: "user-1", companyId: "company-1", phone: "+919876543299", phoneVerifiedAt: new Date(), firebasePhoneUid: "firebase-1" } : null);
     const response = await POST(req({ phone, idToken: "token" }));
     expect(response.status).toBe(409);
-    expect(await response.json()).toEqual({ error: "PHONE_CHANGE_REQUIRES_RECOVERY" });
+    expect(await response.json()).toEqual({ error: "ADMIN_ASSIGNED_PHONE_MISMATCH" });
+    expect(mocks.tx.user.update).not.toHaveBeenCalled();
+  });
+  it.each([null, "+919876543299"])("rejects a first-use proof that does not match the administrator-assigned phone: %s", async assignedPhone => {
+    mocks.tx.user.findUnique.mockImplementation(async ({ where }: { where: { id?: string } }) =>
+      where.id ? { id: "user-1", companyId: "company-1", phone: assignedPhone, phoneVerifiedAt: null, firebasePhoneUid: null } : null);
+    const response = await POST(req({phone, idToken:"token"}));
+    expect(response.status).toBe(409);
+    expect(await response.json()).toEqual({error:"ADMIN_ASSIGNED_PHONE_MISMATCH"});
     expect(mocks.tx.user.update).not.toHaveBeenCalled();
   });
   it("allows reverification of the same UID and number", async () => {
@@ -125,6 +134,9 @@ describe("authenticated Firebase phone confirmation", () => {
   it("blocks phone identity changes without recovery", async () => {
     mocks.tx.user.findUnique.mockImplementation(async ({ where }: { where: { id?: string } }) =>
       where.id ? { id: "user-1", companyId: "company-1", phone, phoneVerifiedAt: new Date(), firebasePhoneUid: "old-uid" } : null);
-    expect((await POST(req({ phone, idToken: "token" }))).status).toBe(409);
+    const response=await POST(req({phone,idToken:"token"}));
+    expect(response.status).toBe(409);
+    expect(await response.json()).toEqual({error:"PHONE_CHANGE_REQUIRES_RECOVERY"});
+    expect(mocks.tx.user.update).not.toHaveBeenCalled();
   });
 });

@@ -47,7 +47,7 @@ describe('final UI and subscription batch',()=>{
   expect(subscriptionPage).toContain('Account Subscription');
   expect(billingActions).toContain('>Add Sales Team</Link>');
   expect(billingActions).toContain('>Add Account Team</Link>');
-  expect(billingActions).toContain('>Renewal</Link>');
+  expect(billingActions).toContain("r.company?.subscriptionStatus==='TRIAL'?'Buy Subscription':'Renewal'");
   expect(billingActions).toContain('href="/workspace/billing/add-sales-team"');
   expect(billingActions).toContain('href="/workspace/billing/add-account-team"');
   expect(billingActions).toContain('href="/workspace/billing/renewal"');
@@ -65,7 +65,7 @@ describe('final UI and subscription batch',()=>{
   expect(androidSubscription).toContain('BillingActionsPage');
   expect(androidSubscription).toContain('Text("Add Sales Team")');
   expect(androidSubscription).toContain('Text("Add Account Team")');
-  expect(androidSubscription).toContain('Text("Renewal")');
+  expect(androidSubscription).toContain('Text(if(data.firstPurchase||data.sales?.status=="TRIAL"||data.account?.status=="TRIAL")"Buy Subscription" else "Renewal")');
   expect(androidSubscription).toContain('page="BILLING"');
  });
 });

@@ -429,15 +429,34 @@ test("DNT keeps both initial and detailed advertising grants disabled", async ({
   expect(seen.scripts).toHaveLength(0);
 });
 
-for (const choice of ["Reject optional", "Analytics only", "Accept all cookies"]) {
-  test(`preferences close after ${choice} and stay closed on reload`, async ({page, context}) => {
+for (const choice of [
+  "Reject optional",
+  "Analytics only",
+  "Accept all cookies",
+]) {
+  test(`preferences close after ${choice} and stay closed on reload`, async ({
+    page,
+    context,
+  }) => {
     await fixture(page);
     await page.goto(canonical + "/");
     const footer = await openPreferences(page);
-    await footer.getByRole("button", {name:choice, exact:true}).click();
+    await footer.getByRole("button", { name: choice, exact: true }).click();
     await expect(footer).toHaveCount(0);
-    const expected = choice === "Reject optional" ? "v1:0:0" : choice === "Analytics only" ? "v1:1:0" : "v1:1:1";
-    await expect.poll(async () => (await context.cookies(canonical)).find(cookie => cookie.name === "sp360_analytics_consent")?.value).toBe(expected);
+    const expected =
+      choice === "Reject optional"
+        ? "v1:0:0"
+        : choice === "Analytics only"
+          ? "v1:1:0"
+          : "v1:1:1";
+    await expect
+      .poll(
+        async () =>
+          (await context.cookies(canonical)).find(
+            (cookie) => cookie.name === "sp360_analytics_consent",
+          )?.value,
+      )
+      .toBe(expected);
     await page.reload();
     await expect(footer).toHaveCount(0);
     for (const path of ["/about", "/pricing", "/sign-in", "/register"]) {
@@ -446,14 +465,27 @@ for (const choice of ["Reject optional", "Analytics only", "Accept all cookies"]
         expect(response?.ok()).toBe(true);
         await expect(page).toHaveURL(canonical + path);
         await expect(page.getByRole("heading").first()).toBeVisible();
-        await expect.poll(() => page.evaluate(() => document.cookie.split(";").map(v => v.trim()).find(v => v.startsWith("sp360_analytics_consent=")))).toBe(`sp360_analytics_consent=${expected}`);
+        await expect
+          .poll(() =>
+            page.evaluate(() =>
+              document.cookie
+                .split(";")
+                .map((v) => v.trim())
+                .find((v) => v.startsWith("sp360_analytics_consent=")),
+            ),
+          )
+          .toBe(`sp360_analytics_consent=${expected}`);
         await expect(footer).toHaveCount(0);
-        await expect(page.getByRole("complementary", {name:"Cookie consent"})).toHaveCount(0);
+        await expect(
+          page.getByRole("complementary", { name: "Cookie consent" }),
+        ).toHaveCount(0);
       });
     }
     await page.goto(canonical + "/privacy");
     await expect(footer.locator("summary")).toBeVisible();
     await expect(footer.locator("details")).not.toHaveAttribute("open", "");
-    await expect(page.getByRole("complementary", {name:"Cookie consent"})).toHaveCount(0);
+    await expect(
+      page.getByRole("complementary", { name: "Cookie consent" }),
+    ).toHaveCount(0);
   });
 }

@@ -24,6 +24,7 @@ function cleanupTransaction(failAfterLeadUpdate = false) {
       if (failAfterLeadUpdate && sqlText(query).includes('UPDATE "customers"')) throw new Error("later cleanup failure");
       return 1;
     }),
+    $executeRawUnsafe: vi.fn(async (query: string) => { statements.push(query); return 0; }),
     user: { findMany: vi.fn(async () => []) },
   };
   let committed = false;
@@ -158,7 +159,8 @@ describe("append-only lead activity tenant purge", () => {
         if (sqlText(query).includes('DELETE FROM "lead_activities"')) throw new Error("append-only failure");
         return 1;
       }),
-      user: { findMany: vi.fn(async () => []) },
+      $executeRawUnsafe: vi.fn(async () => 0),
+    user: { findMany: vi.fn(async () => []) },
     };
     database.transaction.mockImplementationOnce(async (work: (client: typeof tx) => Promise<unknown>) => work(tx));
     await expect(tenantCleanupDatabase.withLockedTenant(lockedCompanyId, locked => locked.deleteTenant(lockedCompanyId)))
