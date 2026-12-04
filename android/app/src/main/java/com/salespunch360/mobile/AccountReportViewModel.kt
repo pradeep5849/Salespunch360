@@ -79,7 +79,7 @@ class AccountReportViewModel @JvmOverloads constructor(app:Application,private v
     }
     fun choose(report: String?) {
         invalidate()
-        _state.value = _state.value.copy(report = report)
+        _state.value = AccountReportState(report = report,options = _state.value.options)
     }
     private fun invalidate(){
         requestGeneration++

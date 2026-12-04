@@ -59,6 +59,7 @@ class ReportLifecycleTest {
   val vm=AccountReportViewModel(app,api);vm.choose("sale-report");assertEquals("",vm.state.value.from);assertNull(vm.state.value.data)
   vm.run();assertNotNull(vm.state.value.error);vm.dates("2026-01-01","2026-01-02");vm.filter("customer","one");vm.reset()
   assertEquals("",vm.state.value.customerId);assertEquals("",vm.state.value.from);assertNull(vm.state.value.data);assertTrue(vm.state.value.appliedFilters.isEmpty())
+  vm.dates("2026-01-01","2026-01-02");vm.choose("purchase-report");assertEquals("",vm.state.value.from);assertEquals("",vm.state.value.to)
   vm.export("pdf");verify(api).accountReportOptions();verifyNoMoreInteractions(api)
  }
 }

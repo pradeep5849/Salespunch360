@@ -1,3 +1,4 @@
+import { openGeneratedAccountReport } from "./helpers/report-generation";
 import {
   createRecurringTemplateForActor,
   generateRecurringExpenseForActor,
@@ -2185,7 +2186,8 @@ test("A065 independent owner identity and capital/profit entries work without us
       where: { companyId, ownerFinancialAccountId: owner.id },
     }),
   ).toBe(3);
-  await page.goto(
+  await openGeneratedAccountReport(
+    page,
     `/workspace/account/reports/owner-capital?ownerId=${owner.id}&from=2026-10-01&to=2026-10-12`,
   );
   const reportRow = page
@@ -2261,7 +2263,8 @@ test("A065 independent owner identity and capital/profit entries work without us
   await expect(
     page.getByRole("complementary", { name: "Owner capital" }),
   ).toHaveCount(0);
-  await page.goto(
+  await openGeneratedAccountReport(
+    page,
     `/workspace/account/reports/owner-capital?ownerId=${owner.id}&from=2026-10-01&to=2026-10-12`,
   );
   const login = await request.post("/api/v1/mobile/auth/login", {
