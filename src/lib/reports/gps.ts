@@ -20,9 +20,9 @@ export type GpsTimelineEvent={
  sessionId:string;
 };
 
-async function singleGpsReport(raw:SearchParams,providedActor?:ReportActor){
+async function singleGpsReport(raw:SearchParams,providedActor?:ReportActor,providedEmployees?:Awaited<ReturnType<typeof reportEmployeeOptions>>){
  const actor=providedActor??await reportActor();
- const employees=await reportEmployeeOptions(actor);
+ const employees=providedEmployees??await reportEmployeeOptions(actor);
  const date=one(raw.date);
  const requested=reportUuid(raw,"employeeId");
  const employeeId=actor.salesRole==="SALES"?actor.id:requested;
@@ -149,12 +149,14 @@ async function singleGpsReport(raw:SearchParams,providedActor?:ReportActor){
 /** Reuse the established per-person calculation; never connect different employees' paths. */
 export async function gpsReport(raw:SearchParams,providedActor?:ReportActor){
  const actor=providedActor??await reportActor(),selected=selectedEmployeeIds(raw);
- const ids=await resolveEmployeeScope(actor,selected);
- if(ids.length===1)return singleGpsReport({...raw,employeeId:actor.salesRole==="SALES"?undefined:ids[0]},actor);
+ const employees=await reportEmployeeOptions(actor);
+ if(!one(raw.date))return singleGpsReport(raw,actor,employees);
+ const ids=selected?await resolveEmployeeScope(actor,selected):actor.salesRole==="SALES"?[actor.id]:employees.map(employee=>employee.id);
+ if(ids.length===1)return singleGpsReport({...raw,employeeId:actor.salesRole==="SALES"?undefined:ids[0]},actor,employees);
  const reports:Awaited<ReturnType<typeof singleGpsReport>>[]=[];
- // Bounded concurrency: one person's attendance/route at a time.
- for(const id of ids)reports.push(await singleGpsReport({...raw,employeeId:id},actor));
- const first=reports[0]??await singleGpsReport({...raw,employeeId:undefined},actor);
+ // Bound database pressure and reuse the authorized roster without connecting different people's routes.
+ for(let offset=0;offset<ids.length;offset+=4)reports.push(...await Promise.all(ids.slice(offset,offset+4).map(id=>singleGpsReport({...raw,employeeId:id},actor,employees))));
+ const first=reports[0]??await singleGpsReport({...raw,employeeId:undefined},actor,employees);
  return {...first,employeeId:undefined,employee:{id:"",name:`${ids.length} employees`,salesRole:null},
   employeeReports:reports,
   segments:reports.flatMap(r=>r.segments),points:reports.flatMap(r=>r.points),

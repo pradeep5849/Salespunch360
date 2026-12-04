@@ -1,5 +1,9 @@
 import { beforeEach, it, expect, vi } from "vitest";
-const m = vi.hoisted(() => ({ sessions: vi.fn(), scope: vi.fn() }));
+const m = vi.hoisted(() => ({
+  sessions: vi.fn(),
+  scope: vi.fn(),
+  options: vi.fn(),
+}));
 const first = "00000000-0000-4000-8000-000000000001",
   second = "00000000-0000-4000-8000-000000000002";
 vi.mock("@/lib/db", () => ({
@@ -20,12 +24,17 @@ vi.mock("@/lib/branches/operational-scope", () => ({
 }));
 vi.mock("./scope", () => ({
   reportActor: vi.fn(),
-  reportEmployeeOptions: async () => [],
+  reportEmployeeOptions: m.options,
   resolveEmployeeScope: m.scope,
 }));
 import { gpsReport } from "./gps";
 import type { ReportActor } from "./scope";
 beforeEach(() => {
+  vi.clearAllMocks();
+  m.options.mockResolvedValue([
+    { id: first, name: "One", salesRole: "SALES", isActive: true },
+    { id: second, name: "Two", salesRole: "SALES", isActive: true },
+  ]);
   m.scope.mockImplementation(async (_actor, requested) =>
     requested
       ? Array.isArray(requested)
@@ -78,4 +87,35 @@ it("sums per-person distance without creating travel between different people", 
     "employeeReports" in result &&
       result.employeeReports?.map((row) => row.employee?.name),
   ).toEqual(["One", "Two"]);
+});
+
+it("All GPS employees uses the authorized active roster and reads it only once", async () => {
+  const archived = "00000000-0000-4000-8000-000000000003";
+  m.scope.mockImplementation(async (_actor, requested) =>
+    requested ? [requested] : [first, second, archived],
+  );
+  const result = await gpsReport({ date: "2026-11-01" }, {
+    id: "admin",
+    name: "Admin",
+    companyId: "tenant-a",
+    salesRole: "ADMIN",
+  } as ReportActor);
+  expect(m.options).toHaveBeenCalledTimes(1);
+  expect(m.sessions).toHaveBeenCalledTimes(2);
+  expect(
+    m.sessions.mock.calls.map(([args]) => args.where.userId).sort(),
+  ).toEqual([first, second]);
+  expect(result.routeDistanceMeters).toBeLessThan(250);
+});
+
+it("keeps legacy metadata-only GPS requests free of attendance data without a date", async () => {
+  const result = await gpsReport({}, {
+    id: "admin",
+    name: "Admin",
+    companyId: "tenant-a",
+    salesRole: "ADMIN",
+  } as ReportActor);
+  expect(result.employee).toBeUndefined();
+  expect(m.sessions).not.toHaveBeenCalled();
+  expect(m.options).toHaveBeenCalledTimes(1);
 });
