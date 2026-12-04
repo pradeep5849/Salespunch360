@@ -76,7 +76,7 @@ fun AdminCheckInReportScreen(state:ReportsState,vm:ReportsViewModel,onBack:(()->
      AdminChoiceRow("Status",state.status,listOf("ALL","ACTIVE","COMPLETED"),vm::setStatus)
      Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(8.dp)){
       Button({vm.load("check-ins")},enabled=!state.loading,modifier=Modifier.weight(1f)){Text("Generate Report")}
-      OutlinedButton(vm::reset,enabled=!state.loading){Text("Reset")}
+      OutlinedButton(vm::reset){Text("Reset")}
      }
     }
    }
@@ -163,7 +163,7 @@ fun AdminAttendanceReportScreen(state:ReportsState,vm:ReportsViewModel,onBack:((
      AdminChoiceRow("Status",state.status,listOf("ALL","COMPLETED","OPEN"),vm::setStatus)
      Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(8.dp)){
       Button({vm.load("attendance")},enabled=!state.loading&&!state.optionsLoading,modifier=Modifier.weight(1f)){Text("Generate Report")}
-      OutlinedButton(vm::reset,enabled=!state.loading){Text("Reset")}
+      OutlinedButton(vm::reset){Text("Reset")}
      }
     }
    }

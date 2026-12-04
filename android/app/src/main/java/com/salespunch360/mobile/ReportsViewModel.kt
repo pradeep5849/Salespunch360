@@ -34,8 +34,7 @@ data class ReportsState(
  val message:String?=null,
 )
 
-class ReportsViewModel(app:Application):AndroidViewModel(app){
- private val api=ApiClient(SecureSession(app))
+class ReportsViewModel @JvmOverloads constructor(app:Application,private val api:ApiClient=ApiClient(SecureSession(app))):AndroidViewModel(app){
  private val _state=MutableStateFlow(ReportsState())
  val state:StateFlow<ReportsState> = _state
 

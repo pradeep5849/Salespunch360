@@ -11,7 +11,7 @@ import {TransactionReportView} from "@/components/account/transaction-report-vie
 import {ReportSummary} from "@/components/account/report-summary";
 import {accountErrorMessage,isAccountDomainError} from "@/lib/account/action-feedback";
 import {ReportDateRange} from "@/components/account/report-date-range";
-import {ACCOUNT_REPORT_KEYS,reportSpecificFilters} from "@/lib/account/reports/catalogue";
+import {ACCOUNT_REPORT_KEYS,REPORT_CATALOGUE,reportSpecificFilters} from "@/lib/account/reports/catalogue";
 import { reportExportQuery } from "@/lib/account/reports/queries";
 import { reportCalendarDate } from "@/lib/account/reports/dates";
 import { ReportTable } from "@/components/account/report-table";
@@ -39,7 +39,7 @@ export default async function Page({
     to = q.to || q.asOf || (report === "day-book" ? q.from : undefined) || "",
     from = report === "day-book" ? to : q.from || "";
   const generated=q.generate==="1";
-  let data: Awaited<ReturnType<typeof runFinancialReport>>={title:report.replaceAll("-"," "),columns:[],rows:[]};
+  let data: Awaited<ReturnType<typeof runFinancialReport>>={title:REPORT_CATALOGUE.find(entry=>entry.key===report)?.name??report.replaceAll("-"," "),columns:[],rows:[]};
   try {
     if(generated) {
     if(!projectLifetime&&(!to||(!["day-book","stock-category","stock-summary","low-stock-summary","item-serial","item-batch"].includes(report)&&!from)))throw new Error("Select the report dates first.");

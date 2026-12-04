@@ -8,7 +8,7 @@ fun reportDateError(type:String,start:String,end:String):String? {
  return try {
   val from=LocalDate.parse(start)
   val to=if(type=="gps")from else LocalDate.parse(end)
-  if(to<from)"To Date must be on or after From Date." else null
+  if(to<from)"To Date must be on or after From Date." else if(java.time.temporal.ChronoUnit.DAYS.between(from,to)>=366)"Date range cannot exceed 366 days." else null
  }catch(_:Exception){"Select valid report dates first."}
 }
 fun accountReportDateError(report:String,from:String,to:String):String? = when(report){

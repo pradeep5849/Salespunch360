@@ -37,6 +37,8 @@ private fun reportTypes(role:MobileRole)=when(role){
   "gps" to "My Travel / Distance",
   "leads" to "Lead Report",
   "targets" to "My Performance",
+  "geofence" to "Geofence Report",
+  "expenses" to "Expense Report",
  )
  MobileRole.MANAGER->listOf(
   "check-ins" to "Check-in Report",
@@ -46,6 +48,7 @@ private fun reportTypes(role:MobileRole)=when(role){
   "geofence" to "Geofence Report",
   "leads" to "Lead Report",
   "targets" to "Target Analysis",
+  "expenses" to "Expense Report",
  )
  else->listOf(
   "check-ins" to "Check-in Report",

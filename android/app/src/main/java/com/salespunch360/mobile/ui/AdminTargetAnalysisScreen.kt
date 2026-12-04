@@ -41,7 +41,7 @@ fun AdminTargetAnalysisScreen(state:ReportsState,vm:ReportsViewModel,onBack:(()-
      ReportEmployeePicker(state,vm)
      Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(8.dp)){
       Button({vm.load("targets")},enabled=!state.loading,modifier=Modifier.weight(1f)){Text("Generate Report")}
-      OutlinedButton(vm::reset,enabled=!state.loading){Text("Reset")}
+      OutlinedButton(vm::reset){Text("Reset")}
      }
     }
    }

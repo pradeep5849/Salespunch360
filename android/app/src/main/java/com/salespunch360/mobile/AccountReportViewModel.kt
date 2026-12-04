@@ -44,8 +44,7 @@ data class AccountReportState(
     val error: String? = null
 )
 
-class AccountReportViewModel(app: Application) : AndroidViewModel(app) {
-    private val api = ApiClient(SecureSession(app))
+class AccountReportViewModel @JvmOverloads constructor(app:Application,private val api:ApiClient=ApiClient(SecureSession(app))) : AndroidViewModel(app) {
     private val _state = MutableStateFlow(AccountReportState())
     val state: StateFlow<AccountReportState> = _state
     private var reportJob: Job? = null
@@ -158,7 +157,7 @@ class AccountReportViewModel(app: Application) : AndroidViewModel(app) {
     fun export(format: String) {
         val report = _state.value.report ?: return
         val shown = appliedRequest?.takeIf { it.report == report && _state.value.data != null } ?: return
-        exportJob?.cancel()
+        if(exportJob?.isActive==true)return
         val generation = requestGeneration
         val requestFilters = shown.filters
         exportJob = viewModelScope.launch {

@@ -17,9 +17,13 @@ export function ReportSession({ children }: { children: ReactNode }) {
     query = useSearchParams().toString();
   return <SessionScope key={`${pathname}?${query}`}>{children}</SessionScope>;
 }
-function SessionScope({children}:{children:ReactNode}){
-  const [dirty,setDirty]=useState(false);
-  return <Session.Provider value={{dirty,invalidate:()=>setDirty(true)}}>{children}</Session.Provider>;
+function SessionScope({ children }: { children: ReactNode }) {
+  const [dirty, setDirty] = useState(false);
+  return (
+    <Session.Provider value={{ dirty, invalidate: () => setDirty(true) }}>
+      {children}
+    </Session.Provider>
+  );
 }
 export function ReportResults({ children }: { children: ReactNode }) {
   const { dirty } = useContext(Session);
@@ -110,6 +114,7 @@ function ReportEmployeeOptions({
   type: string;
   selected?: string[];
 }) {
+  const [picked, setPicked] = useState(selected);
   const [options, setOptions] = useState<Option[]>([]),
     [error, setError] = useState(""),
     [loading, setLoading] = useState(true);
@@ -141,7 +146,16 @@ function ReportEmployeeOptions({
       <select
         name="employeeIds"
         multiple
-        defaultValue={selected}
+        value={picked.length ? picked : [""]}
+        onChange={(event) => {
+          const values = Array.from(
+            event.currentTarget.selectedOptions,
+            (option) => option.value,
+          );
+          setPicked(
+            values.includes("") && picked.length ? [] : values.filter(Boolean),
+          );
+        }}
         aria-label="Employees (select one, several, or All Employees)"
         disabled={loading || !!error}
       >
@@ -172,6 +186,9 @@ function ReportEmployeeOptions({
   );
 }
 
-export function ReportEmployeeSelect(props:{type:string;selected?:string[]}){
- return <ReportEmployeeOptions key={props.type} {...props}/>;
+export function ReportEmployeeSelect(props: {
+  type: string;
+  selected?: string[];
+}) {
+  return <ReportEmployeeOptions key={props.type} {...props} />;
 }
