@@ -12,7 +12,7 @@ The original PDF SHA256 is `9c209c200a8c8bd4cfaf30a06249308516c4e473cfb15a39873d
 
 The [current inventory ledger](inventory-ledger.json) preserves every ID, its historical coverage, exact current source identity, hash and change status. There are **4,555 source-anchored rows and 12 explicitly retired Cashfree-transition rows**; no original item was dropped. There are 273 original rows with changed source hashes since the December 3 pass; these include repeated references to shared report/auth/UI consumers, not 273 new defects.
 
-Current source baseline is main `159a2acc9ed27b7654616511a660a3706f0957ed`: **195 physical Web page files, 238 API route files, 245 route-handler files including seven outside /api, and 178 SQL migrations**. Physical page counts differ from the PDF's destination/mode register. New source is recorded in [current-source-delta.json](current-source-delta.json); no artificial A243 page is assigned.
+Audited source baseline is main `159a2acc9ed27b7654616511a660a3706f0957ed`: **195 physical Web page files, 238 API route files, 245 route-handler files including seven outside /api, and 178 SQL migrations**. Physical page counts differ from the PDF's destination/mode register. New source is recorded in [current-source-delta.json](current-source-delta.json); no artificial A243 page is assigned.
 
 The previously uncommitted December 3 evidence is preserved in [full-audit-resume-2026-12-03](../full-audit-resume-2026-12-03/README.md), including its historical failures and incomplete browser attempt. Its “running” and “pending” summaries are historical; this dated pass supersedes only the cases explicitly rechecked here. The prior declaration/native/schema registries are preserved in [full-inventory-reconciliation](../full-inventory-reconciliation/README.md).
 
@@ -63,3 +63,7 @@ These are recorded acceptance gaps, not hidden passes. Completing the whole devi
 ## Separate security work
 
 PR307 addresses dependency advisories separately from this audit-only branch. Its final candidate uses patched cross-spawn, Nodemailer and modern minimatch, replaces the obsolete unzipper chain, and scopes patched glob to inspected synchronous archive-utils consumers while retaining the existing writer. Buffered/streaming XLSX, glob ignore and SMTP checks pass; npm audit reports zero vulnerabilities. Full release validation and deployment are tracked in that PR, not counted as audit implementation.
+
+## Verified security release
+
+PR307 merged as `9658bc0c8745a8057bd56ec4cea3bc0a95666be7`. Hostinger deployed that exact commit on 5 December 2026 at 08:31:44 India time. Final full security CI passed 5,190 configured cases and all 484 browser cases, plus Android, build, coverage and recovery gates. Fresh all/production npm audits are zero; the post-deployment Hostinger vulnerability endpoint returned an empty list. [Production readiness passed](https://github.com/pradeep5849/Salespunch360/actions/runs/47470979751); post-merge checks passed. The security diff is only two dependency files and an archive compatibility test, so the audited application source remains unchanged. See `evidence/production-security-release.json` and `post-security-source-reconciliation.json`. This does not close the separate High application access-scope findings.

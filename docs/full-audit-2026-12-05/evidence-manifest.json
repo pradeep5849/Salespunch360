@@ -1,8 +1,8 @@
 [
   {
     "path": "docs/full-audit-2026-12-05/README.md",
-    "bytes": 10947,
-    "sha256": "ee074fea156cbf4c7fc6e1d7139ecea3056b8ddb044218bb23b81906b4ded21d"
+    "bytes": 11868,
+    "sha256": "6c2b658f1483034304fe8b7f970a45f1dba29714155fcb0ed1813d26b605e98f"
   },
   {
     "path": "docs/full-audit-2026-12-05/api-method-index.json",
@@ -16,8 +16,8 @@
   },
   {
     "path": "docs/full-audit-2026-12-05/evidence/README.md",
-    "bytes": 2368,
-    "sha256": "e321a239dfd8b5907a7a8d7d4cf0dfb4fb6d1c45ebf5a39ffe5d2082de17b90f"
+    "bytes": 3100,
+    "sha256": "1c008d09201ad986cb2c50c7d4700e36dc1fb46aecfa84c704ffd5ad16234be3"
   },
   {
     "path": "docs/full-audit-2026-12-05/evidence/all-integration-case-ledger.json",
@@ -85,6 +85,31 @@
     "sha256": "1a41711d684dfa58efbf6a109954f36998cdc411496e75d9dbf4fa59a433ce58"
   },
   {
+    "path": "docs/full-audit-2026-12-05/evidence/post-security-source-reconciliation.json",
+    "bytes": 429,
+    "sha256": "078b53b7f0b885c79b9564c6f40b1349ae5b9466de9bd9401263552ad1833a75"
+  },
+  {
+    "path": "docs/full-audit-2026-12-05/evidence/production-security-release.json",
+    "bytes": 707,
+    "sha256": "b4e1d0ff0b5534f9d8b7332f70d51fdbe1bcf405b7b87ec49f32081a2aea78c5"
+  },
+  {
+    "path": "docs/full-audit-2026-12-05/evidence/security-final-ci-summary.json",
+    "bytes": 6400,
+    "sha256": "0fd0c69b18aa00d0bb9d9a575ff12dd21dd2c9abe6fdfb5595ca08620da14050"
+  },
+  {
+    "path": "docs/full-audit-2026-12-05/evidence/security-premerge-audit.json",
+    "bytes": 367,
+    "sha256": "e68969c42c578dea7615324a96c0f566aa9fd7fea616236e886ff579d1808b34"
+  },
+  {
+    "path": "docs/full-audit-2026-12-05/evidence/security-premerge-production-audit.json",
+    "bytes": 367,
+    "sha256": "e68969c42c578dea7615324a96c0f566aa9fd7fea616236e886ff579d1808b34"
+  },
+  {
     "path": "docs/full-audit-2026-12-05/evidence/validation-summary.json",
     "bytes": 1183,
     "sha256": "0ab370ec878f8701011026d831911f9dab330dd9e0796b74ce2ed2eeffb24642"
@@ -101,8 +126,8 @@
   },
   {
     "path": "docs/full-audit-2026-12-05/findings-report.pdf",
-    "bytes": 51076,
-    "sha256": "c82346d790458f7857a301fd39d56f2211113ec1a7e3cf6c96d269529b56b602"
+    "bytes": 51073,
+    "sha256": "0dc6d44a960f718d46c69c6a27011392a1feef75fca7cb0e7a3ad564ba720930"
   },
   {
     "path": "docs/full-audit-2026-12-05/findings.csv",
@@ -125,6 +150,11 @@
     "sha256": "42de1293dc78a5dc534e185e91c3feae3719273795a68a5d56237fb8cf5368e9"
   },
   {
+    "path": "docs/full-audit-2026-12-05/master-findings.csv",
+    "bytes": 152815,
+    "sha256": "397751e587cb8dfbe82dda48f800d678d187d46990928a692d1c4a37ee21d40f"
+  },
+  {
     "path": "docs/full-audit-2026-12-05/pdf-reconciliation.json",
     "bytes": 621,
     "sha256": "5a10d7ae7656eeaffc02eeb8239d69d7e0870b4131c75abb610ac101b5a104d7"
@@ -133,6 +163,16 @@
     "path": "docs/full-audit-2026-12-05/probes/account-deletion-boundary-current.test.ts.txt",
     "bytes": 2384,
     "sha256": "e43c9c37ba8ae7460dc5e3a914c022a78adf39489142100750ddc80fe338395d"
+  },
+  {
+    "path": "docs/full-audit-2026-12-05/probes/all-integration-env.sh.txt",
+    "bytes": 2800,
+    "sha256": "b3660c052db08b2d8fa811a3b796c48b271f3e8c73a5f3778a195e24036dbbe5"
+  },
+  {
+    "path": "docs/full-audit-2026-12-05/probes/all-integration-files.txt",
+    "bytes": 3101,
+    "sha256": "6dcfef25079e8d9d2b6d47430999777df44e4719906db328113d545b99357411"
   },
   {
     "path": "docs/full-audit-2026-12-05/probes/branch-browser.cjs.txt",
@@ -171,8 +211,8 @@
   },
   {
     "path": "docs/full-audit-2026-12-05/probes/pdf-report-generator.py.txt",
-    "bytes": 7217,
-    "sha256": "e0f9d32ad541853149aec882f89d5b04b95c2e10c27986133eed6dd2607a06e7"
+    "bytes": 7253,
+    "sha256": "086523ce57bae8ee70f956a7f437258fe85962f91d065342697df10480560eaf"
   },
   {
     "path": "docs/full-audit-2026-12-05/probes/profit-recheck.test.ts.txt",
@@ -205,6 +245,11 @@
     "sha256": "3c681d6e0624bc891c1b4590554599c422eeff7a218aa5f9a8f622754d03de30"
   },
   {
+    "path": "docs/full-audit-2026-12-05/probes/recovery-cli-wrapper.py.txt",
+    "bytes": 1035,
+    "sha256": "2300f35c871213ebab206a21d5bdf048a619eb3a4d287a18ee75a063f94f1082"
+  },
+  {
     "path": "docs/full-audit-2026-12-05/probes/retention-recheck.test.ts.txt",
     "bytes": 2652,
     "sha256": "9cdfc7d54dc0d3944d4458d9fb947fb7e29bdcde649591141522067c0b4cfecf"
@@ -218,6 +263,11 @@
     "path": "docs/full-audit-2026-12-05/probes/runtime-native-followup-9-sql.test.ts.txt",
     "bytes": 9709,
     "sha256": "1a8f5d9f7a6b3de5ada041302bbffd76c65255e3794f749c5115a77bfc94a15a"
+  },
+  {
+    "path": "docs/full-audit-2026-12-05/probes/synthetic-validation-env.sh.txt",
+    "bytes": 679,
+    "sha256": "c3bd6ee58ae05500b210707692d56bd9632e0ae195f437a3d525dd96e691b7c9"
   },
   {
     "path": "docs/full-audit-2026-12-05/probes/telecalling-notification-audit-1.test.ts.txt",
