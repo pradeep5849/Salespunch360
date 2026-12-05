@@ -1,0 +1,39 @@
+{
+  "page_id": "A203",
+  "title": "Party profitability",
+  "route": "/workspace/account/reports/customers",
+  "date": "2026-11-23",
+  "mode": "AUDIT_ONLY",
+  "source_revision": "7ae78254574f101073e9bd0fb32cf71d53a5c30e",
+  "findings": [
+    {
+      "finding_id": "A203-F01",
+      "page": "A203",
+      "severity": "Medium",
+      "status": "OPEN_RUNTIME_AND_RENDER_CONFIRMED",
+      "title": "Separate same-named parties cannot be distinguished in profit report rows/cards",
+      "evidence": "Two synthetic customer IDs, same name and equal sales produce two equal report rows. One has a distinct phone, but output includes neither phone/stable identity nor rowLinks/nativeRowLinks. Actual web card SSR renders identical party headings without a detail destination; Android uses the same name-only payload. Totals and grouping remain correct.",
+      "source": [
+        "src/lib/account/reports/service.ts:898",
+        "src/components/account/profit-report-view.tsx:10",
+        "android/app/src/main/java/com/salespunch360/mobile/ui/account/reports/AccountReportsScreen.kt:199"
+      ],
+      "recommendation": "Expose an authorized distinguishing code/contact or detail destination while keeping grouping by immutable party ID."
+    }
+  ],
+  "shared_findings": [
+    "A202-F01",
+    "A202-F02"
+  ],
+  "validation": {
+    "shared_batch": "A202-A203",
+    "sql": 9,
+    "existing_baseline": 20,
+    "server_render": 3,
+    "failed": 0,
+    "skipped": 0,
+    "production_operations": false,
+    "browser_device_verified": false
+  },
+  "next_page": "A204"
+}

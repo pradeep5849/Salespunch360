@@ -1,0 +1,47 @@
+[
+  {
+    "original": "/workspace/impl-verification/docs/project-document-boundary-followup/probe.txt",
+    "temporary_probe": "/tmp/full-audit-probes/project-document-boundary-followup.test.ts",
+    "relative_import_base": null
+  },
+  {
+    "original": "/workspace/impl-verification/docs/telecalling-scope-audit-1/search-scope-audit.test.ts.txt",
+    "temporary_probe": "/tmp/full-audit-probes/telecalling-scope-audit-1.test.ts",
+    "relative_import_base": "telecalling"
+  },
+  {
+    "original": "/workspace/impl-verification/docs/telecalling-transition-audit-1/handoff-transition-audit.test.ts.txt",
+    "temporary_probe": "/tmp/full-audit-probes/telecalling-transition-audit-1.test.ts",
+    "relative_import_base": "telecalling"
+  },
+  {
+    "original": "/workspace/impl-verification/docs/telecalling-reassignment-audit-1/handoff-reassignment-audit.test.ts.txt",
+    "temporary_probe": "/tmp/full-audit-probes/telecalling-reassignment-audit-1.test.ts",
+    "relative_import_base": "leads"
+  },
+  {
+    "original": "/workspace/impl-verification/docs/telecalling-notification-audit-1/handoff-notification-audit.test.ts.txt",
+    "temporary_probe": "/tmp/full-audit-probes/telecalling-notification-audit-1.test.ts",
+    "relative_import_base": "telecalling"
+  },
+  {
+    "original": "/workspace/impl-verification/docs/manager-lead-permission-boundary-audit/probe.txt",
+    "temporary_probe": "/tmp/full-audit-probes/manager-lead-permission-boundary-audit.test.ts",
+    "relative_import_base": null
+  },
+  {
+    "original": "/workspace/impl-verification/docs/receipt-discount-consumer-audit/probe.txt",
+    "temporary_probe": "/tmp/full-audit-probes/receipt-discount-consumer-audit.test.ts",
+    "relative_import_base": null
+  },
+  {
+    "original": "/workspace/impl-verification/docs/receipt-opening-consumer-audit/probe.txt",
+    "temporary_probe": "/tmp/full-audit-probes/receipt-opening-consumer-audit.test.ts",
+    "relative_import_base": null
+  },
+  {
+    "original": "/workspace/impl-verification/docs/mobile-api-followup-2/probe-source.txt",
+    "temporary_probe": "/tmp/full-audit-probes/mobile-api-followup-2.test.ts",
+    "relative_import_base": null
+  }
+]

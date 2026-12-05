@@ -1,0 +1,6 @@
+import {expect,it} from 'vitest';
+import {commercialLinePayload,newCommercialLine} from '@/app/workspace/account/transactions/new/commercial-editor';
+import {assertCommercialItemLine,resolveItemSettings} from './item-settings-policy';
+it('audit: default untaxed CUSTOM payload is rejected when item-wise tax is OFF',()=>{const settings=resolveItemSettings({itemWiseTax:false});const payload=commercialLinePayload({...newCommercialLine('CUSTOM'),itemName:'Audit service',rate:'100'});expect(payload.taxRate).toBe('0');expect(()=>assertCommercialItemLine(settings,payload)).toThrow('ITEM_TAX_DISABLED')});
+it('same zero-tax CUSTOM intent passes with tax override omitted',()=>{const settings=resolveItemSettings({itemWiseTax:false});const payload=commercialLinePayload({...newCommercialLine('CUSTOM'),itemName:'Audit service',rate:'100',taxRate:''});expect(payload.taxRate).toBeUndefined();expect(()=>assertCommercialItemLine(settings,payload)).not.toThrow()});
+it('tax-enabled configuration accepts existing default payload',()=>{const payload=commercialLinePayload({...newCommercialLine('CUSTOM'),itemName:'Audit service',rate:'100'});expect(()=>assertCommercialItemLine(resolveItemSettings(null),payload)).not.toThrow()});

@@ -1,0 +1,14 @@
+import {beforeEach,it,expect,vi} from 'vitest';
+const s=vi.hoisted(()=>({leadOwner:'11111111-1111-4111-8111-111111111111',handoffOwner:'11111111-1111-4111-8111-111111111111',write:vi.fn(),task:vi.fn(),raw:vi.fn()}));
+const old='11111111-1111-4111-8111-111111111111',next='22222222-2222-4222-8222-222222222222',company='cccccccc-cccc-4ccc-8ccc-cccccccccccc',lead='33333333-3333-4333-8333-333333333333';
+vi.mock('@/lib/db',()=>({db:{$transaction:async(fn:any)=>fn({$queryRaw:s.raw,lead:{findFirst:async()=>({id:lead,companyId:company,assignedUserId:s.leadOwner,version:1,sourceVisitId:null}),update:async(q:any)=>{if(q.data.assignedUserId)s.leadOwner=q.data.assignedUserId;return{id:lead}}},user:{findFirst:async()=>({id:next,salesRole:'SALES',isActive:true,salesAccessActive:true,managerId:null})},customerVisit:{findFirst:async()=>null},followUpTask:{findFirst:async()=>null,findMany:async()=>[],updateMany:s.task},leadActivity:{create:async()=>({})},$executeRaw:s.write}),$queryRaw:async()=>[{id:'action',assignedUserId:s.handoffOwner,ownerManagerId:null}],$executeRaw:s.write}}));
+vi.mock('@/lib/billing/entitlement',()=>({assertOperationalWrite:vi.fn(),effectiveEntitlement:async()=>({operationalWritesAllowed:true})}));
+vi.mock('@/lib/branches/operational-scope',()=>({operationalBranchContext:async()=>({branchId:'branch'}),resolveOperationalWriteBranch:async()=> 'branch'}));
+vi.mock('@/lib/sales-notifications/service',()=>({createSalesNotification:vi.fn()}));
+import {editLeadForActor} from '@/lib/leads/service';
+import {mobileUpdateSalesAction} from '@/lib/mobile/telecalling';
+const actor=(id:string,role='SALES')=>({id,companyId:company,salesRole:role,name:'Fixture',email:'fixture@example.invalid',designation:null}) as any;
+async function move(){await editLeadForActor(actor('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa','PRIMARY_ADMIN'),{leadId:lead,version:1,title:'Fixture',source:'MANUAL',assignedUserId:next})}
+beforeEach(()=>{s.leadOwner=old;s.handoffOwner=old;vi.clearAllMocks()});
+it('lead handover updates lead/tasks but issues no handoff transfer',async()=>{await move();expect(s.leadOwner).toBe(next);expect(s.task).toHaveBeenCalledWith(expect.objectContaining({data:{assignedUserId:next}}));expect(s.write).not.toHaveBeenCalled();expect(s.handoffOwner).toBe(old)});
+it('old handoff assignee remains authorized while new lead owner is denied',async()=>{await move();const input={actionId:'44444444-4444-4444-8444-444444444444',status:'ACTION_TAKEN'};await expect(mobileUpdateSalesAction(actor(next),input)).rejects.toThrow('NOT_AUTHORIZED');expect(s.write).not.toHaveBeenCalled();expect(await mobileUpdateSalesAction(actor(old),input)).toEqual({ok:true});expect(s.write).toHaveBeenCalledOnce()});

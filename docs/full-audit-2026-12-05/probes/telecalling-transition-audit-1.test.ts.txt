@@ -1,0 +1,12 @@
+import {beforeEach,it,expect,vi} from 'vitest';
+const s=vi.hoisted(()=>({status:'ACTION_TAKEN',queries:[] as any[],updates:[] as any[],actor:{id:'sales',companyId:'company',salesRole:'SALES',designation:null}}));
+vi.mock('@/lib/db',()=>({db:{$queryRaw:async(q:any)=>{s.queries.push(q);return [{id:'action',assignedUserId:'sales',ownerManagerId:null,status:s.status}]},$executeRaw:async(q:any)=>{s.updates.push(q);s.status=q.values[0];return 1}}}));
+vi.mock('@/lib/auth/authorization',()=>({requireSalesWorkspace:async()=>s.actor,requireSalesWorkspaceForMutation:async()=>s.actor}));
+vi.mock('@/lib/billing/entitlement',()=>({effectiveEntitlement:async()=>({operationalWritesAllowed:true})}));
+import {updateSalesAction} from '@/lib/telecalling/service';
+import {mobileUpdateSalesAction} from '@/lib/mobile/telecalling';
+const id='123e4567-e89b-42d3-a456-426614174000';
+const paths=[['web',(status:any)=>updateSalesAction(id,status)],['mobile',(status:any)=>mobileUpdateSalesAction(s.actor as any,{actionId:id,status})]] as const;
+beforeEach(()=>{s.status='ACTION_TAKEN';s.queries=[];s.updates=[]});
+it.each(paths)('%s accepts stale acknowledge after completed handoff',async(_name,run)=>{await run('ACKNOWLEDGED');expect(s.status).toBe('ACKNOWLEDGED');expect(s.queries[0].text).not.toContain('a.status');const where=s.updates[0].text.split('WHERE')[1];expect(where).not.toContain('status');expect(s.updates[0].text).toContain('"actionedAt" END')});
+it.each(paths)('%s repeated completion performs another timestamp write',async(_name,run)=>{await run('ACTION_TAKEN');await run('ACTION_TAKEN');expect(s.updates).toHaveLength(2);expect(s.updates[1].text).toContain("THEN NOW() ELSE \"actionedAt\" END");expect(s.status).toBe('ACTION_TAKEN')});

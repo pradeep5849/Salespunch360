@@ -1,0 +1,66 @@
+{
+  "date": "2026-11-27",
+  "mode": "AUDIT_ONLY",
+  "source_revision": "7ae78254574f101073e9bd0fb32cf71d53a5c30e",
+  "new_findings": [
+    {
+      "id": "N156-F01",
+      "severity": "Medium",
+      "status": "OPEN_SOURCE_CALL_PATH_CONFIRMED_DEVICE_NOT_TESTED",
+      "title": "Native Sales entry drops source invoice and explicit branch context",
+      "affected_inventory_ids": [
+        "N156",
+        "N158",
+        "N262",
+        "N270"
+      ],
+      "evidence": [
+        "Account Home Return and Delivery Challan actions append sourceDocumentId to the transaction URL.",
+        "Native dispatcher passes order/quotation/duplicate/project parameters to AccountSalesScreen but neither sourceDocumentId nor branchId.",
+        "AccountSalesScreen has no initial source/branch argument. Non-invoice types filter a list until New is tapped. newDocument defaults to first permitted branch unless project supplies context.",
+        "Thus original invoice is not automatically selected for Return, and an explicit authorized branch cannot seed a direct nonproject Sales entry. Existing source selector may allow manual recovery; this is not a missing backend credit-note implementation."
+      ],
+      "source": [
+        "android/app/src/main/java/com/salespunch360/mobile/ui/account/NativeAccountApp.kt",
+        "android/app/src/main/java/com/salespunch360/mobile/ui/account/sales/AccountSalesScreen.kt",
+        "android/app/src/main/java/com/salespunch360/mobile/AccountSalesViewModel.kt"
+      ],
+      "recommendation": "Preserve and validate source/branch context through dispatcher, screen and draft producer; retain existing authoritative allowed branches/source invoice checks. Verify at least two allowed branches and a source invoice in the nonfirst branch."
+    },
+    {
+      "id": "N263-F01",
+      "severity": "Medium",
+      "status": "OPEN_SOURCE_CALL_PATH_CONFIRMED_DEVICE_NOT_TESTED",
+      "title": "Native allowed advance deep links lose their requested transaction type",
+      "affected_inventory_ids": [
+        "N156",
+        "N260",
+        "N263"
+      ],
+      "evidence": [
+        "Vendor route handles any VENDOR_ URL but does not pass requested type into VendorPaymentScreen. Its state defaults VENDOR_PAYMENT and no initialRoute type setter is called. VENDOR_ADVANCE is selectable manually when allowed.",
+        "CustomerReceiptScreen does pass requestedType, but initialRoute chooses CUSTOMER_RECEIPT whenever it is allowed and requestedType is not APPLY_ADVANCE, even if CUSTOMER_ADVANCE is also allowed.",
+        "This concerns an allowed advance request, unlike A237-F01 which concerns unavailable-type fallback. No actual incorrect payment, bypass or ledger mutation was demonstrated."
+      ],
+      "source": [
+        "android/app/src/main/java/com/salespunch360/mobile/ui/account/NativeAccountApp.kt",
+        "android/app/src/main/java/com/salespunch360/mobile/ui/account/purchase/VendorPaymentScreen.kt",
+        "android/app/src/main/java/com/salespunch360/mobile/VendorPaymentViewModel.kt",
+        "android/app/src/main/java/com/salespunch360/mobile/CustomerReceiptViewModel.kt",
+        "android/app/src/main/java/com/salespunch360/mobile/ui/account/sales/CustomerReceiptScreen.kt"
+      ],
+      "recommendation": "Honor a requested authorized advance type at initialization; distinguish missing and unavailable types; preserve independent duplicate semantics. Verify new receipt/payment and advance routes separately."
+    }
+  ],
+  "carried_forward": [
+    "A236-F01"
+  ],
+  "validation": {
+    "baseline_passed": 40,
+    "failed": 0,
+    "skipped": 0,
+    "new_kotlin_runtime_tests": 0,
+    "installed_device_acceptance": false,
+    "production_operations": false
+  }
+}

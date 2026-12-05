@@ -1,0 +1,16 @@
+{
+  "finding_count": 31,
+  "severity": {
+    "Medium": 20,
+    "Low": 9,
+    "High": 2
+  },
+  "status": {
+    "REPRODUCED_PENDING_IMPLEMENTATION": 18,
+    "IMPLEMENTATION_PRESENT_BROWSER_ACCEPTANCE_PENDING": 1,
+    "CARRIED_FORWARD_SOURCE_UNCHANGED": 6,
+    "PENDING_IMPLEMENTATION_REVALIDATION": 5,
+    "CONFIRMED_TEST_RELIABILITY_PENDING_IMPLEMENTATION": 1
+  },
+  "warning": "Newer audit queue only; historical implemented, withdrawn and acceptance records remain separate."
+}

@@ -1,0 +1,14 @@
+{
+  "source_revision": "7ae78254574f101073e9bd0fb32cf71d53a5c30e",
+  "files": {
+    "src/app/api/v1/mobile/account/transactions/[id]/route.ts": "56a303121c12baa7c6b60263853c5133ec1d9bbfb294134ee4a2f238c1a9124f",
+    "src/app/api/v1/mobile/account/expenses/[id]/route.ts": "dff7ff02f25b6450ee3a3aa78fefb0de0e501a648b7e320164d4519ac012b594",
+    "src/app/api/v1/mobile/account/expenses/[id]/action/route.ts": "2ee05cf9a7004a4557cbaf1507e71efe038ce1c3713edfa6a52f83a639add4e5",
+    "src/app/api/v1/mobile/account/projects/[id]/action/route.ts": "8151678c77786caf7512b2b3312a571fdccf8b42bdc3d0968c118b628a59a561",
+    "src/app/api/v1/mobile/account/imports/[id]/execute/route.ts": "a2c7232d5ab9f3d2a1927193293a220affad1718609e50c10af2d39827b5aa77",
+    "src/app/api/v1/mobile/account/imports/route.ts": "6a1084ec5747b902726a881948727408cb088beb98dafc7e7a37515907e3daa3",
+    "src/app/api/v1/mobile/account/transactions/[id]/confirm/route.ts": "610fa8f931ede04a1dcab83923293132f0be209b85549044011441cdb77eb6bd",
+    "src/lib/mobile/http.ts": "206f6e9e219e38c6b373abf5ea164cc2b799d0a308e6a108d6d64268767bc907",
+    "src/lib/mobile/account-administration.ts": "dcb83bef63d7821d8e9da7d638b2581bd533e7b2e69a5119bf3a002c238c3b15"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "counts": {
+    "passed": 5132,
+    "failed": 65
+  },
+  "case_instances": 5197,
+  "method": "File/fullName/occurrence; later targeted execution supersedes earlier status. Combined evidence is not one green full-suite run. Diagnostic modified probe copies are excluded."
+}

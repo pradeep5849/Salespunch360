@@ -1,0 +1,16 @@
+import {beforeAll,afterAll,expect,it,vi} from 'vitest';
+import {PrismaClient} from '@prisma/client';
+import {randomUUID} from 'node:crypto';
+const url=process.env.RETENTION_AUDIT_DATABASE_URL;
+if(!url||!['127.0.0.1','localhost'].includes(new URL(url).hostname)||!new URL(url).pathname.endsWith('_ci'))throw new Error('LOCAL_ISOLATED_CI_REQUIRED');
+const client=new PrismaClient({datasourceUrl:url});
+vi.mock('@/lib/db',()=>({db:new Proxy({},{get:(_,key)=>{const value:unknown=Reflect.get(client,key);return typeof value==='function'?value.bind(client):value}})}));
+const retry=vi.hoisted(()=>vi.fn(async()=>({processed:0,deleted:0,failed:0})));
+vi.mock('@/lib/storage/deletion-queue',()=>({retryPendingStorageDeletions:retry}));
+import {cleanupExpiredCheckIns} from '@/lib/visits/retention';
+const companyId=randomUUID(),userId=randomUUID(),branchId=randomUUID();
+beforeAll(async()=>{await client.company.create({data:{id:companyId,name:'Retention fixture',slug:`retention-${companyId}`}});await client.branch.create({data:{id:branchId,companyId,name:'Only',code:'ONLY',isPrimary:true}});await client.user.create({data:{id:userId,companyId,name:'Fixture',email:`${userId}@example.invalid`,passwordHash:'fixture-only',role:'SALES',salesRole:'SALES',salesAccessActive:true}})});
+afterAll(async()=>client.$disconnect());
+const visit=()=>client.customerVisit.create({data:{companyId,branchId,userId,visitType:'NEW',contactName:'Audit',checkedInAt:new Date('2026-01-01'),checkInLatitude:12,checkInLongitude:77,checkInAccuracyMeters:5,checkedOutAt:new Date('2026-01-01T01:00Z'),checkOutLatitude:12,checkOutLongitude:77,checkOutAccuracyMeters:5,checkoutSentiment:'NEUTRAL'}});
+it('control: expired unlinked visit is deleted from isolated fixture',async()=>{const row=await visit();expect((await cleanupExpiredCheckIns({now:new Date('2026-11-27')})).visitsDeleted).toBe(1);expect(await client.customerVisit.findUnique({where:{id:row.id}})).toBeNull()});
+it('audit: source-lead constraint aborts expired visit cleanup and preserves linked rows',async()=>{const row=await visit();const lead=await client.lead.create({data:{companyId,branchId,assignedUserId:userId,createdByUserId:userId,title:'Source lead',source:'CUSTOMER_VISIT',sourceVisitId:row.id}});let failure:unknown;try{await cleanupExpiredCheckIns({now:new Date('2026-11-27')})}catch(error){failure=error}expect(failure).toBeTruthy();expect(String(failure)).toContain('leads_source_visit_check');expect(await client.customerVisit.findUnique({where:{id:row.id}})).not.toBeNull();expect(await client.lead.findUnique({where:{id:lead.id}})).toMatchObject({source:'CUSTOMER_VISIT',sourceVisitId:row.id})});

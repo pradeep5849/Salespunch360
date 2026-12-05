@@ -1,0 +1,160 @@
+{
+  "source_revision": "7ae78254574f101073e9bd0fb32cf71d53a5c30e",
+  "inventory_rows": 4567,
+  "rows_overlap": true,
+  "warning": "Located, source-reviewed and partially tested rows are not complete feature acceptance. Historical dispositions retain their original scope.",
+  "registers": {
+    "A": {
+      "rows": 242,
+      "dispositions": {
+        "HISTORICAL_AUDIT_OR_IMPLEMENTATION_RECORD_PRESENT_ACCEPTANCE_NOT_UNIVERSALLY_COMPLETE": 201,
+        "FOLLOWUP_RECORDED_WITH_LIMITED_DEPTH_ACCEPTANCE_PENDING": 41
+      }
+    },
+    "ACT": {
+      "rows": 141,
+      "dispositions": {
+        "ACTION_DECLARATION_AND_DIRECT_CALLS_LOCATED_BEHAVIOR_ACCEPTANCE_PENDING": 137,
+        "PARTIAL_FOLLOWUP_COMPLETION_SOURCE_OR_MOCKED_DOMAIN_REVIEW": 3,
+        "PARTIAL_LEAD_LIFECYCLE_ACTION_OR_SHARED_BASELINE_REVIEW": 1
+      }
+    },
+    "API": {
+      "rows": 130,
+      "dispositions": {
+        "API_DECLARATION_AND_DIRECT_CALLS_LOCATED_METHOD_ACCEPTANCE_PENDING": 113,
+        "PARTIAL_SOURCE_AND_SHARED_BASELINE_REVIEW_DEPLOYMENT_DEVICE_PENDING": 1,
+        "HISTORICAL_SOURCE_REFERENCES_FOUND_ITEM_ACCEPTANCE_UNRECONCILED": 2,
+        "PARTIAL_MOCKED_ROUTE_METHOD_REVIEW_DOMAIN_DEVICE_PENDING": 9,
+        "PARTIAL_INVENTORY_SOURCE_OR_BOUNDARY_REVIEW_SQL_DEVICE_PENDING": 4,
+        "PARTIAL_SETTINGS_BOUNDARY_OR_SCHEMA_REVIEW_CONSUMERS_PENDING": 1
+      }
+    },
+    "BG": {
+      "rows": 8,
+      "dispositions": {
+        "PARTIAL_SOURCE_AND_SHARED_JS_BASELINE_DEVICE_PENDING": 6,
+        "PARTIAL_NATIVE_JVM_EXECUTED_DEVICE_PERSISTENCE_LOCATION_PENDING": 2
+      }
+    },
+    "CFG": {
+      "rows": 23,
+      "dispositions": {
+        "HISTORICAL_SOURCE_REFERENCES_FOUND_ITEM_ACCEPTANCE_UNRECONCILED": 10,
+        "PARTIAL_CONFIGURATION_OR_DIAGNOSTIC_SOURCE_REVIEW_NOT_DEPLOYMENT_ACCEPTANCE": 11,
+        "ITEM_LEVEL_RECONCILIATION_PENDING": 2
+      }
+    },
+    "CMP": {
+      "rows": 308,
+      "dispositions": {
+        "HISTORICAL_SOURCE_REFERENCES_FOUND_ITEM_ACCEPTANCE_UNRECONCILED": 242,
+        "ITEM_LEVEL_RECONCILIATION_PENDING": 66
+      }
+    },
+    "DB": {
+      "rows": 106,
+      "dispositions": {
+        "SCHEMA_DEFINITION_LOCATED_MIGRATION_CHAIN_REHEARSED_FEATURE_ACCEPTANCE_PENDING": 106
+      }
+    },
+    "ENUM": {
+      "rows": 83,
+      "dispositions": {
+        "SCHEMA_DEFINITION_LOCATED_MIGRATION_CHAIN_REHEARSED_FEATURE_ACCEPTANCE_PENDING": 83
+      }
+    },
+    "INLINE": {
+      "rows": 13,
+      "dispositions": {
+        "HISTORICAL_SOURCE_REFERENCES_FOUND_ITEM_ACCEPTANCE_UNRECONCILED": 13
+      }
+    },
+    "MIG": {
+      "rows": 89,
+      "dispositions": {
+        "PARTIAL_CURRENT_MIGRATION_CHAIN_APPLIED_AND_UPGRADE_REHEARSED": 89
+      }
+    },
+    "MOD": {
+      "rows": 35,
+      "dispositions": {
+        "PARTIAL_SHARED_POLICY_AND_SOURCE_REFERENCE_REVIEW_CONSUMERS_PENDING": 35
+      }
+    },
+    "N": {
+      "rows": 273,
+      "dispositions": {
+        "ITEM_LEVEL_RECONCILIATION_PENDING": 235,
+        "HISTORICAL_SOURCE_REFERENCES_FOUND_ITEM_ACCEPTANCE_UNRECONCILED": 14,
+        "PARTIAL_FOLLOWUP_COMPLETION_SOURCE_OR_MOCKED_DOMAIN_REVIEW": 2,
+        "PARTIAL_SOURCE_AND_SHARED_BASELINE_REVIEW_DEPLOYMENT_DEVICE_PENDING": 4,
+        "PARTIAL_SOURCE_CALL_PATH_REVIEW_DEVICE_ACCEPTANCE_PENDING": 15,
+        "PARTIAL_INVENTORY_SOURCE_OR_BOUNDARY_REVIEW_SQL_DEVICE_PENDING": 3
+      }
+    },
+    "NAV": {
+      "rows": 770,
+      "dispositions": {
+        "HISTORICAL_SOURCE_REFERENCES_FOUND_ITEM_ACCEPTANCE_UNRECONCILED": 384,
+        "ITEM_LEVEL_RECONCILIATION_PENDING": 386
+      }
+    },
+    "PERM": {
+      "rows": 53,
+      "dispositions": {
+        "PARTIAL_SHARED_POLICY_AND_SOURCE_REFERENCE_REVIEW_CONSUMERS_PENDING": 53
+      }
+    },
+    "SET": {
+      "rows": 496,
+      "dispositions": {
+        "HISTORICAL_SOURCE_REFERENCES_FOUND_ITEM_ACCEPTANCE_UNRECONCILED": 472,
+        "ITEM_LEVEL_RECONCILIATION_PENDING": 17,
+        "PARTIAL_INVENTORY_SOURCE_OR_BOUNDARY_REVIEW_SQL_DEVICE_PENDING": 2,
+        "PARTIAL_HELPER_POLICY_CONSUMER_CHECK_BROWSER_SAVE_PENDING": 2,
+        "PARTIAL_SETTINGS_BOUNDARY_OR_SCHEMA_REVIEW_CONSUMERS_PENDING": 3
+      }
+    },
+    "ST": {
+      "rows": 921,
+      "dispositions": {
+        "ITEM_LEVEL_RECONCILIATION_PENDING": 658,
+        "HISTORICAL_SOURCE_REFERENCES_FOUND_ITEM_ACCEPTANCE_UNRECONCILED": 263
+      }
+    },
+    "SVC": {
+      "rows": 234,
+      "dispositions": {
+        "HISTORICAL_SOURCE_REFERENCES_FOUND_ITEM_ACCEPTANCE_UNRECONCILED": 164,
+        "ITEM_LEVEL_RECONCILIATION_PENDING": 58,
+        "PARTIAL_FOLLOWUP_COMPLETION_SOURCE_OR_MOCKED_DOMAIN_REVIEW": 4,
+        "PARTIAL_LEAD_LIFECYCLE_ACTION_OR_SHARED_BASELINE_REVIEW": 4,
+        "PARTIAL_RETENTION_SOURCE_MOCK_OR_ISOLATED_SQL_REVIEW": 4
+      }
+    },
+    "TST": {
+      "rows": 358,
+      "dispositions": {
+        "NATIVE_JVM_TEST_EXECUTED_BOTH_VARIANTS_BOUNDED_DEVICE_PENDING": 8,
+        "BROWSER_TEST_FILE_EXECUTED_PASS_BOUNDED": 4,
+        "TEST_FILE_EXECUTED_PASS_BOUNDED": 345,
+        "TEST_FILE_EXECUTED_WITH_OPEN_FAILURES": 1
+      }
+    },
+    "UI": {
+      "rows": 284,
+      "dispositions": {
+        "ITEM_LEVEL_RECONCILIATION_PENDING": 144,
+        "HISTORICAL_SOURCE_REFERENCES_FOUND_ITEM_ACCEPTANCE_UNRECONCILED": 140
+      }
+    }
+  },
+  "unavailable_acceptance": [
+    "Installed Android interaction/offline/location/push without SDK/device",
+    "Deployed Hostinger scheduler and actual notification delivery",
+    "Current live production schema/data/release acceptance",
+    "Unexercised branches of failures stopped by outdated test selectors",
+    "Distinct supporting declaration/consumer behavior beyond source locator maps"
+  ]
+}

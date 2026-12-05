@@ -1,0 +1,172 @@
+[
+  {
+    "path": "docs/full-audit-2026-12-05/README.md",
+    "bytes": 9675,
+    "sha256": "679fdf549719d37f808a7433922e3eca13ca72b41b80e35fcdce80be9020557b"
+  },
+  {
+    "path": "docs/full-audit-2026-12-05/api-method-index.json",
+    "bytes": 106324,
+    "sha256": "2b1689fcdcb904af83b4a5a5ed6c55d4247aed1b58ff8a75b9bb1c99a919ab26"
+  },
+  {
+    "path": "docs/full-audit-2026-12-05/current-source-delta.json",
+    "bytes": 6409,
+    "sha256": "5f35ba2da0536983fe28382d9acdf80f58423b1f24b8107127b852b325a42b45"
+  },
+  {
+    "path": "docs/full-audit-2026-12-05/evidence/audit-dec05-current-probes.json",
+    "bytes": 28888,
+    "sha256": "c48d991c755e7a35b764e3dcae82b1aad2c460469015822dd82fa61a1587ab0a"
+  },
+  {
+    "path": "docs/full-audit-2026-12-05/evidence/audit-dec05-final-probes.json",
+    "bytes": 30482,
+    "sha256": "9e661f590b1ce8b6690151c8788ce2c79fd86887647e6d12277855b481e454f6"
+  },
+  {
+    "path": "docs/full-audit-2026-12-05/evidence/audit-dec05-sql.json",
+    "bytes": 9777,
+    "sha256": "a494ae46bb66f6827551f73458fe9918b2302c3760423e464dd002be9f9da0a9"
+  },
+  {
+    "path": "docs/full-audit-2026-12-05/evidence/audit-dec05-travel-clock.json",
+    "bytes": 1851,
+    "sha256": "aa63383a020c23bbd11d7b1998534e807a2fb5fe2c680249b436db1f53d486b0"
+  },
+  {
+    "path": "docs/full-audit-2026-12-05/evidence/audit-dec05-travel-original.json",
+    "bytes": 3001,
+    "sha256": "6d96085d7b64b1a0bd73f973f42393e4138dce68869a3c7e2516720362c07954"
+  },
+  {
+    "path": "docs/full-audit-2026-12-05/evidence/validation-summary.json",
+    "bytes": 1183,
+    "sha256": "0ab370ec878f8701011026d831911f9dab330dd9e0796b74ce2ed2eeffb24642"
+  },
+  {
+    "path": "docs/full-audit-2026-12-05/finding-register.json",
+    "bytes": 108498,
+    "sha256": "2ae3177c6fd05648e75821fe4f669b0260dde66c46efa1ccf7bb305e1f876caf"
+  },
+  {
+    "path": "docs/full-audit-2026-12-05/finding-summary.json",
+    "bytes": 391,
+    "sha256": "a0766fc74acba1985d5ba063aecdf0c455a6714b7f0a63a22950328071c17c6d"
+  },
+  {
+    "path": "docs/full-audit-2026-12-05/inventory-ledger.json",
+    "bytes": 3570519,
+    "sha256": "e2bceef55bbb6ef972fe4ad67539719134ccdf676d926919aad0f00e582e5524"
+  },
+  {
+    "path": "docs/full-audit-2026-12-05/master-finding-index.json",
+    "bytes": 1668792,
+    "sha256": "867abf7af20d420361189aa6c97ccf2ded7d7f2873f05eb745af052ec4855927"
+  },
+  {
+    "path": "docs/full-audit-2026-12-05/pdf-reconciliation.json",
+    "bytes": 621,
+    "sha256": "5a10d7ae7656eeaffc02eeb8239d69d7e0870b4131c75abb610ac101b5a104d7"
+  },
+  {
+    "path": "docs/full-audit-2026-12-05/probes/account-deletion-boundary-current.test.ts.txt",
+    "bytes": 2384,
+    "sha256": "e43c9c37ba8ae7460dc5e3a914c022a78adf39489142100750ddc80fe338395d"
+  },
+  {
+    "path": "docs/full-audit-2026-12-05/probes/employee-branch-recheck.test.ts.txt",
+    "bytes": 1029,
+    "sha256": "ccae7e69a113d79f3fc12cf746b5cb11c163853534208cd94244df33fe06565e"
+  },
+  {
+    "path": "docs/full-audit-2026-12-05/probes/lead-boundary-sql-recheck.test.ts.txt",
+    "bytes": 4960,
+    "sha256": "e7ecd309226463ba955c7fbdd8a6aab250bb8c050e24a647a0619e0bb70c17ff"
+  },
+  {
+    "path": "docs/full-audit-2026-12-05/probes/manager-lead-permission-boundary-audit.test.ts.txt",
+    "bytes": 1753,
+    "sha256": "34f7ea822c740d13f7763f8a36d3ad900cd5d6ac049a862049947e2d5f8eed20"
+  },
+  {
+    "path": "docs/full-audit-2026-12-05/probes/mobile-api-followup-1.test.ts.txt",
+    "bytes": 3796,
+    "sha256": "e54ab80ce4342b81ee55d43b4e02afdef7a5798435faeffb2525c6da2f142c52"
+  },
+  {
+    "path": "docs/full-audit-2026-12-05/probes/mobile-api-followup-2.test.ts.txt",
+    "bytes": 4139,
+    "sha256": "cf05023a17824a75636d495c2abbb973421566e53c9b033a52aef9cf1aa1e63a"
+  },
+  {
+    "path": "docs/full-audit-2026-12-05/probes/profit-recheck.test.ts.txt",
+    "bytes": 5422,
+    "sha256": "35d1eb5e3922bf496d2433918f6728aff647e020c534b5e5ae55824fd87c8504"
+  },
+  {
+    "path": "docs/full-audit-2026-12-05/probes/project-and-purge-sql-recheck.test.ts.txt",
+    "bytes": 6028,
+    "sha256": "2552d78df527a1d4869f38ad03fbc5303be03b2d1e47d86851bd20d280a9c658"
+  },
+  {
+    "path": "docs/full-audit-2026-12-05/probes/project-document-boundary-followup.test.ts.txt",
+    "bytes": 5261,
+    "sha256": "85f7796f0a461cff8cec82a4d1f90ffda3c5d7a30a7419a9d9be82d50e774a02"
+  },
+  {
+    "path": "docs/full-audit-2026-12-05/probes/receipt-discount-consumer-audit.test.ts.txt",
+    "bytes": 1566,
+    "sha256": "bafc4bdb964fcf2fe9eef3a3bdb45c8250f2facc4f1793fc4627b430d8fd9070"
+  },
+  {
+    "path": "docs/full-audit-2026-12-05/probes/receipt-opening-consumer-audit.test.ts.txt",
+    "bytes": 2292,
+    "sha256": "43ed01e57eddb2dc1a489a2b6d4db128b9cdfbeec01c2da562caf793ca29e48d"
+  },
+  {
+    "path": "docs/full-audit-2026-12-05/probes/receipt-restoration-current.test.ts.txt",
+    "bytes": 1587,
+    "sha256": "3c681d6e0624bc891c1b4590554599c422eeff7a218aa5f9a8f622754d03de30"
+  },
+  {
+    "path": "docs/full-audit-2026-12-05/probes/retention-recheck.test.ts.txt",
+    "bytes": 2652,
+    "sha256": "9cdfc7d54dc0d3944d4458d9fb947fb7e29bdcde649591141522067c0b4cfecf"
+  },
+  {
+    "path": "docs/full-audit-2026-12-05/probes/runtime-native-followup-10-sql.test.ts.txt",
+    "bytes": 8220,
+    "sha256": "e0d47780001e86d92b02a38de26cf5dcfdab922a1420e4f89f8eaaf43659d1ea"
+  },
+  {
+    "path": "docs/full-audit-2026-12-05/probes/runtime-native-followup-9-sql.test.ts.txt",
+    "bytes": 9709,
+    "sha256": "1a8f5d9f7a6b3de5ada041302bbffd76c65255e3794f749c5115a77bfc94a15a"
+  },
+  {
+    "path": "docs/full-audit-2026-12-05/probes/telecalling-notification-audit-1.test.ts.txt",
+    "bytes": 2202,
+    "sha256": "fedfef4ab87af518ebea5a82906d902b83ace552fceb85e5d7619a939129bad8"
+  },
+  {
+    "path": "docs/full-audit-2026-12-05/probes/telecalling-reassignment-audit-1.test.ts.txt",
+    "bytes": 2715,
+    "sha256": "541539eec07574c591ceb6e7cc9bfd96b64302e0b757a0fcec28d8d94c587187"
+  },
+  {
+    "path": "docs/full-audit-2026-12-05/probes/telecalling-scope-audit-1.test.ts.txt",
+    "bytes": 1244,
+    "sha256": "a94fadcf846cd7fd8b67350474ac7bd311a150d3eb40371d672e9e133694425d"
+  },
+  {
+    "path": "docs/full-audit-2026-12-05/probes/telecalling-transition-audit-1.test.ts.txt",
+    "bytes": 1742,
+    "sha256": "69fff5338706c0970e49b93fa639b4accaeb0c28900e5d182dd814257ea42595"
+  },
+  {
+    "path": "docs/full-audit-2026-12-05/probes/travel-clock-recheck.test.ts.txt",
+    "bytes": 5150,
+    "sha256": "da512ac88f157dec4edbfb257107f069e6d1994070fc450864d528a31290c9e6"
+  }
+]

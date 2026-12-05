@@ -1,0 +1,2 @@
+import {defineConfig} from '/workspace/pr-final-validation/node_modules/vitest/dist/config.js';
+export default defineConfig({resolve:{alias:{'@':'/workspace/impl-verification/src'}},test:{maxWorkers:1,env:{PROJECT_SCOPE_AUDIT_DATABASE_URL:'postgresql://audit:local_fixture_only@127.0.0.1:55439/project_boundary_ci',DATABASE_URL:'postgresql://audit:local_fixture_only@127.0.0.1:55439/project_boundary_ci',DIRECT_URL:'postgresql://audit:local_fixture_only@127.0.0.1:55439/project_boundary_ci',AUTH_SECRET:'synthetic-audit-secret-only-not-production'}}});

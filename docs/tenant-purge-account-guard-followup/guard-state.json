@@ -1,0 +1,8 @@
+{
+  "companyId": "d194dd6e-c5b4-49a3-9d92-eed54a7596f7",
+  "attachmentRowsBefore": 2,
+  "attachmentRowsAfter": 2,
+  "withoutMarker": "guard rejected",
+  "withMarker": "delete admitted inside explicit rollback",
+  "purgeOperationFixed": false
+}

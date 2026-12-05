@@ -1,0 +1,284 @@
+{
+  "date": "2026-11-27",
+  "mode": "AUDIT_COVERAGE_RECONCILIATION_ONLY",
+  "source_revision": "7ae78254574f101073e9bd0fb32cf71d53a5c30e",
+  "inventory_pdf_sha256": "9c209c200a8c8bd4cfaf30a06249308516c4e473cfb15a39873ddf0e051a2613",
+  "original_inventory_date": "2026-10-08",
+  "original_register_counts": {
+    "A": 242,
+    "N": 273,
+    "PERM": 53,
+    "MOD": 35,
+    "SET": 496,
+    "API": 130,
+    "ACT": 141,
+    "INLINE": 13,
+    "SVC": 234,
+    "BG": 8,
+    "DB": 106,
+    "ENUM": 83,
+    "MIG": 89,
+    "CFG": 23,
+    "TST": 358,
+    "UI": 284,
+    "ST": 921,
+    "NAV": 770,
+    "CMP": 308
+  },
+  "original_item_rows": 4567,
+  "web_page_rows_with_historical_records": 242,
+  "nonpage_rows_requiring_item_level_mapping": 4325,
+  "warning": "Registers overlap; rows are inventory occurrences/candidates, not distinct workflows or defect counts. Unmapped means reconciliation incomplete, not proof no prior audit exists.",
+  "historical_a001_a103_page_status_counts": {
+    "NOT VERIFIED": 102,
+    "PARTIALLY COMPLETE": 1
+  },
+  "historical_a001_a103_finding_status_counts": {
+    "COMPLETE": 68,
+    "NOT VERIFIED": 264,
+    "PARTIALLY COMPLETE": 1
+  },
+  "historical_native_route_status_counts": {
+    "PENDING_NATIVE": 54,
+    "NATIVE_COMPLETE": 2
+  },
+  "a202_a242_open_findings": 8,
+  "current_tracked_source_counts": {
+    "api_route_files": 213,
+    "web_page_files": 186,
+    "server_action_source_files_not_functions": 54,
+    "prisma_models": 123,
+    "prisma_enums": 85,
+    "migration_sql_files": 169,
+    "test_files_in_selected_patterns": 842
+  },
+  "no_application_changes": true,
+  "no_new_runtime_test_claim": true,
+  "nonpage_rows_with_historical_source_reference_candidates": 2291,
+  "source_reference_candidate_counts_by_register": {
+    "N": 15,
+    "PERM": 2,
+    "MOD": 35,
+    "SET": 479,
+    "API": 67,
+    "ACT": 114,
+    "INLINE": 13,
+    "SVC": 169,
+    "BG": 2,
+    "MIG": 7,
+    "CFG": 14,
+    "TST": 345,
+    "UI": 140,
+    "ST": 263,
+    "NAV": 384,
+    "CMP": 242
+  },
+  "native_ids_with_partial_source_trace": [
+    "N066",
+    "N067",
+    "N114",
+    "N156",
+    "N158",
+    "N159",
+    "N164",
+    "N178",
+    "N189",
+    "N197",
+    "N198",
+    "N211",
+    "N215",
+    "N233",
+    "N234",
+    "N235",
+    "N249",
+    "N256",
+    "N259",
+    "N260",
+    "N261",
+    "N262",
+    "N263",
+    "N270"
+  ],
+  "native_inventory_followup_open_findings": 5,
+  "api_ids_with_partial_route_handler_tests": [
+    "API035",
+    "API037",
+    "API043",
+    "API044",
+    "API045",
+    "API068",
+    "API071",
+    "API075",
+    "API093"
+  ],
+  "api_followup_open_findings": 2,
+  "scheduler_api_source_trace_ids": [
+    "API011"
+  ],
+  "current_api_explicit_method_discovery_count": 279,
+  "background_ids_with_partial_source_review": [
+    "BG001",
+    "BG002",
+    "BG003",
+    "BG004",
+    "BG005",
+    "BG006",
+    "BG007",
+    "BG008"
+  ],
+  "background_followup_new_findings": 0,
+  "settings_inventory_ids_with_partial_boundary_or_schema_review": [
+    "API088",
+    "MOD002",
+    "MOD019",
+    "PERM053",
+    "SET0236",
+    "SET0243",
+    "SET0323",
+    "SET0325",
+    "SET0392"
+  ],
+  "settings_followup_new_findings": 1,
+  "recent_followup_open_findings_total": 29,
+  "recent_followup_count_scope": "A202-A242 and subsequent native/API/settings follow-ups only; excludes unresolved historical A001-A201 acceptance/findings.",
+  "inventory_partial_evidence_ids": [
+    "N233",
+    "N234",
+    "N235",
+    "API046",
+    "API049",
+    "API050",
+    "API054",
+    "MOD019",
+    "SET0231",
+    "SET0232"
+  ],
+  "inventory_followup_new_findings": 0,
+  "original_test_rows_with_exact_execution_mapping": 319,
+  "test_configuration_followup_new_findings": 1,
+  "full_audit_complete": false,
+  "live_dependency_advisory_check": {
+    "status": "EXECUTED_WITH_OWNER_APPROVAL",
+    "reported_vulnerabilities": 0,
+    "evidence": "docs/dependency-advisory-followup/summary.json"
+  },
+  "retention_partial_service_ids": [
+    "SVC197",
+    "SVC208",
+    "SVC209",
+    "SVC230"
+  ],
+  "retention_followup_new_findings": 1,
+  "lead_lifecycle_partial_ids": [
+    "ACT077",
+    "SVC122",
+    "SVC124",
+    "SVC125",
+    "SVC127"
+  ],
+  "lead_lifecycle_followup_new_findings": 0,
+  "lead_lifecycle_withdrawn_findings": [
+    "ACT077-F01"
+  ],
+  "followup_completion_partial_ids": [
+    "ACT065",
+    "ACT066",
+    "ACT067",
+    "SVC112",
+    "SVC113",
+    "SVC115",
+    "SVC160",
+    "N066",
+    "N067"
+  ],
+  "followup_completion_new_findings": 0,
+  "telecalling_scope_followup_new_findings": 1,
+  "telecalling_transition_followup_new_findings": 1,
+  "telecalling_reassignment_followup_new_findings": 1,
+  "telecalling_notification_followup_new_findings": 1,
+  "full_original_case_execution": {
+    "passed": 4869,
+    "failed": 5,
+    "skipped": 0,
+    "single_green_run": false
+  },
+  "full_current_source_locator_rows": 4567,
+  "native_original_function_locator_rows": 273,
+  "production_build_followup_new_findings": 0,
+  "receipt_discount_followup_new_findings": 1,
+  "manager_lead_boundary_followup_new_findings": 1,
+  "browser_contract_followup_new_findings": 1,
+  "travel_clock_followup_new_findings": 1,
+  "receipt_opening_followup_new_findings": 1,
+  "production_build_withdrawn_findings": [
+    "CFG-BUILD-EXPORT-F01"
+  ],
+  "default_turbopack_strict_build": "PASS_TEMPORARY_FILESYSTEM_ROOT_ADAPTATION_ONLY",
+  "original_test_source_path_rows_resolved": 358,
+  "original_test_rows_with_pdf_normalized_execution_mapping": 27,
+  "original_test_rows_with_execution_mapping_total": 346,
+  "latest_updated_date": "2026-11-28",
+  "original_schema_definition_rows_resolved": 189,
+  "original_action_declaration_rows_resolved": 141,
+  "current_action_exported_async_declarations": 198,
+  "original_api_declaration_rows_resolved": 130,
+  "current_api_http_function_declarations": 279,
+  "fresh_browser_run": {
+    "planned": 446,
+    "passed": 396,
+    "failed": 50,
+    "skipped": 0,
+    "flaky": 0,
+    "viewports": [
+      "mobile-chromium",
+      "desktop-chromium"
+    ],
+    "installed_android": false,
+    "evidence": "docs/full-audit-runtime-2026-11-28/browser-results.json"
+  },
+  "original_test_rows_with_browser_execution_mapping": 4,
+  "original_test_rows_with_any_execution_mapping": 358,
+  "original_native_test_rows_unexecuted": 0,
+  "admin_lifecycle_boundary_followup": {
+    "passed": 64,
+    "new_findings": 0,
+    "scope": "3 real shared-boundary/mocked-producer probes plus61 selected existing checks"
+  },
+  "project_document_boundary_followup": {
+    "passed": 51,
+    "new_findings": 1,
+    "scope": "6 Web/mobile actual-permit/read-service probes with mocked session/DB/storage plus45 existing checks"
+  },
+  "reminder_consumer_boundary_followup": {
+    "passed": 44,
+    "new_findings": 0,
+    "extends": "ACCOUNT-PROJECT-DOCUMENT-SCOPE-F01",
+    "scope": "3 actual-helper/mocked-provider probes plus41 selected existing checks"
+  },
+  "android_unit_execution_attempt": "DEBUG_RELEASE_UNIT_AND_RELEASE_LINT_COMPLETED_SUCCESSFULLY",
+  "original_native_unit_test_rows_with_execution_mapping": 8,
+  "android_jvm_variants": {
+    "debug": {
+      "passed": 427,
+      "failed": 0,
+      "skipped": 0
+    },
+    "release": {
+      "passed": 427,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "android_instrumentation_unexecuted_cases": 2,
+  "android_lint": {
+    "errors": 0,
+    "warnings": 6,
+    "information": 9
+  },
+  "tenant_purge_account_guard_new_findings": 1,
+  "project_scope_real_sql": {
+    "case_passes": 4,
+    "overall_fixture_run": "FAILED_AFTERALL_TENANT_PURGE_HOOK",
+    "diagnostic_failure_reproduced": true
+  }
+}

@@ -1,0 +1,1096 @@
+[
+  {
+    "id": "API001",
+    "source": "src/app/api/account/inventory/stock-summary/[format]/route.ts",
+    "http_function_declarations": [
+      "GET"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API002",
+    "source": "src/app/api/account/print/[documentType]/[id]/route.ts",
+    "http_function_declarations": [
+      "GET"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API003",
+    "source": "src/app/api/account/reports/[report]/[format]/route.ts",
+    "http_function_declarations": [
+      "GET"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API004",
+    "source": "src/app/api/account/signature/[id]/route.ts",
+    "http_function_declarations": [
+      "GET"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API005",
+    "source": "src/app/api/account/utilities/backup/route.ts",
+    "http_function_declarations": [
+      "GET"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API006",
+    "source": "src/app/api/account/utilities/export/[type]/route.ts",
+    "http_function_declarations": [
+      "GET"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API007",
+    "source": "src/app/api/account/utilities/templates/[type]/route.ts",
+    "http_function_declarations": [
+      "GET"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API008",
+    "source": "src/app/api/company-logo/route.ts",
+    "http_function_declarations": [
+      "GET"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API009",
+    "source": "src/app/api/expense-attachments/[id]/route.ts",
+    "http_function_declarations": [
+      "GET"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API010",
+    "source": "src/app/api/health/route.ts",
+    "http_function_declarations": [
+      "GET"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API011",
+    "source": "src/app/api/internal/field-jobs/route.ts",
+    "http_function_declarations": [
+      "POST"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API012",
+    "source": "src/app/api/project-documents/[id]/route.ts",
+    "http_function_declarations": [
+      "GET"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API013",
+    "source": "src/app/api/public/testimonials/[id]/image/route.ts",
+    "http_function_declarations": [
+      "GET"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API014",
+    "source": "src/app/api/reports/[report]/excel/route.ts",
+    "http_function_declarations": [
+      "GET"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API015",
+    "source": "src/app/api/v1/mobile/account/accounting/cost-centres/route.ts",
+    "http_function_declarations": [
+      "POST"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API016",
+    "source": "src/app/api/v1/mobile/account/accounting/financial-years/close/route.ts",
+    "http_function_declarations": [
+      "POST"
+    ],
+    "mapping": "EXPLICIT_WRAPPED_PDF_ROW_RECONCILIATION",
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API017",
+    "source": "src/app/api/v1/mobile/account/accounting/financial-years/route.ts",
+    "http_function_declarations": [
+      "POST"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API018",
+    "source": "src/app/api/v1/mobile/account/accounting/journals/[id]/reverse/route.ts",
+    "http_function_declarations": [
+      "POST"
+    ],
+    "mapping": "EXPLICIT_WRAPPED_PDF_ROW_RECONCILIATION",
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API019",
+    "source": "src/app/api/v1/mobile/account/accounting/journals/[id]/route.ts",
+    "http_function_declarations": [
+      "GET"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API020",
+    "source": "src/app/api/v1/mobile/account/accounting/journals/route.ts",
+    "http_function_declarations": [
+      "POST",
+      "GET"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API021",
+    "source": "src/app/api/v1/mobile/account/accounting/ledgers/route.ts",
+    "http_function_declarations": [
+      "POST"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API022",
+    "source": "src/app/api/v1/mobile/account/accounting/opening/route.ts",
+    "http_function_declarations": [
+      "POST"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API023",
+    "source": "src/app/api/v1/mobile/account/accounting/period-locks/route.ts",
+    "http_function_declarations": [
+      "POST"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API024",
+    "source": "src/app/api/v1/mobile/account/accounting/route.ts",
+    "http_function_declarations": [
+      "GET"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API025",
+    "source": "src/app/api/v1/mobile/account/assets/[id]/action/route.ts",
+    "http_function_declarations": [
+      "POST"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API026",
+    "source": "src/app/api/v1/mobile/account/assets/[id]/route.ts",
+    "http_function_declarations": [
+      "GET",
+      "PATCH"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API027",
+    "source": "src/app/api/v1/mobile/account/assets/options/route.ts",
+    "http_function_declarations": [
+      "GET"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API028",
+    "source": "src/app/api/v1/mobile/account/assets/route.ts",
+    "http_function_declarations": [
+      "GET",
+      "POST"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API029",
+    "source": "src/app/api/v1/mobile/account/backup/route.ts",
+    "http_function_declarations": [
+      "GET"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API030",
+    "source": "src/app/api/v1/mobile/account/bootstrap/route.ts",
+    "http_function_declarations": [
+      "GET"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API031",
+    "source": "src/app/api/v1/mobile/account/dashboard/route.ts",
+    "http_function_declarations": [
+      "GET"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API032",
+    "source": "src/app/api/v1/mobile/account/expense-attachments/[id]/route.ts",
+    "http_function_declarations": [
+      "GET"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API033",
+    "source": "src/app/api/v1/mobile/account/expense-categories/[id]/route.ts",
+    "http_function_declarations": [
+      "PATCH",
+      "DELETE"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API034",
+    "source": "src/app/api/v1/mobile/account/expense-categories/route.ts",
+    "http_function_declarations": [
+      "GET",
+      "POST"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API035",
+    "source": "src/app/api/v1/mobile/account/expenses/[id]/action/route.ts",
+    "http_function_declarations": [
+      "POST"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API036",
+    "source": "src/app/api/v1/mobile/account/expenses/[id]/attachments/route.ts",
+    "http_function_declarations": [
+      "POST"
+    ],
+    "mapping": "EXPLICIT_WRAPPED_PDF_ROW_RECONCILIATION",
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API037",
+    "source": "src/app/api/v1/mobile/account/expenses/[id]/route.ts",
+    "http_function_declarations": [
+      "GET",
+      "PATCH"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API038",
+    "source": "src/app/api/v1/mobile/account/expenses/options/route.ts",
+    "http_function_declarations": [
+      "GET"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API039",
+    "source": "src/app/api/v1/mobile/account/expenses/recurring/route.ts",
+    "http_function_declarations": [
+      "POST",
+      "GET"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API040",
+    "source": "src/app/api/v1/mobile/account/expenses/route.ts",
+    "http_function_declarations": [
+      "GET",
+      "POST"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API041",
+    "source": "src/app/api/v1/mobile/account/exports/[type]/[format]/route.ts",
+    "http_function_declarations": [
+      "GET"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API042",
+    "source": "src/app/api/v1/mobile/account/home/route.ts",
+    "http_function_declarations": [
+      "GET"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API043",
+    "source": "src/app/api/v1/mobile/account/imports/[id]/execute/route.ts",
+    "http_function_declarations": [
+      "POST"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API044",
+    "source": "src/app/api/v1/mobile/account/imports/[id]/route.ts",
+    "http_function_declarations": [
+      "GET"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API045",
+    "source": "src/app/api/v1/mobile/account/imports/route.ts",
+    "http_function_declarations": [
+      "GET",
+      "POST"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API046",
+    "source": "src/app/api/v1/mobile/account/inventory/adjustments/route.ts",
+    "http_function_declarations": [
+      "GET",
+      "POST"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API047",
+    "source": "src/app/api/v1/mobile/account/inventory/batches/route.ts",
+    "http_function_declarations": [
+      "GET",
+      "POST"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API048",
+    "source": "src/app/api/v1/mobile/account/inventory/low-stock/route.ts",
+    "http_function_declarations": [
+      "GET"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API049",
+    "source": "src/app/api/v1/mobile/account/inventory/opening/route.ts",
+    "http_function_declarations": [
+      "GET",
+      "POST"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API050",
+    "source": "src/app/api/v1/mobile/account/inventory/options/route.ts",
+    "http_function_declarations": [
+      "GET"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API051",
+    "source": "src/app/api/v1/mobile/account/inventory/prices/route.ts",
+    "http_function_declarations": [
+      "GET",
+      "POST"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API052",
+    "source": "src/app/api/v1/mobile/account/inventory/serials/route.ts",
+    "http_function_declarations": [
+      "GET",
+      "POST"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API053",
+    "source": "src/app/api/v1/mobile/account/inventory/stock/route.ts",
+    "http_function_declarations": [
+      "GET"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API054",
+    "source": "src/app/api/v1/mobile/account/inventory/transfers/route.ts",
+    "http_function_declarations": [
+      "GET",
+      "POST"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API055",
+    "source": "src/app/api/v1/mobile/account/item-management/route.ts",
+    "http_function_declarations": [
+      "POST"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API056",
+    "source": "src/app/api/v1/mobile/account/master-data/[kind]/[id]/route.ts",
+    "http_function_declarations": [
+      "GET",
+      "PATCH"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API057",
+    "source": "src/app/api/v1/mobile/account/master-data/[kind]/route.ts",
+    "http_function_declarations": [
+      "GET",
+      "POST"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API058",
+    "source": "src/app/api/v1/mobile/account/money/accounts/[id]/route.ts",
+    "http_function_declarations": [
+      "PATCH",
+      "DELETE"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API059",
+    "source": "src/app/api/v1/mobile/account/money/accounts/route.ts",
+    "http_function_declarations": [
+      "POST"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API060",
+    "source": "src/app/api/v1/mobile/account/money/loan-payments/route.ts",
+    "http_function_declarations": [
+      "POST"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API061",
+    "source": "src/app/api/v1/mobile/account/money/loans/route.ts",
+    "http_function_declarations": [
+      "POST"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API062",
+    "source": "src/app/api/v1/mobile/account/money/owner-setup/route.ts",
+    "http_function_declarations": [
+      "POST"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API063",
+    "source": "src/app/api/v1/mobile/account/money/owners/route.ts",
+    "http_function_declarations": [
+      "POST"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API064",
+    "source": "src/app/api/v1/mobile/account/money/route.ts",
+    "http_function_declarations": [
+      "GET"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API065",
+    "source": "src/app/api/v1/mobile/account/money/transfers/route.ts",
+    "http_function_declarations": [
+      "POST"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API066",
+    "source": "src/app/api/v1/mobile/account/notifications/route.ts",
+    "http_function_declarations": [
+      "GET"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API067",
+    "source": "src/app/api/v1/mobile/account/project-material/route.ts",
+    "http_function_declarations": [
+      "GET",
+      "POST"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API068",
+    "source": "src/app/api/v1/mobile/account/projects/[id]/action/route.ts",
+    "http_function_declarations": [
+      "POST"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API069",
+    "source": "src/app/api/v1/mobile/account/projects/[id]/budget/route.ts",
+    "http_function_declarations": [
+      "PUT"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API070",
+    "source": "src/app/api/v1/mobile/account/projects/[id]/costing/route.ts",
+    "http_function_declarations": [
+      "GET",
+      "POST"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API071",
+    "source": "src/app/api/v1/mobile/account/projects/[id]/route.ts",
+    "http_function_declarations": [
+      "GET"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API072",
+    "source": "src/app/api/v1/mobile/account/projects/options/route.ts",
+    "http_function_declarations": [
+      "GET"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API073",
+    "source": "src/app/api/v1/mobile/account/projects/route.ts",
+    "http_function_declarations": [
+      "GET",
+      "POST",
+      "PATCH"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API074",
+    "source": "src/app/api/v1/mobile/account/purchases/[id]/post/route.ts",
+    "http_function_declarations": [
+      "POST"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API075",
+    "source": "src/app/api/v1/mobile/account/purchases/[id]/route.ts",
+    "http_function_declarations": [
+      "GET"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API076",
+    "source": "src/app/api/v1/mobile/account/purchases/options/route.ts",
+    "http_function_declarations": [
+      "GET"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API077",
+    "source": "src/app/api/v1/mobile/account/purchases/route.ts",
+    "http_function_declarations": [
+      "GET",
+      "POST"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API078",
+    "source": "src/app/api/v1/mobile/account/quotations/[id]/action/route.ts",
+    "http_function_declarations": [
+      "POST"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API079",
+    "source": "src/app/api/v1/mobile/account/quotations/[id]/pdf/route.ts",
+    "http_function_declarations": [
+      "GET"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API080",
+    "source": "src/app/api/v1/mobile/account/quotations/[id]/route.ts",
+    "http_function_declarations": [
+      "GET",
+      "PATCH"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API081",
+    "source": "src/app/api/v1/mobile/account/quotations/options/route.ts",
+    "http_function_declarations": [
+      "GET"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API082",
+    "source": "src/app/api/v1/mobile/account/quotations/route.ts",
+    "http_function_declarations": [
+      "GET",
+      "POST"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API083",
+    "source": "src/app/api/v1/mobile/account/receipts/route.ts",
+    "http_function_declarations": [
+      "GET",
+      "POST"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API084",
+    "source": "src/app/api/v1/mobile/account/recycle-bin/[id]/restore/route.ts",
+    "http_function_declarations": [
+      "POST"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API085",
+    "source": "src/app/api/v1/mobile/account/reports/[report]/[format]/route.ts",
+    "http_function_declarations": [
+      "GET"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API086",
+    "source": "src/app/api/v1/mobile/account/reports/[report]/route.ts",
+    "http_function_declarations": [
+      "GET"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API087",
+    "source": "src/app/api/v1/mobile/account/reports/options/route.ts",
+    "http_function_declarations": [
+      "GET"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API088",
+    "source": "src/app/api/v1/mobile/account/settings/[section]/route.ts",
+    "http_function_declarations": [
+      "POST"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API089",
+    "source": "src/app/api/v1/mobile/account/settings/route.ts",
+    "http_function_declarations": [
+      "GET"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API090",
+    "source": "src/app/api/v1/mobile/account/signature/route.ts",
+    "http_function_declarations": [
+      "GET",
+      "POST",
+      "DELETE"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API091",
+    "source": "src/app/api/v1/mobile/account/tax/route.ts",
+    "http_function_declarations": [
+      "GET",
+      "POST"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API092",
+    "source": "src/app/api/v1/mobile/account/transactions/[id]/post/route.ts",
+    "http_function_declarations": [
+      "POST"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API093",
+    "source": "src/app/api/v1/mobile/account/transactions/[id]/route.ts",
+    "http_function_declarations": [
+      "GET",
+      "PATCH",
+      "DELETE"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API094",
+    "source": "src/app/api/v1/mobile/account/transactions/options/route.ts",
+    "http_function_declarations": [
+      "GET"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API095",
+    "source": "src/app/api/v1/mobile/account/transactions/route.ts",
+    "http_function_declarations": [
+      "GET",
+      "POST"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API096",
+    "source": "src/app/api/v1/mobile/account/users/route.ts",
+    "http_function_declarations": [
+      "GET",
+      "POST",
+      "PATCH"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API097",
+    "source": "src/app/api/v1/mobile/account/utilities/[kind]/route.ts",
+    "http_function_declarations": [
+      "GET"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API098",
+    "source": "src/app/api/v1/mobile/account/vendor-payments/route.ts",
+    "http_function_declarations": [
+      "GET",
+      "POST"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API099",
+    "source": "src/app/api/v1/mobile/attendance/overview/route.ts",
+    "http_function_declarations": [
+      "GET"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API100",
+    "source": "src/app/api/v1/mobile/attendance/route.ts",
+    "http_function_declarations": [
+      "GET",
+      "POST"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API101",
+    "source": "src/app/api/v1/mobile/auth/email-verification/route.ts",
+    "http_function_declarations": [
+      "GET",
+      "POST"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API102",
+    "source": "src/app/api/v1/mobile/auth/login/route.ts",
+    "http_function_declarations": [
+      "POST"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API103",
+    "source": "src/app/api/v1/mobile/auth/logout/route.ts",
+    "http_function_declarations": [
+      "POST"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API104",
+    "source": "src/app/api/v1/mobile/auth/password/route.ts",
+    "http_function_declarations": [
+      "POST"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API105",
+    "source": "src/app/api/v1/mobile/auth/register/route.ts",
+    "http_function_declarations": [
+      "POST"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API106",
+    "source": "src/app/api/v1/mobile/billing/route.ts",
+    "http_function_declarations": [
+      "GET",
+      "POST"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API107",
+    "source": "src/app/api/v1/mobile/bootstrap/route.ts",
+    "http_function_declarations": [
+      "GET"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API108",
+    "source": "src/app/api/v1/mobile/branches/route.ts",
+    "http_function_declarations": [
+      "GET",
+      "POST",
+      "PATCH"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API109",
+    "source": "src/app/api/v1/mobile/company-logo/route.ts",
+    "http_function_declarations": [
+      "GET"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API110",
+    "source": "src/app/api/v1/mobile/company/logo/route.ts",
+    "http_function_declarations": [
+      "POST"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API111",
+    "source": "src/app/api/v1/mobile/company/route.ts",
+    "http_function_declarations": [
+      "GET",
+      "PATCH"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API112",
+    "source": "src/app/api/v1/mobile/customers/route.ts",
+    "http_function_declarations": [
+      "GET",
+      "POST"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API113",
+    "source": "src/app/api/v1/mobile/dashboard/route.ts",
+    "http_function_declarations": [
+      "GET"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API114",
+    "source": "src/app/api/v1/mobile/employees/route.ts",
+    "http_function_declarations": [
+      "GET",
+      "POST",
+      "PATCH"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API115",
+    "source": "src/app/api/v1/mobile/field/route.ts",
+    "http_function_declarations": [
+      "GET",
+      "POST"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API116",
+    "source": "src/app/api/v1/mobile/follow-ups/route.ts",
+    "http_function_declarations": [
+      "GET",
+      "POST"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API117",
+    "source": "src/app/api/v1/mobile/leads/route.ts",
+    "http_function_declarations": [
+      "GET",
+      "POST"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API118",
+    "source": "src/app/api/v1/mobile/locations/batch/route.ts",
+    "http_function_declarations": [
+      "POST"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API119",
+    "source": "src/app/api/v1/mobile/locations/route.ts",
+    "http_function_declarations": [
+      "POST"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API120",
+    "source": "src/app/api/v1/mobile/notifications/route.ts",
+    "http_function_declarations": [
+      "GET",
+      "POST"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API121",
+    "source": "src/app/api/v1/mobile/push/route.ts",
+    "http_function_declarations": [
+      "POST"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API122",
+    "source": "src/app/api/v1/mobile/reports/[report]/excel/route.ts",
+    "http_function_declarations": [
+      "GET"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API123",
+    "source": "src/app/api/v1/mobile/reports/route.ts",
+    "http_function_declarations": [
+      "GET"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API124",
+    "source": "src/app/api/v1/mobile/targets/route.ts",
+    "http_function_declarations": [
+      "GET",
+      "POST",
+      "PATCH"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API125",
+    "source": "src/app/api/v1/mobile/telecalling/route.ts",
+    "http_function_declarations": [
+      "GET",
+      "POST"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API126",
+    "source": "src/app/api/v1/mobile/visit-photos/[visitId]/thumbnail/route.ts",
+    "http_function_declarations": [
+      "GET"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API127",
+    "source": "src/app/api/visit-photos/[visitId]/route.ts",
+    "http_function_declarations": [
+      "GET"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API128",
+    "source": "src/app/api/visit-photos/[visitId]/thumbnail/route.ts",
+    "http_function_declarations": [
+      "GET"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API129",
+    "source": "src/app/api/workspace/follow-ups/route.ts",
+    "http_function_declarations": [
+      "POST"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  },
+  {
+    "id": "API130",
+    "source": "src/app/api/workspace/leads/stage/route.ts",
+    "http_function_declarations": [
+      "POST"
+    ],
+    "scope": "ROUTE_DECLARATION_AND_CALL_LOCATOR_NOT_METHOD_ACCEPTANCE"
+  }
+]

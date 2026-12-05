@@ -1,0 +1,6 @@
+{
+  "src/lib/leads/service.ts": "f279c6e037b6a388177b12a5ac8869447fbb94f833a07725399e6b736819a8db",
+  "src/lib/telecalling/service.ts": "cc62beb157cbbfd73f7fa4b86b22a1ee569ea19f090d09e1acbe0923af98e1f8",
+  "src/lib/mobile/telecalling.ts": "9026c178e18e1de51434aa77d5aa3fa68c3fd238fdf8f4e33d6cf5215abcf464",
+  "prisma/migrations/20260923183000_telecalling_workflow/migration.sql": "333fe1be1f3a6c1c60da02a9daf30704d33bc1badaf048d8e6fd268253c29c11"
+}

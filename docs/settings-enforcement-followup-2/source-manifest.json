@@ -1,0 +1,10 @@
+{
+  "source_revision": "7ae78254574f101073e9bd0fb32cf71d53a5c30e",
+  "files": {
+    "src/app/workspace/account/transactions/new/commercial-editor.tsx": "90b05771fe66fd7070cd34f756183a7d0924d3bbe54615c23158b76cf5fccbb9",
+    "src/lib/account/item-settings-policy.ts": "01dff48907a7bb0082dbf48b98b07906964934fef28bc4d7010ec121bbbd8bc1",
+    "src/lib/account/item-master-policy.ts": "10b4695c31c9af3523acd11c2754e5cd14b9a00b7b62da1ae70c9b1296e30a06",
+    "src/lib/account/commercial.ts": "2ff129ec38ad9dea3566f6ea65f44afd6d57dd9a25b4bb3034223d9896fa506f",
+    "src/lib/account/item-workflow-settings.ts": "bb7bebcfab986926f16f7f96ff349714f6700d0eedd87b0e7af07de2a1e124b7"
+  }
+}

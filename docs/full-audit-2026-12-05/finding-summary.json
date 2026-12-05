@@ -1,0 +1,13 @@
+{
+  "record_count": 32,
+  "resolved_records": 4,
+  "active_records": 28,
+  "active_severities": {
+    "Medium": 20,
+    "Low": 6,
+    "High": 2
+  },
+  "implementation_present_acceptance_pending": 2,
+  "implementation_candidates": 26,
+  "caution": "Includes test reliability findings. Neither record totals nor green CI establish universal device/provider/production or per-ID acceptance."
+}

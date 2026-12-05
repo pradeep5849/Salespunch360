@@ -1,0 +1,5812 @@
+[
+  {
+    "source": "next.build-concurrency.test.ts",
+    "broad_run_status_counts": {
+      "passed": 1
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "prisma/migrations/20260911250000_a11_a14_final_accounting_corrections/migration.contract.test.ts",
+    "broad_run_status_counts": {
+      "passed": 2
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "prisma/migrations/a1-account-core.contract.test.ts",
+    "broad_run_status_counts": {
+      "passed": 15
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "prisma/migrations/a11-a14-expansion.contract.test.ts",
+    "broad_run_status_counts": {
+      "passed": 4
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "prisma/migrations/a15-a17-finalization.contract.test.ts",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "prisma/migrations/a2-accounting-engine.contract.test.ts",
+    "broad_run_status_counts": {
+      "passed": 10
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "prisma/migrations/a2-journal-line-immutability.contract.test.ts",
+    "broad_run_status_counts": {
+      "passed": 5
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "prisma/migrations/a4-a5-hardening.contract.test.ts",
+    "broad_run_status_counts": {
+      "passed": 21
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "prisma/migrations/a4-a5-modules.contract.test.ts",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "prisma/migrations/f0-f6-final-closure.contract.test.ts",
+    "broad_run_status_counts": {
+      "passed": 4
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "prisma/migrations/f0-f6-tenant-invariants.contract.test.ts",
+    "broad_run_status_counts": {
+      "passed": 4
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "prisma/migrations/f3kl-canonical-sales-billing.contract.test.ts",
+    "broad_run_status_counts": {
+      "passed": 5
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "prisma/migrations/f4-registration-company-setup.contract.test.ts",
+    "broad_run_status_counts": {
+      "passed": 1
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "prisma/migrations/minimal-employee-profile.contract.test.ts",
+    "broad_run_status_counts": {
+      "passed": 1
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "prisma/migrations/roles-permission-foundation.contract.test.ts",
+    "broad_run_status_counts": {
+      "passed": 1
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "prisma/migrations/workspace-lifecycle.contract.test.ts",
+    "broad_run_status_counts": {
+      "passed": 5
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "prisma/migrations/y02-y03-corrections.contract.test.ts",
+    "broad_run_status_counts": {
+      "passed": 5
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "scripts/build-lighthouse-summary.test.ts",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "scripts/check-production-health.test.ts",
+    "broad_run_status_counts": {
+      "passed": 10
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "scripts/check-runtime-schema.test.mjs",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "scripts/migrate-deploy-safe.contract.test.ts",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "scripts/production-build.test.ts",
+    "broad_run_status_counts": {
+      "passed": 6
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "scripts/production-readiness/data-api-probe.test.ts",
+    "broad_run_status_counts": {
+      "passed": 6
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "scripts/recovery-drill.integration.test.ts",
+    "broad_run_status_counts": {
+      "skipped": 5
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "scripts/recovery-drill.test.ts",
+    "broad_run_status_counts": {
+      "passed": 4
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/app/(marketing)/public-content.regression.test.tsx",
+    "broad_run_status_counts": {
+      "passed": 2
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/app/actions/account-party-creation.test.ts",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/app/actions/account-user-feedback.test.ts",
+    "broad_run_status_counts": {
+      "passed": 2
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/app/actions/attendance-feedback.test.ts",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/app/actions/auth.sign-in.test.ts",
+    "broad_run_status_counts": {
+      "passed": 8
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/app/actions/billing-validation-feedback.test.ts",
+    "broad_run_status_counts": {
+      "passed": 2
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/app/actions/change-password.test.ts",
+    "broad_run_status_counts": {
+      "passed": 7
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/app/actions/commercial.test.ts",
+    "broad_run_status_counts": {
+      "passed": 17
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/app/actions/customer-assignment-feedback.test.ts",
+    "broad_run_status_counts": {
+      "passed": 2
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/app/actions/customers.r2.test.ts",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/app/actions/email-verification.test.ts",
+    "broad_run_status_counts": {
+      "passed": 4
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/app/actions/employee-travel-partial-save.test.ts",
+    "broad_run_status_counts": {
+      "passed": 2
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/app/actions/follow-up-feedback.test.ts",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/app/actions/leads-edit-feedback.test.ts",
+    "broad_run_status_counts": {
+      "passed": 1
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/app/actions/money-transfer.test.ts",
+    "broad_run_status_counts": {
+      "passed": 4
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/app/actions/operations-feedback.test.ts",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/app/actions/owner-identity.test.ts",
+    "broad_run_status_counts": {
+      "passed": 4
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/app/actions/period-lock-feedback.test.ts",
+    "broad_run_status_counts": {
+      "passed": 6
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/app/actions/permanent-company-delete.test.ts",
+    "broad_run_status_counts": {
+      "passed": 2
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/app/actions/project-material.test.ts",
+    "broad_run_status_counts": {
+      "passed": 2
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/app/actions/telecaller-status-feedback.test.ts",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/app/actions/visits.test.ts",
+    "broad_run_status_counts": {
+      "passed": 17
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/app/admin/billing/f3kl-ui.regression.test.ts",
+    "broad_run_status_counts": {
+      "passed": 2
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/app/admin/companies/page.test.tsx",
+    "broad_run_status_counts": {
+      "passed": 1
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/app/admin/public-content-validation.regression.test.ts",
+    "broad_run_status_counts": {
+      "passed": 6
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/app/api/account/backup/google/routes.test.ts",
+    "broad_run_status_counts": {
+      "passed": 9
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/app/api/account/inventory/stock-summary/stock-summary-export.test.ts",
+    "broad_run_status_counts": {
+      "passed": 2
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/app/api/account/print/[documentType]/[id]/route.test.ts",
+    "broad_run_status_counts": {
+      "passed": 4
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/app/api/account/utilities/backup/route.test.ts",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/app/api/auth/session-status/route.test.ts",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/app/api/company-logo/route.test.ts",
+    "broad_run_status_counts": {
+      "passed": 2
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/app/api/expense-attachments/[id]/route.test.ts",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/app/api/internal/account-backups/route.test.ts",
+    "broad_run_status_counts": {
+      "passed": 2
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/app/api/internal/account-recycle-cleanup/route.test.ts",
+    "broad_run_status_counts": {
+      "passed": 4
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/app/api/internal/follow-up-reminders/route.test.ts",
+    "broad_run_status_counts": {
+      "passed": 2
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/app/api/reports/[report]/excel/route.test.ts",
+    "broad_run_status_counts": {
+      "passed": 2
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/app/api/v1/mobile/account/backup/route.test.ts",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/app/api/v1/mobile/account/inventory/stock-summary/stock-summary.test.ts",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/app/api/v1/mobile/account/money/accounts/[id]/history/route.test.ts",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/app/api/v1/mobile/account/money/adjustments/route.test.ts",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/app/api/v1/mobile/account/money/asset-funding/route.test.ts",
+    "broad_run_status_counts": {
+      "passed": 5
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/app/api/v1/mobile/account/money/cheques/cheque-write.routes.test.ts",
+    "broad_run_status_counts": {
+      "passed": 5
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/app/api/v1/mobile/account/money/loans/[id]/history/route.test.ts",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/app/api/v1/mobile/account/money/loans/[id]/lifecycle/route.test.ts",
+    "broad_run_status_counts": {
+      "passed": 2
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/app/api/v1/mobile/account/money/loans/[id]/route.test.ts",
+    "broad_run_status_counts": {
+      "passed": 2
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/app/api/v1/mobile/account/money/loans/[id]/top-up/route.test.ts",
+    "broad_run_status_counts": {
+      "passed": 2
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/app/api/v1/mobile/account/money/loans/overview/route.test.ts",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/app/api/v1/mobile/account/money/money-context.test.ts",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/app/api/v1/mobile/account/money/owners/[id]/corrections/route.test.ts",
+    "broad_run_status_counts": {
+      "passed": 4
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/app/api/v1/mobile/account/notifications/route.test.ts",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/app/api/v1/mobile/account/quotations/[id]/conversion-preview/route.test.ts",
+    "broad_run_status_counts": {
+      "passed": 17
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/app/api/v1/mobile/account/receipts/review/route.test.ts",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/app/api/v1/mobile/account/transactions/[id]/confirm/route.test.ts",
+    "broad_run_status_counts": {
+      "passed": 11
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/app/api/v1/mobile/account/unit-assignment/route.test.ts",
+    "broad_run_status_counts": {
+      "passed": 2
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/app/api/v1/mobile/auth/register/route.test.ts",
+    "broad_run_status_counts": {
+      "passed": 4
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/app/api/v1/mobile/billing/route.test.ts",
+    "broad_run_status_counts": {
+      "passed": 1
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/app/api/v1/mobile/branches/route.test.ts",
+    "broad_run_status_counts": {
+      "passed": 2
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/app/api/v1/mobile/leads-input.routes.test.ts",
+    "broad_run_status_counts": {
+      "passed": 5
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/app/api/v1/mobile/mobile-domain-error.routes.test.ts",
+    "broad_run_status_counts": {
+      "passed": 17
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/app/api/v1/mobile/mobile-error-contract.routes.test.ts",
+    "broad_run_status_counts": {
+      "passed": 14
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/app/api/v1/mobile/mobile-unauthorized.routes.test.ts",
+    "broad_run_status_counts": {
+      "passed": 14
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/app/register/registration-form.contract.test.ts",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/app/sitemap.test.ts",
+    "broad_run_status_counts": {
+      "passed": 1
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/app/workspace/account/accounting/journals/[id]/page.test.tsx",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/app/workspace/account/dashboard/page.test.tsx",
+    "broad_run_status_counts": {
+      "passed": 6
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/app/workspace/account/menu/page.test.tsx",
+    "broad_run_status_counts": {
+      "passed": 5
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/app/workspace/account/transactions/money/money-form.test.ts",
+    "broad_run_status_counts": {
+      "passed": 4
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/app/workspace/account/transactions/new/commercial-editor.test.ts",
+    "broad_run_status_counts": {
+      "passed": 11
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/app/workspace/account/transactions/new/commercial-projects.test.ts",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/app/workspace/account/transactions/new/sale-invoice-editor.test.ts",
+    "broad_run_status_counts": {
+      "passed": 4
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/app/workspace/account/transactions/new/sale-invoice-vyapar.test.ts",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/app/workspace/account/utilities/verification/page.test.tsx",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/app/workspace/attendance/page.test.tsx",
+    "broad_run_status_counts": {
+      "passed": 2
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/app/workspace/billing/actions/page.test.tsx",
+    "broad_run_status_counts": {
+      "passed": 2
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/app/workspace/billing/checkout/account/page.test.tsx",
+    "broad_run_status_counts": {
+      "passed": 7
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/app/workspace/billing/pending/page.test.tsx",
+    "broad_run_status_counts": {
+      "passed": 4
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/app/workspace/check-ins/ui.regression.test.ts",
+    "broad_run_status_counts": {
+      "passed": 5
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/app/workspace/checkin-address-ui.regression.test.ts",
+    "broad_run_status_counts": {
+      "passed": 4
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/app/workspace/employees/directory-policy.test.ts",
+    "broad_run_status_counts": {
+      "passed": 25
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/app/workspace/employees/directory-search.test.ts",
+    "broad_run_status_counts": {
+      "passed": 5
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/app/workspace/employees/employee-controls.contract.test.ts",
+    "broad_run_status_counts": {
+      "passed": 9
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/app/workspace/employees/f3kl-ui.regression.test.ts",
+    "broad_run_status_counts": {
+      "passed": 7
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/app/workspace/employees/page.authorization.test.tsx",
+    "broad_run_status_counts": {
+      "passed": 6
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/app/workspace/employees/presentation.test.ts",
+    "broad_run_status_counts": {
+      "passed": 2
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/app/workspace/employees/sales/edit/[id]/sales-role-options.test.tsx",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/app/workspace/final-ui-batch.contract.test.ts",
+    "broad_run_status_counts": {
+      "passed": 5
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/app/workspace/leads/page.test.tsx",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/app/workspace/leads/pending-phone-form.test.tsx",
+    "broad_run_status_counts": {
+      "passed": 2
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/app/workspace/live-tracking-navigation.test.ts",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/app/workspace/reports/attendance-pagination.test.tsx",
+    "broad_run_status_counts": {
+      "passed": 1
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/app/workspace/reports/check-ins/visit-details.test.tsx",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/app/workspace/reports/expenses/authorization-ui.test.ts",
+    "broad_run_status_counts": {
+      "passed": 2
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/app/workspace/ui-cleanup.regression.test.ts",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/app/workspace/ui-sizing.regression.test.ts",
+    "broad_run_status_counts": {
+      "passed": 4
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/app/workspace/w5b-ui.regression.test.ts",
+    "broad_run_status_counts": {
+      "passed": 4
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/components/account/__tests__/account-mobile-home.contract.test.ts",
+    "broad_run_status_counts": {
+      "passed": 5
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/components/account/__tests__/account-settings.contract.test.ts",
+    "broad_run_status_counts": {
+      "passed": 12
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/components/account/__tests__/party-items-ui.contract.test.ts",
+    "broad_run_status_counts": {
+      "passed": 7
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/components/account/__tests__/sale-settings-corrections.contract.test.ts",
+    "broad_run_status_counts": {
+      "passed": 5
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/components/account/account-navigation-regression.test.ts",
+    "broad_run_status_counts": {
+      "passed": 2
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/components/account/account-timestamp.test.tsx",
+    "broad_run_status_counts": {
+      "passed": 2
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/components/account/account-ui.test.tsx",
+    "broad_run_status_counts": {
+      "passed": 6
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/components/account/backup-preferences-fields.test.tsx",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/components/account/backup-transfer.test.ts",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/components/account/custom-field-input.test.tsx",
+    "broad_run_status_counts": {
+      "passed": 4
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/components/account/d-final-ui.contract.test.ts",
+    "broad_run_status_counts": {
+      "passed": 6
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/components/account/master-summary.test.tsx",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/components/account/print-page-images.test.ts",
+    "broad_run_status_counts": {
+      "passed": 4
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/components/account/save-feedback.test.ts",
+    "broad_run_status_counts": {
+      "passed": 7
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/components/account/share-print-file.test.ts",
+    "broad_run_status_counts": {
+      "passed": 5
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/components/brand-logo.test.tsx",
+    "broad_run_status_counts": {
+      "passed": 1
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/components/public/inquiry-accessibility.test.ts",
+    "broad_run_status_counts": {
+      "passed": 8
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/components/public/public-footer.test.tsx",
+    "broad_run_status_counts": {
+      "passed": 1
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/components/workspace/branch-presentation.test.tsx",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/components/workspace/company-identity-logo.test.tsx",
+    "broad_run_status_counts": {
+      "passed": 2
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/components/workspace/download-excel.test.tsx",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/components/workspace/profile-menu.test.ts",
+    "broad_run_status_counts": {
+      "passed": 1
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/components/workspace/workspace-header.regression.test.ts",
+    "broad_run_status_counts": {
+      "passed": 4
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/components/workspace/workspace-page-header.test.tsx",
+    "broad_run_status_counts": {
+      "passed": 1
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/a1.test.ts",
+    "broad_run_status_counts": {
+      "passed": 6
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/a11-a14-runtime-closure.contract.test.ts",
+    "broad_run_status_counts": {
+      "passed": 4
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/a15-imports.test.ts",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/a16-print-settings.test.ts",
+    "broad_run_status_counts": {
+      "passed": 5
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/a17-navigation.test.ts",
+    "broad_run_status_counts": {
+      "passed": 13
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/a6-closure.contract.test.ts",
+    "broad_run_status_counts": {
+      "passed": 4
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/a6-migration.contract.test.ts",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/a8-a10-closure-migration.contract.test.ts",
+    "broad_run_status_counts": {
+      "passed": 6
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/a8-a10-correction.contract.test.ts",
+    "broad_run_status_counts": {
+      "passed": 5
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/account-home.test.ts",
+    "broad_run_status_counts": {
+      "passed": 5
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/account-items-navigation.contract.test.ts",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/action-feedback.test.ts",
+    "broad_run_status_counts": {
+      "passed": 6
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/active-items-page.runtime.test.ts",
+    "broad_run_status_counts": {
+      "passed": 4
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/advanced-accounting-navigation.test.ts",
+    "broad_run_status_counts": {
+      "passed": 4
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/allocated-payment.integration.test.ts",
+    "broad_run_status_counts": {
+      "skipped": 7
+    },
+    "database_subset_status_counts": {
+      "passed": 7
+    },
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/android-project-parity.test.ts",
+    "broad_run_status_counts": {
+      "passed": 2
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/android-purchase-project-parity.test.ts",
+    "broad_run_status_counts": {
+      "passed": 7
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/asset-access.regression.test.ts",
+    "broad_run_status_counts": {
+      "passed": 10
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/asset-input.test.ts",
+    "broad_run_status_counts": {
+      "passed": 22
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/asset-lifecycle.regression.test.ts",
+    "broad_run_status_counts": {
+      "passed": 7
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/asset-navigation.regression.test.ts",
+    "broad_run_status_counts": {
+      "passed": 8
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/asset-opening-value.test.ts",
+    "broad_run_status_counts": {
+      "passed": 9
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/assets.test.ts",
+    "broad_run_status_counts": {
+      "passed": 2
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/attachment-name.test.ts",
+    "broad_run_status_counts": {
+      "passed": 9
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/audit-history.test.ts",
+    "broad_run_status_counts": {
+      "passed": 10
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/audit-redaction.test.ts",
+    "broad_run_status_counts": {
+      "passed": 1
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/b1-b4-platform-parity.contract.test.ts",
+    "broad_run_status_counts": {
+      "passed": 1
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/b12-unified-project.contract.test.ts",
+    "broad_run_status_counts": {
+      "passed": 8
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/backup-expense-items.integration.test.ts",
+    "broad_run_status_counts": {
+      "skipped": 2
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/backup-private-files.test.ts",
+    "broad_run_status_counts": {
+      "passed": 10
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/backup-settings.runtime.test.ts",
+    "broad_run_status_counts": {
+      "passed": 15
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/backup-snapshot.runtime.test.ts",
+    "broad_run_status_counts": {
+      "passed": 15
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/branch-dashboard.expenses.test.ts",
+    "broad_run_status_counts": {
+      "passed": 1
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/calendar-date-input.test.ts",
+    "broad_run_status_counts": {
+      "passed": 1
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/category-feedback.runtime.test.ts",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/category-metadata.test.ts",
+    "broad_run_status_counts": {
+      "passed": 6
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/cheque-entry-scope.test.ts",
+    "broad_run_status_counts": {
+      "passed": 5
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/cheque-finance.integration.test.ts",
+    "broad_run_status_counts": {
+      "skipped": 37
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/cheque-list.test.ts",
+    "broad_run_status_counts": {
+      "passed": 14
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/cheque-transaction-target.test.ts",
+    "broad_run_status_counts": {
+      "passed": 7
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/cheque-transitions.integration.test.ts",
+    "broad_run_status_counts": {
+      "skipped": 7
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/cheque-transitions.runtime.test.ts",
+    "broad_run_status_counts": {
+      "passed": 12
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/close-books.integration.test.ts",
+    "broad_run_status_counts": {
+      "skipped": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/commercial-action-errors.test.ts",
+    "broad_run_status_counts": {
+      "passed": 6
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/commercial-editor-pricing.test.ts",
+    "broad_run_status_counts": {
+      "passed": 7
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/commercial-policy.test.ts",
+    "broad_run_status_counts": {
+      "passed": 13
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/commercial-project-input.test.ts",
+    "broad_run_status_counts": {
+      "passed": 11
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/commercial-reminders.runtime.test.ts",
+    "broad_run_status_counts": {
+      "passed": 4
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/commercial-request-identity.test.ts",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/commercial-stock-quantity.test.ts",
+    "broad_run_status_counts": {
+      "passed": 4
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/commercial-unit-history.integration.test.ts",
+    "broad_run_status_counts": {
+      "skipped": 22
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/commercial-unit-snapshot.test.ts",
+    "broad_run_status_counts": {
+      "passed": 5
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/commercial.contract.test.ts",
+    "broad_run_status_counts": {
+      "passed": 15
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/commercial.runtime.test.ts",
+    "broad_run_status_counts": {
+      "passed": 12
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/company-restore.integration.test.ts",
+    "broad_run_status_counts": {
+      "skipped": 4
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/custom-field-settings.runtime.test.ts",
+    "broad_run_status_counts": {
+      "passed": 16
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/custom-field-values.test.ts",
+    "broad_run_status_counts": {
+      "passed": 7
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/customer-branch-isolation.test.ts",
+    "broad_run_status_counts": {
+      "passed": 15
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/customer-price-options.test.ts",
+    "broad_run_status_counts": {
+      "passed": 5
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/customer-price-selection.test.ts",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/d-final-branch-context.test.ts",
+    "broad_run_status_counts": {
+      "passed": 4
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/dashboard-links.test.ts",
+    "broad_run_status_counts": {
+      "passed": 8
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/dashboard-policy.test.ts",
+    "broad_run_status_counts": {
+      "passed": 7
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/dashboard.integration.test.ts",
+    "broad_run_status_counts": {
+      "skipped": 4
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/display-preferences.test.ts",
+    "broad_run_status_counts": {
+      "passed": 18
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/document-outstandings-batch.test.ts",
+    "broad_run_status_counts": {
+      "passed": 1
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/expense-alerts.test.ts",
+    "broad_run_status_counts": {
+      "passed": 4
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/expense-capabilities.test.ts",
+    "broad_run_status_counts": {
+      "passed": 18
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/expense-input.test.ts",
+    "broad_run_status_counts": {
+      "passed": 4
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/expense-items.test.ts",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/expense-list.runtime.test.ts",
+    "broad_run_status_counts": {
+      "passed": 14
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/expense-summary.integration.test.ts",
+    "broad_run_status_counts": {
+      "skipped": 5
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/expense-summary.test.ts",
+    "broad_run_status_counts": {
+      "passed": 4
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/expense-totals.test.ts",
+    "broad_run_status_counts": {
+      "passed": 22
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/expenses.test.ts",
+    "broad_run_status_counts": {
+      "passed": 5
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/export-access.test.ts",
+    "broad_run_status_counts": {
+      "passed": 6
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/exports.runtime.test.ts",
+    "broad_run_status_counts": {
+      "passed": 4
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/final-corrections.contract.test.ts",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/final-corrections.test.ts",
+    "broad_run_status_counts": {
+      "passed": 9
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/financial-reports.test.ts",
+    "broad_run_status_counts": {
+      "passed": 7
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/financial-year-bootstrap.test.ts",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/free-item-reversal.test.ts",
+    "broad_run_status_counts": {
+      "passed": 4
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/general-settings.test.ts",
+    "broad_run_status_counts": {
+      "passed": 13
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/google-drive-backup.test.ts",
+    "broad_run_status_counts": {
+      "passed": 10
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/home-noncommercial.integration.test.ts",
+    "broad_run_status_counts": {
+      "skipped": 7
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/home-noncommercial.test.ts",
+    "broad_run_status_counts": {
+      "passed": 10
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/implementation.integration.test.ts",
+    "broad_run_status_counts": {
+      "skipped": 33
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/imports.integration.test.ts",
+    "broad_run_status_counts": {
+      "skipped": 4
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/imports.runtime.test.ts",
+    "broad_run_status_counts": {
+      "passed": 9
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/inventory-action.runtime.test.ts",
+    "broad_run_status_counts": {
+      "passed": 9
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/inventory-options.runtime.test.ts",
+    "broad_run_status_counts": {
+      "passed": 4
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/inventory-policy.test.ts",
+    "broad_run_status_counts": {
+      "passed": 7
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/inventory-product-context.test.ts",
+    "broad_run_status_counts": {
+      "passed": 2
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/inventory-tracking-input.test.ts",
+    "broad_run_status_counts": {
+      "passed": 7
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/inventory.test.ts",
+    "broad_run_status_counts": {
+      "passed": 4
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/invoice-bank-profile.test.ts",
+    "broad_run_status_counts": {
+      "passed": 6
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/invoice-print-options-validation.test.ts",
+    "broad_run_status_counts": {
+      "passed": 12
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/invoice-print-toggle-consumers.test.ts",
+    "broad_run_status_counts": {
+      "passed": 13
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/invoice-share.test.ts",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/item-activation.runtime.test.ts",
+    "broad_run_status_counts": {
+      "passed": 7
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/item-identifiers.test.ts",
+    "broad_run_status_counts": {
+      "passed": 5
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/item-master-policy.test.ts",
+    "broad_run_status_counts": {
+      "passed": 12
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/item-metadata.integration.test.ts",
+    "broad_run_status_counts": {
+      "skipped": 5
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/item-metadata.test.ts",
+    "broad_run_status_counts": {
+      "passed": 11
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/item-opening.integration.test.ts",
+    "broad_run_status_counts": {
+      "skipped": 9
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/item-opening.test.ts",
+    "broad_run_status_counts": {
+      "passed": 6
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/item-photo-upload.test.ts",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/item-photos.integration.test.ts",
+    "broad_run_status_counts": {
+      "skipped": 6
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/item-pricing.test.ts",
+    "broad_run_status_counts": {
+      "passed": 19
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/item-selected-unit-pricing.test.ts",
+    "broad_run_status_counts": {
+      "passed": 7
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/item-settings-policy.test.ts",
+    "broad_run_status_counts": {
+      "passed": 5
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/item-settings-quick.test.ts",
+    "broad_run_status_counts": {
+      "passed": 10
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/item-settings-save.runtime.test.ts",
+    "broad_run_status_counts": {
+      "passed": 4
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/item-workflow-settings.runtime.test.ts",
+    "broad_run_status_counts": {
+      "passed": 4
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/loan-history.test.ts",
+    "broad_run_status_counts": {
+      "passed": 4
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/loan-input.test.ts",
+    "broad_run_status_counts": {
+      "passed": 8
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/loan-opening-fee.test.ts",
+    "broad_run_status_counts": {
+      "passed": 4
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/loan-operations.test.ts",
+    "broad_run_status_counts": {
+      "passed": 4
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/loan-overview.test.ts",
+    "broad_run_status_counts": {
+      "passed": 4
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/loan-payment-total.test.ts",
+    "broad_run_status_counts": {
+      "passed": 5
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/master-scope.regression.test.ts",
+    "broad_run_status_counts": {
+      "passed": 5
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/master-search-parity.test.ts",
+    "broad_run_status_counts": {
+      "passed": 5
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/material-value-precision.test.ts",
+    "broad_run_status_counts": {
+      "passed": 4
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/migration-chain.integration.test.ts",
+    "broad_run_status_counts": {
+      "skipped": 1
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/mobile-home.query.test.ts",
+    "broad_run_status_counts": {
+      "passed": 7
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/mobile-home.test.ts",
+    "broad_run_status_counts": {
+      "passed": 2
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/mobile-phase-completion.test.ts",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/module-settings.test.ts",
+    "broad_run_status_counts": {
+      "passed": 8
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/module-setup.test.ts",
+    "broad_run_status_counts": {
+      "passed": 9
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/modules.runtime.test.ts",
+    "broad_run_status_counts": {
+      "passed": 9
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/modules.test.ts",
+    "broad_run_status_counts": {
+      "passed": 4
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/money-bank-metadata.test.ts",
+    "broad_run_status_counts": {
+      "passed": 7
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/money-edit.integration.test.ts",
+    "broad_run_status_counts": {
+      "skipped": 26
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/money-replay.runtime.test.ts",
+    "broad_run_status_counts": {
+      "passed": 16
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/money-routes.contract.test.ts",
+    "broad_run_status_counts": {
+      "passed": 6
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/money-sum.test.ts",
+    "broad_run_status_counts": {
+      "passed": 2
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/money-transfer-image.test.ts",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/money-transfer-modes.test.ts",
+    "broad_run_status_counts": {
+      "passed": 2
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/money.test.ts",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/notification-tabs.test.ts",
+    "broad_run_status_counts": {
+      "passed": 2
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/numbering-restart.integration.test.ts",
+    "broad_run_status_counts": {
+      "skipped": 5
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/numbering-sales-invoice.test.ts",
+    "broad_run_status_counts": {
+      "passed": 2
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/numbering.runtime.test.ts",
+    "broad_run_status_counts": {
+      "passed": 1
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/opening-balances.test.ts",
+    "broad_run_status_counts": {
+      "passed": 7
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/orders/fulfilment.test.ts",
+    "broad_run_status_counts": {
+      "passed": 16
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/owner-asset-funding.integration.test.ts",
+    "broad_run_status_counts": {
+      "skipped": 10
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/owner-asset-funding.test.ts",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/owner-capital-summary.test.ts",
+    "broad_run_status_counts": {
+      "passed": 5
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/owner-funds.integration.test.ts",
+    "broad_run_status_counts": {
+      "skipped": 18
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/owner-history.test.ts",
+    "broad_run_status_counts": {
+      "passed": 9
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/p1-project-workflow.contract.test.ts",
+    "broad_run_status_counts": {
+      "passed": 6
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/p2-branch-context.test.ts",
+    "broad_run_status_counts": {
+      "passed": 4
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/party-create.runtime.test.ts",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/party-metadata.test.ts",
+    "broad_run_status_counts": {
+      "passed": 16
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/party-settings.test.ts",
+    "broad_run_status_counts": {
+      "passed": 4
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/party-transfer-http.test.ts",
+    "broad_run_status_counts": {
+      "passed": 20
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/party-transfer-photo.test.ts",
+    "broad_run_status_counts": {
+      "passed": 2
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/party-transfer-policy.test.ts",
+    "broad_run_status_counts": {
+      "passed": 11
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/party-transfer-routes.test.ts",
+    "broad_run_status_counts": {
+      "passed": 19
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/party-transfers.integration.test.ts",
+    "broad_run_status_counts": {
+      "skipped": 19
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/payment-submission.integration.test.ts",
+    "broad_run_status_counts": {
+      "skipped": 5
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/posted-party-balances.test.ts",
+    "broad_run_status_counts": {
+      "passed": 5
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/private-document-files.test.ts",
+    "broad_run_status_counts": {
+      "passed": 12
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/product-price-policy.test.ts",
+    "broad_run_status_counts": {
+      "passed": 8
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/project-advance-acceptance.test.ts",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/project-advance.test.ts",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/project-archive-release.integration.test.ts",
+    "broad_run_status_counts": {
+      "skipped": 1
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/project-costing-material.test.ts",
+    "broad_run_status_counts": {
+      "passed": 2
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/project-costing.test.ts",
+    "broad_run_status_counts": {
+      "passed": 14
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/project-dashboard-access.test.ts",
+    "broad_run_status_counts": {
+      "passed": 2
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/project-dashboard-metrics.test.ts",
+    "broad_run_status_counts": {
+      "passed": 2
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/project-dashboard-payments.test.ts",
+    "broad_run_status_counts": {
+      "passed": 2
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/project-invoice-selection.test.ts",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/project-material-acceptance.test.ts",
+    "broad_run_status_counts": {
+      "passed": 6
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/project-material-behavior.test.ts",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/project-material-consumption.test.ts",
+    "broad_run_status_counts": {
+      "passed": 2
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/project-material-issue.test.ts",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/project-material-ledger.test.ts",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/project-material-reports.test.ts",
+    "broad_run_status_counts": {
+      "passed": 5
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/project-material-return.test.ts",
+    "broad_run_status_counts": {
+      "passed": 2
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/project-material-reversal.test.ts",
+    "broad_run_status_counts": {
+      "passed": 2
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/project-material-security.test.ts",
+    "broad_run_status_counts": {
+      "passed": 6
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/project-material-transfer.test.ts",
+    "broad_run_status_counts": {
+      "passed": 2
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/project-material-workflows.contract.test.ts",
+    "broad_run_status_counts": {
+      "passed": 2
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/project-payment-in.test.ts",
+    "broad_run_status_counts": {
+      "passed": 2
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/project-purchase-inventory.runtime.test.ts",
+    "broad_run_status_counts": {
+      "passed": 4
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/project-purchase-returns.test.ts",
+    "broad_run_status_counts": {
+      "passed": 4
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/project-workflow-capabilities.test.ts",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/project-workflow.integration.test.ts",
+    "broad_run_status_counts": {
+      "skipped": 41
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/projects.authorization.test.ts",
+    "broad_run_status_counts": {
+      "passed": 2
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/projects.closure.test.ts",
+    "broad_run_status_counts": {
+      "passed": 18
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/projects.security.test.ts",
+    "broad_run_status_counts": {
+      "passed": 6
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/projects.validation.test.ts",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/purchase-allocations.test.ts",
+    "broad_run_status_counts": {
+      "passed": 7
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/purchase-classification.test.ts",
+    "broad_run_status_counts": {
+      "passed": 8
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/purchase-detail-history.test.ts",
+    "broad_run_status_counts": {
+      "passed": 2
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/purchase-document-details.test.ts",
+    "broad_run_status_counts": {
+      "passed": 5
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/purchase-document-phase3.contract.test.ts",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/purchase-editor-lineage.test.ts",
+    "broad_run_status_counts": {
+      "passed": 2
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/purchase-posting-classification.test.ts",
+    "broad_run_status_counts": {
+      "passed": 2
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/purchase-project-independence.test.ts",
+    "broad_run_status_counts": {
+      "passed": 7
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/quantity-display.test.ts",
+    "broad_run_status_counts": {
+      "passed": 9
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/r2-performance.test.ts",
+    "broad_run_status_counts": {
+      "passed": 6
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/r2-project-history.test.ts",
+    "broad_run_status_counts": {
+      "passed": 5
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/receipt-entry-review.test.ts",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/receipt-link-review.test.ts",
+    "broad_run_status_counts": {
+      "passed": 4
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/recent-sale-prices.test.ts",
+    "broad_run_status_counts": {
+      "passed": 2
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/recurrence.test.ts",
+    "broad_run_status_counts": {
+      "passed": 4
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/recycle-list.test.ts",
+    "broad_run_status_counts": {
+      "passed": 8
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/recycle-retention.integration.test.ts",
+    "broad_run_status_counts": {
+      "skipped": 4
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/recycle-retention.test.ts",
+    "broad_run_status_counts": {
+      "passed": 2
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/reminder-execution.test.ts",
+    "broad_run_status_counts": {
+      "passed": 11
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/reports/all-parties.test.ts",
+    "broad_run_status_counts": {
+      "passed": 7
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/reports/all-transactions.test.ts",
+    "broad_run_status_counts": {
+      "passed": 9
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/reports/bank-statement.test.ts",
+    "broad_run_status_counts": {
+      "passed": 7
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/reports/cash-bank.test.ts",
+    "broad_run_status_counts": {
+      "passed": 4
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/reports/catalogue.test.ts",
+    "broad_run_status_counts": {
+      "passed": 14
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/reports/category-trade.test.ts",
+    "broad_run_status_counts": {
+      "passed": 10
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/reports/classification-sales.test.ts",
+    "broad_run_status_counts": {
+      "passed": 11
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/reports/date-storage.integration.test.ts",
+    "broad_run_status_counts": {
+      "skipped": 2
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/reports/dates.test.ts",
+    "broad_run_status_counts": {
+      "passed": 10
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/reports/day-book.test.ts",
+    "broad_run_status_counts": {
+      "passed": 8
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/reports/display.test.ts",
+    "broad_run_status_counts": {
+      "passed": 9
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/reports/expense-reports.test.ts",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/reports/export-data.test.ts",
+    "broad_run_status_counts": {
+      "passed": 2
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/reports/favourites.integration.test.ts",
+    "broad_run_status_counts": {
+      "skipped": 9
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/reports/gst-rate.test.ts",
+    "broad_run_status_counts": {
+      "passed": 8
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/reports/gst-transaction-alias.test.ts",
+    "broad_run_status_counts": {
+      "passed": 4
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/reports/item-batch.test.ts",
+    "broad_run_status_counts": {
+      "passed": 11
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/reports/item-detail.test.ts",
+    "broad_run_status_counts": {
+      "passed": 8
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/reports/item-discount.test.ts",
+    "broad_run_status_counts": {
+      "passed": 10
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/reports/item-serial.test.ts",
+    "broad_run_status_counts": {
+      "passed": 10
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/reports/ledger-breakdown.test.ts",
+    "broad_run_status_counts": {
+      "passed": 5
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/reports/loan-statement.test.ts",
+    "broad_run_status_counts": {
+      "passed": 8
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/reports/order-reports.test.ts",
+    "broad_run_status_counts": {
+      "passed": 7
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/reports/party-items.test.ts",
+    "broad_run_status_counts": {
+      "passed": 15
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/reports/party-trade.test.ts",
+    "broad_run_status_counts": {
+      "passed": 12
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/reports/pdf.test.ts",
+    "broad_run_status_counts": {
+      "passed": 4
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/reports/profit-presentation.test.ts",
+    "broad_run_status_counts": {
+      "passed": 6
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/reports/purchase-register.test.ts",
+    "broad_run_status_counts": {
+      "passed": 4
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/reports/quantity.test.ts",
+    "broad_run_status_counts": {
+      "passed": 6
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/reports/queries.test.ts",
+    "broad_run_status_counts": {
+      "passed": 7
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/reports/reference-inventory.test.ts",
+    "broad_run_status_counts": {
+      "passed": 4
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/reports/service-boundaries.test.ts",
+    "broad_run_status_counts": {
+      "passed": 17
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/reports/stock-category.test.ts",
+    "broad_run_status_counts": {
+      "passed": 8
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/reports/stock-detail-options.test.ts",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/reports/stock-detail.test.ts",
+    "broad_run_status_counts": {
+      "passed": 13
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/reports/stock-level.test.ts",
+    "broad_run_status_counts": {
+      "passed": 7
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/reports/tax-working.test.ts",
+    "broad_run_status_counts": {
+      "passed": 14
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/reports/withholding.test.ts",
+    "broad_run_status_counts": {
+      "passed": 9
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/retained-line-discount.test.ts",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/sale-attachment-http.test.ts",
+    "broad_run_status_counts": {
+      "passed": 7
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/sale-attachment-routes.test.ts",
+    "broad_run_status_counts": {
+      "passed": 15
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/sale-attachment-upload.test.ts",
+    "broad_run_status_counts": {
+      "passed": 6
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/sale-attachments.integration.test.ts",
+    "broad_run_status_counts": {
+      "skipped": 21
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/sale-duplicate.test.ts",
+    "broad_run_status_counts": {
+      "passed": 5
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/sale-invoice-identities.test.ts",
+    "broad_run_status_counts": {
+      "passed": 5
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/sale-invoice-identity.test.ts",
+    "broad_run_status_counts": {
+      "passed": 6
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/sale-invoice-save.runtime.test.ts",
+    "broad_run_status_counts": {
+      "passed": 21
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/sale-preview-calculation.test.ts",
+    "broad_run_status_counts": {
+      "passed": 11
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/sale-price-updates.test.ts",
+    "broad_run_status_counts": {
+      "passed": 6
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/sale-return-revisions.integration.test.ts",
+    "broad_run_status_counts": {
+      "skipped": 27
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/sale-return-revisions.test.ts",
+    "broad_run_status_counts": {
+      "passed": 20
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/sale-submit.test.ts",
+    "broad_run_status_counts": {
+      "passed": 15
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/sale-warehouse.test.ts",
+    "broad_run_status_counts": {
+      "passed": 6
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/saved-hsn-codes.test.ts",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/service.runtime.test.ts",
+    "broad_run_status_counts": {
+      "passed": 5
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/settings-workflows.test.ts",
+    "broad_run_status_counts": {
+      "passed": 12
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/signatures.test.ts",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/stock-display-decimal.test.ts",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/stock-retry.integration.test.ts",
+    "broad_run_status_counts": {
+      "skipped": 6
+    },
+    "database_subset_status_counts": {
+      "passed": 6
+    },
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/stock-summary-report.test.ts",
+    "broad_run_status_counts": {
+      "passed": 4
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/tabular-transfer.test.ts",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/tax-catalog.test.ts",
+    "broad_run_status_counts": {
+      "passed": 2
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/tax-settings.integration.test.ts",
+    "broad_run_status_counts": {
+      "skipped": 3
+    },
+    "database_subset_status_counts": {
+      "passed": 3
+    },
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/tax.test.ts",
+    "broad_run_status_counts": {
+      "passed": 5
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/three-blockers.test.ts",
+    "broad_run_status_counts": {
+      "passed": 15
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/transaction-header.test.ts",
+    "broad_run_status_counts": {
+      "passed": 5
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/transaction-launcher.test.ts",
+    "broad_run_status_counts": {
+      "passed": 2
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/transaction-list.integration.test.ts",
+    "broad_run_status_counts": {
+      "skipped": 2
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/transaction-retry.test.ts",
+    "broad_run_status_counts": {
+      "passed": 12
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/transaction-settings.test.ts",
+    "broad_run_status_counts": {
+      "passed": 2
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/unit-conversion-rate.test.ts",
+    "broad_run_status_counts": {
+      "passed": 1
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/unit-quantities.test.ts",
+    "broad_run_status_counts": {
+      "passed": 12
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/units.integration.test.ts",
+    "broad_run_status_counts": {
+      "skipped": 10
+    },
+    "database_subset_status_counts": {
+      "passed": 10
+    },
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/utilities-menu.test.ts",
+    "broad_run_status_counts": {
+      "passed": 8
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/verification-access.test.ts",
+    "broad_run_status_counts": {
+      "passed": 5
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/verification-actions.integration.test.ts",
+    "broad_run_status_counts": {
+      "skipped": 1
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/verification-actions.test.ts",
+    "broad_run_status_counts": {
+      "passed": 5
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/verification-budget.test.ts",
+    "broad_run_status_counts": {
+      "passed": 5
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/verification-ledgers.test.ts",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/verification-reconciliation.test.ts",
+    "broad_run_status_counts": {
+      "passed": 13
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/verification-transfers.test.ts",
+    "broad_run_status_counts": {
+      "passed": 10
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/won-project-handoff.contract.test.ts",
+    "broad_run_status_counts": {
+      "passed": 4
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/y01-document-policy.test.ts",
+    "broad_run_status_counts": {
+      "passed": 6
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/y04-print-coverage.test.ts",
+    "broad_run_status_counts": {
+      "passed": 52
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/y05-branch-pages.test.ts",
+    "broad_run_status_counts": {
+      "passed": 9
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/account/y06-prebuild-audit.test.ts",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/accounting/accounting.test.ts",
+    "broad_run_status_counts": {
+      "passed": 6
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/accounting/cost-centre-edit.test.ts",
+    "broad_run_status_counts": {
+      "passed": 4
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/accounting/journal-replay.test.ts",
+    "broad_run_status_counts": {
+      "passed": 5
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/accounting/service.contract.test.ts",
+    "broad_run_status_counts": {
+      "passed": 5
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/accounting/service.runtime.test.ts",
+    "broad_run_status_counts": {
+      "passed": 27
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/admin/dashboard.test.ts",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/admin/permanent-company-delete.test.ts",
+    "broad_run_status_counts": {
+      "passed": 24
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/attendance/overview.security.test.ts",
+    "broad_run_status_counts": {
+      "passed": 2
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/attendance/policy.test.ts",
+    "broad_run_status_counts": {
+      "passed": 4
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/attendance/start.security.test.ts",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/attendance/validation.test.ts",
+    "broad_run_status_counts": {
+      "passed": 9
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/auth/account-capabilities.test.ts",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/auth/authorization.global-admin.test.ts",
+    "broad_run_status_counts": {
+      "passed": 7
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/auth/authorization.mutation.test.ts",
+    "broad_run_status_counts": {
+      "passed": 2
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/auth/authorization.workspace.test.ts",
+    "broad_run_status_counts": {
+      "passed": 20
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/auth/customer-admin-mutation.regression.test.ts",
+    "broad_run_status_counts": {
+      "passed": 2
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/auth/eligibility.test.ts",
+    "broad_run_status_counts": {
+      "passed": 1
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/auth/email-verification.integration.test.ts",
+    "broad_run_status_counts": {
+      "skipped": 4
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/auth/email-verification.test.ts",
+    "broad_run_status_counts": {
+      "passed": 10
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/auth/initial-super-admin.test.ts",
+    "broad_run_status_counts": {
+      "passed": 6
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/auth/lifecycle.test.ts",
+    "broad_run_status_counts": {
+      "passed": 11
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/auth/office-manager.test.ts",
+    "broad_run_status_counts": {
+      "passed": 10
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/auth/p1-workspace.test.ts",
+    "broad_run_status_counts": {
+      "passed": 8
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/auth/permissions.test.ts",
+    "broad_run_status_counts": {
+      "passed": 20
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/auth/registration-logo.integration.test.ts",
+    "broad_run_status_counts": {
+      "skipped": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/auth/registration.test.ts",
+    "broad_run_status_counts": {
+      "passed": 2
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/auth/routing.test.ts",
+    "broad_run_status_counts": {
+      "passed": 2
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/auth/s1-access-matrix.test.ts",
+    "broad_run_status_counts": {
+      "passed": 5
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/auth/sales-header-policy.test.ts",
+    "broad_run_status_counts": {
+      "passed": 8
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/auth/sales-user-admin-permission.test.ts",
+    "broad_run_status_counts": {
+      "passed": 4
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/auth/single-active-login.test.ts",
+    "broad_run_status_counts": {
+      "passed": 7
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/auth/validation.test.ts",
+    "broad_run_status_counts": {
+      "passed": 18
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/auth/workspace-policy.test.ts",
+    "broad_run_status_counts": {
+      "passed": 28
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/billing/account-admin-order-access.test.ts",
+    "broad_run_status_counts": {
+      "passed": 2
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/billing/account-capacity.test.ts",
+    "broad_run_status_counts": {
+      "passed": 6
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/billing/account-display-prices.test.ts",
+    "broad_run_status_counts": {
+      "passed": 2
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/billing/admin-orders.integration.test.ts",
+    "broad_run_status_counts": {
+      "skipped": 4
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/billing/billing.test.ts",
+    "broad_run_status_counts": {
+      "passed": 34
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/billing/combined-order.test.ts",
+    "broad_run_status_counts": {
+      "passed": 6
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/billing/current-term.test.ts",
+    "broad_run_status_counts": {
+      "passed": 4
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/billing/entitlement.test.ts",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/billing/fractional-label.test.ts",
+    "broad_run_status_counts": {
+      "passed": 1
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/billing/global-admin-authorization.test.ts",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/billing/history-details.test.ts",
+    "broad_run_status_counts": {
+      "passed": 2
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/billing/history-navigation.test.ts",
+    "broad_run_status_counts": {
+      "passed": 4
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/billing/manual-payment-flow.contract.test.ts",
+    "broad_run_status_counts": {
+      "passed": 6
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/billing/order-serialization.test.ts",
+    "broad_run_status_counts": {
+      "passed": 10
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/billing/pending-order-cancel.test.ts",
+    "broad_run_status_counts": {
+      "passed": 5
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/billing/pending-order-intent.test.ts",
+    "broad_run_status_counts": {
+      "passed": 7
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/billing/price-versioning.test.ts",
+    "broad_run_status_counts": {
+      "passed": 7
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/billing/public-pricing.regression.test.ts",
+    "broad_run_status_counts": {
+      "passed": 2
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/billing/purchase-purpose.test.ts",
+    "broad_run_status_counts": {
+      "passed": 7
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/billing/retention.test.ts",
+    "broad_run_status_counts": {
+      "passed": 10
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/billing/sales-entitlement-isolation.test.ts",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/billing/seat-reduction.test.ts",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/billing/service-concurrency.test.ts",
+    "broad_run_status_counts": {
+      "passed": 12
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/billing/subscription-display.test.ts",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/billing/telecaller-surface.contract.test.ts",
+    "broad_run_status_counts": {
+      "passed": 4
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/billing/unified-order-atomic.integration.test.ts",
+    "broad_run_status_counts": {
+      "skipped": 21
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/billing/unified-telecaller-target.test.ts",
+    "broad_run_status_counts": {
+      "passed": 6
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/branches/assignment.test.ts",
+    "broad_run_status_counts": {
+      "passed": 19
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/branches/boundaries.regression.test.ts",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/branches/first-branch.integration.test.ts",
+    "broad_run_status_counts": {
+      "passed": 1,
+      "skipped": 7
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/branches/management.test.ts",
+    "broad_run_status_counts": {
+      "passed": 2
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/branches/operational-scope.test.ts",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/branches/presentation.test.ts",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/branches/report-presentation.test.ts",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/branches/runtime-integration.test.ts",
+    "broad_run_status_counts": {
+      "passed": 4
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/branches/validation.test.ts",
+    "broad_run_status_counts": {
+      "passed": 7
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/company/logo-contract.regression.test.ts",
+    "broad_run_status_counts": {
+      "passed": 4
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/company/logo-replacement.test.ts",
+    "broad_run_status_counts": {
+      "passed": 2
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/company/logo.test.ts",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/company/profile.security.test.ts",
+    "broad_run_status_counts": {
+      "passed": 19
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/customers/assignment-concurrency.integration.test.ts",
+    "broad_run_status_counts": {
+      "skipped": 7
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/customers/r2-corrections.test.ts",
+    "broad_run_status_counts": {
+      "passed": 6
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/customers/service.security.test.ts",
+    "broad_run_status_counts": {
+      "passed": 4
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/customers/validation.test.ts",
+    "broad_run_status_counts": {
+      "passed": 4
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/email/mailer.integration.test.ts",
+    "broad_run_status_counts": {
+      "passed": 8
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/employees/authorization-boundary.test.ts",
+    "broad_run_status_counts": {
+      "passed": 10
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/employees/email-unique.test.ts",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/employees/financial-foundation.test.ts",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/employees/manager-type-transition.test.ts",
+    "broad_run_status_counts": {
+      "passed": 9
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/employees/manager-type.regression.test.ts",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/employees/policy.test.ts",
+    "broad_run_status_counts": {
+      "passed": 13
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/employees/profile-preservation.regression.test.ts",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/employees/readiness.security.test.ts",
+    "broad_run_status_counts": {
+      "passed": 15
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/employees/role-sync.test.ts",
+    "broad_run_status_counts": {
+      "passed": 2
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/employees/role-transition-policy.test.ts",
+    "broad_run_status_counts": {
+      "passed": 17
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/employees/service.test.ts",
+    "broad_run_status_counts": {
+      "passed": 5
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/employees/validation.test.ts",
+    "broad_run_status_counts": {
+      "passed": 8
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/field-jobs/hosted-reminders.integration.test.ts",
+    "broad_run_status_counts": {
+      "skipped": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/field-jobs/hosted-reminders.test.ts",
+    "broad_run_status_counts": {
+      "passed": 11
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/final-foundation-closure.contract.test.ts",
+    "broad_run_status_counts": {
+      "passed": 4
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/follow-up-tasks/call-completion.test.ts",
+    "broad_run_status_counts": {
+      "passed": 6
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/follow-up-tasks/date.test.ts",
+    "broad_run_status_counts": {
+      "passed": 4
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/follow-up-tasks/filter-scope.test.ts",
+    "broad_run_status_counts": {
+      "passed": 10
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/follow-up-tasks/follow-up-create.regression.test.ts",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/follow-up-tasks/follow-up-workflow.regression.test.ts",
+    "broad_run_status_counts": {
+      "passed": 5
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/follow-up-tasks/list-status.test.ts",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/follow-up-tasks/schema.regression.test.ts",
+    "broad_run_status_counts": {
+      "passed": 4
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/follow-up-tasks/type.test.ts",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/geofence/authorization.test.ts",
+    "broad_run_status_counts": {
+      "passed": 9
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/geofence/geofence.test.ts",
+    "broad_run_status_counts": {
+      "passed": 18
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/leads/deletion.service.test.ts",
+    "broad_run_status_counts": {
+      "passed": 1
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/leads/deletion.test.ts",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/leads/edit-fields.test.ts",
+    "broad_run_status_counts": {
+      "passed": 5
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/leads/follow-up-filter.test.ts",
+    "broad_run_status_counts": {
+      "passed": 2
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/leads/follow-up-reassignment.test.ts",
+    "broad_run_status_counts": {
+      "passed": 7
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/leads/pending-pagination.test.ts",
+    "broad_run_status_counts": {
+      "passed": 1
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/leads/pipeline-fixes.test.ts",
+    "broad_run_status_counts": {
+      "passed": 9
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/leads/policy.test.ts",
+    "broad_run_status_counts": {
+      "passed": 5
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/leads/production-fixes.regression.test.ts",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/leads/service.restrictions.test.ts",
+    "broad_run_status_counts": {
+      "passed": 1
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/leads/validation.test.ts",
+    "broad_run_status_counts": {
+      "passed": 4
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/leads/won-customer-handoff.test.ts",
+    "broad_run_status_counts": {
+      "passed": 5
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/location/geo.test.ts",
+    "broad_run_status_counts": {
+      "passed": 2
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/location/travel-route.test.ts",
+    "broad_run_status_counts": {
+      "passed": 15
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/logging.test.ts",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/maps/reverse-geocode.test.ts",
+    "broad_run_status_counts": {
+      "passed": 7
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/maps/server-key.regression.test.ts",
+    "broad_run_status_counts": {
+      "passed": 1
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/mobile/account-accounting-reports.contract.test.ts",
+    "broad_run_status_counts": {
+      "passed": 4
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/mobile/account-administration.contract.test.ts",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/mobile/account-expense-categories.test.ts",
+    "broad_run_status_counts": {
+      "passed": 5
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/mobile/account-expenses-inventory.contract.test.ts",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/mobile/account-final-parity.contract.test.ts",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/mobile/account-master-references.test.ts",
+    "broad_run_status_counts": {
+      "passed": 5
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/mobile/account-projects-money.contract.test.ts",
+    "broad_run_status_counts": {
+      "passed": 4
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/mobile/account-purchases.contract.test.ts",
+    "broad_run_status_counts": {
+      "passed": 7
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/mobile/account-purchases.runtime.test.ts",
+    "broad_run_status_counts": {
+      "passed": 7
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/mobile/account-quotation-capabilities.test.ts",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/mobile/account-quotations.contract.test.ts",
+    "broad_run_status_counts": {
+      "passed": 4
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/mobile/account-route.contract.test.ts",
+    "broad_run_status_counts": {
+      "passed": 4
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/mobile/account-transactions.contract.test.ts",
+    "broad_run_status_counts": {
+      "passed": 10
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/mobile/account-user-directory.test.ts",
+    "broad_run_status_counts": {
+      "passed": 4
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/mobile/account-warehouse-master.test.ts",
+    "broad_run_status_counts": {
+      "passed": 5
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/mobile/android-f3m-correction.contract.test.ts",
+    "broad_run_status_counts": {
+      "passed": 4
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/mobile/asset-funding.runtime.test.ts",
+    "broad_run_status_counts": {
+      "passed": 8
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/mobile/attendance.security.test.ts",
+    "broad_run_status_counts": {
+      "passed": 10
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/mobile/auth.eligibility.test.ts",
+    "broad_run_status_counts": {
+      "passed": 16
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/mobile/billing-cancel.test.ts",
+    "broad_run_status_counts": {
+      "passed": 12
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/mobile/bootstrap-workspaces.test.ts",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/mobile/company-details.test.ts",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/mobile/company.test.ts",
+    "broad_run_status_counts": {
+      "passed": 6
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/mobile/custom-field-feedback.test.ts",
+    "broad_run_status_counts": {
+      "passed": 2
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/mobile/customer-queue-page.test.ts",
+    "broad_run_status_counts": {
+      "passed": 2
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/mobile/employee-branch-edit.integration.test.ts",
+    "broad_run_status_counts": {
+      "skipped": 2
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/mobile/employee-branch-edit.test.ts",
+    "broad_run_status_counts": {
+      "passed": 7
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/mobile/employee-travel-settings.test.ts",
+    "broad_run_status_counts": {
+      "passed": 8
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/mobile/employees.test.ts",
+    "broad_run_status_counts": {
+      "passed": 8
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/mobile/field-errors.test.ts",
+    "broad_run_status_counts": {
+      "passed": 2
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/mobile/field-safe-errors.test.ts",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/mobile/field.test.ts",
+    "broad_run_status_counts": {
+      "passed": 5
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/mobile/final-parity.contract.test.ts",
+    "broad_run_status_counts": {
+      "passed": 5
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/mobile/freeze-contract.test.ts",
+    "broad_run_status_counts": {
+      "passed": 4
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/mobile/leads-reports.test.ts",
+    "broad_run_status_counts": {
+      "passed": 6
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/mobile/loan-errors.test.ts",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/mobile/login-credentials.regression.test.ts",
+    "broad_run_status_counts": {
+      "passed": 6
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/mobile/logout.push.test.ts",
+    "broad_run_status_counts": {
+      "passed": 1
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/mobile/master-validation-feedback.test.ts",
+    "broad_run_status_counts": {
+      "passed": 4
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/mobile/mobile.test.ts",
+    "broad_run_status_counts": {
+      "passed": 8
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/mobile/money-validation-feedback.test.ts",
+    "broad_run_status_counts": {
+      "passed": 2
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/mobile/owner-history-scope.test.ts",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/mobile/r2-errors.test.ts",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/mobile/report-actor.test.ts",
+    "broad_run_status_counts": {
+      "passed": 1
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/mobile/sale-revision-errors.test.ts",
+    "broad_run_status_counts": {
+      "passed": 7
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/mobile/transfer-request.test.ts",
+    "broad_run_status_counts": {
+      "passed": 1
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/mobile/web-session-schema.contract.test.ts",
+    "broad_run_status_counts": {
+      "passed": 2
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/mutations/creation-intent.test.ts",
+    "broad_run_status_counts": {
+      "passed": 2
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/mutations/creation-replay.integration.test.ts",
+    "broad_run_status_counts": {
+      "skipped": 18
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/product/branch-foundation.test.ts",
+    "broad_run_status_counts": {
+      "passed": 6
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/product/edition.test.ts",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/product/entitlements.test.ts",
+    "broad_run_status_counts": {
+      "passed": 5
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/public-site/android-url.test.ts",
+    "broad_run_status_counts": {
+      "passed": 16
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/public-site/content-validation.test.ts",
+    "broad_run_status_counts": {
+      "passed": 8
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/public-site/discovery.test.ts",
+    "broad_run_status_counts": {
+      "passed": 12
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/public-site/navigation.test.ts",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/public-site/telephone.test.ts",
+    "broad_run_status_counts": {
+      "passed": 10
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/push/android-contract.test.ts",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/push/checkout-integration.test.ts",
+    "broad_run_status_counts": {
+      "passed": 4
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/push/firebase.test.ts",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/push/integration-boundaries.test.ts",
+    "broad_run_status_counts": {
+      "passed": 6
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/push/registration.test.ts",
+    "broad_run_status_counts": {
+      "passed": 2
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/push/service.test.ts",
+    "broad_run_status_counts": {
+      "passed": 9
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/quotations/a3.contract.test.ts",
+    "broad_run_status_counts": {
+      "passed": 16
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/quotations/a7-conversion.contract.test.ts",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/quotations/action-capabilities.test.ts",
+    "broad_run_status_counts": {
+      "passed": 5
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/quotations/attachment-http.test.ts",
+    "broad_run_status_counts": {
+      "passed": 7
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/quotations/attachments.integration.test.ts",
+    "broad_run_status_counts": {
+      "skipped": 10
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/quotations/billing.test.ts",
+    "broad_run_status_counts": {
+      "passed": 5
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/quotations/calculation.test.ts",
+    "broad_run_status_counts": {
+      "passed": 23
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/quotations/commercial-link.integration.test.ts",
+    "broad_run_status_counts": {
+      "skipped": 8
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/quotations/commercial-prefill.test.ts",
+    "broad_run_status_counts": {
+      "passed": 14
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/quotations/conversion-preview.test.ts",
+    "broad_run_status_counts": {
+      "passed": 33
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/quotations/creation-attachments-route.test.ts",
+    "broad_run_status_counts": {
+      "passed": 6
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/quotations/draft-audit.integration.test.ts",
+    "broad_run_status_counts": {
+      "skipped": 9
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/quotations/list-filter.test.ts",
+    "broad_run_status_counts": {
+      "passed": 4
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/quotations/party-balance.test.ts",
+    "broad_run_status_counts": {
+      "passed": 9
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/quotations/pdf.test.ts",
+    "broad_run_status_counts": {
+      "passed": 10
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/quotations/print-assets.test.ts",
+    "broad_run_status_counts": {
+      "passed": 4
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/quotations/print-presentation.test.ts",
+    "broad_run_status_counts": {
+      "passed": 7
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/quotations/sale-prefill.test.ts",
+    "broad_run_status_counts": {
+      "passed": 4
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/quotations/service.runtime.test.ts",
+    "broad_run_status_counts": {
+      "passed": 57
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/quotations/stock-options.test.ts",
+    "broad_run_status_counts": {
+      "passed": 7
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/quotations/theme-settings.test.ts",
+    "broad_run_status_counts": {
+      "passed": 5
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/quotations/themed-pdf.test.ts",
+    "broad_run_status_counts": {
+      "passed": 33
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/reports/attendance-day.test.ts",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/reports/attendance-history.test.ts",
+    "broad_run_status_counts": {
+      "passed": 6
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/reports/check-in-lead-link.test.ts",
+    "broad_run_status_counts": {
+      "passed": 5
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/reports/check-ins.integration.test.ts",
+    "broad_run_status_counts": {
+      "skipped": 4
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/reports/excel.regression.test.ts",
+    "broad_run_status_counts": {
+      "passed": 4
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/reports/expenses-read-only.test.ts",
+    "broad_run_status_counts": {
+      "passed": 4
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/reports/export-authorization.test.ts",
+    "broad_run_status_counts": {
+      "passed": 6
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/reports/geofence-filter-summary.test.ts",
+    "broad_run_status_counts": {
+      "passed": 2
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/reports/gps-recording-state.test.ts",
+    "broad_run_status_counts": {
+      "passed": 4
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/reports/gps-route.test.ts",
+    "broad_run_status_counts": {
+      "passed": 5
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/reports/lead-currency-values.test.ts",
+    "broad_run_status_counts": {
+      "passed": 2
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/reports/lead-overdue-day.test.ts",
+    "broad_run_status_counts": {
+      "passed": 1
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/reports/page-href.test.ts",
+    "broad_run_status_counts": {
+      "passed": 1
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/reports/permission-authorization.test.ts",
+    "broad_run_status_counts": {
+      "passed": 4
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/reports/reports.test.ts",
+    "broad_run_status_counts": {
+      "passed": 31
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/sales-notifications/service.test.ts",
+    "broad_run_status_counts": {
+      "passed": 9
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/security/headers.test.ts",
+    "broad_run_status_counts": {
+      "passed": 2
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/security/login-throttle.regression.test.ts",
+    "broad_run_status_counts": {
+      "passed": 2
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/security/schema-compatibility.test.ts",
+    "broad_run_status_counts": {
+      "passed": 4
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/security/security.test.ts",
+    "broad_run_status_counts": {
+      "passed": 14
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/storage/deletion-queue.test.ts",
+    "broad_run_status_counts": {
+      "passed": 4
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/storage/firebase-legacy.test.ts",
+    "broad_run_status_counts": {
+      "passed": 6
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/storage/firebase.test.ts",
+    "broad_run_status_counts": {
+      "passed": 4
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/storage/storage.test.ts",
+    "broad_run_status_counts": {
+      "passed": 7
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/targets/authorization.test.ts",
+    "broad_run_status_counts": {
+      "passed": 7
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/targets/company-scope.integration.test.ts",
+    "broad_run_status_counts": {
+      "skipped": 7
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/targets/export.test.ts",
+    "broad_run_status_counts": {
+      "passed": 2
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/targets/mobile-target-layout.regression.test.ts",
+    "broad_run_status_counts": {
+      "passed": 1
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/targets/monthly-concurrency.test.ts",
+    "broad_run_status_counts": {
+      "passed": 4
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/targets/monthly-count.test.ts",
+    "broad_run_status_counts": {
+      "passed": 8
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/targets/monthly-input.service.test.ts",
+    "broad_run_status_counts": {
+      "passed": 4
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/targets/monthly-race.integration.test.ts",
+    "broad_run_status_counts": {
+      "skipped": 2
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/targets/monthly-targets.regression.test.ts",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/targets/r2-performance.test.ts",
+    "broad_run_status_counts": {
+      "passed": 2
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/targets/targets.test.ts",
+    "broad_run_status_counts": {
+      "passed": 22
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/telecalling/callback-day-policy.test.ts",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/telecalling/lead-telecalling-ui.contract.test.ts",
+    "broad_run_status_counts": {
+      "passed": 6
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/telecalling/lifecycle.integration.test.ts",
+    "broad_run_status_counts": {
+      "skipped": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/telecalling/linked-call.integration.test.ts",
+    "broad_run_status_counts": {
+      "skipped": 13
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/telecalling/telecaller-permissions.test.ts",
+    "broad_run_status_counts": {
+      "passed": 2
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/tenant-cleanup-database.test.ts",
+    "broad_run_status_counts": {
+      "passed": 49,
+      "failed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/tenant-cleanup.test.ts",
+    "broad_run_status_counts": {
+      "passed": 41
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/time/india.test.ts",
+    "broad_run_status_counts": {
+      "passed": 2
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/travel/authorization.test.ts",
+    "broad_run_status_counts": {
+      "passed": 17
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/travel/daily-snapshot.integration.test.ts",
+    "broad_run_status_counts": {
+      "skipped": 4
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/travel/daily-snapshot.test.ts",
+    "broad_run_status_counts": {
+      "passed": 4
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/trial/status.test.ts",
+    "broad_run_status_counts": {
+      "passed": 6
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/users/account-seat-capacity.integration.test.ts",
+    "broad_run_status_counts": {
+      "skipped": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/users/additional-admin.test.ts",
+    "broad_run_status_counts": {
+      "passed": 11
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/users/directory-page.integration.test.ts",
+    "broad_run_status_counts": {
+      "skipped": 11
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/users/employee-profile-validation.test.ts",
+    "broad_run_status_counts": {
+      "passed": 8
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/users/employee-profile.service.test.ts",
+    "broad_run_status_counts": {
+      "passed": 15
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/users/primary-admin-policy.test.ts",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/users/primary-admin-validation.test.ts",
+    "broad_run_status_counts": {
+      "passed": 1
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/users/primary-admin.service.test.ts",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/users/product-role-policy.test.ts",
+    "broad_run_status_counts": {
+      "passed": 7
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/users/product-user-management.test.ts",
+    "broad_run_status_counts": {
+      "passed": 16
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/users/role-projection.test.ts",
+    "broad_run_status_counts": {
+      "passed": 7
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/users/validation.test.ts",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/visits/add-phone-concurrency.test.ts",
+    "broad_run_status_counts": {
+      "passed": 12
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/visits/checkin-address.regression.test.ts",
+    "broad_run_status_counts": {
+      "passed": 4
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/visits/deletion.integration.test.ts",
+    "broad_run_status_counts": {
+      "skipped": 11
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/visits/field-checkin-stage.test.ts",
+    "broad_run_status_counts": {
+      "passed": 28
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/visits/immutable-reference.test.ts",
+    "broad_run_status_counts": {
+      "passed": 3
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/visits/lead-linked-new-checkin.test.ts",
+    "broad_run_status_counts": {
+      "passed": 2
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/visits/locking.regression.test.ts",
+    "broad_run_status_counts": {
+      "passed": 6
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/visits/nullable-customer-trigger.regression.test.ts",
+    "broad_run_status_counts": {
+      "passed": 6
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/visits/photo-compensation.test.ts",
+    "broad_run_status_counts": {
+      "passed": 2
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/visits/photo.test.ts",
+    "broad_run_status_counts": {
+      "passed": 2
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/visits/policy.test.ts",
+    "broad_run_status_counts": {
+      "passed": 5
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/visits/retention.service.test.ts",
+    "broad_run_status_counts": {
+      "passed": 1
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/visits/retention.test.ts",
+    "broad_run_status_counts": {
+      "passed": 2
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/visits/validation.test.ts",
+    "broad_run_status_counts": {
+      "passed": 10
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/workspace/dashboard-presentation.test.ts",
+    "broad_run_status_counts": {
+      "passed": 8
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/workspace/dashboard.test.ts",
+    "broad_run_status_counts": {
+      "passed": 5
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/lib/workspace/final-ui.contract.test.ts",
+    "broad_run_status_counts": {
+      "passed": 5
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/proxy.csp.test.ts",
+    "broad_run_status_counts": {
+      "passed": 2
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  },
+  {
+    "source": "src/proxy.test.ts",
+    "broad_run_status_counts": {
+      "passed": 27
+    },
+    "database_subset_status_counts": null,
+    "scope": "TEST_EXECUTION_ONLY_NOT_FEATURE_ACCEPTANCE"
+  }
+]

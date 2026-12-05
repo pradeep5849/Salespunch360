@@ -1,0 +1,16 @@
+{
+  "page": "A204",
+  "date": "2026-11-27",
+  "mode": "AUDIT_ONLY",
+  "findings": [
+    {
+      "id": "A204-F01",
+      "severity": "Medium",
+      "status": "OPEN_RUNTIME_CONFIRMED",
+      "title": "GST/Tax report omits posted taxable expenses",
+      "evidence": "Posted OFFICE_EXPENSE taxable100/tax18 on 2026-10-12 appears in GSTR-2 working report, but tax report returns zero rows for that date.",
+      "cause": "gstReportForActor queries CommercialDocument only.",
+      "recommendation": "Include effective taxable expenses or clearly disclose commercial-document-only scope and provide reconciliation."
+    }
+  ]
+}

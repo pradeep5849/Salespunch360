@@ -1,0 +1,5 @@
+2026-12-02T13:47:08.1877521Z ##[group]Run ./gradlew testReleaseUnitTest lintRelease --no-daemon
+2026-12-02T13:47:08.1878075Z [36;1m./gradlew testReleaseUnitTest lintRelease --no-daemon[0m
+2026-12-02T13:50:59.9761092Z > Task :app:testReleaseUnitTest
+2026-12-02T13:53:27.4804389Z > Task :app:lintRelease
+2026-12-02T13:53:27.4804918Z BUILD SUCCESSFUL in 6m 19s

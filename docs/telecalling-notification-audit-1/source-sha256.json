@@ -1,0 +1,6 @@
+{
+  "src/lib/telecalling/service.ts": "cc62beb157cbbfd73f7fa4b86b22a1ee569ea19f090d09e1acbe0923af98e1f8",
+  "src/lib/mobile/telecalling.ts": "9026c178e18e1de51434aa77d5aa3fa68c3fd238fdf8f4e33d6cf5215abcf464",
+  "src/lib/telecalling/callback-task.ts": "79aac46f28ddec7c8ff7fd11ee25836f7a0b1a556f257ed8e48faddae4537617",
+  "src/lib/sales-notifications/service.ts": "9b19b0ce3db9389ef84ff60942851fc04870b39b170ad9a913e9328e968fc74e"
+}

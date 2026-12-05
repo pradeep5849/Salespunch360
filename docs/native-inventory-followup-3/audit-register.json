@@ -1,0 +1,37 @@
+{
+  "date": "2026-11-27",
+  "mode": "AUDIT_ONLY",
+  "findings": [
+    {
+      "id": "N156-F02",
+      "severity": "Medium",
+      "status": "OPEN_MOCKED_PRODUCER_AND_SOURCE_DISPATCH_CONFIRMED_DEVICE_NOT_TESTED",
+      "title": "Vendor payment linked purchase document points to an unhandled native detail route",
+      "affected_inventory_ids": [
+        "N156",
+        "N260"
+      ],
+      "current_source_symbols": [
+        "PaymentDetailScreen"
+      ],
+      "evidence": [
+        "Actual homeSettlementForActor with mocked scoped settlement returns /workspace/account/transactions/{purchaseBillId} in applications.",
+        "Mobile settlement GET returns the shared detail unchanged; PaymentDetailScreen passes each application href to native navigation.",
+        "Native dispatcher has /sales/{id} and /purchases/{id} handlers but no /transactions/{id} detail handler; the latter falls through NativeDestinationNotice.",
+        "Customer receipt Sales invoice link uses /sales/{id}, which has a handler. No actual payment posting or installed-device click was executed."
+      ],
+      "recommendation": "Return a type-aware native purchase destination or dispatch generic commercial details by an authorized server-resolved type. Preserve web destinations and scope; test both payment directions and invalid/foreign IDs."
+    }
+  ],
+  "validation": {
+    "final_passed": 23,
+    "final_failed": 0,
+    "final_skipped": 0,
+    "initial_passed": 22,
+    "initial_failed": 1,
+    "initial_failure_reason": "Audit test incorrectly assumed Data Entry lacks ledger read. Current permission policy allows it; corrected fixture case uses no Account role. No app code changed.",
+    "new_mocked_producer_cases": 4,
+    "installed_device_acceptance": false,
+    "production_operations": false
+  }
+}

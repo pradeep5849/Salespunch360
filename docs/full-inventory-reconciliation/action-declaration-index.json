@@ -1,0 +1,3875 @@
+[
+  {
+    "file": "src/app/actions/account-finalization.ts",
+    "name": "previewCloseYearAction",
+    "line": 4,
+    "calls": [
+      "requirePermission",
+      "previewFinancialYearCloseForActor"
+    ],
+    "imports": [
+      "import {requirePermission} from \"@/lib/auth/authorization\";",
+      "import {previewFinancialYearCloseForActor} from \"@/lib/account/utilities\";",
+      "import { redirect } from \"next/navigation\";",
+      "import { revalidatePath } from \"next/cache\";",
+      "import { archiveProject, closeFinancialYear, restoreMaster } from \"@/lib/account/utilities\";",
+      "import { previewAccountImport, saveImportPreview } from \"@/lib/account/imports\";",
+      "import { setPeriodLock } from \"@/lib/accounting/service\";"
+    ],
+    "sourceSha256": "f87849eaaa98cf2509de1a5a89bcc97eb44fdbb08435fe4b5a930809d130e08e"
+  },
+  {
+    "file": "src/app/actions/account-finalization.ts",
+    "name": "uploadAccountImport",
+    "line": 9,
+    "calls": [
+      "fd.get",
+      "previewAccountImport",
+      "String",
+      "file.arrayBuffer",
+      "saveImportPreview",
+      "redirect"
+    ],
+    "imports": [
+      "import {requirePermission} from \"@/lib/auth/authorization\";",
+      "import {previewFinancialYearCloseForActor} from \"@/lib/account/utilities\";",
+      "import { redirect } from \"next/navigation\";",
+      "import { revalidatePath } from \"next/cache\";",
+      "import { archiveProject, closeFinancialYear, restoreMaster } from \"@/lib/account/utilities\";",
+      "import { previewAccountImport, saveImportPreview } from \"@/lib/account/imports\";",
+      "import { setPeriodLock } from \"@/lib/accounting/service\";"
+    ],
+    "sourceSha256": "f87849eaaa98cf2509de1a5a89bcc97eb44fdbb08435fe4b5a930809d130e08e"
+  },
+  {
+    "file": "src/app/actions/account-finalization.ts",
+    "name": "closeYearAction",
+    "line": 10,
+    "calls": [
+      "fd.get",
+      "closeFinancialYear",
+      "String",
+      "revalidatePath"
+    ],
+    "imports": [
+      "import {requirePermission} from \"@/lib/auth/authorization\";",
+      "import {previewFinancialYearCloseForActor} from \"@/lib/account/utilities\";",
+      "import { redirect } from \"next/navigation\";",
+      "import { revalidatePath } from \"next/cache\";",
+      "import { archiveProject, closeFinancialYear, restoreMaster } from \"@/lib/account/utilities\";",
+      "import { previewAccountImport, saveImportPreview } from \"@/lib/account/imports\";",
+      "import { setPeriodLock } from \"@/lib/accounting/service\";"
+    ],
+    "sourceSha256": "f87849eaaa98cf2509de1a5a89bcc97eb44fdbb08435fe4b5a930809d130e08e"
+  },
+  {
+    "file": "src/app/actions/account-finalization.ts",
+    "name": "advancePeriodLockAction",
+    "line": 11,
+    "calls": [
+      "setPeriodLock",
+      "String",
+      "fd.get",
+      "revalidatePath"
+    ],
+    "imports": [
+      "import {requirePermission} from \"@/lib/auth/authorization\";",
+      "import {previewFinancialYearCloseForActor} from \"@/lib/account/utilities\";",
+      "import { redirect } from \"next/navigation\";",
+      "import { revalidatePath } from \"next/cache\";",
+      "import { archiveProject, closeFinancialYear, restoreMaster } from \"@/lib/account/utilities\";",
+      "import { previewAccountImport, saveImportPreview } from \"@/lib/account/imports\";",
+      "import { setPeriodLock } from \"@/lib/accounting/service\";"
+    ],
+    "sourceSha256": "f87849eaaa98cf2509de1a5a89bcc97eb44fdbb08435fe4b5a930809d130e08e"
+  },
+  {
+    "file": "src/app/actions/account-finalization.ts",
+    "name": "restoreMasterAction",
+    "line": 12,
+    "calls": [
+      "restoreMaster",
+      "String",
+      "fd.get",
+      "revalidatePath"
+    ],
+    "imports": [
+      "import {requirePermission} from \"@/lib/auth/authorization\";",
+      "import {previewFinancialYearCloseForActor} from \"@/lib/account/utilities\";",
+      "import { redirect } from \"next/navigation\";",
+      "import { revalidatePath } from \"next/cache\";",
+      "import { archiveProject, closeFinancialYear, restoreMaster } from \"@/lib/account/utilities\";",
+      "import { previewAccountImport, saveImportPreview } from \"@/lib/account/imports\";",
+      "import { setPeriodLock } from \"@/lib/accounting/service\";"
+    ],
+    "sourceSha256": "f87849eaaa98cf2509de1a5a89bcc97eb44fdbb08435fe4b5a930809d130e08e"
+  },
+  {
+    "file": "src/app/actions/account-finalization.ts",
+    "name": "archiveProjectAction",
+    "line": 14,
+    "calls": [
+      "String",
+      "fd.get",
+      "/^[0-9a-f-]{36}$/i.test",
+      "archiveProject",
+      "revalidatePath",
+      "redirect"
+    ],
+    "imports": [
+      "import {requirePermission} from \"@/lib/auth/authorization\";",
+      "import {previewFinancialYearCloseForActor} from \"@/lib/account/utilities\";",
+      "import { redirect } from \"next/navigation\";",
+      "import { revalidatePath } from \"next/cache\";",
+      "import { archiveProject, closeFinancialYear, restoreMaster } from \"@/lib/account/utilities\";",
+      "import { previewAccountImport, saveImportPreview } from \"@/lib/account/imports\";",
+      "import { setPeriodLock } from \"@/lib/accounting/service\";"
+    ],
+    "sourceSha256": "f87849eaaa98cf2509de1a5a89bcc97eb44fdbb08435fe4b5a930809d130e08e"
+  },
+  {
+    "file": "src/app/actions/account-finalization.ts",
+    "name": "restoreMasterWithFeedback",
+    "line": 23,
+    "calls": [
+      "restoreMasterAction"
+    ],
+    "imports": [
+      "import {requirePermission} from \"@/lib/auth/authorization\";",
+      "import {previewFinancialYearCloseForActor} from \"@/lib/account/utilities\";",
+      "import { redirect } from \"next/navigation\";",
+      "import { revalidatePath } from \"next/cache\";",
+      "import { archiveProject, closeFinancialYear, restoreMaster } from \"@/lib/account/utilities\";",
+      "import { previewAccountImport, saveImportPreview } from \"@/lib/account/imports\";",
+      "import { setPeriodLock } from \"@/lib/accounting/service\";"
+    ],
+    "sourceSha256": "f87849eaaa98cf2509de1a5a89bcc97eb44fdbb08435fe4b5a930809d130e08e"
+  },
+  {
+    "file": "src/app/actions/account-finalization.ts",
+    "name": "advancePeriodLockWithFeedback",
+    "line": 28,
+    "calls": [
+      "fd.get",
+      "advancePeriodLockAction"
+    ],
+    "imports": [
+      "import {requirePermission} from \"@/lib/auth/authorization\";",
+      "import {previewFinancialYearCloseForActor} from \"@/lib/account/utilities\";",
+      "import { redirect } from \"next/navigation\";",
+      "import { revalidatePath } from \"next/cache\";",
+      "import { archiveProject, closeFinancialYear, restoreMaster } from \"@/lib/account/utilities\";",
+      "import { previewAccountImport, saveImportPreview } from \"@/lib/account/imports\";",
+      "import { setPeriodLock } from \"@/lib/accounting/service\";"
+    ],
+    "sourceSha256": "f87849eaaa98cf2509de1a5a89bcc97eb44fdbb08435fe4b5a930809d130e08e"
+  },
+  {
+    "file": "src/app/actions/account-masters.ts",
+    "name": "saveAccountMaster",
+    "line": 21,
+    "calls": [
+      "String",
+      "formData.get",
+      "Object.fromEntries",
+      "formData.entries",
+      "[...formData.entries()]\n      .filter(([key]) => key.startsWith(\"custom_\"))\n      .map",
+      "[...formData.entries()]\n      .filter",
+      "key.startsWith",
+      "key.slice",
+      "createPartyWithCustomValues",
+      "createProduct",
+      "createService",
+      "Object.hasOwn",
+      "call",
+      "revalidatePath"
+    ],
+    "imports": [
+      "import { isRedirectError } from \"next/dist/client/components/redirect-error\";",
+      "import { revalidatePath } from \"next/cache\";",
+      "import { accountErrorMessage } from \"@/lib/account/action-feedback\";",
+      "import {\n  createAccountCustomerForBranch,\n  createCategory,\n  createFinancialYear,\n  createProduct,\n  createService,\n  createUnit,\n  createWorkCategory,\n  createWorkPackage,\n  setCurrency,\n  updateUnit,\n  setItemsActive,\n  saveUnitConversion,\n  createPartyWithCustomValues,\n} from \"@/lib/account/service\";"
+    ],
+    "sourceSha256": "2940121e0599af20a9c5f6cdff9d75099fef7dedb1d6fda5b623c534de4beca2"
+  },
+  {
+    "file": "src/app/actions/account-masters.ts",
+    "name": "createAccountItemAction",
+    "line": 75,
+    "calls": [
+      "call",
+      "Boolean",
+      "revalidatePath"
+    ],
+    "imports": [
+      "import { isRedirectError } from \"next/dist/client/components/redirect-error\";",
+      "import { revalidatePath } from \"next/cache\";",
+      "import { accountErrorMessage } from \"@/lib/account/action-feedback\";",
+      "import {\n  createAccountCustomerForBranch,\n  createCategory,\n  createFinancialYear,\n  createProduct,\n  createService,\n  createUnit,\n  createWorkCategory,\n  createWorkPackage,\n  setCurrency,\n  updateUnit,\n  setItemsActive,\n  saveUnitConversion,\n  createPartyWithCustomValues,\n} from \"@/lib/account/service\";"
+    ],
+    "sourceSha256": "2940121e0599af20a9c5f6cdff9d75099fef7dedb1d6fda5b623c534de4beca2"
+  },
+  {
+    "file": "src/app/actions/account-masters.ts",
+    "name": "createAccountUnitAction",
+    "line": 107,
+    "calls": [
+      "createUnit",
+      "revalidatePath",
+      "accountErrorMessage"
+    ],
+    "imports": [
+      "import { isRedirectError } from \"next/dist/client/components/redirect-error\";",
+      "import { revalidatePath } from \"next/cache\";",
+      "import { accountErrorMessage } from \"@/lib/account/action-feedback\";",
+      "import {\n  createAccountCustomerForBranch,\n  createCategory,\n  createFinancialYear,\n  createProduct,\n  createService,\n  createUnit,\n  createWorkCategory,\n  createWorkPackage,\n  setCurrency,\n  updateUnit,\n  setItemsActive,\n  saveUnitConversion,\n  createPartyWithCustomValues,\n} from \"@/lib/account/service\";"
+    ],
+    "sourceSha256": "2940121e0599af20a9c5f6cdff9d75099fef7dedb1d6fda5b623c534de4beca2"
+  },
+  {
+    "file": "src/app/actions/account-masters.ts",
+    "name": "createAccountCategoryAction",
+    "line": 125,
+    "calls": [
+      "createCategory",
+      "revalidatePath",
+      "row.updatedAt.toISOString"
+    ],
+    "imports": [
+      "import { isRedirectError } from \"next/dist/client/components/redirect-error\";",
+      "import { revalidatePath } from \"next/cache\";",
+      "import { accountErrorMessage } from \"@/lib/account/action-feedback\";",
+      "import {\n  createAccountCustomerForBranch,\n  createCategory,\n  createFinancialYear,\n  createProduct,\n  createService,\n  createUnit,\n  createWorkCategory,\n  createWorkPackage,\n  setCurrency,\n  updateUnit,\n  setItemsActive,\n  saveUnitConversion,\n  createPartyWithCustomValues,\n} from \"@/lib/account/service\";"
+    ],
+    "sourceSha256": "2940121e0599af20a9c5f6cdff9d75099fef7dedb1d6fda5b623c534de4beca2"
+  },
+  {
+    "file": "src/app/actions/account-masters.ts",
+    "name": "createCategoryWithFeedbackAction",
+    "line": 144,
+    "calls": [
+      "createAccountCategoryAction",
+      "revalidatePath",
+      "accountErrorMessage"
+    ],
+    "imports": [
+      "import { isRedirectError } from \"next/dist/client/components/redirect-error\";",
+      "import { revalidatePath } from \"next/cache\";",
+      "import { accountErrorMessage } from \"@/lib/account/action-feedback\";",
+      "import {\n  createAccountCustomerForBranch,\n  createCategory,\n  createFinancialYear,\n  createProduct,\n  createService,\n  createUnit,\n  createWorkCategory,\n  createWorkPackage,\n  setCurrency,\n  updateUnit,\n  setItemsActive,\n  saveUnitConversion,\n  createPartyWithCustomValues,\n} from \"@/lib/account/service\";"
+    ],
+    "sourceSha256": "2940121e0599af20a9c5f6cdff9d75099fef7dedb1d6fda5b623c534de4beca2"
+  },
+  {
+    "file": "src/app/actions/account-masters.ts",
+    "name": "createSaleCustomerAction",
+    "line": 176,
+    "calls": [
+      "createAccountCustomerForBranch",
+      "revalidatePath"
+    ],
+    "imports": [
+      "import { isRedirectError } from \"next/dist/client/components/redirect-error\";",
+      "import { revalidatePath } from \"next/cache\";",
+      "import { accountErrorMessage } from \"@/lib/account/action-feedback\";",
+      "import {\n  createAccountCustomerForBranch,\n  createCategory,\n  createFinancialYear,\n  createProduct,\n  createService,\n  createUnit,\n  createWorkCategory,\n  createWorkPackage,\n  setCurrency,\n  updateUnit,\n  setItemsActive,\n  saveUnitConversion,\n  createPartyWithCustomValues,\n} from \"@/lib/account/service\";"
+    ],
+    "sourceSha256": "2940121e0599af20a9c5f6cdff9d75099fef7dedb1d6fda5b623c534de4beca2"
+  },
+  {
+    "file": "src/app/actions/account-masters.ts",
+    "name": "updateAccountUnitAction",
+    "line": 200,
+    "calls": [
+      "updateUnit",
+      "revalidatePath",
+      "accountErrorMessage"
+    ],
+    "imports": [
+      "import { isRedirectError } from \"next/dist/client/components/redirect-error\";",
+      "import { revalidatePath } from \"next/cache\";",
+      "import { accountErrorMessage } from \"@/lib/account/action-feedback\";",
+      "import {\n  createAccountCustomerForBranch,\n  createCategory,\n  createFinancialYear,\n  createProduct,\n  createService,\n  createUnit,\n  createWorkCategory,\n  createWorkPackage,\n  setCurrency,\n  updateUnit,\n  setItemsActive,\n  saveUnitConversion,\n  createPartyWithCustomValues,\n} from \"@/lib/account/service\";"
+    ],
+    "sourceSha256": "2940121e0599af20a9c5f6cdff9d75099fef7dedb1d6fda5b623c534de4beca2"
+  },
+  {
+    "file": "src/app/actions/account-masters.ts",
+    "name": "setItemsActiveAction",
+    "line": 218,
+    "calls": [
+      "setItemsActive",
+      "revalidatePath"
+    ],
+    "imports": [
+      "import { isRedirectError } from \"next/dist/client/components/redirect-error\";",
+      "import { revalidatePath } from \"next/cache\";",
+      "import { accountErrorMessage } from \"@/lib/account/action-feedback\";",
+      "import {\n  createAccountCustomerForBranch,\n  createCategory,\n  createFinancialYear,\n  createProduct,\n  createService,\n  createUnit,\n  createWorkCategory,\n  createWorkPackage,\n  setCurrency,\n  updateUnit,\n  setItemsActive,\n  saveUnitConversion,\n  createPartyWithCustomValues,\n} from \"@/lib/account/service\";"
+    ],
+    "sourceSha256": "2940121e0599af20a9c5f6cdff9d75099fef7dedb1d6fda5b623c534de4beca2"
+  },
+  {
+    "file": "src/app/actions/account-masters.ts",
+    "name": "saveUnitConversionAction",
+    "line": 229,
+    "calls": [
+      "saveUnitConversion",
+      "revalidatePath",
+      "accountErrorMessage"
+    ],
+    "imports": [
+      "import { isRedirectError } from \"next/dist/client/components/redirect-error\";",
+      "import { revalidatePath } from \"next/cache\";",
+      "import { accountErrorMessage } from \"@/lib/account/action-feedback\";",
+      "import {\n  createAccountCustomerForBranch,\n  createCategory,\n  createFinancialYear,\n  createProduct,\n  createService,\n  createUnit,\n  createWorkCategory,\n  createWorkPackage,\n  setCurrency,\n  updateUnit,\n  setItemsActive,\n  saveUnitConversion,\n  createPartyWithCustomValues,\n} from \"@/lib/account/service\";"
+    ],
+    "sourceSha256": "2940121e0599af20a9c5f6cdff9d75099fef7dedb1d6fda5b623c534de4beca2"
+  },
+  {
+    "file": "src/app/actions/account-masters.ts",
+    "name": "saveNewAccountPartyAction",
+    "line": 243,
+    "calls": [
+      "import",
+      "accountAction",
+      "z.string().guid().parse",
+      "z.string().guid",
+      "z.string",
+      "form.get",
+      "Object.fromEntries",
+      "[...form.entries()]\n        .filter(([key]) => key.startsWith(\"custom_\"))\n        .map",
+      "[...form.entries()]\n        .filter",
+      "form.entries",
+      "key.startsWith",
+      "key.slice",
+      "createPartyWithCustomValues",
+      "String(form.get(\"name\") ?? \"\").trim",
+      "String",
+      "String(form.get(\"contactPerson\") ?? \"\").trim",
+      "String(form.get(\"phone\") ?? \"\").trim",
+      "revalidatePath"
+    ],
+    "imports": [
+      "import { isRedirectError } from \"next/dist/client/components/redirect-error\";",
+      "import { revalidatePath } from \"next/cache\";",
+      "import { accountErrorMessage } from \"@/lib/account/action-feedback\";",
+      "import {\n  createAccountCustomerForBranch,\n  createCategory,\n  createFinancialYear,\n  createProduct,\n  createService,\n  createUnit,\n  createWorkCategory,\n  createWorkPackage,\n  setCurrency,\n  updateUnit,\n  setItemsActive,\n  saveUnitConversion,\n  createPartyWithCustomValues,\n} from \"@/lib/account/service\";"
+    ],
+    "sourceSha256": "2940121e0599af20a9c5f6cdff9d75099fef7dedb1d6fda5b623c534de4beca2"
+  },
+  {
+    "file": "src/app/actions/account-masters.ts",
+    "name": "unitAssignmentOptionsAction",
+    "line": 283,
+    "calls": [
+      "import",
+      "requirePermission",
+      "unitAssignmentOptionsForActor",
+      "accountErrorMessage"
+    ],
+    "imports": [
+      "import { isRedirectError } from \"next/dist/client/components/redirect-error\";",
+      "import { revalidatePath } from \"next/cache\";",
+      "import { accountErrorMessage } from \"@/lib/account/action-feedback\";",
+      "import {\n  createAccountCustomerForBranch,\n  createCategory,\n  createFinancialYear,\n  createProduct,\n  createService,\n  createUnit,\n  createWorkCategory,\n  createWorkPackage,\n  setCurrency,\n  updateUnit,\n  setItemsActive,\n  saveUnitConversion,\n  createPartyWithCustomValues,\n} from \"@/lib/account/service\";"
+    ],
+    "sourceSha256": "2940121e0599af20a9c5f6cdff9d75099fef7dedb1d6fda5b623c534de4beca2"
+  },
+  {
+    "file": "src/app/actions/account-masters.ts",
+    "name": "assignUnitToItemsAction",
+    "line": 300,
+    "calls": [
+      "import",
+      "requirePermissionForMutation",
+      "assignUnitToItemsForActor",
+      "revalidatePath",
+      "accountErrorMessage"
+    ],
+    "imports": [
+      "import { isRedirectError } from \"next/dist/client/components/redirect-error\";",
+      "import { revalidatePath } from \"next/cache\";",
+      "import { accountErrorMessage } from \"@/lib/account/action-feedback\";",
+      "import {\n  createAccountCustomerForBranch,\n  createCategory,\n  createFinancialYear,\n  createProduct,\n  createService,\n  createUnit,\n  createWorkCategory,\n  createWorkPackage,\n  setCurrency,\n  updateUnit,\n  setItemsActive,\n  saveUnitConversion,\n  createPartyWithCustomValues,\n} from \"@/lib/account/service\";"
+    ],
+    "sourceSha256": "2940121e0599af20a9c5f6cdff9d75099fef7dedb1d6fda5b623c534de4beca2"
+  },
+  {
+    "file": "src/app/actions/account-masters.ts",
+    "name": "editCategoryWithFeedbackAction",
+    "line": 318,
+    "calls": [
+      "import",
+      "editCategoryMetadata",
+      "revalidatePath",
+      "isRedirectError",
+      "accountErrorMessage"
+    ],
+    "imports": [
+      "import { isRedirectError } from \"next/dist/client/components/redirect-error\";",
+      "import { revalidatePath } from \"next/cache\";",
+      "import { accountErrorMessage } from \"@/lib/account/action-feedback\";",
+      "import {\n  createAccountCustomerForBranch,\n  createCategory,\n  createFinancialYear,\n  createProduct,\n  createService,\n  createUnit,\n  createWorkCategory,\n  createWorkPackage,\n  setCurrency,\n  updateUnit,\n  setItemsActive,\n  saveUnitConversion,\n  createPartyWithCustomValues,\n} from \"@/lib/account/service\";"
+    ],
+    "sourceSha256": "2940121e0599af20a9c5f6cdff9d75099fef7dedb1d6fda5b623c534de4beca2"
+  },
+  {
+    "file": "src/app/actions/account-modules.ts",
+    "name": "saveAccountModules",
+    "line": 3,
+    "calls": [
+      "updateModuleSettings",
+      "String",
+      "form.get",
+      "form.getAll(\"enabledModules\").map",
+      "form.getAll",
+      "revalidatePath"
+    ],
+    "imports": [
+      "import {revalidatePath} from \"next/cache\";",
+      "import {updateModuleSettings} from \"@/lib/account/modules\";"
+    ],
+    "sourceSha256": "d7a5b6d63a59a3ce3d859fffd1bc370333bf6bc2cf5e175b18499fd2daf3de95"
+  },
+  {
+    "file": "src/app/actions/account-settings.ts",
+    "name": "updateAccountSettingsAction",
+    "line": 4,
+    "calls": [
+      "updateAccountSettings",
+      "fd.get",
+      "String",
+      "Number",
+      "revalidatePath"
+    ],
+    "imports": [
+      "import { revalidatePath } from \"next/cache\";",
+      "import { updateAccountSettings } from \"@/lib/account/settings\";"
+    ],
+    "sourceSha256": "f4750d313c40b103020ff807f8e4125ba6a67ea6c92508d7b9d140fe561dde97"
+  },
+  {
+    "file": "src/app/actions/account-settings.ts",
+    "name": "uploadAuthorizedSignatureAction",
+    "line": 28,
+    "calls": [
+      "import",
+      "fd.get",
+      "uploadAuthorizedSignature",
+      "revalidatePath"
+    ],
+    "imports": [
+      "import { revalidatePath } from \"next/cache\";",
+      "import { updateAccountSettings } from \"@/lib/account/settings\";"
+    ],
+    "sourceSha256": "f4750d313c40b103020ff807f8e4125ba6a67ea6c92508d7b9d140fe561dde97"
+  },
+  {
+    "file": "src/app/actions/account-settings.ts",
+    "name": "removeAuthorizedSignatureAction",
+    "line": 37,
+    "calls": [
+      "import",
+      "removeCurrentAuthorizedSignature",
+      "revalidatePath"
+    ],
+    "imports": [
+      "import { revalidatePath } from \"next/cache\";",
+      "import { updateAccountSettings } from \"@/lib/account/settings\";"
+    ],
+    "sourceSha256": "f4750d313c40b103020ff807f8e4125ba6a67ea6c92508d7b9d140fe561dde97"
+  },
+  {
+    "file": "src/app/actions/account-settings.ts",
+    "name": "updateItemSettingsAction",
+    "line": 44,
+    "calls": [
+      "import",
+      "fd.get",
+      "updateItemSettings",
+      "on",
+      "String",
+      "Number",
+      "revalidatePath"
+    ],
+    "imports": [
+      "import { revalidatePath } from \"next/cache\";",
+      "import { updateAccountSettings } from \"@/lib/account/settings\";"
+    ],
+    "sourceSha256": "f4750d313c40b103020ff807f8e4125ba6a67ea6c92508d7b9d140fe561dde97"
+  },
+  {
+    "file": "src/app/actions/account-settings.ts",
+    "name": "updateGeneralSettingsAction",
+    "line": 71,
+    "calls": [
+      "import",
+      "updateGeneralSettings",
+      "String",
+      "fd.get",
+      "Number",
+      "revalidatePath"
+    ],
+    "imports": [
+      "import { revalidatePath } from \"next/cache\";",
+      "import { updateAccountSettings } from \"@/lib/account/settings\";"
+    ],
+    "sourceSha256": "f4750d313c40b103020ff807f8e4125ba6a67ea6c92508d7b9d140fe561dde97"
+  },
+  {
+    "file": "src/app/actions/account-settings.ts",
+    "name": "updateTransactionSettingsAction",
+    "line": 91,
+    "calls": [
+      "import",
+      "Object.fromEntries",
+      "Object.values(TRANSACTION_TOGGLES)\n      .flat()\n      .map",
+      "Object.values(TRANSACTION_TOGGLES)\n      .flat",
+      "Object.values",
+      "fd.get",
+      "updateTransactionSettings",
+      "String",
+      "Number",
+      "PREFIX_TYPES.map",
+      "revalidatePath"
+    ],
+    "imports": [
+      "import { revalidatePath } from \"next/cache\";",
+      "import { updateAccountSettings } from \"@/lib/account/settings\";"
+    ],
+    "sourceSha256": "f4750d313c40b103020ff807f8e4125ba6a67ea6c92508d7b9d140fe561dde97"
+  },
+  {
+    "file": "src/app/actions/account-settings.ts",
+    "name": "updateSalesInvoicePrefixAction",
+    "line": 116,
+    "calls": [
+      "import",
+      "updateSalesInvoicePrefix",
+      "revalidatePath"
+    ],
+    "imports": [
+      "import { revalidatePath } from \"next/cache\";",
+      "import { updateAccountSettings } from \"@/lib/account/settings\";"
+    ],
+    "sourceSha256": "f4750d313c40b103020ff807f8e4125ba6a67ea6c92508d7b9d140fe561dde97"
+  },
+  {
+    "file": "src/app/actions/account-settings.ts",
+    "name": "updateQuickItemSettingAction",
+    "line": 128,
+    "calls": [
+      "import",
+      "updateQuickItemSettingForActor",
+      "requirePermissionForMutation",
+      "revalidatePath"
+    ],
+    "imports": [
+      "import { revalidatePath } from \"next/cache\";",
+      "import { updateAccountSettings } from \"@/lib/account/settings\";"
+    ],
+    "sourceSha256": "f4750d313c40b103020ff807f8e4125ba6a67ea6c92508d7b9d140fe561dde97"
+  },
+  {
+    "file": "src/app/actions/accounting.ts",
+    "name": "accountingAction",
+    "line": 14,
+    "calls": [
+      "accountAction",
+      "String",
+      "fd.get",
+      "Object.fromEntries",
+      "fd.entries",
+      "createLedgerAccount",
+      "createCostCentre",
+      "updateCostCentre",
+      "setPeriodLock",
+      "registerPartyOpeningBalance",
+      "reverseJournal",
+      "fd.getAll(\"ledgerAccountId\").map",
+      "fd.getAll",
+      "fd.getAll(\"debit\").map",
+      "fd.getAll(\"credit\").map",
+      "fd.getAll(\"costCentreId\").map",
+      "fd.getAll(\"description\").map",
+      "accountIds.map",
+      "postOpeningBalances",
+      "postJournal",
+      "revalidatePath",
+      "encodeURIComponent"
+    ],
+    "imports": [
+      "import { accountAction } from \"@/lib/account/action-feedback\";",
+      "import { revalidatePath } from \"next/cache\";",
+      "import {\n  createCostCentre,\n  updateCostCentre,\n  createLedgerAccount,\n  postJournal,\n  postOpeningBalances,\n  reverseJournal,\n  setPeriodLock,\n} from \"@/lib/accounting/service\";",
+      "import { registerPartyOpeningBalance } from \"@/lib/account/opening-balances\";"
+    ],
+    "sourceSha256": "4eb31111c6aea27f67a9377756b0db588b00e7c67c07ad48ebb5b0997f95408f"
+  },
+  {
+    "file": "src/app/actions/additional-admins.ts",
+    "name": "manageAdditionalAdmin",
+    "line": 4,
+    "calls": [
+      "String",
+      "form.get",
+      "createAdditionalAdmin",
+      "editAdditionalAdmin",
+      "setAdditionalAdminActive",
+      "restoreAdditionalAdminSales",
+      "resetAdditionalAdminPassword",
+      "revalidatePath",
+      "redirect"
+    ],
+    "imports": [
+      "import {revalidatePath} from 'next/cache';",
+      "import{redirect}from'next/navigation';",
+      "import {createAdditionalAdmin,editAdditionalAdmin,resetAdditionalAdminPassword,restoreAdditionalAdminSales,setAdditionalAdminActive} from '@/lib/users/additional-admin';"
+    ],
+    "sourceSha256": "79e0dfd3090e0f2a34d39a2c5e660cdd1bb93c02b324a152f84f7ece1eb88191"
+  },
+  {
+    "file": "src/app/actions/additional-admins.ts",
+    "name": "manageAdditionalAdminWithFeedback",
+    "line": 6,
+    "calls": [
+      "manageAdditionalAdmin"
+    ],
+    "imports": [
+      "import {revalidatePath} from 'next/cache';",
+      "import{redirect}from'next/navigation';",
+      "import {createAdditionalAdmin,editAdditionalAdmin,resetAdditionalAdminPassword,restoreAdditionalAdminSales,setAdditionalAdminActive} from '@/lib/users/additional-admin';"
+    ],
+    "sourceSha256": "79e0dfd3090e0f2a34d39a2c5e660cdd1bb93c02b324a152f84f7ece1eb88191"
+  },
+  {
+    "file": "src/app/actions/assets.ts",
+    "name": "createAssetAction",
+    "line": 12,
+    "calls": [
+      "accountAction",
+      "createAsset",
+      "assetFormInput",
+      "revalidatePath",
+      "f.get"
+    ],
+    "imports": [
+      "import { accountAction } from \"@/lib/account/action-feedback\";",
+      "import { assetFormInput } from \"@/lib/account/asset-input\";",
+      "import { revalidatePath } from \"next/cache\";",
+      "import {\n  assignAsset,\n  createAsset,\n  returnAsset,\n  setAssetStatus,\n  updateAsset,\n} from \"@/lib/account/assets\";"
+    ],
+    "sourceSha256": "70bd7af7fcaecaa2a8aa7e4ad87805357b403801b5a137a5825dc86da1297544"
+  },
+  {
+    "file": "src/app/actions/assets.ts",
+    "name": "updateAssetAction",
+    "line": 21,
+    "calls": [
+      "accountAction",
+      "String",
+      "f.get",
+      "updateAsset",
+      "assetFormInput",
+      "revalidatePath"
+    ],
+    "imports": [
+      "import { accountAction } from \"@/lib/account/action-feedback\";",
+      "import { assetFormInput } from \"@/lib/account/asset-input\";",
+      "import { revalidatePath } from \"next/cache\";",
+      "import {\n  assignAsset,\n  createAsset,\n  returnAsset,\n  setAssetStatus,\n  updateAsset,\n} from \"@/lib/account/assets\";"
+    ],
+    "sourceSha256": "70bd7af7fcaecaa2a8aa7e4ad87805357b403801b5a137a5825dc86da1297544"
+  },
+  {
+    "file": "src/app/actions/assets.ts",
+    "name": "assignAssetAction",
+    "line": 29,
+    "calls": [
+      "accountAction",
+      "String",
+      "f.get",
+      "assignAsset",
+      "revalidatePath"
+    ],
+    "imports": [
+      "import { accountAction } from \"@/lib/account/action-feedback\";",
+      "import { assetFormInput } from \"@/lib/account/asset-input\";",
+      "import { revalidatePath } from \"next/cache\";",
+      "import {\n  assignAsset,\n  createAsset,\n  returnAsset,\n  setAssetStatus,\n  updateAsset,\n} from \"@/lib/account/assets\";"
+    ],
+    "sourceSha256": "70bd7af7fcaecaa2a8aa7e4ad87805357b403801b5a137a5825dc86da1297544"
+  },
+  {
+    "file": "src/app/actions/assets.ts",
+    "name": "returnAssetAction",
+    "line": 40,
+    "calls": [
+      "accountAction",
+      "String",
+      "f.get",
+      "returnAsset",
+      "revalidatePath"
+    ],
+    "imports": [
+      "import { accountAction } from \"@/lib/account/action-feedback\";",
+      "import { assetFormInput } from \"@/lib/account/asset-input\";",
+      "import { revalidatePath } from \"next/cache\";",
+      "import {\n  assignAsset,\n  createAsset,\n  returnAsset,\n  setAssetStatus,\n  updateAsset,\n} from \"@/lib/account/assets\";"
+    ],
+    "sourceSha256": "70bd7af7fcaecaa2a8aa7e4ad87805357b403801b5a137a5825dc86da1297544"
+  },
+  {
+    "file": "src/app/actions/assets.ts",
+    "name": "assetStatusAction",
+    "line": 47,
+    "calls": [
+      "accountAction",
+      "String",
+      "f.get",
+      "setAssetStatus",
+      "revalidatePath"
+    ],
+    "imports": [
+      "import { accountAction } from \"@/lib/account/action-feedback\";",
+      "import { assetFormInput } from \"@/lib/account/asset-input\";",
+      "import { revalidatePath } from \"next/cache\";",
+      "import {\n  assignAsset,\n  createAsset,\n  returnAsset,\n  setAssetStatus,\n  updateAsset,\n} from \"@/lib/account/assets\";"
+    ],
+    "sourceSha256": "70bd7af7fcaecaa2a8aa7e4ad87805357b403801b5a137a5825dc86da1297544"
+  },
+  {
+    "file": "src/app/actions/attendance.ts",
+    "name": "startAttendanceAction",
+    "line": 9,
+    "calls": [
+      "startAttendance",
+      "row.startedAt.toISOString",
+      "revalidatePath"
+    ],
+    "imports": [
+      "import { revalidatePath } from \"next/cache\";",
+      "import { endAttendance, startAttendance, updateCompanyOperations, uploadLocationPoint } from \"@/lib/attendance/service\";"
+    ],
+    "sourceSha256": "dbae504db93c54718230bd69d62c8b863fe8fc007ded2f55ae0a34ab3b1c14ac"
+  },
+  {
+    "file": "src/app/actions/attendance.ts",
+    "name": "endAttendanceAction",
+    "line": 17,
+    "calls": [
+      "endAttendance",
+      "row.endedAt!.toISOString",
+      "revalidatePath"
+    ],
+    "imports": [
+      "import { revalidatePath } from \"next/cache\";",
+      "import { endAttendance, startAttendance, updateCompanyOperations, uploadLocationPoint } from \"@/lib/attendance/service\";"
+    ],
+    "sourceSha256": "dbae504db93c54718230bd69d62c8b863fe8fc007ded2f55ae0a34ab3b1c14ac"
+  },
+  {
+    "file": "src/app/actions/attendance.ts",
+    "name": "uploadLocationPointAction",
+    "line": 25,
+    "calls": [
+      "uploadLocationPoint"
+    ],
+    "imports": [
+      "import { revalidatePath } from \"next/cache\";",
+      "import { endAttendance, startAttendance, updateCompanyOperations, uploadLocationPoint } from \"@/lib/attendance/service\";"
+    ],
+    "sourceSha256": "dbae504db93c54718230bd69d62c8b863fe8fc007ded2f55ae0a34ab3b1c14ac"
+  },
+  {
+    "file": "src/app/actions/attendance.ts",
+    "name": "updateOperationsAction",
+    "line": 34,
+    "calls": [
+      "updateCompanyOperations",
+      "formData.get",
+      "revalidatePath"
+    ],
+    "imports": [
+      "import { revalidatePath } from \"next/cache\";",
+      "import { endAttendance, startAttendance, updateCompanyOperations, uploadLocationPoint } from \"@/lib/attendance/service\";"
+    ],
+    "sourceSha256": "dbae504db93c54718230bd69d62c8b863fe8fc007ded2f55ae0a34ab3b1c14ac"
+  },
+  {
+    "file": "src/app/actions/auth.ts",
+    "name": "signIn",
+    "line": 18,
+    "calls": [
+      "assertTrustedOrigin",
+      "String",
+      "formData.get",
+      "consumeRateLimit",
+      "requestFingerprint",
+      "loginSchema.safeParse",
+      "db.user.findUnique",
+      "canAuthenticate",
+      "verifyPassword",
+      "canUseWebLogin",
+      "createSession",
+      "redirect",
+      "authenticatedHome",
+      "db.company.findUnique",
+      "(await cookies()).get",
+      "cookies"
+    ],
+    "imports": [
+      "import { redirect } from \"next/navigation\";",
+      "import { db } from \"@/lib/db\";",
+      "import { createSession, revokeCurrentSession } from \"@/lib/auth/session\";",
+      "import { replacePasswordAndRevoke } from \"@/lib/auth/session-generation\";",
+      "import { hashPassword, verifyPassword } from \"@/lib/auth/crypto\";",
+      "import { loginSchema, strongPasswordSchema } from \"@/lib/auth/validation\";",
+      "import { requireUser } from \"@/lib/auth/authorization\";",
+      "import { canAuthenticate } from \"@/lib/auth/eligibility\";",
+      "import {canUseWebLogin} from \"@/lib/auth/workspace-policy\";",
+      "import {assertTrustedOrigin,consumeRateLimit,requestFingerprint} from \"@/lib/security/request\";",
+      "import {authenticatedHome} from \"@/lib/auth/routing\";",
+      "import { cookies } from \"next/headers\";"
+    ],
+    "sourceSha256": "d80d875f732878fb0e66f4afc93fdea5f16956617e82b370aeda1227e7d51e5b"
+  },
+  {
+    "file": "src/app/actions/auth.ts",
+    "name": "signOut",
+    "line": 43,
+    "calls": [
+      "revokeCurrentSession",
+      "redirect"
+    ],
+    "imports": [
+      "import { redirect } from \"next/navigation\";",
+      "import { db } from \"@/lib/db\";",
+      "import { createSession, revokeCurrentSession } from \"@/lib/auth/session\";",
+      "import { replacePasswordAndRevoke } from \"@/lib/auth/session-generation\";",
+      "import { hashPassword, verifyPassword } from \"@/lib/auth/crypto\";",
+      "import { loginSchema, strongPasswordSchema } from \"@/lib/auth/validation\";",
+      "import { requireUser } from \"@/lib/auth/authorization\";",
+      "import { canAuthenticate } from \"@/lib/auth/eligibility\";",
+      "import {canUseWebLogin} from \"@/lib/auth/workspace-policy\";",
+      "import {assertTrustedOrigin,consumeRateLimit,requestFingerprint} from \"@/lib/security/request\";",
+      "import {authenticatedHome} from \"@/lib/auth/routing\";",
+      "import { cookies } from \"next/headers\";"
+    ],
+    "sourceSha256": "d80d875f732878fb0e66f4afc93fdea5f16956617e82b370aeda1227e7d51e5b"
+  },
+  {
+    "file": "src/app/actions/auth.ts",
+    "name": "changePassword",
+    "line": 49,
+    "calls": [
+      "assertTrustedOrigin",
+      "requireUser",
+      "String",
+      "formData.get",
+      "strongPasswordSchema.safeParse",
+      "consumeRateLimit",
+      "requestFingerprint",
+      "db.user.findUnique",
+      "verifyPassword",
+      "replacePasswordAndRevoke",
+      "hashPassword"
+    ],
+    "imports": [
+      "import { redirect } from \"next/navigation\";",
+      "import { db } from \"@/lib/db\";",
+      "import { createSession, revokeCurrentSession } from \"@/lib/auth/session\";",
+      "import { replacePasswordAndRevoke } from \"@/lib/auth/session-generation\";",
+      "import { hashPassword, verifyPassword } from \"@/lib/auth/crypto\";",
+      "import { loginSchema, strongPasswordSchema } from \"@/lib/auth/validation\";",
+      "import { requireUser } from \"@/lib/auth/authorization\";",
+      "import { canAuthenticate } from \"@/lib/auth/eligibility\";",
+      "import {canUseWebLogin} from \"@/lib/auth/workspace-policy\";",
+      "import {assertTrustedOrigin,consumeRateLimit,requestFingerprint} from \"@/lib/security/request\";",
+      "import {authenticatedHome} from \"@/lib/auth/routing\";",
+      "import { cookies } from \"next/headers\";"
+    ],
+    "sourceSha256": "d80d875f732878fb0e66f4afc93fdea5f16956617e82b370aeda1227e7d51e5b"
+  },
+  {
+    "file": "src/app/actions/billing.ts",
+    "name": "createOrderAction",
+    "line": 4,
+    "calls": [
+      "mutationGuard",
+      "form.get",
+      "createUnifiedSalesTeamOrder",
+      "form.getAll('retainAdminUserIds').map",
+      "form.getAll",
+      "form.getAll('retainManagerUserIds').map",
+      "form.getAll('retainSalesUserIds').map",
+      "crypto.randomUUID().replaceAll",
+      "crypto.randomUUID",
+      "notifyManualPaymentOrderCreated",
+      "redirect",
+      "encodeURIComponent",
+      "logBillingFailure",
+      "orderErrorCode",
+      "revalidatePath"
+    ],
+    "imports": [
+      "import {PendingOrderConflict} from '@/lib/billing/pending-order-intent';",
+      "import {cancelCurrentCompanyPendingOrder} from '@/lib/billing/service';",
+      "import {revalidatePath} from 'next/cache';",
+      "import {redirect} from 'next/navigation';",
+      "import {changePrice,createAccountPackageOrder,manualOverride} from '@/lib/billing/service';",
+      "import {createUnifiedSalesTeamOrder,confirmUnifiedManualPayment} from '@/lib/billing/unified-sales-team';",
+      "import {notifyManualPaymentOrderApproved,notifyManualPaymentOrderCreated} from '@/lib/billing/manual-payment-email';",
+      "import {logBillingFailure} from '@/lib/billing/diagnostics';",
+      "import {mutationGuard} from '@/lib/security/request';"
+    ],
+    "sourceSha256": "dcadf8051f07cfe11244ca8ca53e7227429c8af046e8eff04c5bdb0034bdb208"
+  },
+  {
+    "file": "src/app/actions/billing.ts",
+    "name": "createAccountPackageOrderAction",
+    "line": 5,
+    "calls": [
+      "mutationGuard",
+      "form.get",
+      "Number",
+      "String",
+      "createAccountPackageOrder",
+      "notifyManualPaymentOrderCreated",
+      "redirect",
+      "encodeURIComponent",
+      "logBillingFailure",
+      "orderErrorCode",
+      "revalidatePath"
+    ],
+    "imports": [
+      "import {PendingOrderConflict} from '@/lib/billing/pending-order-intent';",
+      "import {cancelCurrentCompanyPendingOrder} from '@/lib/billing/service';",
+      "import {revalidatePath} from 'next/cache';",
+      "import {redirect} from 'next/navigation';",
+      "import {changePrice,createAccountPackageOrder,manualOverride} from '@/lib/billing/service';",
+      "import {createUnifiedSalesTeamOrder,confirmUnifiedManualPayment} from '@/lib/billing/unified-sales-team';",
+      "import {notifyManualPaymentOrderApproved,notifyManualPaymentOrderCreated} from '@/lib/billing/manual-payment-email';",
+      "import {logBillingFailure} from '@/lib/billing/diagnostics';",
+      "import {mutationGuard} from '@/lib/security/request';"
+    ],
+    "sourceSha256": "dcadf8051f07cfe11244ca8ca53e7227429c8af046e8eff04c5bdb0034bdb208"
+  },
+  {
+    "file": "src/app/actions/billing.ts",
+    "name": "changePriceAction",
+    "line": 6,
+    "calls": [
+      "mutationGuard",
+      "changePrice",
+      "form.get",
+      "revalidatePath"
+    ],
+    "imports": [
+      "import {PendingOrderConflict} from '@/lib/billing/pending-order-intent';",
+      "import {cancelCurrentCompanyPendingOrder} from '@/lib/billing/service';",
+      "import {revalidatePath} from 'next/cache';",
+      "import {redirect} from 'next/navigation';",
+      "import {changePrice,createAccountPackageOrder,manualOverride} from '@/lib/billing/service';",
+      "import {createUnifiedSalesTeamOrder,confirmUnifiedManualPayment} from '@/lib/billing/unified-sales-team';",
+      "import {notifyManualPaymentOrderApproved,notifyManualPaymentOrderCreated} from '@/lib/billing/manual-payment-email';",
+      "import {logBillingFailure} from '@/lib/billing/diagnostics';",
+      "import {mutationGuard} from '@/lib/security/request';"
+    ],
+    "sourceSha256": "dcadf8051f07cfe11244ca8ca53e7227429c8af046e8eff04c5bdb0034bdb208"
+  },
+  {
+    "file": "src/app/actions/billing.ts",
+    "name": "overrideSubscriptionAction",
+    "line": 7,
+    "calls": [
+      "mutationGuard",
+      "manualOverride",
+      "form.get",
+      "new Date(String(form.get('endsAt'))).toISOString",
+      "String",
+      "revalidatePath"
+    ],
+    "imports": [
+      "import {PendingOrderConflict} from '@/lib/billing/pending-order-intent';",
+      "import {cancelCurrentCompanyPendingOrder} from '@/lib/billing/service';",
+      "import {revalidatePath} from 'next/cache';",
+      "import {redirect} from 'next/navigation';",
+      "import {changePrice,createAccountPackageOrder,manualOverride} from '@/lib/billing/service';",
+      "import {createUnifiedSalesTeamOrder,confirmUnifiedManualPayment} from '@/lib/billing/unified-sales-team';",
+      "import {notifyManualPaymentOrderApproved,notifyManualPaymentOrderCreated} from '@/lib/billing/manual-payment-email';",
+      "import {logBillingFailure} from '@/lib/billing/diagnostics';",
+      "import {mutationGuard} from '@/lib/security/request';"
+    ],
+    "sourceSha256": "dcadf8051f07cfe11244ca8ca53e7227429c8af046e8eff04c5bdb0034bdb208"
+  },
+  {
+    "file": "src/app/actions/billing.ts",
+    "name": "confirmManualPaymentAction",
+    "line": 9,
+    "calls": [
+      "mutationGuard",
+      "String",
+      "form.get",
+      "confirmUnifiedManualPayment",
+      "notifyManualPaymentOrderApproved",
+      "revalidatePath"
+    ],
+    "imports": [
+      "import {PendingOrderConflict} from '@/lib/billing/pending-order-intent';",
+      "import {cancelCurrentCompanyPendingOrder} from '@/lib/billing/service';",
+      "import {revalidatePath} from 'next/cache';",
+      "import {redirect} from 'next/navigation';",
+      "import {changePrice,createAccountPackageOrder,manualOverride} from '@/lib/billing/service';",
+      "import {createUnifiedSalesTeamOrder,confirmUnifiedManualPayment} from '@/lib/billing/unified-sales-team';",
+      "import {notifyManualPaymentOrderApproved,notifyManualPaymentOrderCreated} from '@/lib/billing/manual-payment-email';",
+      "import {logBillingFailure} from '@/lib/billing/diagnostics';",
+      "import {mutationGuard} from '@/lib/security/request';"
+    ],
+    "sourceSha256": "dcadf8051f07cfe11244ca8ca53e7227429c8af046e8eff04c5bdb0034bdb208"
+  },
+  {
+    "file": "src/app/actions/billing.ts",
+    "name": "cancelPendingOrderAction",
+    "line": 11,
+    "calls": [
+      "mutationGuard",
+      "form.get",
+      "cancelCurrentCompanyPendingOrder",
+      "String",
+      "revalidatePath",
+      "redirect"
+    ],
+    "imports": [
+      "import {PendingOrderConflict} from '@/lib/billing/pending-order-intent';",
+      "import {cancelCurrentCompanyPendingOrder} from '@/lib/billing/service';",
+      "import {revalidatePath} from 'next/cache';",
+      "import {redirect} from 'next/navigation';",
+      "import {changePrice,createAccountPackageOrder,manualOverride} from '@/lib/billing/service';",
+      "import {createUnifiedSalesTeamOrder,confirmUnifiedManualPayment} from '@/lib/billing/unified-sales-team';",
+      "import {notifyManualPaymentOrderApproved,notifyManualPaymentOrderCreated} from '@/lib/billing/manual-payment-email';",
+      "import {logBillingFailure} from '@/lib/billing/diagnostics';",
+      "import {mutationGuard} from '@/lib/security/request';"
+    ],
+    "sourceSha256": "dcadf8051f07cfe11244ca8ca53e7227429c8af046e8eff04c5bdb0034bdb208"
+  },
+  {
+    "file": "src/app/actions/branches-management.ts",
+    "name": "manageBranch",
+    "line": 3,
+    "calls": [
+      "String",
+      "form.get",
+      "createBranch",
+      "values",
+      "editBranch",
+      "setBranchActive",
+      "revalidatePath",
+      "[\"DUPLICATE_BRANCH_CODE\",\"PRIMARY_BRANCH_PROTECTED\",\"BRANCH_IN_USE\",\"NOT_FOUND\",\"FORBIDDEN\",\"FIRST_BRANCH_CHOICE_REQUIRED\",\"FIRST_BRANCH_SETUP_CHANGED\",\"BRANCH_SETUP_INVALID\"].includes"
+    ],
+    "imports": [
+      "import{revalidatePath}from\"next/cache\";",
+      "import{createBranch,editBranch,setBranchActive}from\"@/lib/branches/management\";"
+    ],
+    "sourceSha256": "90233f769c3cc734a2b30afc5024c546fe67927cbc16df8aca548d84f2ded145"
+  },
+  {
+    "file": "src/app/actions/branches.ts",
+    "name": "setEmployeeBranches",
+    "line": 2,
+    "calls": [
+      "String",
+      "form.get",
+      "setEmployeeBranchAssignment",
+      "form.getAll('branchIds').map",
+      "form.getAll",
+      "revalidatePath",
+      "redirect"
+    ],
+    "imports": [
+      "import {revalidatePath} from 'next/cache';",
+      "import{redirect}from'next/navigation';",
+      "import {setEmployeeBranchAssignment} from '@/lib/branches/assignment';"
+    ],
+    "sourceSha256": "ccd2bcc50263ebf0db1d934d79ac303a581d5dfc4658bce45bcf76d194f05aad"
+  },
+  {
+    "file": "src/app/actions/commercial.ts",
+    "name": "saveCommercialDocument",
+    "line": 40,
+    "calls": [
+      "saveExplicitCommercialDocument",
+      "payload",
+      "redirect"
+    ],
+    "imports": [
+      "import {submitPaymentForActor} from \"@/lib/account/payment-submission\";",
+      "import { accountAction } from \"@/lib/account/action-feedback\";",
+      "import { redirect } from \"next/navigation\";",
+      "import { revalidatePath } from \"next/cache\";",
+      "import {\n  applyAdvance,\n  confirmSalesOrder,\n  createCommercialDocument,\n  createSettlement,\n  finalizeNonFinancialDocument,\n  postCommercialDocument,\n  schedulePaymentReminder,\n  setPaymentReminderStatus,\n} from \"@/lib/account/commercial\";",
+      "import {submitSaleForActor} from \"@/lib/account/sale-submit\";",
+      "import {requirePermissionForMutation} from \"@/lib/auth/authorization\";",
+      "import { randomUUID } from \"node:crypto\";",
+      "import {\n  commercialActionFailure,\n  type CommercialCreateResult,\n} from \"@/lib/account/commercial-action-errors\";",
+      "import { logEvent } from \"@/lib/logging\";"
+    ],
+    "sourceSha256": "54f52f7564afd38bd360922b494986392f8eef8a482e2363d06ed456e6789970"
+  },
+  {
+    "file": "src/app/actions/commercial.ts",
+    "name": "saveCommercialDocumentWithFeedback",
+    "line": 44,
+    "calls": [
+      "accountAction",
+      "saveExplicitCommercialDocument",
+      "payload"
+    ],
+    "imports": [
+      "import {submitPaymentForActor} from \"@/lib/account/payment-submission\";",
+      "import { accountAction } from \"@/lib/account/action-feedback\";",
+      "import { redirect } from \"next/navigation\";",
+      "import { revalidatePath } from \"next/cache\";",
+      "import {\n  applyAdvance,\n  confirmSalesOrder,\n  createCommercialDocument,\n  createSettlement,\n  finalizeNonFinancialDocument,\n  postCommercialDocument,\n  schedulePaymentReminder,\n  setPaymentReminderStatus,\n} from \"@/lib/account/commercial\";",
+      "import {submitSaleForActor} from \"@/lib/account/sale-submit\";",
+      "import {requirePermissionForMutation} from \"@/lib/auth/authorization\";",
+      "import { randomUUID } from \"node:crypto\";",
+      "import {\n  commercialActionFailure,\n  type CommercialCreateResult,\n} from \"@/lib/account/commercial-action-errors\";",
+      "import { logEvent } from \"@/lib/logging\";"
+    ],
+    "sourceSha256": "54f52f7564afd38bd360922b494986392f8eef8a482e2363d06ed456e6789970"
+  },
+  {
+    "file": "src/app/actions/commercial.ts",
+    "name": "createCommercialDocumentAction",
+    "line": 51,
+    "calls": [
+      "saveExplicitCommercialDocument",
+      "normalizeClientCommercialInput",
+      "commercialActionFailure",
+      "randomUUID",
+      "logEvent",
+      "console.error"
+    ],
+    "imports": [
+      "import {submitPaymentForActor} from \"@/lib/account/payment-submission\";",
+      "import { accountAction } from \"@/lib/account/action-feedback\";",
+      "import { redirect } from \"next/navigation\";",
+      "import { revalidatePath } from \"next/cache\";",
+      "import {\n  applyAdvance,\n  confirmSalesOrder,\n  createCommercialDocument,\n  createSettlement,\n  finalizeNonFinancialDocument,\n  postCommercialDocument,\n  schedulePaymentReminder,\n  setPaymentReminderStatus,\n} from \"@/lib/account/commercial\";",
+      "import {submitSaleForActor} from \"@/lib/account/sale-submit\";",
+      "import {requirePermissionForMutation} from \"@/lib/auth/authorization\";",
+      "import { randomUUID } from \"node:crypto\";",
+      "import {\n  commercialActionFailure,\n  type CommercialCreateResult,\n} from \"@/lib/account/commercial-action-errors\";",
+      "import { logEvent } from \"@/lib/logging\";"
+    ],
+    "sourceSha256": "54f52f7564afd38bd360922b494986392f8eef8a482e2363d06ed456e6789970"
+  },
+  {
+    "file": "src/app/actions/commercial.ts",
+    "name": "submitSaleInvoiceAction",
+    "line": 73,
+    "calls": [
+      "normalizeClientCommercialInput",
+      "Array.isArray",
+      "requirePermissionForMutation",
+      "submitSaleForActor",
+      "revalidatePath",
+      "commercialActionFailure",
+      "randomUUID",
+      "logEvent",
+      "console.error"
+    ],
+    "imports": [
+      "import {submitPaymentForActor} from \"@/lib/account/payment-submission\";",
+      "import { accountAction } from \"@/lib/account/action-feedback\";",
+      "import { redirect } from \"next/navigation\";",
+      "import { revalidatePath } from \"next/cache\";",
+      "import {\n  applyAdvance,\n  confirmSalesOrder,\n  createCommercialDocument,\n  createSettlement,\n  finalizeNonFinancialDocument,\n  postCommercialDocument,\n  schedulePaymentReminder,\n  setPaymentReminderStatus,\n} from \"@/lib/account/commercial\";",
+      "import {submitSaleForActor} from \"@/lib/account/sale-submit\";",
+      "import {requirePermissionForMutation} from \"@/lib/auth/authorization\";",
+      "import { randomUUID } from \"node:crypto\";",
+      "import {\n  commercialActionFailure,\n  type CommercialCreateResult,\n} from \"@/lib/account/commercial-action-errors\";",
+      "import { logEvent } from \"@/lib/logging\";"
+    ],
+    "sourceSha256": "54f52f7564afd38bd360922b494986392f8eef8a482e2363d06ed456e6789970"
+  },
+  {
+    "file": "src/app/actions/commercial.ts",
+    "name": "finalizeCommercialAction",
+    "line": 104,
+    "calls": [
+      "String",
+      "form.get",
+      "finalizeNonFinancialDocument",
+      "revalidatePath"
+    ],
+    "imports": [
+      "import {submitPaymentForActor} from \"@/lib/account/payment-submission\";",
+      "import { accountAction } from \"@/lib/account/action-feedback\";",
+      "import { redirect } from \"next/navigation\";",
+      "import { revalidatePath } from \"next/cache\";",
+      "import {\n  applyAdvance,\n  confirmSalesOrder,\n  createCommercialDocument,\n  createSettlement,\n  finalizeNonFinancialDocument,\n  postCommercialDocument,\n  schedulePaymentReminder,\n  setPaymentReminderStatus,\n} from \"@/lib/account/commercial\";",
+      "import {submitSaleForActor} from \"@/lib/account/sale-submit\";",
+      "import {requirePermissionForMutation} from \"@/lib/auth/authorization\";",
+      "import { randomUUID } from \"node:crypto\";",
+      "import {\n  commercialActionFailure,\n  type CommercialCreateResult,\n} from \"@/lib/account/commercial-action-errors\";",
+      "import { logEvent } from \"@/lib/logging\";"
+    ],
+    "sourceSha256": "54f52f7564afd38bd360922b494986392f8eef8a482e2363d06ed456e6789970"
+  },
+  {
+    "file": "src/app/actions/commercial.ts",
+    "name": "postCommercialAction",
+    "line": 109,
+    "calls": [
+      "String",
+      "form.get",
+      "postCommercialDocument",
+      "revalidatePath"
+    ],
+    "imports": [
+      "import {submitPaymentForActor} from \"@/lib/account/payment-submission\";",
+      "import { accountAction } from \"@/lib/account/action-feedback\";",
+      "import { redirect } from \"next/navigation\";",
+      "import { revalidatePath } from \"next/cache\";",
+      "import {\n  applyAdvance,\n  confirmSalesOrder,\n  createCommercialDocument,\n  createSettlement,\n  finalizeNonFinancialDocument,\n  postCommercialDocument,\n  schedulePaymentReminder,\n  setPaymentReminderStatus,\n} from \"@/lib/account/commercial\";",
+      "import {submitSaleForActor} from \"@/lib/account/sale-submit\";",
+      "import {requirePermissionForMutation} from \"@/lib/auth/authorization\";",
+      "import { randomUUID } from \"node:crypto\";",
+      "import {\n  commercialActionFailure,\n  type CommercialCreateResult,\n} from \"@/lib/account/commercial-action-errors\";",
+      "import { logEvent } from \"@/lib/logging\";"
+    ],
+    "sourceSha256": "54f52f7564afd38bd360922b494986392f8eef8a482e2363d06ed456e6789970"
+  },
+  {
+    "file": "src/app/actions/commercial.ts",
+    "name": "saveSettlementWithFeedback",
+    "line": 114,
+    "calls": [
+      "accountAction",
+      "String",
+      "form.get",
+      "[\"close\",\"new\",\"preview\"].includes",
+      "requirePermissionForMutation",
+      "form.getAll(\"attachments\").filter",
+      "form.getAll",
+      "submitPaymentForActor",
+      "payload"
+    ],
+    "imports": [
+      "import {submitPaymentForActor} from \"@/lib/account/payment-submission\";",
+      "import { accountAction } from \"@/lib/account/action-feedback\";",
+      "import { redirect } from \"next/navigation\";",
+      "import { revalidatePath } from \"next/cache\";",
+      "import {\n  applyAdvance,\n  confirmSalesOrder,\n  createCommercialDocument,\n  createSettlement,\n  finalizeNonFinancialDocument,\n  postCommercialDocument,\n  schedulePaymentReminder,\n  setPaymentReminderStatus,\n} from \"@/lib/account/commercial\";",
+      "import {submitSaleForActor} from \"@/lib/account/sale-submit\";",
+      "import {requirePermissionForMutation} from \"@/lib/auth/authorization\";",
+      "import { randomUUID } from \"node:crypto\";",
+      "import {\n  commercialActionFailure,\n  type CommercialCreateResult,\n} from \"@/lib/account/commercial-action-errors\";",
+      "import { logEvent } from \"@/lib/logging\";"
+    ],
+    "sourceSha256": "54f52f7564afd38bd360922b494986392f8eef8a482e2363d06ed456e6789970"
+  },
+  {
+    "file": "src/app/actions/commercial.ts",
+    "name": "saveSettlementAction",
+    "line": 123,
+    "calls": [
+      "createSettlement",
+      "payload",
+      "redirect"
+    ],
+    "imports": [
+      "import {submitPaymentForActor} from \"@/lib/account/payment-submission\";",
+      "import { accountAction } from \"@/lib/account/action-feedback\";",
+      "import { redirect } from \"next/navigation\";",
+      "import { revalidatePath } from \"next/cache\";",
+      "import {\n  applyAdvance,\n  confirmSalesOrder,\n  createCommercialDocument,\n  createSettlement,\n  finalizeNonFinancialDocument,\n  postCommercialDocument,\n  schedulePaymentReminder,\n  setPaymentReminderStatus,\n} from \"@/lib/account/commercial\";",
+      "import {submitSaleForActor} from \"@/lib/account/sale-submit\";",
+      "import {requirePermissionForMutation} from \"@/lib/auth/authorization\";",
+      "import { randomUUID } from \"node:crypto\";",
+      "import {\n  commercialActionFailure,\n  type CommercialCreateResult,\n} from \"@/lib/account/commercial-action-errors\";",
+      "import { logEvent } from \"@/lib/logging\";"
+    ],
+    "sourceSha256": "54f52f7564afd38bd360922b494986392f8eef8a482e2363d06ed456e6789970"
+  },
+  {
+    "file": "src/app/actions/commercial.ts",
+    "name": "applyAdvanceAction",
+    "line": 127,
+    "calls": [
+      "String",
+      "form.get",
+      "applyAdvance",
+      "redirect"
+    ],
+    "imports": [
+      "import {submitPaymentForActor} from \"@/lib/account/payment-submission\";",
+      "import { accountAction } from \"@/lib/account/action-feedback\";",
+      "import { redirect } from \"next/navigation\";",
+      "import { revalidatePath } from \"next/cache\";",
+      "import {\n  applyAdvance,\n  confirmSalesOrder,\n  createCommercialDocument,\n  createSettlement,\n  finalizeNonFinancialDocument,\n  postCommercialDocument,\n  schedulePaymentReminder,\n  setPaymentReminderStatus,\n} from \"@/lib/account/commercial\";",
+      "import {submitSaleForActor} from \"@/lib/account/sale-submit\";",
+      "import {requirePermissionForMutation} from \"@/lib/auth/authorization\";",
+      "import { randomUUID } from \"node:crypto\";",
+      "import {\n  commercialActionFailure,\n  type CommercialCreateResult,\n} from \"@/lib/account/commercial-action-errors\";",
+      "import { logEvent } from \"@/lib/logging\";"
+    ],
+    "sourceSha256": "54f52f7564afd38bd360922b494986392f8eef8a482e2363d06ed456e6789970"
+  },
+  {
+    "file": "src/app/actions/commercial.ts",
+    "name": "saveReminderAction",
+    "line": 138,
+    "calls": [
+      "String",
+      "form.get",
+      "schedulePaymentReminder",
+      "revalidatePath"
+    ],
+    "imports": [
+      "import {submitPaymentForActor} from \"@/lib/account/payment-submission\";",
+      "import { accountAction } from \"@/lib/account/action-feedback\";",
+      "import { redirect } from \"next/navigation\";",
+      "import { revalidatePath } from \"next/cache\";",
+      "import {\n  applyAdvance,\n  confirmSalesOrder,\n  createCommercialDocument,\n  createSettlement,\n  finalizeNonFinancialDocument,\n  postCommercialDocument,\n  schedulePaymentReminder,\n  setPaymentReminderStatus,\n} from \"@/lib/account/commercial\";",
+      "import {submitSaleForActor} from \"@/lib/account/sale-submit\";",
+      "import {requirePermissionForMutation} from \"@/lib/auth/authorization\";",
+      "import { randomUUID } from \"node:crypto\";",
+      "import {\n  commercialActionFailure,\n  type CommercialCreateResult,\n} from \"@/lib/account/commercial-action-errors\";",
+      "import { logEvent } from \"@/lib/logging\";"
+    ],
+    "sourceSha256": "54f52f7564afd38bd360922b494986392f8eef8a482e2363d06ed456e6789970"
+  },
+  {
+    "file": "src/app/actions/commercial.ts",
+    "name": "reminderStatusAction",
+    "line": 147,
+    "calls": [
+      "setPaymentReminderStatus",
+      "String",
+      "form.get",
+      "revalidatePath"
+    ],
+    "imports": [
+      "import {submitPaymentForActor} from \"@/lib/account/payment-submission\";",
+      "import { accountAction } from \"@/lib/account/action-feedback\";",
+      "import { redirect } from \"next/navigation\";",
+      "import { revalidatePath } from \"next/cache\";",
+      "import {\n  applyAdvance,\n  confirmSalesOrder,\n  createCommercialDocument,\n  createSettlement,\n  finalizeNonFinancialDocument,\n  postCommercialDocument,\n  schedulePaymentReminder,\n  setPaymentReminderStatus,\n} from \"@/lib/account/commercial\";",
+      "import {submitSaleForActor} from \"@/lib/account/sale-submit\";",
+      "import {requirePermissionForMutation} from \"@/lib/auth/authorization\";",
+      "import { randomUUID } from \"node:crypto\";",
+      "import {\n  commercialActionFailure,\n  type CommercialCreateResult,\n} from \"@/lib/account/commercial-action-errors\";",
+      "import { logEvent } from \"@/lib/logging\";"
+    ],
+    "sourceSha256": "54f52f7564afd38bd360922b494986392f8eef8a482e2363d06ed456e6789970"
+  },
+  {
+    "file": "src/app/actions/commercial.ts",
+    "name": "confirmSalesOrderAction",
+    "line": 155,
+    "calls": [
+      "confirmSalesOrder",
+      "String",
+      "form.get",
+      "revalidatePath"
+    ],
+    "imports": [
+      "import {submitPaymentForActor} from \"@/lib/account/payment-submission\";",
+      "import { accountAction } from \"@/lib/account/action-feedback\";",
+      "import { redirect } from \"next/navigation\";",
+      "import { revalidatePath } from \"next/cache\";",
+      "import {\n  applyAdvance,\n  confirmSalesOrder,\n  createCommercialDocument,\n  createSettlement,\n  finalizeNonFinancialDocument,\n  postCommercialDocument,\n  schedulePaymentReminder,\n  setPaymentReminderStatus,\n} from \"@/lib/account/commercial\";",
+      "import {submitSaleForActor} from \"@/lib/account/sale-submit\";",
+      "import {requirePermissionForMutation} from \"@/lib/auth/authorization\";",
+      "import { randomUUID } from \"node:crypto\";",
+      "import {\n  commercialActionFailure,\n  type CommercialCreateResult,\n} from \"@/lib/account/commercial-action-errors\";",
+      "import { logEvent } from \"@/lib/logging\";"
+    ],
+    "sourceSha256": "54f52f7564afd38bd360922b494986392f8eef8a482e2363d06ed456e6789970"
+  },
+  {
+    "file": "src/app/actions/commercial.ts",
+    "name": "closeRemainingOrderAction",
+    "line": 161,
+    "calls": [
+      "accountAction",
+      "requirePermissionForMutation",
+      "(await import(\"@/lib/account/orders/lifecycle\")).closeRemainingOrderForActor",
+      "import",
+      "String",
+      "form.get",
+      "revalidatePath"
+    ],
+    "imports": [
+      "import {submitPaymentForActor} from \"@/lib/account/payment-submission\";",
+      "import { accountAction } from \"@/lib/account/action-feedback\";",
+      "import { redirect } from \"next/navigation\";",
+      "import { revalidatePath } from \"next/cache\";",
+      "import {\n  applyAdvance,\n  confirmSalesOrder,\n  createCommercialDocument,\n  createSettlement,\n  finalizeNonFinancialDocument,\n  postCommercialDocument,\n  schedulePaymentReminder,\n  setPaymentReminderStatus,\n} from \"@/lib/account/commercial\";",
+      "import {submitSaleForActor} from \"@/lib/account/sale-submit\";",
+      "import {requirePermissionForMutation} from \"@/lib/auth/authorization\";",
+      "import { randomUUID } from \"node:crypto\";",
+      "import {\n  commercialActionFailure,\n  type CommercialCreateResult,\n} from \"@/lib/account/commercial-action-errors\";",
+      "import { logEvent } from \"@/lib/logging\";"
+    ],
+    "sourceSha256": "54f52f7564afd38bd360922b494986392f8eef8a482e2363d06ed456e6789970"
+  },
+  {
+    "file": "src/app/actions/commercial.ts",
+    "name": "refreshPurchaseItemOptionsAction",
+    "line": 169,
+    "calls": [
+      "requirePermissionForMutation",
+      "import",
+      "JSON.parse",
+      "JSON.stringify",
+      "commercialEditorOptions"
+    ],
+    "imports": [
+      "import {submitPaymentForActor} from \"@/lib/account/payment-submission\";",
+      "import { accountAction } from \"@/lib/account/action-feedback\";",
+      "import { redirect } from \"next/navigation\";",
+      "import { revalidatePath } from \"next/cache\";",
+      "import {\n  applyAdvance,\n  confirmSalesOrder,\n  createCommercialDocument,\n  createSettlement,\n  finalizeNonFinancialDocument,\n  postCommercialDocument,\n  schedulePaymentReminder,\n  setPaymentReminderStatus,\n} from \"@/lib/account/commercial\";",
+      "import {submitSaleForActor} from \"@/lib/account/sale-submit\";",
+      "import {requirePermissionForMutation} from \"@/lib/auth/authorization\";",
+      "import { randomUUID } from \"node:crypto\";",
+      "import {\n  commercialActionFailure,\n  type CommercialCreateResult,\n} from \"@/lib/account/commercial-action-errors\";",
+      "import { logEvent } from \"@/lib/logging\";"
+    ],
+    "sourceSha256": "54f52f7564afd38bd360922b494986392f8eef8a482e2363d06ed456e6789970"
+  },
+  {
+    "file": "src/app/actions/company-profile.ts",
+    "name": "saveCompanyProfile",
+    "line": 9,
+    "calls": [
+      "Object.fromEntries",
+      "updateCompanyProfile",
+      "revalidatePath",
+      "(error as {flatten:()=>{fieldErrors:Record<string,string[]>}}).flatten",
+      "profileError"
+    ],
+    "imports": [
+      "import { revalidatePath } from \"next/cache\";",
+      "import { updateCompanyProfile } from \"@/lib/company/profile\";",
+      "import { requirePrimaryOwner } from \"@/lib/company/owner-authorization\";",
+      "import { processCompanyLogo } from \"@/lib/company/logo\";",
+      "import {storeReplacementCompanyLogo} from \"@/lib/company/logo-replacement\";"
+    ],
+    "sourceSha256": "20d07bb8e0c2204099d7d956bd1e73159606766e864de0aa74be8b46d64ba178"
+  },
+  {
+    "file": "src/app/actions/company-profile.ts",
+    "name": "replaceCompanyLogo",
+    "line": 10,
+    "calls": [
+      "requirePrimaryOwner",
+      "formData.get",
+      "processCompanyLogo",
+      "storeReplacementCompanyLogo",
+      "revalidatePath"
+    ],
+    "imports": [
+      "import { revalidatePath } from \"next/cache\";",
+      "import { updateCompanyProfile } from \"@/lib/company/profile\";",
+      "import { requirePrimaryOwner } from \"@/lib/company/owner-authorization\";",
+      "import { processCompanyLogo } from \"@/lib/company/logo\";",
+      "import {storeReplacementCompanyLogo} from \"@/lib/company/logo-replacement\";"
+    ],
+    "sourceSha256": "20d07bb8e0c2204099d7d956bd1e73159606766e864de0aa74be8b46d64ba178"
+  },
+  {
+    "file": "src/app/actions/customers.ts",
+    "name": "assignCustomerAction",
+    "line": 9,
+    "calls": [
+      "assignCustomer",
+      "formData.get",
+      "revalidatePath"
+    ],
+    "imports": [
+      "import {ZodError} from \"zod\";",
+      "import { revalidatePath } from \"next/cache\";",
+      "import { redirect } from \"next/navigation\";",
+      "import { assignCustomer, createCustomer, editCustomer } from \"@/lib/customers/service\";",
+      "import { createCustomerSchema, editCustomerSchema } from \"@/lib/customers/validation\";"
+    ],
+    "sourceSha256": "f86bec7ba97ec470b731816e442c83c9f1de9ab8514c7f0a00b82a9be83b6f20"
+  },
+  {
+    "file": "src/app/actions/customers.ts",
+    "name": "manageCustomer",
+    "line": 12,
+    "calls": [
+      "formData.get",
+      "createCustomerSchema.parse",
+      "createCustomer",
+      "editCustomerSchema.parse",
+      "editCustomer",
+      "error.issues.some",
+      "String",
+      "[\"name\",\"phone\",\"email\",\"branchId\",\"assignedUserId\"].includes",
+      "revalidatePath"
+    ],
+    "imports": [
+      "import {ZodError} from \"zod\";",
+      "import { revalidatePath } from \"next/cache\";",
+      "import { redirect } from \"next/navigation\";",
+      "import { assignCustomer, createCustomer, editCustomer } from \"@/lib/customers/service\";",
+      "import { createCustomerSchema, editCustomerSchema } from \"@/lib/customers/validation\";"
+    ],
+    "sourceSha256": "f86bec7ba97ec470b731816e442c83c9f1de9ab8514c7f0a00b82a9be83b6f20"
+  },
+  {
+    "file": "src/app/actions/customers.ts",
+    "name": "createCustomerAction",
+    "line": 23,
+    "calls": [
+      "createCustomerSchema.parse",
+      "formData.get",
+      "createCustomer",
+      "revalidatePath",
+      "redirect"
+    ],
+    "imports": [
+      "import {ZodError} from \"zod\";",
+      "import { revalidatePath } from \"next/cache\";",
+      "import { redirect } from \"next/navigation\";",
+      "import { assignCustomer, createCustomer, editCustomer } from \"@/lib/customers/service\";",
+      "import { createCustomerSchema, editCustomerSchema } from \"@/lib/customers/validation\";"
+    ],
+    "sourceSha256": "f86bec7ba97ec470b731816e442c83c9f1de9ab8514c7f0a00b82a9be83b6f20"
+  },
+  {
+    "file": "src/app/actions/customers.ts",
+    "name": "assignCustomerWithFeedback",
+    "line": 25,
+    "calls": [
+      "assignCustomerAction"
+    ],
+    "imports": [
+      "import {ZodError} from \"zod\";",
+      "import { revalidatePath } from \"next/cache\";",
+      "import { redirect } from \"next/navigation\";",
+      "import { assignCustomer, createCustomer, editCustomer } from \"@/lib/customers/service\";",
+      "import { createCustomerSchema, editCustomerSchema } from \"@/lib/customers/validation\";"
+    ],
+    "sourceSha256": "f86bec7ba97ec470b731816e442c83c9f1de9ab8514c7f0a00b82a9be83b6f20"
+  },
+  {
+    "file": "src/app/actions/email-verification.ts",
+    "name": "resendVerificationEmail",
+    "line": 9,
+    "calls": [
+      "assertTrustedOrigin",
+      "requirePermissionForMutation",
+      "consumeRateLimit",
+      "db.user.findUnique",
+      "issueEmailVerification",
+      "revalidatePath"
+    ],
+    "imports": [
+      "import { revalidatePath } from \"next/cache\";",
+      "import { requirePermissionForMutation } from \"@/lib/auth/authorization\";",
+      "import { db } from \"@/lib/db\";",
+      "import { issueEmailVerification, verifyEmailToken } from \"@/lib/auth/email-verification\";",
+      "import { assertTrustedOrigin, consumeRateLimit } from \"@/lib/security/request\";"
+    ],
+    "sourceSha256": "8e1abd08f32d1a11f122cf7b92b81eea57ed21635cb0b2aa221597d0d25e969a"
+  },
+  {
+    "file": "src/app/actions/email-verification.ts",
+    "name": "confirmVerification",
+    "line": 23,
+    "calls": [
+      "assertTrustedOrigin",
+      "String",
+      "formData.get",
+      "verifyEmailToken"
+    ],
+    "imports": [
+      "import { revalidatePath } from \"next/cache\";",
+      "import { requirePermissionForMutation } from \"@/lib/auth/authorization\";",
+      "import { db } from \"@/lib/db\";",
+      "import { issueEmailVerification, verifyEmailToken } from \"@/lib/auth/email-verification\";",
+      "import { assertTrustedOrigin, consumeRateLimit } from \"@/lib/security/request\";"
+    ],
+    "sourceSha256": "8e1abd08f32d1a11f122cf7b92b81eea57ed21635cb0b2aa221597d0d25e969a"
+  },
+  {
+    "file": "src/app/actions/employees.ts",
+    "name": "manageEmployee",
+    "line": 19,
+    "calls": [
+      "formData.get",
+      "formData.getAll(\"branchIds\").map",
+      "formData.getAll",
+      "schema.safeParse",
+      "parsed.error.flatten",
+      "String(rawRate).trim",
+      "String",
+      "Number",
+      "Number.isFinite",
+      "createManager",
+      "createSalesEmployee",
+      "updateEmployeeTravelSettings",
+      "editEmployeeSchema.safeParse",
+      "editEmployee",
+      "employeeIdSchema.safeParse",
+      "deactivateEmployee",
+      "reactivateEmployee",
+      "resetEmployeePasswordSchema.safeParse",
+      "resetEmployeePassword",
+      "changeSalesRole",
+      "revalidatePath",
+      "redirect"
+    ],
+    "imports": [
+      "import { revalidatePath } from \"next/cache\";",
+      "import { redirect } from \"next/navigation\";",
+      "import {\n  createManager, createSalesEmployee, deactivateEmployee, editEmployee,\n  reactivateEmployee, resetEmployeePassword, changeSalesRole,\n} from \"@/lib/employees/service\";",
+      "import {\n  createManagerSchema, createSalesSchema, editEmployeeSchema,\n  employeeIdSchema, resetEmployeePasswordSchema,\n} from \"@/lib/employees/validation\";",
+      "import {updateEmployeeTravelSettings} from \"@/lib/travel/service\";"
+    ],
+    "sourceSha256": "69b6358d1da5bd54c776445237ba84302b9086558ca80e7cabd4a95d0824cc19"
+  },
+  {
+    "file": "src/app/actions/employees.ts",
+    "name": "manageEmployeeForm",
+    "line": 93,
+    "calls": [
+      "manageEmployee"
+    ],
+    "imports": [
+      "import { revalidatePath } from \"next/cache\";",
+      "import { redirect } from \"next/navigation\";",
+      "import {\n  createManager, createSalesEmployee, deactivateEmployee, editEmployee,\n  reactivateEmployee, resetEmployeePassword, changeSalesRole,\n} from \"@/lib/employees/service\";",
+      "import {\n  createManagerSchema, createSalesSchema, editEmployeeSchema,\n  employeeIdSchema, resetEmployeePasswordSchema,\n} from \"@/lib/employees/validation\";",
+      "import {updateEmployeeTravelSettings} from \"@/lib/travel/service\";"
+    ],
+    "sourceSha256": "69b6358d1da5bd54c776445237ba84302b9086558ca80e7cabd4a95d0824cc19"
+  },
+  {
+    "file": "src/app/actions/expense-items.ts",
+    "name": "createExpenseItemAction",
+    "line": 13,
+    "calls": [
+      "requirePermissionForMutation",
+      "form.get",
+      "createExpenseItemForActor",
+      "isRedirectError",
+      "accountErrorMessage"
+    ],
+    "imports": [
+      "import {\n  requirePermission,\n  requirePermissionForMutation,\n} from \"@/lib/auth/authorization\";",
+      "import { accountErrorMessage } from \"@/lib/account/action-feedback\";",
+      "import {\n  createExpenseItemForActor,\n  listExpenseItemsForActor,\n} from \"@/lib/account/expense-items\";",
+      "import type { ProjectActor } from \"@/lib/account/projects\";",
+      "import { isRedirectError } from \"next/dist/client/components/redirect-error\";"
+    ],
+    "sourceSha256": "d23fe4c71a13759bb3ec758b6b8d5dcdcd65594db93d51945ad0d8fd15fe33da"
+  },
+  {
+    "file": "src/app/actions/expense-items.ts",
+    "name": "searchExpenseItemsAction",
+    "line": 31,
+    "calls": [
+      "listExpenseItemsForActor",
+      "requirePermission"
+    ],
+    "imports": [
+      "import {\n  requirePermission,\n  requirePermissionForMutation,\n} from \"@/lib/auth/authorization\";",
+      "import { accountErrorMessage } from \"@/lib/account/action-feedback\";",
+      "import {\n  createExpenseItemForActor,\n  listExpenseItemsForActor,\n} from \"@/lib/account/expense-items\";",
+      "import type { ProjectActor } from \"@/lib/account/projects\";",
+      "import { isRedirectError } from \"next/dist/client/components/redirect-error\";"
+    ],
+    "sourceSha256": "d23fe4c71a13759bb3ec758b6b8d5dcdcd65594db93d51945ad0d8fd15fe33da"
+  },
+  {
+    "file": "src/app/actions/expenses.ts",
+    "name": "payRecurringExpenseAction",
+    "line": 27,
+    "calls": [
+      "accountAction",
+      "String",
+      "form.get",
+      "payRecurringExpense",
+      "revalidatePath"
+    ],
+    "imports": [
+      "import { expenseFormInput } from \"@/lib/account/expense-input\";",
+      "import { revalidatePath } from \"next/cache\";",
+      "import { accountAction } from \"@/lib/account/action-feedback\";",
+      "import {\n  addExpenseAttachment,\n  createExpense,\n  updateExpense,\n  createRecurringTemplate,\n  deactivateExpenseCategory,\n  generateRecurringExpense,\n  setRecurringTemplateActive,\n  postExpense,\n  reverseExpense,\n  saveExpenseCategory,\n  transitionExpense,\n  payRecurringExpense,\n  updateRecurringTemplate,\n} from \"@/lib/account/expenses\";"
+    ],
+    "sourceSha256": "76c840e25a72ace1902895f8bd9bfbe04ba1c97afcf532b18808e89891a7cbf1"
+  },
+  {
+    "file": "src/app/actions/expenses.ts",
+    "name": "createExpenseAction",
+    "line": 41,
+    "calls": [
+      "accountAction",
+      "createExpense",
+      "expenseFormInput",
+      "revalidatePath",
+      "fd.get"
+    ],
+    "imports": [
+      "import { expenseFormInput } from \"@/lib/account/expense-input\";",
+      "import { revalidatePath } from \"next/cache\";",
+      "import { accountAction } from \"@/lib/account/action-feedback\";",
+      "import {\n  addExpenseAttachment,\n  createExpense,\n  updateExpense,\n  createRecurringTemplate,\n  deactivateExpenseCategory,\n  generateRecurringExpense,\n  setRecurringTemplateActive,\n  postExpense,\n  reverseExpense,\n  saveExpenseCategory,\n  transitionExpense,\n  payRecurringExpense,\n  updateRecurringTemplate,\n} from \"@/lib/account/expenses\";"
+    ],
+    "sourceSha256": "76c840e25a72ace1902895f8bd9bfbe04ba1c97afcf532b18808e89891a7cbf1"
+  },
+  {
+    "file": "src/app/actions/expenses.ts",
+    "name": "updateExpenseAction",
+    "line": 55,
+    "calls": [
+      "accountAction",
+      "String",
+      "fd.get",
+      "updateExpense",
+      "expenseFormInput",
+      "revalidatePath"
+    ],
+    "imports": [
+      "import { expenseFormInput } from \"@/lib/account/expense-input\";",
+      "import { revalidatePath } from \"next/cache\";",
+      "import { accountAction } from \"@/lib/account/action-feedback\";",
+      "import {\n  addExpenseAttachment,\n  createExpense,\n  updateExpense,\n  createRecurringTemplate,\n  deactivateExpenseCategory,\n  generateRecurringExpense,\n  setRecurringTemplateActive,\n  postExpense,\n  reverseExpense,\n  saveExpenseCategory,\n  transitionExpense,\n  payRecurringExpense,\n  updateRecurringTemplate,\n} from \"@/lib/account/expenses\";"
+    ],
+    "sourceSha256": "76c840e25a72ace1902895f8bd9bfbe04ba1c97afcf532b18808e89891a7cbf1"
+  },
+  {
+    "file": "src/app/actions/expenses.ts",
+    "name": "expenseLifecycleAction",
+    "line": 63,
+    "calls": [
+      "accountAction",
+      "String",
+      "fd.get",
+      "postExpense",
+      "reverseExpense",
+      "transitionExpense",
+      "revalidatePath"
+    ],
+    "imports": [
+      "import { expenseFormInput } from \"@/lib/account/expense-input\";",
+      "import { revalidatePath } from \"next/cache\";",
+      "import { accountAction } from \"@/lib/account/action-feedback\";",
+      "import {\n  addExpenseAttachment,\n  createExpense,\n  updateExpense,\n  createRecurringTemplate,\n  deactivateExpenseCategory,\n  generateRecurringExpense,\n  setRecurringTemplateActive,\n  postExpense,\n  reverseExpense,\n  saveExpenseCategory,\n  transitionExpense,\n  payRecurringExpense,\n  updateRecurringTemplate,\n} from \"@/lib/account/expenses\";"
+    ],
+    "sourceSha256": "76c840e25a72ace1902895f8bd9bfbe04ba1c97afcf532b18808e89891a7cbf1"
+  },
+  {
+    "file": "src/app/actions/expenses.ts",
+    "name": "expenseAttachmentAction",
+    "line": 83,
+    "calls": [
+      "accountAction",
+      "String",
+      "fd.get",
+      "addExpenseAttachment",
+      "revalidatePath"
+    ],
+    "imports": [
+      "import { expenseFormInput } from \"@/lib/account/expense-input\";",
+      "import { revalidatePath } from \"next/cache\";",
+      "import { accountAction } from \"@/lib/account/action-feedback\";",
+      "import {\n  addExpenseAttachment,\n  createExpense,\n  updateExpense,\n  createRecurringTemplate,\n  deactivateExpenseCategory,\n  generateRecurringExpense,\n  setRecurringTemplateActive,\n  postExpense,\n  reverseExpense,\n  saveExpenseCategory,\n  transitionExpense,\n  payRecurringExpense,\n  updateRecurringTemplate,\n} from \"@/lib/account/expenses\";"
+    ],
+    "sourceSha256": "76c840e25a72ace1902895f8bd9bfbe04ba1c97afcf532b18808e89891a7cbf1"
+  },
+  {
+    "file": "src/app/actions/expenses.ts",
+    "name": "categoryAction",
+    "line": 92,
+    "calls": [
+      "accountAction",
+      "fd.get",
+      "deactivateExpenseCategory",
+      "String",
+      "saveExpenseCategory",
+      "Object.fromEntries",
+      "[...fd.entries()].filter",
+      "fd.entries",
+      "[\"id\", \"operation\"].includes",
+      "revalidatePath"
+    ],
+    "imports": [
+      "import { expenseFormInput } from \"@/lib/account/expense-input\";",
+      "import { revalidatePath } from \"next/cache\";",
+      "import { accountAction } from \"@/lib/account/action-feedback\";",
+      "import {\n  addExpenseAttachment,\n  createExpense,\n  updateExpense,\n  createRecurringTemplate,\n  deactivateExpenseCategory,\n  generateRecurringExpense,\n  setRecurringTemplateActive,\n  postExpense,\n  reverseExpense,\n  saveExpenseCategory,\n  transitionExpense,\n  payRecurringExpense,\n  updateRecurringTemplate,\n} from \"@/lib/account/expenses\";"
+    ],
+    "sourceSha256": "76c840e25a72ace1902895f8bd9bfbe04ba1c97afcf532b18808e89891a7cbf1"
+  },
+  {
+    "file": "src/app/actions/expenses.ts",
+    "name": "recurringAction",
+    "line": 107,
+    "calls": [
+      "accountAction",
+      "fd.get",
+      "generateRecurringExpense",
+      "String",
+      "revalidatePath",
+      "setRecurringTemplateActive",
+      "updateRecurringTemplate",
+      "createRecurringTemplate",
+      "raw"
+    ],
+    "imports": [
+      "import { expenseFormInput } from \"@/lib/account/expense-input\";",
+      "import { revalidatePath } from \"next/cache\";",
+      "import { accountAction } from \"@/lib/account/action-feedback\";",
+      "import {\n  addExpenseAttachment,\n  createExpense,\n  updateExpense,\n  createRecurringTemplate,\n  deactivateExpenseCategory,\n  generateRecurringExpense,\n  setRecurringTemplateActive,\n  postExpense,\n  reverseExpense,\n  saveExpenseCategory,\n  transitionExpense,\n  payRecurringExpense,\n  updateRecurringTemplate,\n} from \"@/lib/account/expenses\";"
+    ],
+    "sourceSha256": "76c840e25a72ace1902895f8bd9bfbe04ba1c97afcf532b18808e89891a7cbf1"
+  },
+  {
+    "file": "src/app/actions/follow-up-tasks.ts",
+    "name": "addFollowUpTask",
+    "line": 7,
+    "calls": [
+      "createFollowUpTask",
+      "form.get",
+      "refresh"
+    ],
+    "imports": [
+      "import {revalidatePath} from \"next/cache\";",
+      "import {cancelFollowUpTask,createFollowUpTask} from \"@/lib/follow-up-tasks/service\";",
+      "import {completeCallFollowUpTask} from \"@/lib/follow-up-tasks/call-completion\";"
+    ],
+    "sourceSha256": "28ac6ce99fa85c82223f210a53e62d016ff500706a58879e51b9c9ea29c80a30"
+  },
+  {
+    "file": "src/app/actions/follow-up-tasks.ts",
+    "name": "cancelFollowUpTaskAction",
+    "line": 8,
+    "calls": [
+      "cancelFollowUpTask",
+      "String",
+      "form.get",
+      "refresh"
+    ],
+    "imports": [
+      "import {revalidatePath} from \"next/cache\";",
+      "import {cancelFollowUpTask,createFollowUpTask} from \"@/lib/follow-up-tasks/service\";",
+      "import {completeCallFollowUpTask} from \"@/lib/follow-up-tasks/call-completion\";"
+    ],
+    "sourceSha256": "28ac6ce99fa85c82223f210a53e62d016ff500706a58879e51b9c9ea29c80a30"
+  },
+  {
+    "file": "src/app/actions/follow-up-tasks.ts",
+    "name": "completeCallFollowUpTaskAction",
+    "line": 9,
+    "calls": [
+      "completeCallFollowUpTask",
+      "String",
+      "form.get",
+      "refresh"
+    ],
+    "imports": [
+      "import {revalidatePath} from \"next/cache\";",
+      "import {cancelFollowUpTask,createFollowUpTask} from \"@/lib/follow-up-tasks/service\";",
+      "import {completeCallFollowUpTask} from \"@/lib/follow-up-tasks/call-completion\";"
+    ],
+    "sourceSha256": "28ac6ce99fa85c82223f210a53e62d016ff500706a58879e51b9c9ea29c80a30"
+  },
+  {
+    "file": "src/app/actions/follow-up-tasks.ts",
+    "name": "followUpTaskFeedback",
+    "line": 11,
+    "calls": [
+      "import",
+      "mutationGuard",
+      "String",
+      "form.get",
+      "completeCallFollowUpTask",
+      "cancelFollowUpTask",
+      "refresh"
+    ],
+    "imports": [
+      "import {revalidatePath} from \"next/cache\";",
+      "import {cancelFollowUpTask,createFollowUpTask} from \"@/lib/follow-up-tasks/service\";",
+      "import {completeCallFollowUpTask} from \"@/lib/follow-up-tasks/call-completion\";"
+    ],
+    "sourceSha256": "28ac6ce99fa85c82223f210a53e62d016ff500706a58879e51b9c9ea29c80a30"
+  },
+  {
+    "file": "src/app/actions/geofence.ts",
+    "name": "updateGeofenceAction",
+    "line": 5,
+    "calls": [
+      "mutationGuard",
+      "updateGeofenceSettings",
+      "formData.get",
+      "revalidatePath"
+    ],
+    "imports": [
+      "import {revalidatePath} from \"next/cache\";",
+      "import {mutationGuard} from '@/lib/security/request';",
+      "import {updateGeofenceSettings} from \"@/lib/geofence/service\";"
+    ],
+    "sourceSha256": "337ce061c7532119ba517431e4f97d1b68ce7dd7410d6fbb004fa96b7800405c"
+  },
+  {
+    "file": "src/app/actions/inventory.ts",
+    "name": "warehouseAction",
+    "line": 24,
+    "calls": [
+      "String",
+      "f.get",
+      "deactivateWarehouse",
+      "updateWarehouse",
+      "raw",
+      "f.has",
+      "createWarehouse",
+      "revalidatePath"
+    ],
+    "imports": [
+      "import { accountAction } from \"@/lib/account/action-feedback\";",
+      "import { revalidatePath } from \"next/cache\";",
+      "import {\n  createBatch,\n  createProductPrice,\n  createWarehouse,\n  deactivateProductPrice,\n  deactivateWarehouse,\n  recordAdjustment,\n  recordOpeningStock,\n  registerSerialNumber,\n  transferStock,\n  updateInventoryProduct,\n  updateProductPrice,\n  updateWarehouse,\n} from \"@/lib/account/inventory\";"
+    ],
+    "sourceSha256": "173295c57cac11271a76ee27e03c8cba757abd86652c992f27c348b3ee07aef6"
+  },
+  {
+    "file": "src/app/actions/inventory.ts",
+    "name": "inventoryProductAction",
+    "line": 33,
+    "calls": [
+      "updateInventoryProduct",
+      "String",
+      "f.get",
+      "raw",
+      "revalidatePath"
+    ],
+    "imports": [
+      "import { accountAction } from \"@/lib/account/action-feedback\";",
+      "import { revalidatePath } from \"next/cache\";",
+      "import {\n  createBatch,\n  createProductPrice,\n  createWarehouse,\n  deactivateProductPrice,\n  deactivateWarehouse,\n  recordAdjustment,\n  recordOpeningStock,\n  registerSerialNumber,\n  transferStock,\n  updateInventoryProduct,\n  updateProductPrice,\n  updateWarehouse,\n} from \"@/lib/account/inventory\";"
+    ],
+    "sourceSha256": "173295c57cac11271a76ee27e03c8cba757abd86652c992f27c348b3ee07aef6"
+  },
+  {
+    "file": "src/app/actions/inventory.ts",
+    "name": "batchAction",
+    "line": 37,
+    "calls": [
+      "createBatch",
+      "raw",
+      "revalidatePath"
+    ],
+    "imports": [
+      "import { accountAction } from \"@/lib/account/action-feedback\";",
+      "import { revalidatePath } from \"next/cache\";",
+      "import {\n  createBatch,\n  createProductPrice,\n  createWarehouse,\n  deactivateProductPrice,\n  deactivateWarehouse,\n  recordAdjustment,\n  recordOpeningStock,\n  registerSerialNumber,\n  transferStock,\n  updateInventoryProduct,\n  updateProductPrice,\n  updateWarehouse,\n} from \"@/lib/account/inventory\";"
+    ],
+    "sourceSha256": "173295c57cac11271a76ee27e03c8cba757abd86652c992f27c348b3ee07aef6"
+  },
+  {
+    "file": "src/app/actions/inventory.ts",
+    "name": "serialAction",
+    "line": 41,
+    "calls": [
+      "registerSerialNumber",
+      "raw",
+      "revalidatePath"
+    ],
+    "imports": [
+      "import { accountAction } from \"@/lib/account/action-feedback\";",
+      "import { revalidatePath } from \"next/cache\";",
+      "import {\n  createBatch,\n  createProductPrice,\n  createWarehouse,\n  deactivateProductPrice,\n  deactivateWarehouse,\n  recordAdjustment,\n  recordOpeningStock,\n  registerSerialNumber,\n  transferStock,\n  updateInventoryProduct,\n  updateProductPrice,\n  updateWarehouse,\n} from \"@/lib/account/inventory\";"
+    ],
+    "sourceSha256": "173295c57cac11271a76ee27e03c8cba757abd86652c992f27c348b3ee07aef6"
+  },
+  {
+    "file": "src/app/actions/inventory.ts",
+    "name": "priceAction",
+    "line": 45,
+    "calls": [
+      "String",
+      "f.get",
+      "deactivateProductPrice",
+      "updateProductPrice",
+      "raw",
+      "createProductPrice",
+      "revalidatePath"
+    ],
+    "imports": [
+      "import { accountAction } from \"@/lib/account/action-feedback\";",
+      "import { revalidatePath } from \"next/cache\";",
+      "import {\n  createBatch,\n  createProductPrice,\n  createWarehouse,\n  deactivateProductPrice,\n  deactivateWarehouse,\n  recordAdjustment,\n  recordOpeningStock,\n  registerSerialNumber,\n  transferStock,\n  updateInventoryProduct,\n  updateProductPrice,\n  updateWarehouse,\n} from \"@/lib/account/inventory\";"
+    ],
+    "sourceSha256": "173295c57cac11271a76ee27e03c8cba757abd86652c992f27c348b3ee07aef6"
+  },
+  {
+    "file": "src/app/actions/inventory.ts",
+    "name": "saveProductPriceAction",
+    "line": 54,
+    "calls": [
+      "accountAction",
+      "priceAction"
+    ],
+    "imports": [
+      "import { accountAction } from \"@/lib/account/action-feedback\";",
+      "import { revalidatePath } from \"next/cache\";",
+      "import {\n  createBatch,\n  createProductPrice,\n  createWarehouse,\n  deactivateProductPrice,\n  deactivateWarehouse,\n  recordAdjustment,\n  recordOpeningStock,\n  registerSerialNumber,\n  transferStock,\n  updateInventoryProduct,\n  updateProductPrice,\n  updateWarehouse,\n} from \"@/lib/account/inventory\";"
+    ],
+    "sourceSha256": "173295c57cac11271a76ee27e03c8cba757abd86652c992f27c348b3ee07aef6"
+  },
+  {
+    "file": "src/app/actions/inventory.ts",
+    "name": "openingAction",
+    "line": 59,
+    "calls": [
+      "recordOpeningStock",
+      "raw",
+      "revalidatePath"
+    ],
+    "imports": [
+      "import { accountAction } from \"@/lib/account/action-feedback\";",
+      "import { revalidatePath } from \"next/cache\";",
+      "import {\n  createBatch,\n  createProductPrice,\n  createWarehouse,\n  deactivateProductPrice,\n  deactivateWarehouse,\n  recordAdjustment,\n  recordOpeningStock,\n  registerSerialNumber,\n  transferStock,\n  updateInventoryProduct,\n  updateProductPrice,\n  updateWarehouse,\n} from \"@/lib/account/inventory\";"
+    ],
+    "sourceSha256": "173295c57cac11271a76ee27e03c8cba757abd86652c992f27c348b3ee07aef6"
+  },
+  {
+    "file": "src/app/actions/inventory.ts",
+    "name": "adjustmentAction",
+    "line": 63,
+    "calls": [
+      "recordAdjustment",
+      "raw",
+      "revalidatePath"
+    ],
+    "imports": [
+      "import { accountAction } from \"@/lib/account/action-feedback\";",
+      "import { revalidatePath } from \"next/cache\";",
+      "import {\n  createBatch,\n  createProductPrice,\n  createWarehouse,\n  deactivateProductPrice,\n  deactivateWarehouse,\n  recordAdjustment,\n  recordOpeningStock,\n  registerSerialNumber,\n  transferStock,\n  updateInventoryProduct,\n  updateProductPrice,\n  updateWarehouse,\n} from \"@/lib/account/inventory\";"
+    ],
+    "sourceSha256": "173295c57cac11271a76ee27e03c8cba757abd86652c992f27c348b3ee07aef6"
+  },
+  {
+    "file": "src/app/actions/inventory.ts",
+    "name": "transferAction",
+    "line": 67,
+    "calls": [
+      "transferStock",
+      "raw",
+      "revalidatePath"
+    ],
+    "imports": [
+      "import { accountAction } from \"@/lib/account/action-feedback\";",
+      "import { revalidatePath } from \"next/cache\";",
+      "import {\n  createBatch,\n  createProductPrice,\n  createWarehouse,\n  deactivateProductPrice,\n  deactivateWarehouse,\n  recordAdjustment,\n  recordOpeningStock,\n  registerSerialNumber,\n  transferStock,\n  updateInventoryProduct,\n  updateProductPrice,\n  updateWarehouse,\n} from \"@/lib/account/inventory\";"
+    ],
+    "sourceSha256": "173295c57cac11271a76ee27e03c8cba757abd86652c992f27c348b3ee07aef6"
+  },
+  {
+    "file": "src/app/actions/item-metadata.ts",
+    "name": "saveItemMetadata",
+    "line": 7,
+    "calls": [
+      "editItemMetadata",
+      "revalidatePath",
+      "isRedirectError",
+      "[\"ITEM_STALE\", \"ITEMS_DISABLED\", \"INVALID_INPUT\"].includes"
+    ],
+    "imports": [
+      "import { revalidatePath } from \"next/cache\";",
+      "import { isRedirectError } from \"next/dist/client/components/redirect-error\";",
+      "import { z } from \"zod\";",
+      "import { AuthorizationError } from \"@/lib/auth/authorization\";",
+      "import { editItemMetadata, type ItemKind } from \"@/lib/account/item-metadata\";"
+    ],
+    "sourceSha256": "bb4daf9764bb0bb3e2e773571fb8855e7b7a495bd2a2a9543185f2aaa1b65008"
+  },
+  {
+    "file": "src/app/actions/item-photos.ts",
+    "name": "saveItemPhotoAction",
+    "line": 6,
+    "calls": [
+      "requirePermissionForMutation",
+      "assertOperationalWrite",
+      "form.get",
+      "saveItemPhotoForActor",
+      "accountErrorMessage"
+    ],
+    "imports": [
+      "import {requirePermissionForMutation,AuthorizationError} from \"@/lib/auth/authorization\";",
+      "import {assertOperationalWrite} from \"@/lib/billing/entitlement\";",
+      "import {saveItemPhotoForActor} from \"@/lib/account/item-photos\";",
+      "import {accountErrorMessage} from \"@/lib/account/action-feedback\";"
+    ],
+    "sourceSha256": "320d026ba877f97e7d1068c30915193a5f48beab8dad84dae00d04ddf88a66df"
+  },
+  {
+    "file": "src/app/actions/leads.ts",
+    "name": "saveLead",
+    "line": 25,
+    "calls": [
+      "String",
+      "f.get",
+      "fields",
+      "createLeadFromVisit",
+      "editLead",
+      "createLead",
+      "revalidatePath"
+    ],
+    "imports": [
+      "import { revalidatePath } from \"next/cache\";",
+      "import { createLead, createLeadFromVisit, editLead } from \"@/lib/leads/service\";",
+      "import { LeadError } from \"@/lib/leads/policy\";",
+      "import { requirePermissionForMutation } from \"@/lib/auth/authorization\";",
+      "import { transitionLeadWithProjectForActor } from \"@/lib/leads/transition-with-project\";"
+    ],
+    "sourceSha256": "b20979b5566aaaacfba3125714057d93c4969bd5618b6ebfd7c269f95f60f948"
+  },
+  {
+    "file": "src/app/actions/leads.ts",
+    "name": "moveLead",
+    "line": 52,
+    "calls": [
+      "requirePermissionForMutation",
+      "String",
+      "f.get",
+      "transitionLeadWithProjectForActor",
+      "revalidatePath"
+    ],
+    "imports": [
+      "import { revalidatePath } from \"next/cache\";",
+      "import { createLead, createLeadFromVisit, editLead } from \"@/lib/leads/service\";",
+      "import { LeadError } from \"@/lib/leads/policy\";",
+      "import { requirePermissionForMutation } from \"@/lib/auth/authorization\";",
+      "import { transitionLeadWithProjectForActor } from \"@/lib/leads/transition-with-project\";"
+    ],
+    "sourceSha256": "b20979b5566aaaacfba3125714057d93c4969bd5618b6ebfd7c269f95f60f948"
+  },
+  {
+    "file": "src/app/actions/leads.ts",
+    "name": "deleteLeadAction",
+    "line": 84,
+    "calls": [
+      "import",
+      "permanentlyDeleteLead",
+      "String",
+      "f.get",
+      "revalidatePath",
+      "redirect"
+    ],
+    "imports": [
+      "import { revalidatePath } from \"next/cache\";",
+      "import { createLead, createLeadFromVisit, editLead } from \"@/lib/leads/service\";",
+      "import { LeadError } from \"@/lib/leads/policy\";",
+      "import { requirePermissionForMutation } from \"@/lib/auth/authorization\";",
+      "import { transitionLeadWithProjectForActor } from \"@/lib/leads/transition-with-project\";"
+    ],
+    "sourceSha256": "b20979b5566aaaacfba3125714057d93c4969bd5618b6ebfd7c269f95f60f948"
+  },
+  {
+    "file": "src/app/actions/money.ts",
+    "name": "moneyAccountAction",
+    "line": 14,
+    "calls": [
+      "createMoneyAccount",
+      "raw",
+      "refresh"
+    ],
+    "imports": [
+      "import { revalidatePath } from \"next/cache\";",
+      "import {\n  createAndReceiveLoan,\n  createCheque,\n  createMoneyAccount,\n  postLoanPayment,\n  postOwnerTransaction,\n  setupOwnerFinancialAccount,\n  transitionCheque,\n} from \"@/lib/account/money\";"
+    ],
+    "sourceSha256": "25b42e925df8507978ddd267c2b8697049abaf5a4ac040534e8807ec562edbc7"
+  },
+  {
+    "file": "src/app/actions/money.ts",
+    "name": "transferAction",
+    "line": 18,
+    "calls": [
+      "import",
+      "requirePermissionForMutation",
+      "fd.get",
+      "prepareTransferImage",
+      "createMoneyTransferForActor",
+      "raw",
+      "addTransferImageForActor",
+      "refresh"
+    ],
+    "imports": [
+      "import { revalidatePath } from \"next/cache\";",
+      "import {\n  createAndReceiveLoan,\n  createCheque,\n  createMoneyAccount,\n  postLoanPayment,\n  postOwnerTransaction,\n  setupOwnerFinancialAccount,\n  transitionCheque,\n} from \"@/lib/account/money\";"
+    ],
+    "sourceSha256": "25b42e925df8507978ddd267c2b8697049abaf5a4ac040534e8807ec562edbc7"
+  },
+  {
+    "file": "src/app/actions/money.ts",
+    "name": "chequeAction",
+    "line": 28,
+    "calls": [
+      "fd.get",
+      "transitionCheque",
+      "String",
+      "createCheque",
+      "raw",
+      "refresh"
+    ],
+    "imports": [
+      "import { revalidatePath } from \"next/cache\";",
+      "import {\n  createAndReceiveLoan,\n  createCheque,\n  createMoneyAccount,\n  postLoanPayment,\n  postOwnerTransaction,\n  setupOwnerFinancialAccount,\n  transitionCheque,\n} from \"@/lib/account/money\";"
+    ],
+    "sourceSha256": "25b42e925df8507978ddd267c2b8697049abaf5a4ac040534e8807ec562edbc7"
+  },
+  {
+    "file": "src/app/actions/money.ts",
+    "name": "setupOwnerAction",
+    "line": 40,
+    "calls": [
+      "setupOwnerFinancialAccount",
+      "String",
+      "fd.get",
+      "refresh"
+    ],
+    "imports": [
+      "import { revalidatePath } from \"next/cache\";",
+      "import {\n  createAndReceiveLoan,\n  createCheque,\n  createMoneyAccount,\n  postLoanPayment,\n  postOwnerTransaction,\n  setupOwnerFinancialAccount,\n  transitionCheque,\n} from \"@/lib/account/money\";"
+    ],
+    "sourceSha256": "25b42e925df8507978ddd267c2b8697049abaf5a4ac040534e8807ec562edbc7"
+  },
+  {
+    "file": "src/app/actions/money.ts",
+    "name": "ownerTransactionAction",
+    "line": 47,
+    "calls": [
+      "postOwnerTransaction",
+      "raw",
+      "refresh"
+    ],
+    "imports": [
+      "import { revalidatePath } from \"next/cache\";",
+      "import {\n  createAndReceiveLoan,\n  createCheque,\n  createMoneyAccount,\n  postLoanPayment,\n  postOwnerTransaction,\n  setupOwnerFinancialAccount,\n  transitionCheque,\n} from \"@/lib/account/money\";"
+    ],
+    "sourceSha256": "25b42e925df8507978ddd267c2b8697049abaf5a4ac040534e8807ec562edbc7"
+  },
+  {
+    "file": "src/app/actions/money.ts",
+    "name": "loanAction",
+    "line": 51,
+    "calls": [
+      "createAndReceiveLoan",
+      "raw",
+      "refresh"
+    ],
+    "imports": [
+      "import { revalidatePath } from \"next/cache\";",
+      "import {\n  createAndReceiveLoan,\n  createCheque,\n  createMoneyAccount,\n  postLoanPayment,\n  postOwnerTransaction,\n  setupOwnerFinancialAccount,\n  transitionCheque,\n} from \"@/lib/account/money\";"
+    ],
+    "sourceSha256": "25b42e925df8507978ddd267c2b8697049abaf5a4ac040534e8807ec562edbc7"
+  },
+  {
+    "file": "src/app/actions/money.ts",
+    "name": "loanPaymentAction",
+    "line": 55,
+    "calls": [
+      "postLoanPayment",
+      "raw",
+      "refresh"
+    ],
+    "imports": [
+      "import { revalidatePath } from \"next/cache\";",
+      "import {\n  createAndReceiveLoan,\n  createCheque,\n  createMoneyAccount,\n  postLoanPayment,\n  postOwnerTransaction,\n  setupOwnerFinancialAccount,\n  transitionCheque,\n} from \"@/lib/account/money\";"
+    ],
+    "sourceSha256": "25b42e925df8507978ddd267c2b8697049abaf5a4ac040534e8807ec562edbc7"
+  },
+  {
+    "file": "src/app/actions/money.ts",
+    "name": "saveChequeAction",
+    "line": 60,
+    "calls": [
+      "import",
+      "accountAction",
+      "chequeAction",
+      "fd.get"
+    ],
+    "imports": [
+      "import { revalidatePath } from \"next/cache\";",
+      "import {\n  createAndReceiveLoan,\n  createCheque,\n  createMoneyAccount,\n  postLoanPayment,\n  postOwnerTransaction,\n  setupOwnerFinancialAccount,\n  transitionCheque,\n} from \"@/lib/account/money\";"
+    ],
+    "sourceSha256": "25b42e925df8507978ddd267c2b8697049abaf5a4ac040534e8807ec562edbc7"
+  },
+  {
+    "file": "src/app/actions/money.ts",
+    "name": "saveChequeFinancialAction",
+    "line": 70,
+    "calls": [
+      "import",
+      "accountAction",
+      "requirePermissionForMutation",
+      "Object.fromEntries",
+      "fd.entries",
+      "chequeFinancialActionForActor",
+      "String",
+      "fd.get",
+      "Number",
+      "refresh"
+    ],
+    "imports": [
+      "import { revalidatePath } from \"next/cache\";",
+      "import {\n  createAndReceiveLoan,\n  createCheque,\n  createMoneyAccount,\n  postLoanPayment,\n  postOwnerTransaction,\n  setupOwnerFinancialAccount,\n  transitionCheque,\n} from \"@/lib/account/money\";"
+    ],
+    "sourceSha256": "25b42e925df8507978ddd267c2b8697049abaf5a4ac040534e8807ec562edbc7"
+  },
+  {
+    "file": "src/app/actions/money.ts",
+    "name": "searchChequeParties",
+    "line": 93,
+    "calls": [
+      "import",
+      "requirePermissionForMutation",
+      "searchChequePartiesForActor"
+    ],
+    "imports": [
+      "import { revalidatePath } from \"next/cache\";",
+      "import {\n  createAndReceiveLoan,\n  createCheque,\n  createMoneyAccount,\n  postLoanPayment,\n  postOwnerTransaction,\n  setupOwnerFinancialAccount,\n  transitionCheque,\n} from \"@/lib/account/money\";"
+    ],
+    "sourceSha256": "25b42e925df8507978ddd267c2b8697049abaf5a4ac040534e8807ec562edbc7"
+  },
+  {
+    "file": "src/app/actions/money.ts",
+    "name": "saveLegacyChequeSourceAction",
+    "line": 106,
+    "calls": [
+      "import",
+      "accountAction",
+      "requirePermissionForMutation",
+      "completeLegacyChequeSourceForActor",
+      "String",
+      "fd.get",
+      "Number",
+      "refresh"
+    ],
+    "imports": [
+      "import { revalidatePath } from \"next/cache\";",
+      "import {\n  createAndReceiveLoan,\n  createCheque,\n  createMoneyAccount,\n  postLoanPayment,\n  postOwnerTransaction,\n  setupOwnerFinancialAccount,\n  transitionCheque,\n} from \"@/lib/account/money\";"
+    ],
+    "sourceSha256": "25b42e925df8507978ddd267c2b8697049abaf5a4ac040534e8807ec562edbc7"
+  },
+  {
+    "file": "src/app/actions/money.ts",
+    "name": "saveMoneyAccountAction",
+    "line": 129,
+    "calls": [
+      "import",
+      "accountAction",
+      "moneyAccountAction"
+    ],
+    "imports": [
+      "import { revalidatePath } from \"next/cache\";",
+      "import {\n  createAndReceiveLoan,\n  createCheque,\n  createMoneyAccount,\n  postLoanPayment,\n  postOwnerTransaction,\n  setupOwnerFinancialAccount,\n  transitionCheque,\n} from \"@/lib/account/money\";"
+    ],
+    "sourceSha256": "25b42e925df8507978ddd267c2b8697049abaf5a4ac040534e8807ec562edbc7"
+  },
+  {
+    "file": "src/app/actions/money.ts",
+    "name": "saveMoneyTransferAction",
+    "line": 136,
+    "calls": [
+      "import",
+      "accountAction",
+      "transferAction"
+    ],
+    "imports": [
+      "import { revalidatePath } from \"next/cache\";",
+      "import {\n  createAndReceiveLoan,\n  createCheque,\n  createMoneyAccount,\n  postLoanPayment,\n  postOwnerTransaction,\n  setupOwnerFinancialAccount,\n  transitionCheque,\n} from \"@/lib/account/money\";"
+    ],
+    "sourceSha256": "25b42e925df8507978ddd267c2b8697049abaf5a4ac040534e8807ec562edbc7"
+  },
+  {
+    "file": "src/app/actions/money.ts",
+    "name": "saveMoneyAdjustmentAction",
+    "line": 143,
+    "calls": [
+      "import",
+      "accountAction",
+      "requirePermissionForMutation",
+      "postMoneyAdjustmentForActor",
+      "raw",
+      "refresh"
+    ],
+    "imports": [
+      "import { revalidatePath } from \"next/cache\";",
+      "import {\n  createAndReceiveLoan,\n  createCheque,\n  createMoneyAccount,\n  postLoanPayment,\n  postOwnerTransaction,\n  setupOwnerFinancialAccount,\n  transitionCheque,\n} from \"@/lib/account/money\";"
+    ],
+    "sourceSha256": "25b42e925df8507978ddd267c2b8697049abaf5a4ac040534e8807ec562edbc7"
+  },
+  {
+    "file": "src/app/actions/money.ts",
+    "name": "saveLoanAction",
+    "line": 160,
+    "calls": [
+      "import",
+      "accountAction",
+      "loanAction"
+    ],
+    "imports": [
+      "import { revalidatePath } from \"next/cache\";",
+      "import {\n  createAndReceiveLoan,\n  createCheque,\n  createMoneyAccount,\n  postLoanPayment,\n  postOwnerTransaction,\n  setupOwnerFinancialAccount,\n  transitionCheque,\n} from \"@/lib/account/money\";"
+    ],
+    "sourceSha256": "25b42e925df8507978ddd267c2b8697049abaf5a4ac040534e8807ec562edbc7"
+  },
+  {
+    "file": "src/app/actions/money.ts",
+    "name": "saveLoanPaymentAction",
+    "line": 161,
+    "calls": [
+      "import",
+      "accountAction",
+      "loanPaymentAction"
+    ],
+    "imports": [
+      "import { revalidatePath } from \"next/cache\";",
+      "import {\n  createAndReceiveLoan,\n  createCheque,\n  createMoneyAccount,\n  postLoanPayment,\n  postOwnerTransaction,\n  setupOwnerFinancialAccount,\n  transitionCheque,\n} from \"@/lib/account/money\";"
+    ],
+    "sourceSha256": "25b42e925df8507978ddd267c2b8697049abaf5a4ac040534e8807ec562edbc7"
+  },
+  {
+    "file": "src/app/actions/money.ts",
+    "name": "saveMoneyAccountMetadataAction",
+    "line": 163,
+    "calls": [
+      "import",
+      "accountAction",
+      "raw",
+      "updateMoneyAccount",
+      "String",
+      "fd.get",
+      "refresh"
+    ],
+    "imports": [
+      "import { revalidatePath } from \"next/cache\";",
+      "import {\n  createAndReceiveLoan,\n  createCheque,\n  createMoneyAccount,\n  postLoanPayment,\n  postOwnerTransaction,\n  setupOwnerFinancialAccount,\n  transitionCheque,\n} from \"@/lib/account/money\";"
+    ],
+    "sourceSha256": "25b42e925df8507978ddd267c2b8697049abaf5a4ac040534e8807ec562edbc7"
+  },
+  {
+    "file": "src/app/actions/money.ts",
+    "name": "saveLoanMetadataAction",
+    "line": 165,
+    "calls": [
+      "import",
+      "accountAction",
+      "requirePermissionForMutation",
+      "raw",
+      "editLoanMetadataForActor",
+      "String",
+      "fd.get",
+      "refresh"
+    ],
+    "imports": [
+      "import { revalidatePath } from \"next/cache\";",
+      "import {\n  createAndReceiveLoan,\n  createCheque,\n  createMoneyAccount,\n  postLoanPayment,\n  postOwnerTransaction,\n  setupOwnerFinancialAccount,\n  transitionCheque,\n} from \"@/lib/account/money\";"
+    ],
+    "sourceSha256": "25b42e925df8507978ddd267c2b8697049abaf5a4ac040534e8807ec562edbc7"
+  },
+  {
+    "file": "src/app/actions/money.ts",
+    "name": "saveLoanTopUpAction",
+    "line": 167,
+    "calls": [
+      "import",
+      "accountAction",
+      "requirePermissionForMutation",
+      "raw",
+      "topUpLoanForActor",
+      "String",
+      "fd.get",
+      "refresh"
+    ],
+    "imports": [
+      "import { revalidatePath } from \"next/cache\";",
+      "import {\n  createAndReceiveLoan,\n  createCheque,\n  createMoneyAccount,\n  postLoanPayment,\n  postOwnerTransaction,\n  setupOwnerFinancialAccount,\n  transitionCheque,\n} from \"@/lib/account/money\";"
+    ],
+    "sourceSha256": "25b42e925df8507978ddd267c2b8697049abaf5a4ac040534e8807ec562edbc7"
+  },
+  {
+    "file": "src/app/actions/money.ts",
+    "name": "saveLoanLifecycleAction",
+    "line": 168,
+    "calls": [
+      "import",
+      "accountAction",
+      "requirePermissionForMutation",
+      "raw",
+      "changeLoanLifecycleForActor",
+      "String",
+      "fd.get",
+      "refresh"
+    ],
+    "imports": [
+      "import { revalidatePath } from \"next/cache\";",
+      "import {\n  createAndReceiveLoan,\n  createCheque,\n  createMoneyAccount,\n  postLoanPayment,\n  postOwnerTransaction,\n  setupOwnerFinancialAccount,\n  transitionCheque,\n} from \"@/lib/account/money\";"
+    ],
+    "sourceSha256": "25b42e925df8507978ddd267c2b8697049abaf5a4ac040534e8807ec562edbc7"
+  },
+  {
+    "file": "src/app/actions/money.ts",
+    "name": "reverseOwnerTransactionAction",
+    "line": 170,
+    "calls": [
+      "import",
+      "accountAction",
+      "requirePermissionForMutation",
+      "reverseOwnerTransactionForActor",
+      "raw",
+      "refresh"
+    ],
+    "imports": [
+      "import { revalidatePath } from \"next/cache\";",
+      "import {\n  createAndReceiveLoan,\n  createCheque,\n  createMoneyAccount,\n  postLoanPayment,\n  postOwnerTransaction,\n  setupOwnerFinancialAccount,\n  transitionCheque,\n} from \"@/lib/account/money\";"
+    ],
+    "sourceSha256": "25b42e925df8507978ddd267c2b8697049abaf5a4ac040534e8807ec562edbc7"
+  },
+  {
+    "file": "src/app/actions/owner-asset-funding.ts",
+    "name": "saveAssetFundingAction",
+    "line": 14,
+    "calls": [
+      "accountAction",
+      "requirePermissionForMutation",
+      "allocateOwnerAssetFundingForActor",
+      "fd.get",
+      "refresh"
+    ],
+    "imports": [
+      "import { revalidatePath } from \"next/cache\";",
+      "import { requirePermissionForMutation } from \"@/lib/auth/authorization\";",
+      "import { accountAction } from \"@/lib/account/action-feedback\";",
+      "import {\n  allocateOwnerAssetFundingForActor,\n  cancelOwnerAssetFundingForActor,\n  confirmAssetFundingForActor,\n} from \"@/lib/account/owner-asset-funding\";"
+    ],
+    "sourceSha256": "2103d06d51c3bce6c452b50a7f0ad08aa18df600ee4a3b77218a68a424fbdcee"
+  },
+  {
+    "file": "src/app/actions/owner-asset-funding.ts",
+    "name": "saveAssetFundingConfirmationAction",
+    "line": 35,
+    "calls": [
+      "accountAction",
+      "requirePermissionForMutation",
+      "confirmAssetFundingForActor",
+      "fd.get",
+      "refresh"
+    ],
+    "imports": [
+      "import { revalidatePath } from \"next/cache\";",
+      "import { requirePermissionForMutation } from \"@/lib/auth/authorization\";",
+      "import { accountAction } from \"@/lib/account/action-feedback\";",
+      "import {\n  allocateOwnerAssetFundingForActor,\n  cancelOwnerAssetFundingForActor,\n  confirmAssetFundingForActor,\n} from \"@/lib/account/owner-asset-funding\";"
+    ],
+    "sourceSha256": "2103d06d51c3bce6c452b50a7f0ad08aa18df600ee4a3b77218a68a424fbdcee"
+  },
+  {
+    "file": "src/app/actions/owner-asset-funding.ts",
+    "name": "cancelAssetFundingAction",
+    "line": 53,
+    "calls": [
+      "accountAction",
+      "requirePermissionForMutation",
+      "cancelOwnerAssetFundingForActor",
+      "fd.get",
+      "refresh"
+    ],
+    "imports": [
+      "import { revalidatePath } from \"next/cache\";",
+      "import { requirePermissionForMutation } from \"@/lib/auth/authorization\";",
+      "import { accountAction } from \"@/lib/account/action-feedback\";",
+      "import {\n  allocateOwnerAssetFundingForActor,\n  cancelOwnerAssetFundingForActor,\n  confirmAssetFundingForActor,\n} from \"@/lib/account/owner-asset-funding\";"
+    ],
+    "sourceSha256": "2103d06d51c3bce6c452b50a7f0ad08aa18df600ee4a3b77218a68a424fbdcee"
+  },
+  {
+    "file": "src/app/actions/owner-identity.ts",
+    "name": "saveOwnerIdentityAction",
+    "line": 12,
+    "calls": [
+      "requirePermissionForMutation",
+      "updateOwnerFinancialAccountForActor",
+      "createOwnerFinancialAccountForActor",
+      "revalidatePath",
+      "error.flatten",
+      "accountErrorMessage"
+    ],
+    "imports": [
+      "import { z } from \"zod\";",
+      "import { revalidatePath } from \"next/cache\";",
+      "import { requirePermissionForMutation } from \"@/lib/auth/authorization\";",
+      "import {\n  createOwnerFinancialAccountForActor,\n  updateOwnerFinancialAccountForActor,\n  postOwnerTransactionForActor,\n} from \"@/lib/account/money\";",
+      "import { accountErrorMessage } from \"@/lib/account/action-feedback\";",
+      "import type { ProjectActor } from \"@/lib/account/projects\";"
+    ],
+    "sourceSha256": "af0da13037c662f1ced350cedf2ddbde95c7f09bc65b6f99719db46f02204090"
+  },
+  {
+    "file": "src/app/actions/owner-identity.ts",
+    "name": "postOwnerEntryAction",
+    "line": 36,
+    "calls": [
+      "requirePermissionForMutation",
+      "postOwnerTransactionForActor",
+      "revalidatePath",
+      "error.flatten",
+      "accountErrorMessage"
+    ],
+    "imports": [
+      "import { z } from \"zod\";",
+      "import { revalidatePath } from \"next/cache\";",
+      "import { requirePermissionForMutation } from \"@/lib/auth/authorization\";",
+      "import {\n  createOwnerFinancialAccountForActor,\n  updateOwnerFinancialAccountForActor,\n  postOwnerTransactionForActor,\n} from \"@/lib/account/money\";",
+      "import { accountErrorMessage } from \"@/lib/account/action-feedback\";",
+      "import type { ProjectActor } from \"@/lib/account/projects\";"
+    ],
+    "sourceSha256": "af0da13037c662f1ced350cedf2ddbde95c7f09bc65b6f99719db46f02204090"
+  },
+  {
+    "file": "src/app/actions/party-metadata.ts",
+    "name": "savePartyMetadata",
+    "line": 10,
+    "calls": [
+      "editPartyMetadata",
+      "revalidatePath",
+      "isRedirectError",
+      "[\"PARTY_STALE\", \"PARTY_NOT_FOUND\", \"INVALID_INPUT\"].includes"
+    ],
+    "imports": [
+      "import { isRedirectError } from \"next/dist/client/components/redirect-error\";",
+      "import { revalidatePath } from \"next/cache\";",
+      "import { z } from \"zod\";",
+      "import { AuthorizationError } from \"@/lib/auth/authorization\";",
+      "import {\n  editPartyMetadata,\n  type PartyKind,\n} from \"@/lib/account/party-metadata\";"
+    ],
+    "sourceSha256": "05139d80a9991e1fb4cb25b24191a509ab96a9b0eb5481c06346d89e9f7a6d13"
+  },
+  {
+    "file": "src/app/actions/party-settings.ts",
+    "name": "updatePartySettingsAction",
+    "line": 4,
+    "calls": [
+      "updatePartySettings",
+      "fd.get",
+      "revalidatePath"
+    ],
+    "imports": [
+      "import {revalidatePath} from \"next/cache\";",
+      "import {savePartyAdditionalFields,updatePartySettings} from \"@/lib/account/party-settings\";"
+    ],
+    "sourceSha256": "c42ebe95eccbde995c291192bd96dbc23ff770d75f2a63cf833c03c70609349a"
+  },
+  {
+    "file": "src/app/actions/party-settings.ts",
+    "name": "savePartyAdditionalFieldsAction",
+    "line": 5,
+    "calls": [
+      "[0,1,2,3].map",
+      "fd.get",
+      "String",
+      "savePartyAdditionalFields",
+      "revalidatePath"
+    ],
+    "imports": [
+      "import {revalidatePath} from \"next/cache\";",
+      "import {savePartyAdditionalFields,updatePartySettings} from \"@/lib/account/party-settings\";"
+    ],
+    "sourceSha256": "c42ebe95eccbde995c291192bd96dbc23ff770d75f2a63cf833c03c70609349a"
+  },
+  {
+    "file": "src/app/actions/permanent-company-delete.ts",
+    "name": "permanentlyDeleteCompanyAction",
+    "line": 6,
+    "calls": [
+      "String",
+      "formData.get",
+      "permanentlyDeleteCompany",
+      "console.error",
+      "redirect",
+      "encodeURIComponent"
+    ],
+    "imports": [
+      "import { redirect } from \"next/navigation\";",
+      "import { permanentlyDeleteCompany } from \"@/lib/admin/permanent-company-delete\";",
+      "import { AuthorizationError, AuthenticationError } from \"@/lib/auth/authorization\";",
+      "import { CleanupDatabaseError } from \"@/lib/tenant-cleanup-database\";"
+    ],
+    "sourceSha256": "76be3ddc80b8cc185ca38e997341a462ca794be1be8888196679ff72b08b718c"
+  },
+  {
+    "file": "src/app/actions/primary-admin.ts",
+    "name": "transferPrimaryAdminAction",
+    "line": 1,
+    "calls": [
+      "transferPrimaryAdmin",
+      "form.get",
+      "revalidatePath"
+    ],
+    "imports": [
+      "import {revalidatePath} from 'next/cache';",
+      "import {transferPrimaryAdmin} from '@/lib/users/primary-admin';"
+    ],
+    "sourceSha256": "bae77bf9533105bd5e28ca810a465564d1a8f357fe471911327b857437601bf2"
+  },
+  {
+    "file": "src/app/actions/product-users.ts",
+    "name": "manageAccountUser",
+    "line": 4,
+    "calls": [
+      "String",
+      "form.get",
+      "form.getAll(\"branchIds\").map",
+      "form.getAll",
+      "createAccountUser",
+      "editAccountUser",
+      "revalidatePath",
+      "redirect",
+      "isRedirect",
+      "Object.hasOwn"
+    ],
+    "imports": [
+      "import{redirect}from\"next/navigation\";",
+      "import{revalidatePath}from\"next/cache\";",
+      "import{createAccountUser,editAccountUser}from\"@/lib/users/product-user-management\";"
+    ],
+    "sourceSha256": "6c2c13f8dca9b79c9ff35a2fdf30602543f86f2a5cc2333be2b4182f31f2fc75"
+  },
+  {
+    "file": "src/app/actions/product-users.ts",
+    "name": "manageAccountUserForm",
+    "line": 5,
+    "calls": [
+      "manageAccountUser"
+    ],
+    "imports": [
+      "import{redirect}from\"next/navigation\";",
+      "import{revalidatePath}from\"next/cache\";",
+      "import{createAccountUser,editAccountUser}from\"@/lib/users/product-user-management\";"
+    ],
+    "sourceSha256": "6c2c13f8dca9b79c9ff35a2fdf30602543f86f2a5cc2333be2b4182f31f2fc75"
+  },
+  {
+    "file": "src/app/actions/project-costing.ts",
+    "name": "changeOrderAction",
+    "line": 5,
+    "calls": [
+      "accountAction",
+      "String",
+      "fd.get",
+      "createChangeOrder",
+      "updateChangeOrder",
+      "transitionChangeOrder",
+      "revalidatePath"
+    ],
+    "imports": [
+      "import { revalidatePath } from \"next/cache\";",
+      "import { accountAction } from \"@/lib/account/action-feedback\";",
+      "import { createChangeOrder, transitionChangeOrder, updateChangeOrder } from \"@/lib/account/project-costing\";"
+    ],
+    "sourceSha256": "bc29b914673e6f83a3e5756636631bf9a6ff06dacb73e4197657d0778afd530f"
+  },
+  {
+    "file": "src/app/actions/project-material.ts",
+    "name": "issueProjectMaterialAction",
+    "line": 27,
+    "calls": [
+      "accountAction",
+      "issueInventoryToProject",
+      "payload",
+      "revalidatePath"
+    ],
+    "imports": [
+      "import { revalidatePath } from \"next/cache\";",
+      "import { accountAction } from \"@/lib/account/action-feedback\";",
+      "import {\n  consumeProjectMaterial,\n  issueInventoryToProject,\n  returnProjectMaterial,\n  reverseProjectMaterial,\n  transferProjectMaterial,\n} from \"@/lib/account/project-material-service\";"
+    ],
+    "sourceSha256": "6d433b667ed24c61af8e3f9db76e9b3b71a5c3f2d0e08fbb8a3915999f8d1aad"
+  },
+  {
+    "file": "src/app/actions/project-material.ts",
+    "name": "consumeProjectMaterialAction",
+    "line": 33,
+    "calls": [
+      "accountAction",
+      "consumeProjectMaterial",
+      "payload",
+      "revalidatePath"
+    ],
+    "imports": [
+      "import { revalidatePath } from \"next/cache\";",
+      "import { accountAction } from \"@/lib/account/action-feedback\";",
+      "import {\n  consumeProjectMaterial,\n  issueInventoryToProject,\n  returnProjectMaterial,\n  reverseProjectMaterial,\n  transferProjectMaterial,\n} from \"@/lib/account/project-material-service\";"
+    ],
+    "sourceSha256": "6d433b667ed24c61af8e3f9db76e9b3b71a5c3f2d0e08fbb8a3915999f8d1aad"
+  },
+  {
+    "file": "src/app/actions/project-material.ts",
+    "name": "returnProjectMaterialAction",
+    "line": 39,
+    "calls": [
+      "accountAction",
+      "returnProjectMaterial",
+      "payload",
+      "revalidatePath"
+    ],
+    "imports": [
+      "import { revalidatePath } from \"next/cache\";",
+      "import { accountAction } from \"@/lib/account/action-feedback\";",
+      "import {\n  consumeProjectMaterial,\n  issueInventoryToProject,\n  returnProjectMaterial,\n  reverseProjectMaterial,\n  transferProjectMaterial,\n} from \"@/lib/account/project-material-service\";"
+    ],
+    "sourceSha256": "6d433b667ed24c61af8e3f9db76e9b3b71a5c3f2d0e08fbb8a3915999f8d1aad"
+  },
+  {
+    "file": "src/app/actions/project-material.ts",
+    "name": "transferProjectMaterialAction",
+    "line": 45,
+    "calls": [
+      "accountAction",
+      "transferProjectMaterial",
+      "payload",
+      "revalidatePath"
+    ],
+    "imports": [
+      "import { revalidatePath } from \"next/cache\";",
+      "import { accountAction } from \"@/lib/account/action-feedback\";",
+      "import {\n  consumeProjectMaterial,\n  issueInventoryToProject,\n  returnProjectMaterial,\n  reverseProjectMaterial,\n  transferProjectMaterial,\n} from \"@/lib/account/project-material-service\";"
+    ],
+    "sourceSha256": "6d433b667ed24c61af8e3f9db76e9b3b71a5c3f2d0e08fbb8a3915999f8d1aad"
+  },
+  {
+    "file": "src/app/actions/project-material.ts",
+    "name": "reverseProjectMaterialAction",
+    "line": 51,
+    "calls": [
+      "accountAction",
+      "reverseProjectMaterial",
+      "payload",
+      "revalidatePath"
+    ],
+    "imports": [
+      "import { revalidatePath } from \"next/cache\";",
+      "import { accountAction } from \"@/lib/account/action-feedback\";",
+      "import {\n  consumeProjectMaterial,\n  issueInventoryToProject,\n  returnProjectMaterial,\n  reverseProjectMaterial,\n  transferProjectMaterial,\n} from \"@/lib/account/project-material-service\";"
+    ],
+    "sourceSha256": "6d433b667ed24c61af8e3f9db76e9b3b71a5c3f2d0e08fbb8a3915999f8d1aad"
+  },
+  {
+    "file": "src/app/actions/projects.ts",
+    "name": "createProjectAction",
+    "line": 9,
+    "calls": [
+      "accountAction",
+      "createSimpleProject",
+      "customFields",
+      "text",
+      "revalidatePath",
+      "projectPath"
+    ],
+    "imports": [
+      "import { revalidatePath } from \"next/cache\";",
+      "import { accountAction } from \"@/lib/account/action-feedback\";",
+      "import { addMilestone, addProjectDocument, addProjectMember, addTask, linkBoq, replaceBudget, updateMilestone, updateProject, updateTask } from \"@/lib/account/projects\";",
+      "import { assertProjectEditable, completeSimpleProject, createSimpleProject } from \"@/lib/account/project-simple-workflow\";"
+    ],
+    "sourceSha256": "6661ba6d844dcf457b63085d4ef176743ebde5d6b3e1e4cb31abbec7a1550e6b"
+  },
+  {
+    "file": "src/app/actions/projects.ts",
+    "name": "updateProjectAction",
+    "line": 16,
+    "calls": [
+      "accountAction",
+      "text",
+      "assertProjectEditable",
+      "updateProject",
+      "customFields",
+      "revalidatePath",
+      "projectPath"
+    ],
+    "imports": [
+      "import { revalidatePath } from \"next/cache\";",
+      "import { accountAction } from \"@/lib/account/action-feedback\";",
+      "import { addMilestone, addProjectDocument, addProjectMember, addTask, linkBoq, replaceBudget, updateMilestone, updateProject, updateTask } from \"@/lib/account/projects\";",
+      "import { assertProjectEditable, completeSimpleProject, createSimpleProject } from \"@/lib/account/project-simple-workflow\";"
+    ],
+    "sourceSha256": "6661ba6d844dcf457b63085d4ef176743ebde5d6b3e1e4cb31abbec7a1550e6b"
+  },
+  {
+    "file": "src/app/actions/projects.ts",
+    "name": "addMilestoneAction",
+    "line": 17,
+    "calls": [
+      "text",
+      "assertProjectEditable",
+      "addMilestone",
+      "revalidatePath",
+      "projectPath"
+    ],
+    "imports": [
+      "import { revalidatePath } from \"next/cache\";",
+      "import { accountAction } from \"@/lib/account/action-feedback\";",
+      "import { addMilestone, addProjectDocument, addProjectMember, addTask, linkBoq, replaceBudget, updateMilestone, updateProject, updateTask } from \"@/lib/account/projects\";",
+      "import { assertProjectEditable, completeSimpleProject, createSimpleProject } from \"@/lib/account/project-simple-workflow\";"
+    ],
+    "sourceSha256": "6661ba6d844dcf457b63085d4ef176743ebde5d6b3e1e4cb31abbec7a1550e6b"
+  },
+  {
+    "file": "src/app/actions/projects.ts",
+    "name": "updateMilestoneAction",
+    "line": 18,
+    "calls": [
+      "text",
+      "assertProjectEditable",
+      "updateMilestone",
+      "revalidatePath",
+      "projectPath"
+    ],
+    "imports": [
+      "import { revalidatePath } from \"next/cache\";",
+      "import { accountAction } from \"@/lib/account/action-feedback\";",
+      "import { addMilestone, addProjectDocument, addProjectMember, addTask, linkBoq, replaceBudget, updateMilestone, updateProject, updateTask } from \"@/lib/account/projects\";",
+      "import { assertProjectEditable, completeSimpleProject, createSimpleProject } from \"@/lib/account/project-simple-workflow\";"
+    ],
+    "sourceSha256": "6661ba6d844dcf457b63085d4ef176743ebde5d6b3e1e4cb31abbec7a1550e6b"
+  },
+  {
+    "file": "src/app/actions/projects.ts",
+    "name": "addTaskAction",
+    "line": 19,
+    "calls": [
+      "text",
+      "assertProjectEditable",
+      "addTask",
+      "revalidatePath",
+      "projectPath"
+    ],
+    "imports": [
+      "import { revalidatePath } from \"next/cache\";",
+      "import { accountAction } from \"@/lib/account/action-feedback\";",
+      "import { addMilestone, addProjectDocument, addProjectMember, addTask, linkBoq, replaceBudget, updateMilestone, updateProject, updateTask } from \"@/lib/account/projects\";",
+      "import { assertProjectEditable, completeSimpleProject, createSimpleProject } from \"@/lib/account/project-simple-workflow\";"
+    ],
+    "sourceSha256": "6661ba6d844dcf457b63085d4ef176743ebde5d6b3e1e4cb31abbec7a1550e6b"
+  },
+  {
+    "file": "src/app/actions/projects.ts",
+    "name": "updateTaskAction",
+    "line": 20,
+    "calls": [
+      "text",
+      "assertProjectEditable",
+      "updateTask",
+      "revalidatePath",
+      "projectPath"
+    ],
+    "imports": [
+      "import { revalidatePath } from \"next/cache\";",
+      "import { accountAction } from \"@/lib/account/action-feedback\";",
+      "import { addMilestone, addProjectDocument, addProjectMember, addTask, linkBoq, replaceBudget, updateMilestone, updateProject, updateTask } from \"@/lib/account/projects\";",
+      "import { assertProjectEditable, completeSimpleProject, createSimpleProject } from \"@/lib/account/project-simple-workflow\";"
+    ],
+    "sourceSha256": "6661ba6d844dcf457b63085d4ef176743ebde5d6b3e1e4cb31abbec7a1550e6b"
+  },
+  {
+    "file": "src/app/actions/projects.ts",
+    "name": "replaceBudgetAction",
+    "line": 21,
+    "calls": [
+      "text",
+      "assertProjectEditable",
+      "JSON.parse",
+      "String",
+      "form.get",
+      "replaceBudget",
+      "revalidatePath",
+      "projectPath"
+    ],
+    "imports": [
+      "import { revalidatePath } from \"next/cache\";",
+      "import { accountAction } from \"@/lib/account/action-feedback\";",
+      "import { addMilestone, addProjectDocument, addProjectMember, addTask, linkBoq, replaceBudget, updateMilestone, updateProject, updateTask } from \"@/lib/account/projects\";",
+      "import { assertProjectEditable, completeSimpleProject, createSimpleProject } from \"@/lib/account/project-simple-workflow\";"
+    ],
+    "sourceSha256": "6661ba6d844dcf457b63085d4ef176743ebde5d6b3e1e4cb31abbec7a1550e6b"
+  },
+  {
+    "file": "src/app/actions/projects.ts",
+    "name": "linkBoqAction",
+    "line": 22,
+    "calls": [
+      "text",
+      "assertProjectEditable",
+      "linkBoq",
+      "revalidatePath",
+      "projectPath"
+    ],
+    "imports": [
+      "import { revalidatePath } from \"next/cache\";",
+      "import { accountAction } from \"@/lib/account/action-feedback\";",
+      "import { addMilestone, addProjectDocument, addProjectMember, addTask, linkBoq, replaceBudget, updateMilestone, updateProject, updateTask } from \"@/lib/account/projects\";",
+      "import { assertProjectEditable, completeSimpleProject, createSimpleProject } from \"@/lib/account/project-simple-workflow\";"
+    ],
+    "sourceSha256": "6661ba6d844dcf457b63085d4ef176743ebde5d6b3e1e4cb31abbec7a1550e6b"
+  },
+  {
+    "file": "src/app/actions/projects.ts",
+    "name": "completeProjectAction",
+    "line": 23,
+    "calls": [
+      "accountAction",
+      "text",
+      "completeSimpleProject",
+      "revalidatePath",
+      "projectPath"
+    ],
+    "imports": [
+      "import { revalidatePath } from \"next/cache\";",
+      "import { accountAction } from \"@/lib/account/action-feedback\";",
+      "import { addMilestone, addProjectDocument, addProjectMember, addTask, linkBoq, replaceBudget, updateMilestone, updateProject, updateTask } from \"@/lib/account/projects\";",
+      "import { assertProjectEditable, completeSimpleProject, createSimpleProject } from \"@/lib/account/project-simple-workflow\";"
+    ],
+    "sourceSha256": "6661ba6d844dcf457b63085d4ef176743ebde5d6b3e1e4cb31abbec7a1550e6b"
+  },
+  {
+    "file": "src/app/actions/projects.ts",
+    "name": "addProjectDocumentAction",
+    "line": 24,
+    "calls": [
+      "text",
+      "form.get",
+      "assertProjectEditable",
+      "addProjectDocument",
+      "revalidatePath",
+      "projectPath"
+    ],
+    "imports": [
+      "import { revalidatePath } from \"next/cache\";",
+      "import { accountAction } from \"@/lib/account/action-feedback\";",
+      "import { addMilestone, addProjectDocument, addProjectMember, addTask, linkBoq, replaceBudget, updateMilestone, updateProject, updateTask } from \"@/lib/account/projects\";",
+      "import { assertProjectEditable, completeSimpleProject, createSimpleProject } from \"@/lib/account/project-simple-workflow\";"
+    ],
+    "sourceSha256": "6661ba6d844dcf457b63085d4ef176743ebde5d6b3e1e4cb31abbec7a1550e6b"
+  },
+  {
+    "file": "src/app/actions/projects.ts",
+    "name": "addProjectMemberAction",
+    "line": 25,
+    "calls": [
+      "text",
+      "assertProjectEditable",
+      "addProjectMember",
+      "revalidatePath",
+      "projectPath"
+    ],
+    "imports": [
+      "import { revalidatePath } from \"next/cache\";",
+      "import { accountAction } from \"@/lib/account/action-feedback\";",
+      "import { addMilestone, addProjectDocument, addProjectMember, addTask, linkBoq, replaceBudget, updateMilestone, updateProject, updateTask } from \"@/lib/account/projects\";",
+      "import { assertProjectEditable, completeSimpleProject, createSimpleProject } from \"@/lib/account/project-simple-workflow\";"
+    ],
+    "sourceSha256": "6661ba6d844dcf457b63085d4ef176743ebde5d6b3e1e4cb31abbec7a1550e6b"
+  },
+  {
+    "file": "src/app/actions/public-inquiry.ts",
+    "name": "submitPublicInquiry",
+    "line": 32,
+    "calls": [
+      "schema.safeParse",
+      "Object.fromEntries",
+      "parsed.error.flatten",
+      "mutationGuard",
+      "sendPublicInquiry"
+    ],
+    "imports": [
+      "import { validInquiryTelephone } from \"@/lib/public-site/telephone\";",
+      "import { z } from \"zod\";",
+      "import { mutationGuard } from \"@/lib/security/request\";",
+      "import { sendPublicInquiry } from \"@/lib/email/mailer\";"
+    ],
+    "sourceSha256": "e8e6e3a4eec3543946b20194d2e67e4d8849345b6b004cfcb42ce85d5cc6eaae"
+  },
+  {
+    "file": "src/app/actions/quotation-theme.ts",
+    "name": "saveQuotationThemeAction",
+    "line": 6,
+    "calls": [
+      "accountAction",
+      "requirePermissionForMutation",
+      "String",
+      "form.get",
+      "saveQuotationThemeForActor",
+      "revalidatePath"
+    ],
+    "imports": [
+      "import {requirePermissionForMutation} from \"@/lib/auth/authorization\";",
+      "import {revalidatePath} from \"next/cache\";",
+      "import {accountAction} from \"@/lib/account/action-feedback\";",
+      "import {saveQuotationThemeForActor} from \"@/lib/quotations/theme-settings\";"
+    ],
+    "sourceSha256": "d4bec53c7b0499a78eae7600591a8e019d8a9e990daf5508e87ce5967be9025e"
+  },
+  {
+    "file": "src/app/actions/quotations.ts",
+    "name": "saveQuotation",
+    "line": 8,
+    "calls": [
+      "createQuotation",
+      "quotationPayload",
+      "form.get",
+      "redirect",
+      "isRedirect",
+      "safe"
+    ],
+    "imports": [
+      "import { redirect } from \"next/navigation\";",
+      "import { createQuotation, createQuotationRevision, createShare, revokeShare, transitionQuotation, updateQuotationDraft } from \"@/lib/quotations/service\";"
+    ],
+    "sourceSha256": "e4a5b76d47def65f95a6d45b36bc0ee50990c43440d152bf849875adddb2748f"
+  },
+  {
+    "file": "src/app/actions/quotations.ts",
+    "name": "saveRevision",
+    "line": 9,
+    "calls": [
+      "createQuotationRevision",
+      "quotationPayload",
+      "redirect",
+      "isRedirect",
+      "safe"
+    ],
+    "imports": [
+      "import { redirect } from \"next/navigation\";",
+      "import { createQuotation, createQuotationRevision, createShare, revokeShare, transitionQuotation, updateQuotationDraft } from \"@/lib/quotations/service\";"
+    ],
+    "sourceSha256": "e4a5b76d47def65f95a6d45b36bc0ee50990c43440d152bf849875adddb2748f"
+  },
+  {
+    "file": "src/app/actions/quotations.ts",
+    "name": "updateDraft",
+    "line": 10,
+    "calls": [
+      "updateQuotationDraft",
+      "quotationPayload",
+      "redirect",
+      "isRedirect",
+      "safe"
+    ],
+    "imports": [
+      "import { redirect } from \"next/navigation\";",
+      "import { createQuotation, createQuotationRevision, createShare, revokeShare, transitionQuotation, updateQuotationDraft } from \"@/lib/quotations/service\";"
+    ],
+    "sourceSha256": "e4a5b76d47def65f95a6d45b36bc0ee50990c43440d152bf849875adddb2748f"
+  },
+  {
+    "file": "src/app/actions/quotations.ts",
+    "name": "transitionQuotationAction",
+    "line": 11,
+    "calls": [
+      "String",
+      "form.get",
+      "transitionQuotation",
+      "redirect",
+      "isRedirect",
+      "encodeURIComponent",
+      "safe"
+    ],
+    "imports": [
+      "import { redirect } from \"next/navigation\";",
+      "import { createQuotation, createQuotationRevision, createShare, revokeShare, transitionQuotation, updateQuotationDraft } from \"@/lib/quotations/service\";"
+    ],
+    "sourceSha256": "e4a5b76d47def65f95a6d45b36bc0ee50990c43440d152bf849875adddb2748f"
+  },
+  {
+    "file": "src/app/actions/quotations.ts",
+    "name": "shareQuotationAction",
+    "line": 12,
+    "calls": [
+      "String",
+      "form.get",
+      "createShare",
+      "redirect",
+      "encodeURIComponent",
+      "isRedirect",
+      "safe"
+    ],
+    "imports": [
+      "import { redirect } from \"next/navigation\";",
+      "import { createQuotation, createQuotationRevision, createShare, revokeShare, transitionQuotation, updateQuotationDraft } from \"@/lib/quotations/service\";"
+    ],
+    "sourceSha256": "e4a5b76d47def65f95a6d45b36bc0ee50990c43440d152bf849875adddb2748f"
+  },
+  {
+    "file": "src/app/actions/quotations.ts",
+    "name": "revokeQuotationShareAction",
+    "line": 13,
+    "calls": [
+      "String",
+      "form.get",
+      "revokeShare",
+      "redirect",
+      "isRedirect",
+      "encodeURIComponent",
+      "safe"
+    ],
+    "imports": [
+      "import { redirect } from \"next/navigation\";",
+      "import { createQuotation, createQuotationRevision, createShare, revokeShare, transitionQuotation, updateQuotationDraft } from \"@/lib/quotations/service\";"
+    ],
+    "sourceSha256": "e4a5b76d47def65f95a6d45b36bc0ee50990c43440d152bf849875adddb2748f"
+  },
+  {
+    "file": "src/app/actions/quotations.ts",
+    "name": "getQuotationPartyBalanceAction",
+    "line": 15,
+    "calls": [
+      "import",
+      "quotationPartyBalanceForActor",
+      "requirePermission"
+    ],
+    "imports": [
+      "import { redirect } from \"next/navigation\";",
+      "import { createQuotation, createQuotationRevision, createShare, revokeShare, transitionQuotation, updateQuotationDraft } from \"@/lib/quotations/service\";"
+    ],
+    "sourceSha256": "e4a5b76d47def65f95a6d45b36bc0ee50990c43440d152bf849875adddb2748f"
+  },
+  {
+    "file": "src/app/actions/quotations.ts",
+    "name": "getQuotationItemCreationOptionsAction",
+    "line": 23,
+    "calls": [
+      "import",
+      "requirePermissionForMutation",
+      "addItemEditorOptions"
+    ],
+    "imports": [
+      "import { redirect } from \"next/navigation\";",
+      "import { createQuotation, createQuotationRevision, createShare, revokeShare, transitionQuotation, updateQuotationDraft } from \"@/lib/quotations/service\";"
+    ],
+    "sourceSha256": "e4a5b76d47def65f95a6d45b36bc0ee50990c43440d152bf849875adddb2748f"
+  },
+  {
+    "file": "src/app/actions/quotations.ts",
+    "name": "refreshQuotationEditorOptionsAction",
+    "line": 29,
+    "calls": [
+      "import",
+      "quotationEditorOptions"
+    ],
+    "imports": [
+      "import { redirect } from \"next/navigation\";",
+      "import { createQuotation, createQuotationRevision, createShare, revokeShare, transitionQuotation, updateQuotationDraft } from \"@/lib/quotations/service\";"
+    ],
+    "sourceSha256": "e4a5b76d47def65f95a6d45b36bc0ee50990c43440d152bf849875adddb2748f"
+  },
+  {
+    "file": "src/app/actions/receipt-entry.ts",
+    "name": "receiptEntryReview",
+    "line": 9,
+    "calls": [
+      "requirePermission",
+      "receiptEntryReviewForActor"
+    ],
+    "imports": [
+      "import {\n  requirePermission,\n  requirePermissionForMutation,\n} from \"@/lib/auth/authorization\";",
+      "import { receiptEntryReviewForActor } from \"@/lib/account/receipt-entry-review\";",
+      "import { createMoneyAccountForActor } from \"@/lib/account/money\";",
+      "import { z } from \"zod\";"
+    ],
+    "sourceSha256": "2ef0b3df963fbeab08bb9ff8cb92f00ed300f64e4a3128a3bab977a83ff4d909"
+  },
+  {
+    "file": "src/app/actions/receipt-entry.ts",
+    "name": "createReceiptMoneyAccount",
+    "line": 19,
+    "calls": [
+      "requirePermissionForMutation",
+      "z\n    .object({\n      name: z.string().trim().min(1).max(160),\n      type: z.enum([\"CASH\", \"BANK\"]),\n      branchId: z.string().uuid(),\n      creationRequestKey: z.string().uuid(),\n    })\n    .strict()\n    .parse",
+      "z\n    .object({\n      name: z.string().trim().min(1).max(160),\n      type: z.enum([\"CASH\", \"BANK\"]),\n      branchId: z.string().uuid(),\n      creationRequestKey: z.string().uuid(),\n    })\n    .strict",
+      "z\n    .object",
+      "z.string().trim().min(1).max",
+      "z.string().trim().min",
+      "z.string().trim",
+      "z.string",
+      "z.enum",
+      "z.string().uuid",
+      "createMoneyAccountForActor"
+    ],
+    "imports": [
+      "import {\n  requirePermission,\n  requirePermissionForMutation,\n} from \"@/lib/auth/authorization\";",
+      "import { receiptEntryReviewForActor } from \"@/lib/account/receipt-entry-review\";",
+      "import { createMoneyAccountForActor } from \"@/lib/account/money\";",
+      "import { z } from \"zod\";"
+    ],
+    "sourceSha256": "2ef0b3df963fbeab08bb9ff8cb92f00ed300f64e4a3128a3bab977a83ff4d909"
+  },
+  {
+    "file": "src/app/actions/register.ts",
+    "name": "register",
+    "line": 13,
+    "calls": [
+      "assertTrustedOrigin",
+      "consumeRateLimit",
+      "requestFingerprint",
+      "formData.get",
+      "registrationSchema.safeParse",
+      "parsed.error.flatten",
+      "processCompanyLogo",
+      "registerCompany",
+      "issueEmailVerification",
+      "createSession",
+      "redirect"
+    ],
+    "imports": [
+      "import { redirect } from \"next/navigation\";",
+      "import { createSession } from \"@/lib/auth/session\";",
+      "import { registerCompany } from \"@/lib/auth/registration\";",
+      "import {assertTrustedOrigin,consumeRateLimit,requestFingerprint} from \"@/lib/security/request\";",
+      "import { registrationSchema } from \"@/lib/auth/validation\";",
+      "import { issueEmailVerification } from \"@/lib/auth/email-verification\";",
+      "import { processCompanyLogo } from \"@/lib/company/logo\";"
+    ],
+    "sourceSha256": "c30df441bbaf5c1739eedd3f08e24d80829252da1b9739b1d087fbe28d35087d"
+  },
+  {
+    "file": "src/app/actions/report-favourites.ts",
+    "name": "saveReportFavourite",
+    "line": 4,
+    "calls": [
+      "setReportFavouriteForActor",
+      "requirePermissionForMutation"
+    ],
+    "imports": [
+      "import { requirePermissionForMutation } from \"@/lib/auth/authorization\";",
+      "import { setReportFavouriteForActor } from \"@/lib/account/reports/favourites\";"
+    ],
+    "sourceSha256": "1f7226ee7bbdcd6be3981f27216ccd963cdbc37ab208ee05c0c4c46d9808301f"
+  },
+  {
+    "file": "src/app/actions/sale-amendments.ts",
+    "name": "deletePostedSaleAction",
+    "line": 7,
+    "calls": [
+      "reversePostedSaleForActor",
+      "amendmentActor",
+      "String",
+      "form.get",
+      "revalidatePath",
+      "redirect"
+    ],
+    "imports": [
+      "import { redirect } from \"next/navigation\";",
+      "import { revalidatePath } from \"next/cache\";",
+      "import { AuthorizationError, requirePermissionForMutation } from \"@/lib/auth/authorization\";",
+      "import { replacePostedSaleForActor, reversePostedSaleForActor } from \"@/lib/account/sale-amendments\";"
+    ],
+    "sourceSha256": "01b0c8e7185cbe5f1234a063c350cbcd56f178bf9d6c0b35a523e80bcb34578e"
+  },
+  {
+    "file": "src/app/actions/sale-amendments.ts",
+    "name": "replacePostedSaleAction",
+    "line": 11,
+    "calls": [
+      "replacePostedSaleForActor",
+      "amendmentActor",
+      "revalidatePath"
+    ],
+    "imports": [
+      "import { redirect } from \"next/navigation\";",
+      "import { revalidatePath } from \"next/cache\";",
+      "import { AuthorizationError, requirePermissionForMutation } from \"@/lib/auth/authorization\";",
+      "import { replacePostedSaleForActor, reversePostedSaleForActor } from \"@/lib/account/sale-amendments\";"
+    ],
+    "sourceSha256": "01b0c8e7185cbe5f1234a063c350cbcd56f178bf9d6c0b35a523e80bcb34578e"
+  },
+  {
+    "file": "src/app/actions/sale-price-updates.ts",
+    "name": "salePriceProposalsAction",
+    "line": 8,
+    "calls": [
+      "salePriceProposalsForActor",
+      "actor",
+      "accountErrorMessage"
+    ],
+    "imports": [
+      "import { revalidatePath } from \"next/cache\";",
+      "import { AuthorizationError, requirePermissionForMutation } from \"@/lib/auth/authorization\";",
+      "import { assertOperationalWrite } from \"@/lib/billing/entitlement\";",
+      "import { salePriceProposalsForActor, confirmSalePriceForActor } from \"@/lib/account/sale-price-updates\";",
+      "import { accountErrorMessage } from \"@/lib/account/action-feedback\";"
+    ],
+    "sourceSha256": "c3a7257491f26e0467b4fc5f5850ba8d0af285d628a61cfef8aa585b7d7217a4"
+  },
+  {
+    "file": "src/app/actions/sale-price-updates.ts",
+    "name": "confirmSalePriceAction",
+    "line": 12,
+    "calls": [
+      "actor",
+      "assertOperationalWrite",
+      "confirmSalePriceForActor",
+      "revalidatePath",
+      "accountErrorMessage"
+    ],
+    "imports": [
+      "import { revalidatePath } from \"next/cache\";",
+      "import { AuthorizationError, requirePermissionForMutation } from \"@/lib/auth/authorization\";",
+      "import { assertOperationalWrite } from \"@/lib/billing/entitlement\";",
+      "import { salePriceProposalsForActor, confirmSalePriceForActor } from \"@/lib/account/sale-price-updates\";",
+      "import { accountErrorMessage } from \"@/lib/account/action-feedback\";"
+    ],
+    "sourceSha256": "c3a7257491f26e0467b4fc5f5850ba8d0af285d628a61cfef8aa585b7d7217a4"
+  },
+  {
+    "file": "src/app/actions/sales-notifications.ts",
+    "name": "markSalesNotificationReadAction",
+    "line": 4,
+    "calls": [
+      "markSalesNotificationRead",
+      "String",
+      "form.get",
+      "revalidatePath"
+    ],
+    "imports": [
+      "import {revalidatePath} from \"next/cache\";",
+      "import {markAllSalesNotificationsRead,markSalesNotificationRead} from \"@/lib/sales-notifications/service\";"
+    ],
+    "sourceSha256": "19fa2bac0e222114cd1f8041f402b2d5f999b287a5c68f62c2e5e90bcdef3523"
+  },
+  {
+    "file": "src/app/actions/sales-notifications.ts",
+    "name": "markAllSalesNotificationsReadAction",
+    "line": 5,
+    "calls": [
+      "markAllSalesNotificationsRead",
+      "revalidatePath"
+    ],
+    "imports": [
+      "import {revalidatePath} from \"next/cache\";",
+      "import {markAllSalesNotificationsRead,markSalesNotificationRead} from \"@/lib/sales-notifications/service\";"
+    ],
+    "sourceSha256": "19fa2bac0e222114cd1f8041f402b2d5f999b287a5c68f62c2e5e90bcdef3523"
+  },
+  {
+    "file": "src/app/actions/targets.ts",
+    "name": "saveTargetAction",
+    "line": 2,
+    "calls": [
+      "mutationGuard",
+      "String",
+      "form.get",
+      "editTarget",
+      "Number",
+      "createTarget",
+      "revalidatePath"
+    ],
+    "imports": [
+      "import {revalidatePath} from \"next/cache\";",
+      "import {mutationGuard} from '@/lib/security/request';",
+      "import {createTarget,editTarget,saveMonthlyTargets} from \"@/lib/targets/service\";"
+    ],
+    "sourceSha256": "bcad07d5148ade1bb68acee267fbad8e05dfca9f52a92b8ac8d028d788415694"
+  },
+  {
+    "file": "src/app/actions/targets.ts",
+    "name": "saveMonthlyTargetsAction",
+    "line": 4,
+    "calls": [
+      "mutationGuard",
+      "saveMonthlyTargets",
+      "String",
+      "form.get",
+      "String(form.get(\"leadTarget\")??\"\").trim",
+      "Number",
+      "String(form.get(\"wonTarget\")??\"\").trim",
+      "revalidatePath"
+    ],
+    "imports": [
+      "import {revalidatePath} from \"next/cache\";",
+      "import {mutationGuard} from '@/lib/security/request';",
+      "import {createTarget,editTarget,saveMonthlyTargets} from \"@/lib/targets/service\";"
+    ],
+    "sourceSha256": "bcad07d5148ade1bb68acee267fbad8e05dfca9f52a92b8ac8d028d788415694"
+  },
+  {
+    "file": "src/app/actions/tax.ts",
+    "name": "companyTaxAction",
+    "line": 1,
+    "calls": [
+      "updateCompanyTaxSettings",
+      "raw",
+      "revalidatePath"
+    ],
+    "imports": [
+      "import{revalidatePath}from\"next/cache\";",
+      "import{updateBranchTaxProfile,updateCompanyTaxSettings}from\"@/lib/account/tax\";"
+    ],
+    "sourceSha256": "3621932585eb48b68593ea144ce5e9b28eedd329974fdeb4cf025a1169041af1"
+  },
+  {
+    "file": "src/app/actions/tax.ts",
+    "name": "branchTaxAction",
+    "line": 1,
+    "calls": [
+      "updateBranchTaxProfile",
+      "String",
+      "f.get",
+      "raw",
+      "revalidatePath"
+    ],
+    "imports": [
+      "import{revalidatePath}from\"next/cache\";",
+      "import{updateBranchTaxProfile,updateCompanyTaxSettings}from\"@/lib/account/tax\";"
+    ],
+    "sourceSha256": "3621932585eb48b68593ea144ce5e9b28eedd329974fdeb4cf025a1169041af1"
+  },
+  {
+    "file": "src/app/actions/telecaller-billing.ts",
+    "name": "createTelecallerOrderAction",
+    "line": 8,
+    "calls": [
+      "mutationGuard",
+      "Number",
+      "form.get",
+      "String",
+      "redirect",
+      "createTelecallerBillingOrder",
+      "encodeURIComponent",
+      "revalidatePath"
+    ],
+    "imports": [
+      "import { revalidatePath } from \"next/cache\";",
+      "import { redirect } from \"next/navigation\";",
+      "import { mutationGuard } from \"@/lib/security/request\";",
+      "import { confirmTelecallerManualPayment, createTelecallerBillingOrder } from \"@/lib/billing/telecaller\";"
+    ],
+    "sourceSha256": "f73516b6c903859831a55416688833a2cf5f62bcfa2b82583bdef26f8434927d"
+  },
+  {
+    "file": "src/app/actions/telecaller-billing.ts",
+    "name": "confirmTelecallerPaymentAction",
+    "line": 25,
+    "calls": [
+      "mutationGuard",
+      "String",
+      "form.get",
+      "confirmTelecallerManualPayment",
+      "revalidatePath"
+    ],
+    "imports": [
+      "import { revalidatePath } from \"next/cache\";",
+      "import { redirect } from \"next/navigation\";",
+      "import { mutationGuard } from \"@/lib/security/request\";",
+      "import { confirmTelecallerManualPayment, createTelecallerBillingOrder } from \"@/lib/billing/telecaller\";"
+    ],
+    "sourceSha256": "f73516b6c903859831a55416688833a2cf5f62bcfa2b82583bdef26f8434927d"
+  },
+  {
+    "file": "src/app/actions/telecaller-team.ts",
+    "name": "createTelecallerEmployeeAction",
+    "line": 8,
+    "calls": [
+      "mutationGuard",
+      "createTelecallerEmployee",
+      "form.get",
+      "redirect",
+      "encodeURIComponent",
+      "revalidatePath"
+    ],
+    "imports": [
+      "import { revalidatePath } from \"next/cache\";",
+      "import { redirect } from \"next/navigation\";",
+      "import { mutationGuard } from \"@/lib/security/request\";",
+      "import { createTelecallerEmployee, setTelecallerActive } from \"@/lib/telecalling/team\";"
+    ],
+    "sourceSha256": "0c064da4d1e44035ec637da5f178ccbe53753007f0684a72ff9690cf3a2658c4"
+  },
+  {
+    "file": "src/app/actions/telecaller-team.ts",
+    "name": "setTelecallerActiveAction",
+    "line": 28,
+    "calls": [
+      "mutationGuard",
+      "String",
+      "form.get",
+      "setTelecallerActive",
+      "revalidatePath"
+    ],
+    "imports": [
+      "import { revalidatePath } from \"next/cache\";",
+      "import { redirect } from \"next/navigation\";",
+      "import { mutationGuard } from \"@/lib/security/request\";",
+      "import { createTelecallerEmployee, setTelecallerActive } from \"@/lib/telecalling/team\";"
+    ],
+    "sourceSha256": "0c064da4d1e44035ec637da5f178ccbe53753007f0684a72ff9690cf3a2658c4"
+  },
+  {
+    "file": "src/app/actions/telecaller-team.ts",
+    "name": "setTelecallerActiveWithFeedback",
+    "line": 36,
+    "calls": [
+      "form.get",
+      "setTelecallerActiveAction",
+      "['TELECALLER_SEAT_LIMIT','TELECALLER_SUBSCRIPTION_REQUIRED'].includes"
+    ],
+    "imports": [
+      "import { revalidatePath } from \"next/cache\";",
+      "import { redirect } from \"next/navigation\";",
+      "import { mutationGuard } from \"@/lib/security/request\";",
+      "import { createTelecallerEmployee, setTelecallerActive } from \"@/lib/telecalling/team\";"
+    ],
+    "sourceSha256": "0c064da4d1e44035ec637da5f178ccbe53753007f0684a72ff9690cf3a2658c4"
+  },
+  {
+    "file": "src/app/actions/telecalling.ts",
+    "name": "saveLeadCall",
+    "line": 7,
+    "calls": [
+      "String",
+      "form.get",
+      "String(form.get(\"nextCallbackAt\")||\"\").trim",
+      "recordLeadCall",
+      "revalidatePath"
+    ],
+    "imports": [
+      "import {revalidatePath} from \"next/cache\";",
+      "import {recordLeadCall,updateSalesAction} from \"@/lib/telecalling/service\";"
+    ],
+    "sourceSha256": "a1b8cadd797eb190c16b15194cda106e46b6a8bf40af6db33090405fae97cebf"
+  },
+  {
+    "file": "src/app/actions/telecalling.ts",
+    "name": "changeSalesAction",
+    "line": 34,
+    "calls": [
+      "String",
+      "form.get",
+      "updateSalesAction",
+      "revalidatePath"
+    ],
+    "imports": [
+      "import {revalidatePath} from \"next/cache\";",
+      "import {recordLeadCall,updateSalesAction} from \"@/lib/telecalling/service\";"
+    ],
+    "sourceSha256": "a1b8cadd797eb190c16b15194cda106e46b6a8bf40af6db33090405fae97cebf"
+  },
+  {
+    "file": "src/app/actions/travel.ts",
+    "name": "updateCompanyTravelRateAction",
+    "line": 7,
+    "calls": [
+      "mutationGuard",
+      "updateCompanyTravelRate",
+      "formData.get",
+      "revalidatePath"
+    ],
+    "imports": [
+      "import {revalidatePath} from \"next/cache\";",
+      "import{redirect}from\"next/navigation\";",
+      "import {reviewDailyTravel,updateCompanyTravelRate,updateEmployeeTravelSettings} from \"@/lib/travel/service\";",
+      "import {mutationGuard} from \"@/lib/security/request\";"
+    ],
+    "sourceSha256": "662d92a9089232bee70305d279b807190c8fc72f12ea09132ad4e2fe114e06fa"
+  },
+  {
+    "file": "src/app/actions/travel.ts",
+    "name": "updateEmployeeTravelSettingsAction",
+    "line": 13,
+    "calls": [
+      "String",
+      "formData.get",
+      "/^\\/workspace\\/employees\\/sales\\/edit\\/[0-9a-f-]+$/.test",
+      "mutationGuard",
+      "updateEmployeeTravelSettings",
+      "revalidatePath",
+      "redirect",
+      "encodeURIComponent"
+    ],
+    "imports": [
+      "import {revalidatePath} from \"next/cache\";",
+      "import{redirect}from\"next/navigation\";",
+      "import {reviewDailyTravel,updateCompanyTravelRate,updateEmployeeTravelSettings} from \"@/lib/travel/service\";",
+      "import {mutationGuard} from \"@/lib/security/request\";"
+    ],
+    "sourceSha256": "662d92a9089232bee70305d279b807190c8fc72f12ea09132ad4e2fe114e06fa"
+  },
+  {
+    "file": "src/app/actions/travel.ts",
+    "name": "reviewDailyTravelAction",
+    "line": 30,
+    "calls": [
+      "mutationGuard",
+      "String",
+      "formData.get",
+      "reviewDailyTravel",
+      "revalidatePath"
+    ],
+    "imports": [
+      "import {revalidatePath} from \"next/cache\";",
+      "import{redirect}from\"next/navigation\";",
+      "import {reviewDailyTravel,updateCompanyTravelRate,updateEmployeeTravelSettings} from \"@/lib/travel/service\";",
+      "import {mutationGuard} from \"@/lib/security/request\";"
+    ],
+    "sourceSha256": "662d92a9089232bee70305d279b807190c8fc72f12ea09132ad4e2fe114e06fa"
+  },
+  {
+    "file": "src/app/actions/visit-deletion.ts",
+    "name": "deleteOwnVisitAction",
+    "line": 7,
+    "calls": [
+      "mutationGuard",
+      "deleteOwnVisit",
+      "revalidatePath",
+      "after",
+      "retryPendingStorageDeletions"
+    ],
+    "imports": [
+      "import {after} from 'next/server';",
+      "import {revalidatePath} from 'next/cache';",
+      "import {mutationGuard} from '@/lib/security/request';",
+      "import {deleteOwnVisit,VisitDeletionError} from '@/lib/visits/deletion';",
+      "import {retryPendingStorageDeletions} from '@/lib/storage/deletion-queue';"
+    ],
+    "sourceSha256": "c175209613c232e743e1bf30294aaa7c077d6f74ba37492d272e29bb4386a3b0"
+  },
+  {
+    "file": "src/app/actions/visits.ts",
+    "name": "fieldCheckInAction",
+    "line": 9,
+    "calls": [
+      "String",
+      "form.get",
+      "Number",
+      "fieldCheckIn",
+      "logFieldCheckInFailure",
+      "fieldCheckInErrorMessage",
+      "revalidatePath"
+    ],
+    "imports": [
+      "import { revalidatePath } from \"next/cache\";",
+      "import { addPhoneToVisit, checkIn, checkout, fieldCheckIn } from \"@/lib/visits/service\";",
+      "import {fieldCheckInErrorMessage,logFieldCheckInFailure} from \"@/lib/visits/field-checkin-errors\";"
+    ],
+    "sourceSha256": "110a06ae3b64f3fd3f57dadc96ffc89b256359e66097c0bcc85446be2b010978"
+  },
+  {
+    "file": "src/app/actions/visits.ts",
+    "name": "addPhoneToVisitAction",
+    "line": 10,
+    "calls": [
+      "addPhoneToVisit",
+      "form.get",
+      "revalidatePath"
+    ],
+    "imports": [
+      "import { revalidatePath } from \"next/cache\";",
+      "import { addPhoneToVisit, checkIn, checkout, fieldCheckIn } from \"@/lib/visits/service\";",
+      "import {fieldCheckInErrorMessage,logFieldCheckInFailure} from \"@/lib/visits/field-checkin-errors\";"
+    ],
+    "sourceSha256": "110a06ae3b64f3fd3f57dadc96ffc89b256359e66097c0bcc85446be2b010978"
+  },
+  {
+    "file": "src/app/actions/visits.ts",
+    "name": "addPhoneToVisitFormAction",
+    "line": 11,
+    "calls": [
+      "addPhoneToVisitAction"
+    ],
+    "imports": [
+      "import { revalidatePath } from \"next/cache\";",
+      "import { addPhoneToVisit, checkIn, checkout, fieldCheckIn } from \"@/lib/visits/service\";",
+      "import {fieldCheckInErrorMessage,logFieldCheckInFailure} from \"@/lib/visits/field-checkin-errors\";"
+    ],
+    "sourceSha256": "110a06ae3b64f3fd3f57dadc96ffc89b256359e66097c0bcc85446be2b010978"
+  },
+  {
+    "file": "src/app/actions/visits.ts",
+    "name": "checkInAction",
+    "line": 13,
+    "calls": [
+      "checkIn",
+      "revalidatePath"
+    ],
+    "imports": [
+      "import { revalidatePath } from \"next/cache\";",
+      "import { addPhoneToVisit, checkIn, checkout, fieldCheckIn } from \"@/lib/visits/service\";",
+      "import {fieldCheckInErrorMessage,logFieldCheckInFailure} from \"@/lib/visits/field-checkin-errors\";"
+    ],
+    "sourceSha256": "110a06ae3b64f3fd3f57dadc96ffc89b256359e66097c0bcc85446be2b010978"
+  },
+  {
+    "file": "src/app/actions/visits.ts",
+    "name": "checkoutAction",
+    "line": 22,
+    "calls": [
+      "checkout",
+      "revalidatePath"
+    ],
+    "imports": [
+      "import { revalidatePath } from \"next/cache\";",
+      "import { addPhoneToVisit, checkIn, checkout, fieldCheckIn } from \"@/lib/visits/service\";",
+      "import {fieldCheckInErrorMessage,logFieldCheckInFailure} from \"@/lib/visits/field-checkin-errors\";"
+    ],
+    "sourceSha256": "110a06ae3b64f3fd3f57dadc96ffc89b256359e66097c0bcc85446be2b010978"
+  },
+  {
+    "file": "src/app/actions/workspace-context.ts",
+    "name": "switchWorkspace",
+    "line": 10,
+    "calls": [
+      "requireUserForMutation",
+      "String",
+      "formData.get",
+      "db.company.findUnique",
+      "resolveWorkspaceAccess",
+      "rememberWebWorkspace",
+      "redirect"
+    ],
+    "imports": [
+      "import { redirect } from \"next/navigation\";",
+      "import { requireAccountWorkspaceForMutation, requireUserForMutation, AuthorizationError } from \"@/lib/auth/authorization\";",
+      "import { db } from \"@/lib/db\";",
+      "import { resolveWorkspaceAccess, type WebWorkspace } from \"@/lib/auth/workspace-policy\";",
+      "import { rememberWebWorkspace } from \"@/lib/auth/web-workspace\";",
+      "import { rememberAccountBranchContext, resolveAccountBranchContext } from \"@/lib/account/branch-context\";"
+    ],
+    "sourceSha256": "9643cc62033e31a8d950babda15a1aafaaef9ab04208478dccd85882a58c2c8a"
+  },
+  {
+    "file": "src/app/actions/workspace-context.ts",
+    "name": "selectAccountBranch",
+    "line": 23,
+    "calls": [
+      "requireAccountWorkspaceForMutation",
+      "String",
+      "formData.get",
+      "resolveAccountBranchContext",
+      "rememberAccountBranchContext",
+      "redirect",
+      "encodeURIComponent"
+    ],
+    "imports": [
+      "import { redirect } from \"next/navigation\";",
+      "import { requireAccountWorkspaceForMutation, requireUserForMutation, AuthorizationError } from \"@/lib/auth/authorization\";",
+      "import { db } from \"@/lib/db\";",
+      "import { resolveWorkspaceAccess, type WebWorkspace } from \"@/lib/auth/workspace-policy\";",
+      "import { rememberWebWorkspace } from \"@/lib/auth/web-workspace\";",
+      "import { rememberAccountBranchContext, resolveAccountBranchContext } from \"@/lib/account/branch-context\";"
+    ],
+    "sourceSha256": "9643cc62033e31a8d950babda15a1aafaaef9ab04208478dccd85882a58c2c8a"
+  }
+]

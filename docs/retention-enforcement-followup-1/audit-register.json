@@ -1,0 +1,31 @@
+{
+  "date": "2026-11-27",
+  "mode": "AUDIT_ONLY",
+  "findings": [
+    {
+      "id": "SVC230-F01",
+      "severity": "Medium",
+      "status": "OPEN_REAL_POSTGRES_PRODUCER_CONFIRMED_SYNTHETIC_ONLY",
+      "title": "Expired check-in cleanup violates source-lead database constraint",
+      "evidence": [
+        "All169 migration SQL files applied to localhost-only disposable PostgreSQL fixture.",
+        "Control expired unlinked visit was deleted by actual cleanupExpiredCheckIns.",
+        "Expired visit referenced by CUSTOMER_VISIT lead causes actual cleanupExpiredCheckIns to reject with leads_source_visit_check.",
+        "Retention updates sourceVisitId to null without updating lead source, while CHECK requires CUSTOMER_VISIT exactly when sourceVisitId exists.",
+        "Transaction rollback preserves linked lead and visit; CLI exits failure and the selected batch is not completed. Production occurrence not checked."
+      ],
+      "recommendation": "Define a history-preserving linked-visit retention policy and implement a constraint-consistent atomic detach or retain/skip path. Do not erase lead provenance or relax the constraint to make deletion pass; verify later batches and storage queue behavior."
+    }
+  ],
+  "validation": {
+    "passed": 60,
+    "failed": 0,
+    "skipped": 0,
+    "new_actual_database_cases": 2,
+    "existing_pure_or_mocked_cases": 58,
+    "migration_sql_applied": 169,
+    "owned_fixture_removed": true,
+    "production_or_real_storage_actions": false
+  },
+  "distinct_from": "TST326-F01 is the permanent tenant-cleanup mock defect; this finding concerns real expired-visit retention code and constraint behavior."
+}

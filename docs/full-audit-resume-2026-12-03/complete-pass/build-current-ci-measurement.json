@@ -1,0 +1,13 @@
+{
+  "url": "http://127.0.0.1:3000/",
+  "fetchedAt": "2026-12-02T13:49:58.398Z",
+  "device": "desktop",
+  "scores": {
+    "performance": 99,
+    "accessibility": 92,
+    "best-practices": 100,
+    "seo": 100
+  },
+  "measurementScope": "ci-production-build",
+  "note": "Existing exact-commit CI production-build measurement; not a fresh public Hostinger measurement or a full-app performance audit."
+}

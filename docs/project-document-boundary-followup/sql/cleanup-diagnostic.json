@@ -1,0 +1,16 @@
+[
+  {
+    "companyId": "d194dd6e-c5b4-49a3-9d92-eed54a7596f7",
+    "status": "failed",
+    "name": "CleanupDatabaseError",
+    "stage": "DELETE_ADDITIONAL_TENANT_DATA",
+    "details": {
+      "prismaCode": "P2010",
+      "databaseCode": "P0001"
+    }
+  },
+  {
+    "companyId": "8e04388b-f160-4614-837f-2360d6d6e6d7",
+    "status": "deleted"
+  }
+]

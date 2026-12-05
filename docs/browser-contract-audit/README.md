@@ -1,0 +1,9 @@
+# Browser regression contract audit
+
+TST-BROWSER-CONTRACT-F01 (Low; former working id TST-BRANCH-UI-F01): legacy assertions require Branch controls/text intentionally hidden in single-location mode, omit the first-branch Existing business choice, target old receipt labels, require backup formatv2 although current restore snapshots usev4, or expect document-level columns on the consolidated party GST report. These stale contracts block their remaining workflow assertions and must not be called application defects merely because they fail.
+
+Prior temporary browser outputs were lost in environment restart; fresh full browser evidence is being persisted per test under ../full-audit-runtime-2026-11-28/. Current source/test examples: e2e/a044-a047-assets.spec.ts:77 selects hidden Branch; a048-dashboard.spec.ts:131 expects branch-tagged stock text; a104-a117-review.spec.ts:162 uses old Branch and document series label; a090-settings.spec.ts:585 expects duplicate error without filling required first-branch choice; line1694 uses old Customer label; line2183 expects formatVersion2; line13368 expects an invoice date cell in a party-grouped report. Re-evaluate every fresh failure individually; this list is not blanket dismissal of unrelated errors.
+
+The actual missing enabled receipt-discount consumer is recorded separately in UI-RECEIPT-DISCOUNT-F01. No tests or UI were permanently changed. Android hardware and external-provider acceptance remain separate.
+
+The fresh complete446-case run retained396 pass/50 fail, with the same25 obsolete contracts failing in each viewport. Includes the purchase-register fixture setting vendorInvoiceDate but querying a different issue/posting period, and the utilities bookmark now redirecting to Menu. See ../full-audit-runtime-2026-11-28/browser-failure-triage.json. This does not certify assertions blocked by an earlier failure.

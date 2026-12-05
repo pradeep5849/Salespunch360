@@ -1,0 +1,20 @@
+{
+  "api-detail": {
+    "numTotalTests": 28,
+    "numPassedTests": 28,
+    "numFailedTests": 0,
+    "numPendingTests": 0
+  },
+  "report": {
+    "numTotalTests": 294,
+    "numPassedTests": 294,
+    "numFailedTests": 0,
+    "numPendingTests": 0
+  },
+  "profit": {
+    "numTotalTests": 8,
+    "numPassedTests": 8,
+    "numFailedTests": 0,
+    "numPendingTests": 0
+  }
+}
