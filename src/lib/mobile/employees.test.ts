@@ -5,7 +5,7 @@ vi.mock('@/lib/telecalling/team',()=>({createTelecallerEmployeeForActor:mocks.te
 vi.mock('@/lib/employees/service',()=>({getEmployeeManagementContextForCompany:mocks.context,createManagerForCompany:mocks.manager,createSalesEmployeeForCompany:mocks.sales}));
 vi.mock('@/lib/billing/entitlement',()=>({effectiveEntitlement:mocks.entitlement}));
 vi.mock('@/lib/users/additional-admin',()=>({createAdditionalAdminForCompany:vi.fn(),listAdditionalAdminsForCompany:mocks.admins}));
-vi.mock('@/lib/db',()=>({db:{company:{findUnique:mocks.company},branch:{findMany:mocks.branches}}}));
+vi.mock('@/lib/db',()=>({db:{$queryRaw:vi.fn().mockResolvedValue([]),company:{findUnique:mocks.company},branch:{findMany:mocks.branches}}}));
 vi.mock('./employee-admin',()=>({mobileSetAnyEmployeeActive:mocks.setActive,mobileEditEmployee:vi.fn(),mobileChangeEmployeeRole:vi.fn()}));
 import {mobileCreateEmployee,mobileEmployeeContext,mobileSetEmployeeActive} from './employees';
 import type {MobilePrincipal} from './auth';

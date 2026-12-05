@@ -1,3 +1,4 @@
+vi.mock("@/lib/billing/telecaller",()=>({getTelecallerBillingOverviewForCompany:vi.fn().mockResolvedValue({used:0,limit:0,available:0})}));
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({ permission: vi.fn(), context: vi.fn(), company: vi.fn(), productContext:vi.fn(),userCount:vi.fn(),workspace:vi.fn(),directory:vi.fn() }));

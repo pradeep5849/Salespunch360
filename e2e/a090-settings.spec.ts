@@ -1,3 +1,4 @@
+import { openGeneratedAccountReport } from "./helpers/report-generation";
 import * as projectMaterialService from "../src/lib/account/project-material-service";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -189,6 +190,33 @@ test.beforeEach(async () => {
       isPrimary: true,
     },
   });
+  // Explicit branch-control scenarios use a multi-branch company. Other scenarios retain single-branch coverage.
+  const branchControlScenarios = new Set([
+    "A092 branch creation, duplicate recovery, edit landing and deactivation protections work",
+    "A089 quotation fields reopen and stay with their own revision and public PDF",
+    "A064 money account form labels and company-wide creation provide feedback",
+    "A064 transfer form uses compatible active accounts and posts one balanced transfer",
+    "A067 loan identity creation opens scoped detail and ledger statement",
+    "A064 bank metadata validates, edits and controls selected invoice output",
+    "A065 asset funding and capital repayment preserve asset cost and scoped navigation",
+    "A064 name-only bank can add full optional details later",
+    "A082 quotation live totals agree with saved server calculation",
+    "A082 inline party creation preserves estimate draft and required fields",
+    "A082 party balance is exact scoped recoverable and ignores stale selections",
+    "A082 quotation rounding survives web preview edit PDF and native update without ledger writes",
+    "A082 inclusive quotation mode agrees across preview saved PDF edit and native requests",
+    "A082 first Save keeps selected quotation files atomic and retry-safe",
+    "A082 expandable quotation terms retain hidden values through save new and edit",
+    "A080 Sale Order conversion confirms once in Web and authenticated mobile without journals",
+  ]);
+  if (branchControlScenarios.has(test.info().title))
+    await db.branch.create({
+      data: {
+        companyId,
+        name: "Secondary validation branch",
+        code: "VALIDATION-SECONDARY",
+      },
+    });
   await db.user.create({
     data: {
       id: userId,
@@ -1687,36 +1715,45 @@ test("A103 payment discount settles 100 with 90 cash and preserves journal and p
       ],
     });
     await postCommercialDocumentForActor(actor, { documentId: invoice.id });
+    const cashAccount = await createMoneyAccountForActor(actor, {
+      name: "Discount receipt cash",
+      type: "CASH",
+      branchId,
+      creationRequestKey: randomUUID(),
+    });
     await signInSettings(page);
     await page.goto(
       "/workspace/account/transactions/money?type=CUSTOMER_RECEIPT",
     );
-    await page.getByLabel("Customer", { exact: true }).selectOption(customerId);
     await page
-      .getByLabel("Allocation target", { exact: false })
-      .selectOption(`document:${invoice.id}`);
+      .getByLabel("Customer Name", { exact: true })
+      .selectOption(customerId);
+    await page.getByLabel("Received", { exact: true }).fill("90");
     await page
-      .getByLabel("Payment mode", { exact: false })
-      .selectOption("CASH");
-    await page.getByLabel("Amount", { exact: true }).fill("90");
+      .getByRole("checkbox", { name: "Apply payment discount", exact: true })
+      .check();
+    await page
+      .getByRole("combobox", { name: "Invoice", exact: true })
+      .selectOption(invoice.id);
+    await page
+      .getByRole("combobox", { name: "Payment Type", exact: true })
+      .selectOption(cashAccount.id);
     await page.getByLabel("Payment Discount", { exact: true }).fill("11");
-    await page
-      .getByRole("button", { name: "Post transaction", exact: true })
-      .click();
+    await page.getByRole("button", { name: "Save", exact: true }).click();
     await expect(page.locator("form").getByRole("alert")).toHaveText(
       "Cash received plus payment discount cannot exceed the invoice balance.",
     );
     expect(
       await db.accountSettlement.count({ where: { companyId, amount: "90" } }),
     ).toBe(0);
-    await expect(page.getByLabel("Amount", { exact: true })).toHaveValue("90");
+    await expect(page.getByLabel("Received", { exact: true })).toHaveValue(
+      "90",
+    );
     await page.getByLabel("Payment Discount", { exact: true }).fill("10");
     const postedPaymentRequest = JSON.parse(
       await page.locator('input[name="payload"]').inputValue(),
     );
-    await page
-      .getByRole("button", { name: "Post transaction", exact: true })
-      .click();
+    await page.getByRole("button", { name: "Save", exact: true }).click();
     await expect
       .poll(
         async () =>
@@ -1741,7 +1778,7 @@ test("A103 payment discount settles 100 with 90 cash and preserves journal and p
       throw new Error("Posted cash receipt requires a journal");
     expect(
       receipt.journalEntry.lines
-        .find((row) => row.ledgerAccount.systemKey === "CASH")
+        .find((row) => row.ledgerAccountId === cashAccount.ledgerAccountId)
         ?.debit.toString(),
     ).toBe("90");
     expect(
@@ -2180,7 +2217,7 @@ test("A088 backup downloads settings and accounting snapshots with tenant isolat
     checksum = createHash("sha256").update(bytes).digest("hex");
   expect(response.headers()["x-content-sha256"]).toBe(checksum);
   const bundle = JSON.parse(bytes.toString());
-  expect(bundle.manifest.formatVersion).toBe(2);
+  expect(bundle.manifest.formatVersion).toBe(4);
   expect(bundle.data.id).toBe(companyId);
   expect(bundle.data.accountSettings.companyId).toBe(companyId);
   expect(
@@ -2242,7 +2279,7 @@ test("A088 backup downloads settings and accounting snapshots with tenant isolat
   const record = await db.accountBackupRecord.findFirstOrThrow({
     where: { companyId, checksum },
   });
-  expect(record.manifest).toMatchObject({ formatVersion: 2 });
+  expect(record.manifest).toMatchObject({ formatVersion: 4 });
   expect(
     await db.accountingAuditEvent.count({
       where: { companyId, eventType: "BACKUP_GENERATED", entityId: record.id },
@@ -2268,7 +2305,7 @@ test("A088 backup downloads settings and accounting snapshots with tenant isolat
     expect(fullResponse.status()).toBe(200);
     const fullBytes = await fullResponse.body(),
       full = JSON.parse(fullBytes.toString());
-    expect(full.manifest.formatVersion).toBe(3);
+    expect(full.manifest.formatVersion).toBe(4);
     expect(full.privateFiles).toEqual(
       expect.arrayContaining([
         expect.objectContaining({
@@ -2323,37 +2360,42 @@ test("A088 backup downloads settings and accounting snapshots with tenant isolat
       name: "Enable auto backup",
       exact: true,
     });
-    for (const enabled of [true, false]) {
-      await auto.setChecked(enabled);
-      await page
-        .getByRole("spinbutton", {
-          name: "Automatic Backup Interval (days)",
-          exact: true,
-        })
-        .fill("5");
-      await page
-        .getByRole("spinbutton", {
-          name: "Manual Backup Reminder (days)",
-          exact: true,
-        })
-        .fill("3");
-      await page.getByRole("button", { name: "Save", exact: true }).click();
-      await expect(
-        page.getByText("Saved successfully", { exact: true }),
-      ).toBeVisible();
-      await page.reload();
-      await expect(auto).toBeChecked({ checked: enabled });
-      expect(
-        (await db.accountSettings.findUniqueOrThrow({ where: { companyId } }))
-          .transactionDefaults,
-      ).toMatchObject({
-        backupSettings: {
-          autoBackup: enabled,
-          intervalDays: 5,
-          manualReminderDays: 3,
-        },
-      });
-    }
+    await expect(auto).toBeDisabled();
+    await expect(auto).not.toBeChecked();
+    await expect(
+      page.getByText(/Connect Google Drive before enabling auto backup/),
+    ).toBeVisible();
+    const interval = Number(
+      await page.locator('input[name="intervalDays"]').inputValue(),
+    );
+    const { saveBackupSettings } =
+      await import("../src/lib/account/backup-settings");
+    await expect(
+      saveBackupSettings(
+        { id: userId, companyId, accountRole: "ACCOUNT_ADMIN" },
+        { autoBackup: true, intervalDays: 5, manualReminderDays: 3 },
+      ),
+    ).rejects.toThrow(/GOOGLE_DRIVE_BACKUP_NOT_(CONFIGURED|CONNECTED)/);
+    await page
+      .getByRole("spinbutton", { name: "Manual Backup Reminder", exact: true })
+      .fill("3");
+    await page.getByRole("button", { name: "Save", exact: true }).click();
+    await expect(
+      page.getByText("Saved successfully", { exact: true }),
+    ).toBeVisible();
+    await page.reload();
+    await expect(auto).toBeDisabled();
+    await expect(auto).not.toBeChecked();
+    expect(
+      (await db.accountSettings.findUniqueOrThrow({ where: { companyId } }))
+        .transactionDefaults,
+    ).toMatchObject({
+      backupSettings: {
+        autoBackup: false,
+        intervalDays: interval,
+        manualReminderDays: 3,
+      },
+    });
     await page.goto("/workspace/account/utilities/backup");
     const manualDownload = page.waitForEvent("download");
     await page
@@ -5909,7 +5951,8 @@ test("A084 profit withdrawal separates drawings from investment and preserves da
     expect(after.rows).toHaveLength(2);
     expect(after.totals?.[3]).toBe("0");
     await signInSettings(page);
-    await page.goto(
+    await openGeneratedAccountReport(
+      page,
       "/workspace/account/reports/profit-withdrawal?scope=all&from=2026-10-01&to=2026-10-11&page=3&q=navigation-only",
     );
     await expect(
@@ -5928,7 +5971,9 @@ test("A084 profit withdrawal separates drawings from investment and preserves da
     expect(exportHref).not.toContain("navigation-only");
     expect(exportHref).toContain("scope=all");
     expect((await page.request.get(exportHref!)).status()).toBe(200);
-    await page.getByRole("button", { name: "Run report", exact: true }).click();
+    await page
+      .getByRole("button", { name: "Generate Report", exact: true })
+      .click();
     await expect(page).toHaveURL(/scope=all/);
     await expect(page.locator(".employees-content")).not.toContainText(
       "Invalid UUID",
@@ -10512,7 +10557,10 @@ test("A084 party ledger opening and export balances match web and native scoped 
     });
     const query = `scope=all&from=2026-10-11&to=2026-10-12&customerId=${party.id}`;
     await signInSettings(page);
-    await page.goto(`/workspace/account/reports/customer-ledger?${query}`);
+    await openGeneratedAccountReport(
+      page,
+      `/workspace/account/reports/customer-ledger?${query}`,
+    );
     await expect(
       page.getByRole("heading", { name: "Customer Ledger", exact: true }),
     ).toBeVisible({ timeout: 20000 });
@@ -10665,7 +10713,10 @@ test("A084 corrected sales keep dated profit and GST report history", async ({
     await signInSettings(page);
     for (const to of ["2026-10-13", "2026-10-14"]) {
       const query = `scope=all&from=2026-10-10&to=${to}`;
-      await page.goto(`/workspace/account/reports/customers?${query}`);
+      await openGeneratedAccountReport(
+        page,
+        `/workspace/account/reports/customers?${query}`,
+      );
       const row = page.locator("tbody tr").filter({ hasText: party.name });
       await expect(row).toHaveCount(1, { timeout: 20000 });
       await expect(row.locator("td").nth(2)).toHaveText(
@@ -10678,7 +10729,10 @@ test("A084 corrected sales keep dated profit and GST report history", async ({
       expect((await extractPdfText(await profit.body())).text).toContain(
         party.name,
       );
-      await page.goto(`/workspace/account/reports/tax?${query}`);
+      await openGeneratedAccountReport(
+        page,
+        `/workspace/account/reports/tax?${query}`,
+      );
       const gstRows = page.locator("tbody tr").filter({ hasText: party.name });
       await expect(gstRows).toHaveCount(to.endsWith("13") ? 1 : 2, {
         timeout: 20000,
@@ -10784,7 +10838,8 @@ test("A084 profitability filters constrain web exports and native results", asyn
     });
     await postCommercialDocumentForActor(actor, { documentId: sale.id });
     await signInSettings(page);
-    await page.goto(
+    await openGeneratedAccountReport(
+      page,
       "/workspace/account/reports/customers?scope=all&from=2026-10-10&to=2026-10-10",
     );
     await expect(
@@ -10801,7 +10856,9 @@ test("A084 profitability filters constrain web exports and native results", asyn
       .selectOption(products[0].id, { timeout: 20000 });
     await expect(page.getByLabel("Vendor", { exact: true })).toHaveCount(0);
     await expect(page.getByLabel("Ledger", { exact: true })).toHaveCount(0);
-    await page.getByRole("button", { name: "Run report", exact: true }).click();
+    await page
+      .getByRole("button", { name: "Generate Report", exact: true })
+      .click();
     await expect(page).toHaveURL(new RegExp(`productId=${products[0].id}`));
     const row = page.locator("tbody tr").filter({ hasText: party.name });
     await expect(row).toHaveCount(1);
@@ -11411,7 +11468,8 @@ test("A052 category overview uses posted totals and items search pagination with
       "expense-category",
       "expense-items",
     ]) {
-      await page.goto(
+      await openGeneratedAccountReport(
+        page,
         `/workspace/account/reports/${report}?branchId=${branchId}&from=2026-10-13&to=2026-10-13`,
       );
       const results = page.getByRole("region", {
@@ -11440,7 +11498,8 @@ test("A052 category overview uses posted totals and items search pagination with
         ),
       ).toBe(true);
     }
-    await page.goto(
+    await openGeneratedAccountReport(
+      page,
       `/workspace/account/reports/expense-transactions?branchId=${branchId}&from=2026-10-13&to=2026-10-13`,
     );
     await page
@@ -11848,7 +11907,10 @@ test("A085 report hub searches groups and persists scoped favourites across web 
       );
       expect(result.status()).toBe(200);
       expect(await result.json()).toMatchObject({ title, rows: [] });
-      await page.goto(`/workspace/account/reports/${key}?branchId=${branchId}`);
+      await openGeneratedAccountReport(
+        page,
+        `/workspace/account/reports/${key}?branchId=${branchId}`,
+      );
       await expect(
         page.getByRole("heading", { name: title, exact: true }),
       ).toBeVisible();
@@ -11950,7 +12012,8 @@ test("A084 report periods apply to visible results and exports and ignored filte
   expect(invalid.status()).toBe(400);
   settingsCookies = [];
   await signInSettings(page);
-  await page.goto(
+  await openGeneratedAccountReport(
+    page,
     `/workspace/account/reports/profit-withdrawal?branchId=${branchId}`,
   );
   await expect(page.getByLabel("Customer", { exact: true })).toHaveCount(0);
@@ -11969,7 +12032,9 @@ test("A084 report periods apply to visible results and exports and ignored filte
   await expect(page.getByLabel("To / As of", { exact: true })).toHaveValue(
     range.to,
   );
-  await page.getByRole("button", { name: "Run report", exact: true }).click();
+  await page
+    .getByRole("button", { name: "Generate Report", exact: true })
+    .click();
   await expect(page).toHaveURL(
     new RegExp(`from=${range.from}.*to=${range.to}`),
     { timeout: 20000 },
@@ -12037,7 +12102,8 @@ test("A084 sale report summary,source navigation and empty purchase state use po
   await postCommercialDocumentForActor(actor, { documentId: sale.id });
   const journals = await db.journalEntry.count({ where: { companyId } });
   await signInSettings(page);
-  await page.goto(
+  await openGeneratedAccountReport(
+    page,
     `/workspace/account/reports/sale-report?branchId=${branchId}&from=2026-10-10&to=2026-10-10`,
   );
   const summary = page.getByRole("region", {
@@ -12078,7 +12144,8 @@ test("A084 sale report summary,source navigation and empty purchase state use po
   await expect(page).toHaveURL(new RegExp(`/sales/${sale.id}`), {
     timeout: 20000,
   });
-  await page.goto(
+  await openGeneratedAccountReport(
+    page,
     `/workspace/account/reports/purchase-report?branchId=${branchId}&from=2026-10-10&to=2026-10-10`,
   );
   await expect(
@@ -13360,6 +13427,16 @@ test("A090 GST report uses saved monetary and calendar display without changing 
     await page.goto(
       `/workspace/account/tax/reports?from=2026-10-01&to=2026-10-31&branchId=${branchId}`,
     );
+    await expect(page).toHaveURL(/reports\/gst-party\?/);
+    await expect(page.locator('input[name="from"]')).toHaveValue("2026-10-01");
+    await expect(page.locator('input[name="to"]')).toHaveValue("2026-10-31");
+    await expect(
+      page.getByRole("link", { name: "CSV", exact: true }),
+    ).toHaveCount(0);
+    await openGeneratedAccountReport(
+      page,
+      `/workspace/account/reports/tax?from=2026-10-01&to=2026-10-31&branchId=${branchId}`,
+    );
     const row = page
       .getByRole("row")
       .filter({ has: page.getByRole("cell", { name: number, exact: true }) });
@@ -13379,10 +13456,10 @@ test("A090 GST report uses saved monetary and calendar display without changing 
       }),
     ).toBeVisible();
     await expect(row).not.toContainText("₹");
-    await expect(page.getByLabel("From date", { exact: true })).toHaveValue(
+    await expect(page.getByLabel("From", { exact: true })).toHaveValue(
       "2026-10-01",
     );
-    await expect(page.getByLabel("To date", { exact: true })).toHaveValue(
+    await expect(page.getByLabel("To / As of", { exact: true })).toHaveValue(
       "2026-10-31",
     );
     await expect(page.getByLabel("Branch", { exact: true })).toHaveValue(
@@ -13470,6 +13547,10 @@ test("A058 purchase preview resolves inclusive master cost and matches saved dra
     await page
       .getByRole("combobox", { name: /^Vendor/ })
       .selectOption(vendor.id);
+    await page.getByLabel("Issue date", { exact: true }).fill("2026-10-13");
+    await page
+      .getByLabel("Accounting date", { exact: true })
+      .fill("2026-10-13");
     await page
       .getByLabel("Vendor invoice number", { exact: true })
       .fill("PRICING-1");
@@ -13534,7 +13615,10 @@ test("A058 purchase preview resolves inclusive master cost and matches saved dra
       page.getByRole("link", { name: "Purchase Register", exact: true }),
     ).toBeVisible();
     const query = `from=2026-10-01&to=2026-10-31&branchId=${branchId}&vendorId=${vendor.id}`;
-    await page.goto(`/workspace/account/reports/purchase-register?${query}`);
+    await openGeneratedAccountReport(
+      page,
+      `/workspace/account/reports/purchase-register?${query}`,
+    );
     const registerRow = page
       .locator("tbody tr")
       .filter({ hasText: saved.documentNumber });
@@ -13627,7 +13711,10 @@ test("A058 purchase preview resolves inclusive master cost and matches saved dra
 
     for (const report of ["profit-loss", "balance-sheet"]) {
       const financialQuery = `from=2026-10-01&to=2026-10-31&branchId=${branchId}`;
-      await page.goto(`/workspace/account/reports/${report}?${financialQuery}`);
+      await openGeneratedAccountReport(
+        page,
+        `/workspace/account/reports/${report}?${financialQuery}`,
+      );
       const breakdown = page.getByRole("region", {
         name: "Ledger breakdown",
         exact: true,
@@ -13744,12 +13831,18 @@ test("A084 Cash Bank report applies account tabs to summaries exports and native
   const journals = await db.journalEntry.count({ where: { companyId } });
   await signInSettings(page);
   const query = `from=2026-10-01&to=2026-10-31&branchId=${reportBranch}`;
-  await page.goto(`/workspace/account/reports/cash-bank?${query}`);
+  await openGeneratedAccountReport(
+    page,
+    `/workspace/account/reports/cash-bank?${query}`,
+  );
   const tabs = page.getByRole("navigation", {
     name: "Cash and bank account types",
     exact: true,
   });
   await tabs.getByRole("link", { name: "Bank", exact: true }).click();
+  await page
+    .getByRole("button", { name: "Generate Report", exact: true })
+    .click();
   await expect(page).toHaveURL(/accountType=BANK/);
   await expect(
     tabs.getByRole("link", { name: "Bank", exact: true }),
@@ -13797,16 +13890,25 @@ test("A084 Cash Bank report applies account tabs to summaries exports and native
     "120",
   ]);
   await tabs.getByRole("link", { name: "Cash", exact: true }).click();
+  await page
+    .getByRole("button", { name: "Generate Report", exact: true })
+    .click();
   await expect(page.locator("tbody")).toContainText(cash.name);
   await expect(page.locator("tbody")).not.toContainText(bank.name);
   await expect(
     page.locator("tbody tr").filter({ hasText: cash.name }),
   ).toContainText("₹30.00");
   await tabs.getByRole("link", { name: "Petty cash", exact: true }).click();
+  await page
+    .getByRole("button", { name: "Generate Report", exact: true })
+    .click();
   await expect(
     page.locator("tbody tr").filter({ hasText: petty.name }),
   ).toContainText("₹5.00");
   await tabs.getByRole("link", { name: "All accounts", exact: true }).click();
+  await page
+    .getByRole("button", { name: "Generate Report", exact: true })
+    .click();
   await expect(page).not.toHaveURL(/accountType=/);
   expect(
     await page.evaluate(
@@ -16062,6 +16164,9 @@ test("A084 category stock report keeps unit valuation scope and exports aligned"
     await expect(page).toHaveURL(/\/reports\/stock-category\?/, {
       timeout: 30000,
     });
+    await page
+      .getByRole("button", { name: "Generate Report", exact: true })
+      .click();
     await expect(
       page.getByRole("heading", {
         name: "Stock Summary by Item Category",
@@ -16366,6 +16471,9 @@ test("A084 Stock Detail reconciles negative opening and period movements on web 
       .getByRole("link", { name: "Stock Detail Report", exact: true })
       .click();
     await expect(page).toHaveURL(/reports\/stock-detail\?/, { timeout: 30000 });
+    await page
+      .getByRole("button", { name: "Generate Report", exact: true })
+      .click();
     const card = page.locator(".report-table-scroll article").filter({
       has: page.getByRole("heading", { name: pipe.name, exact: true }),
     });
@@ -16449,7 +16557,9 @@ test("A084 Stock Detail reconciles negative opening and period movements on web 
     await page
       .getByLabel("Item status", { exact: true })
       .selectOption("INACTIVE");
-    await page.getByRole("button", { name: "Run report", exact: true }).click();
+    await page
+      .getByRole("button", { name: "Generate Report", exact: true })
+      .click();
     await expect(page).toHaveURL(/itemStatus=INACTIVE/, { timeout: 30000 });
     await expect(card).toContainText("-1.7499 kg");
     await expect(page.locator(".report-table-scroll")).not.toContainText(
@@ -16476,7 +16586,9 @@ test("A084 Stock Detail reconciles negative opening and period movements on web 
     await page
       .getByLabel("Item status", { exact: true })
       .selectOption("ACTIVE");
-    await page.getByRole("button", { name: "Run report", exact: true }).click();
+    await page
+      .getByRole("button", { name: "Generate Report", exact: true })
+      .click();
     await expect(
       page.getByText("No stock items match the selected filters.", {
         exact: true,
@@ -16484,7 +16596,9 @@ test("A084 Stock Detail reconciles negative opening and period movements on web 
     ).toBeVisible();
     await page.getByLabel("Item category", { exact: true }).selectOption("");
     await page.getByLabel("Item status", { exact: true }).selectOption("");
-    await page.getByRole("button", { name: "Run report", exact: true }).click();
+    await page
+      .getByRole("button", { name: "Generate Report", exact: true })
+      .click();
     await expect(card).toBeVisible();
     await expect(page.locator(".report-table-scroll")).toContainText(bolt.name);
     const options = await page.request.get(
@@ -16508,7 +16622,10 @@ test("A084 Stock Detail reconciles negative opening and period movements on web 
     ).toBe(403);
     for (const report of ["stock-summary", "low-stock-summary"]) {
       const stockQuery = `${query}&categoryId=${category.id}&itemStatus=INACTIVE`;
-      await page.goto(`/workspace/account/reports/${report}?${stockQuery}`);
+      await openGeneratedAccountReport(
+        page,
+        `/workspace/account/reports/${report}?${stockQuery}`,
+      );
       await expect(
         page.getByRole("heading", {
           name:
@@ -16563,7 +16680,8 @@ test("A084 Stock Detail reconciles negative opening and period movements on web 
         ).violations,
       ).toEqual([]);
     }
-    await page.goto(
+    await openGeneratedAccountReport(
+      page,
       `/workspace/account/reports/stock-summary?${query}&categoryId=${category.id}&stockLevel=AVAILABLE`,
     );
     await expect(
@@ -16574,19 +16692,24 @@ test("A084 Stock Detail reconciles negative opening and period movements on web 
     await page
       .getByLabel("Stock level", { exact: true })
       .selectOption("NEGATIVE");
-    await page.getByRole("button", { name: "Run report", exact: true }).click();
+    await page
+      .getByRole("button", { name: "Generate Report", exact: true })
+      .click();
     await expect(page.locator(".report-table-scroll")).toContainText(pipe.name);
     for (const report of [
       "stock-detail",
       "stock-summary",
       "low-stock-summary",
     ]) {
-      await page.goto(`/workspace/account/reports/${report}?${query}`);
+      await openGeneratedAccountReport(
+        page,
+        `/workspace/account/reports/${report}?${query}`,
+      );
       await page
         .getByRole("searchbox", { name: "Search items", exact: true })
         .fill(pipe.name.toLowerCase());
       await page
-        .getByRole("button", { name: "Run report", exact: true })
+        .getByRole("button", { name: "Generate Report", exact: true })
         .click();
       await expect(page).toHaveURL(/itemSearch=/, { timeout: 30000 });
       await expect(page.locator(".report-table-scroll article")).toHaveCount(1);
@@ -16616,7 +16739,13 @@ test("A084 Stock Detail reconciles negative opening and period movements on web 
       await page
         .getByRole("link", { name: "Clear item search", exact: true })
         .click();
-      await expect(page).not.toHaveURL(/itemSearch=/);
+      await expect(page.locator('input[name="itemSearch"]')).toHaveValue("");
+      await page
+        .getByRole("button", { name: "Generate Report", exact: true })
+        .click();
+      await expect
+        .poll(() => new URL(page.url()).searchParams.get("itemSearch"))
+        .toBeFalsy();
       await expect(
         page.getByRole("searchbox", { name: "Search items", exact: true }),
       ).toHaveValue("");
@@ -16628,7 +16757,7 @@ test("A084 Stock Detail reconciles negative opening and period movements on web 
         .getByRole("searchbox", { name: "Search items", exact: true })
         .fill("%_");
       await page
-        .getByRole("button", { name: "Run report", exact: true })
+        .getByRole("button", { name: "Generate Report", exact: true })
         .click();
       await expect(
         page.getByText("No stock items match the selected filters.", {
@@ -16820,6 +16949,9 @@ test("A084 Bank Statement reconciles opening transfers reversals and scoped nati
     .fill("Bank Statement");
   await page.getByRole("link", { name: "Bank Statement", exact: true }).click();
   await expect(page).toHaveURL(/reports\/bank-statement\?/, { timeout: 30000 });
+  await page
+    .getByRole("button", { name: "Generate Report", exact: true })
+    .click();
   await expect(
     page.getByText("Select a bank account to view its statement.", {
       exact: true,
@@ -16829,7 +16961,9 @@ test("A084 Bank Statement reconciles opening transfers reversals and scoped nati
     page.getByLabel("Bank account", { exact: true }).locator("option"),
   ).not.toContainText([cash.name]);
   await page.getByLabel("Bank account", { exact: true }).selectOption(bank.id);
-  await page.getByRole("button", { name: "Run report", exact: true }).click();
+  await page
+    .getByRole("button", { name: "Generate Report", exact: true })
+    .click();
   await expect(page).toHaveURL(new RegExp(`moneyAccountId=${bank.id}`), {
     timeout: 30000,
   });
@@ -16938,7 +17072,9 @@ test("A084 Bank Statement reconciles opening transfers reversals and scoped nati
     ),
   ).rejects.toThrow();
   await page.getByLabel("Bank account", { exact: true }).selectOption("");
-  await page.getByRole("button", { name: "Run report", exact: true }).click();
+  await page
+    .getByRole("button", { name: "Generate Report", exact: true })
+    .click();
   await expect(
     page.getByText("Select a bank account to view its statement.", {
       exact: true,
@@ -17047,7 +17183,10 @@ test("A084 Bill and Party profit summaries retain credit notes metadata and deta
     });
     const headers = { authorization: `Bearer ${token}` };
     for (const report of ["invoices", "customers"]) {
-      await page.goto(`/workspace/account/reports/${report}?${query}`);
+      await openGeneratedAccountReport(
+        page,
+        `/workspace/account/reports/${report}?${query}`,
+      );
       await expect(
         page.getByRole("heading", {
           name:
@@ -17146,7 +17285,8 @@ test("A084 Bill and Party profit summaries retain credit notes metadata and deta
     );
     expect(detail.status()).toBe(200);
     expect((await detail.json()).type).toBe("CREDIT_NOTE");
-    await page.goto(
+    await openGeneratedAccountReport(
+      page,
       `/workspace/account/reports/invoices?${query}&customerId=${randomUUID()}`,
     );
     await expect(
@@ -17333,7 +17473,10 @@ test("A084 Sale Purchase by Party nets posted returns across Web native and expo
       },
     });
     const headers = { authorization: `Bearer ${token}` };
-    await page.goto(`/workspace/account/reports/sale-purchase-party?${query}`);
+    await openGeneratedAccountReport(
+      page,
+      `/workspace/account/reports/sale-purchase-party?${query}`,
+    );
     await expect(
       page.getByRole("heading", {
         name: "Sale/Purchase by Party",
@@ -17573,7 +17716,10 @@ test("A084 Discount Report nets recorded discounts across Web native and exports
       },
     });
     const headers = { authorization: `Bearer ${token}` };
-    await page.goto(`/workspace/account/reports/discount-party?${query}`);
+    await openGeneratedAccountReport(
+      page,
+      `/workspace/account/reports/discount-party?${query}`,
+    );
     await expect(
       page.getByRole("heading", { name: "Discount Report", exact: true }),
     ).toBeVisible({ timeout: 15000 });
@@ -22174,7 +22320,10 @@ test("A084 GST Report nets party tax across Web native and exports", async ({
       },
     });
     const headers = { authorization: `Bearer ${token}` };
-    await page.goto(`/workspace/account/reports/gst-party?${query}`);
+    await openGeneratedAccountReport(
+      page,
+      `/workspace/account/reports/gst-party?${query}`,
+    );
     await expect(
       page.getByRole("heading", { name: "GST Report", exact: true }),
     ).toBeVisible({ timeout: 15000 });
@@ -22471,7 +22620,10 @@ test("A084 GST Rate Report groups stored component tax across Web native and exp
       },
     });
     const headers = { authorization: `Bearer ${token}` };
-    await page.goto(`/workspace/account/reports/gst-rate?${query}`);
+    await openGeneratedAccountReport(
+      page,
+      `/workspace/account/reports/gst-rate?${query}`,
+    );
     await expect(
       page.getByRole("heading", { name: "GST Rate Report", exact: true }),
     ).toBeVisible({ timeout: 15000 });
@@ -22695,7 +22847,10 @@ test("A084 Item Serial Report scopes history search expiry and exports on Web an
     expect(current.rows[0][3]).toBe("1.0000");
     expect(current.rows[0][5]).toContain(warehouse.name);
     await signInSettings(page);
-    await page.goto(`/workspace/account/reports/item-serial?${query}`);
+    await openGeneratedAccountReport(
+      page,
+      `/workspace/account/reports/item-serial?${query}`,
+    );
     await expect(
       page.getByRole("heading", { name: "Item Serial Report", exact: true }),
     ).toBeVisible({ timeout: 30000 });
@@ -22796,12 +22951,18 @@ test("A084 Item Serial Report scopes history search expiry and exports on Web an
     await page
       .getByRole("searchbox", { name: "Search items", exact: true })
       .fill("No matching serial item");
-    await page.getByRole("button", { name: "Run report", exact: true }).click();
+    await page
+      .getByRole("button", { name: "Generate Report", exact: true })
+      .click();
     await expect(
       page.getByRole("cell", { name: own.serialNumber, exact: true }),
     ).toHaveCount(0);
     await page
       .getByRole("link", { name: "Clear item search", exact: true })
+      .click();
+    await expect(page.locator('input[name="itemSearch"]')).toHaveValue("");
+    await page
+      .getByRole("button", { name: "Generate Report", exact: true })
       .click();
     await expect(
       page.getByRole("cell", { name: own.serialNumber, exact: true }),
@@ -23012,7 +23173,10 @@ test("A084 Item Wise Discount Report nets saved lines and filters Web native exp
     await sale(customer.id, "1", "50", "0");
     const query = `branchId=${branchId}&from=2026-10-01&to=2026-10-18&customerId=${customer.id}`;
     await signInSettings(page);
-    await page.goto(`/workspace/account/reports/item-discount?${query}`);
+    await openGeneratedAccountReport(
+      page,
+      `/workspace/account/reports/item-discount?${query}`,
+    );
     await expect(
       page.getByRole("heading", {
         name: "Item Wise Discount Report",
@@ -23094,7 +23258,10 @@ test("A084 Item Wise Discount Report nets saved lines and filters Web native exp
       },
     });
     const headers = { authorization: `Bearer ${token}` };
-    await page.goto(`/workspace/account/reports/item-discount?${query}`);
+    await openGeneratedAccountReport(
+      page,
+      `/workspace/account/reports/item-discount?${query}`,
+    );
     const summary = page.getByRole("region", {
       name: "Report summary",
       exact: true,
@@ -23142,7 +23309,9 @@ test("A084 Item Wise Discount Report nets saved lines and filters Web native exp
     await page
       .getByRole("searchbox", { name: "Item name", exact: true })
       .fill(service.name);
-    await page.getByRole("button", { name: "Run report", exact: true }).click();
+    await page
+      .getByRole("button", { name: "Generate Report", exact: true })
+      .click();
     await expect(
       page.getByRole("cell", { name: customName, exact: true }),
     ).toHaveCount(0);
@@ -23151,10 +23320,16 @@ test("A084 Item Wise Discount Report nets saved lines and filters Web native exp
     await page
       .getByRole("link", { name: "Clear item search", exact: true })
       .click();
+    await expect(page.locator('input[name="itemSearch"]')).toHaveValue("");
+    await page
+      .getByRole("button", { name: "Generate Report", exact: true })
+      .click();
     await page
       .getByLabel("Item category", { exact: true })
       .selectOption("UNCATEGORIZED");
-    await page.getByRole("button", { name: "Run report", exact: true }).click();
+    await page
+      .getByRole("button", { name: "Generate Report", exact: true })
+      .click();
     await expect(
       page.getByRole("cell", { name: customName, exact: true }),
     ).toBeVisible();
@@ -23164,7 +23339,9 @@ test("A084 Item Wise Discount Report nets saved lines and filters Web native exp
     await page
       .getByLabel("Item category", { exact: true })
       .selectOption(category.id);
-    await page.getByRole("button", { name: "Run report", exact: true }).click();
+    await page
+      .getByRole("button", { name: "Generate Report", exact: true })
+      .click();
     await expect(
       page.getByRole("cell", { name: service.name, exact: true }),
     ).toBeVisible();
@@ -23367,7 +23544,10 @@ test("A084 Loan Statement reconciles posted history across Web native and export
   let tokenHash = "";
   try {
     await signInSettings(page);
-    await page.goto("/workspace/account/reports/loan-statement");
+    await openGeneratedAccountReport(
+      page,
+      "/workspace/account/reports/loan-statement",
+    );
     await expect(page.locator("main").last()).toContainText(
       "Select a loan account",
     );
@@ -23376,7 +23556,9 @@ test("A084 Loan Statement reconciles posted history across Web native and export
       .selectOption(loan.id);
     await page.getByLabel("From", { exact: true }).fill("2032-01-02");
     await page.getByLabel("To / As of", { exact: true }).fill("2032-01-03");
-    await page.getByRole("button", { name: "Run report", exact: true }).click();
+    await page
+      .getByRole("button", { name: "Generate Report", exact: true })
+      .click();
     const summary = page.getByRole("region", { name: "Report summary" });
     await expect(summary).toContainText("1,00,000.00");
     await expect(summary).toContainText("98,000.00");
@@ -23872,7 +24054,10 @@ test("A084 TDS TCS reports retain posted deductions returns scope and exports", 
         to: "2026-10-21",
         [field]: party,
       }).toString();
-      await page.goto(`/workspace/account/reports/${key}?${query}`);
+      await openGeneratedAccountReport(
+        page,
+        `/workspace/account/reports/${key}?${query}`,
+      );
       await expect(
         page.getByRole("region", { name: "Report summary", exact: true }),
       ).toContainText(`₹${amount}`);
@@ -24543,7 +24728,10 @@ test("A084 purchase order prepares unsaved Bills and fulfils only after posting"
         orderStatus: "OPEN",
         vendorId: vendor.id,
       });
-      await page.goto(`/workspace/account/reports/${key}?${reportQuery}`);
+      await openGeneratedAccountReport(
+        page,
+        `/workspace/account/reports/${key}?${reportQuery}`,
+      );
       await expect(
         page.getByRole("heading", {
           name:
@@ -25256,7 +25444,10 @@ test("A084 HSN SAC saved sales classifications Web native and exports", async ({
     });
     const headers = { authorization: `Bearer ${token}` };
     for (const key of ["hsn-sales", "sac-sales"]) {
-      await page.goto(`/workspace/account/reports/${key}?${query}`);
+      await openGeneratedAccountReport(
+        page,
+        `/workspace/account/reports/${key}?${query}`,
+      );
       await expect(
         page.getByRole("heading", {
           name:
@@ -25380,7 +25571,10 @@ test("A084 HSN SAC saved sales classifications Web native and exports", async ({
     }
     for (const key of ["party-items", "item-party"]) {
       const partyQuery = `${query}&customerId=${customer.id}&productId=${goods.id}`;
-      await page.goto(`/workspace/account/reports/${key}?${partyQuery}`);
+      await openGeneratedAccountReport(
+        page,
+        `/workspace/account/reports/${key}?${partyQuery}`,
+      );
       await expect(
         page.getByRole("heading", {
           name:
@@ -25498,7 +25692,10 @@ test("A084 HSN SAC saved sales classifications Web native and exports", async ({
       "206.20",
       "80.00",
     ]);
-    await page.goto(`/workspace/account/reports/category-trade?${query}`);
+    await openGeneratedAccountReport(
+      page,
+      `/workspace/account/reports/category-trade?${query}`,
+    );
     await expect(
       page.getByRole("heading", {
         name: "Sale/Purchase by Item Category",
@@ -25563,7 +25760,10 @@ test("A084 HSN SAC saved sales classifications Web native and exports", async ({
       "0.00",
       "0.00",
     ]);
-    await page.goto(`/workspace/account/reports/all-parties?${query}`);
+    await openGeneratedAccountReport(
+      page,
+      `/workspace/account/reports/all-parties?${query}`,
+    );
     await expect(
       page.getByRole("heading", { name: "All Parties Report", exact: true }),
     ).toBeVisible();
@@ -25644,7 +25844,10 @@ test("A084 HSN SAC saved sales classifications Web native and exports", async ({
       taxActivity.rows.find((row) => row[1] === credit.documentNumber)?.[4],
     ).toBe("-100");
     for (const key of ["all-transactions", "tax"]) {
-      await page.goto(`/workspace/account/reports/${key}?${query}`);
+      await openGeneratedAccountReport(
+        page,
+        `/workspace/account/reports/${key}?${query}`,
+      );
       await expect(
         page.getByRole("heading", {
           name: key === "tax" ? "GST / Tax" : "All Transactions",
@@ -25716,7 +25919,10 @@ test("A084 HSN SAC saved sales classifications Web native and exports", async ({
       "2.0000",
     ]);
     expect(billedDetail.rows.every((row) => row[8] === "100.0000")).toBe(true);
-    await page.goto(`/workspace/account/reports/item-detail?${detailQuery}`);
+    await openGeneratedAccountReport(
+      page,
+      `/workspace/account/reports/item-detail?${detailQuery}`,
+    );
     await expect(
       page.getByRole("heading", { name: "Item Detail Report", exact: true }),
     ).toBeVisible();
@@ -25752,12 +25958,18 @@ test("A084 HSN SAC saved sales classifications Web native and exports", async ({
     await page
       .getByLabel("Search items", { exact: true })
       .fill("does-not-match-saved-item");
-    await page.getByRole("button", { name: "Run report", exact: true }).click();
+    await page
+      .getByRole("button", { name: "Generate Report", exact: true })
+      .click();
     await expect(
       page.getByRole("cell", { name: goods.name, exact: true }),
     ).toHaveCount(0);
     await page
       .getByRole("link", { name: "Clear item search", exact: true })
+      .click();
+    await expect(page.locator('input[name="itemSearch"]')).toHaveValue("");
+    await page
+      .getByRole("button", { name: "Generate Report", exact: true })
       .click();
     await expect(
       page.getByRole("cell", { name: goods.name, exact: true }),
@@ -25883,7 +26095,10 @@ test("A084 HSN SAC saved sales classifications Web native and exports", async ({
               ? ["0.00", "4.50"]
               : ["16.20", "4.50"],
         );
-      await page.goto(`/workspace/account/reports/${key}?${query}`);
+      await openGeneratedAccountReport(
+        page,
+        `/workspace/account/reports/${key}?${query}`,
+      );
       await expect(
         page.getByRole("heading", {
           name: `${title} Working Report`,
@@ -25938,11 +26153,16 @@ test("A084 HSN SAC saved sales classifications Web native and exports", async ({
         ).violations,
       ).toEqual([]);
     }
-    await page.goto(`/workspace/account/reports/sac-sales?${query}`);
+    await openGeneratedAccountReport(
+      page,
+      `/workspace/account/reports/sac-sales?${query}`,
+    );
     await page
       .getByRole("combobox", { name: "Transaction type", exact: true })
       .selectOption("PURCHASES");
-    await page.getByRole("button", { name: "Run report", exact: true }).click();
+    await page
+      .getByRole("button", { name: "Generate Report", exact: true })
+      .click();
     await expect(
       page.getByRole("heading", { name: "SAC Purchase Report", exact: true }),
     ).toBeVisible();
@@ -26753,7 +26973,7 @@ test("A090 remaining asset inventory accounting and backup displays honor zero a
       await page.goto("/workspace/account/settings/backup");
       const download = page.getByRole("link", {
         name: new RegExp(
-          `Download backup.*${expectedDate.replaceAll("/", "\\/")}`,
+          `Download previous server archive.*${expectedDate.replaceAll("/", "\\/")}`,
         ),
       });
       await expect(download).toHaveAttribute(
@@ -27278,7 +27498,8 @@ test("A084 Day Book reconciles one day across Web native exports and scoped hist
     const journals = await db.journalEntry.count({ where: { companyId } }),
       query = `branchId=${branchId}&from=2026-10-13&to=2026-10-13`;
     await signInSettings(page);
-    await page.goto(
+    await openGeneratedAccountReport(
+      page,
       `/workspace/account/reports/day-book?branchId=${branchId}&from=2026-04-01&to=2026-10-13`,
     );
     await expect(
@@ -27364,7 +27585,9 @@ test("A084 Day Book reconciles one day across Web native exports and scoped hist
       ),
     ).toBe(true);
     await page.getByLabel("Date", { exact: true }).fill("2026-10-11");
-    await page.getByRole("button", { name: "Run report", exact: true }).click();
+    await page
+      .getByRole("button", { name: "Generate Report", exact: true })
+      .click();
     await expect(page.getByLabel("Date", { exact: true })).toHaveValue(
       "2026-10-11",
     );
@@ -27548,7 +27771,10 @@ test("A084 Item Batch Report preserves scoped as-of primary quantities metadata 
       journals = await db.journalEntry.count({ where: { companyId } }),
       query = `branchId=${branchId}&to=2026-10-13&itemSearch=${encodeURIComponent("%_")}`;
     await signInSettings(page);
-    await page.goto(`/workspace/account/reports/item-batch?${query}`);
+    await openGeneratedAccountReport(
+      page,
+      `/workspace/account/reports/item-batch?${query}`,
+    );
     await expect(
       page.getByRole("heading", { name: "Item Batch Report", exact: true }),
     ).toBeVisible();

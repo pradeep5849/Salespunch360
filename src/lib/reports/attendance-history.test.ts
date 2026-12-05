@@ -1,7 +1,7 @@
 import {beforeEach,expect,it,vi} from 'vitest';
 const m=vi.hoisted(()=>({find:vi.fn(),count:vi.fn(),scope:vi.fn(),branch:vi.fn()}));
 vi.mock('@/lib/db',()=>({db:{attendance:{findMany:m.find,count:m.count}}}));
-vi.mock('./scope',()=>({reportActor:vi.fn(),reportEmployeeOptions:async()=>[],resolveEmployeeScope:m.scope}));
+vi.mock('./scope',()=>({reportActor:vi.fn(),reportEmployeeOptions:async()=>[],attendanceEmployeeOptions:async()=>[],resolveEmployeeScope:m.scope,resolveAttendanceEmployeeScope:m.scope}));
 vi.mock('@/lib/branches/operational-scope',()=>({operationalBranchContext:m.branch}));
 import {attendanceReport} from './attendance';
 import {attendanceHistoryPage} from './attendance-history-page';
@@ -29,7 +29,7 @@ it('makes adjacent India calendar windows without splitting midnight and clamps 
 it('uses complete-day history for an Admin selected employee while retaining employee scope',async()=>{
  const employeeId='00000000-0000-4000-8000-000000000001';const admin={...actor,salesRole:'PRIMARY_ADMIN'} as ReportActor;
  const report=await attendanceReport({start:'2026-11-01',end:'2026-11-14',employeeId},admin);
- expect(report.rows).toHaveLength(501);expect(report.historyPage).toEqual({startText:'2026-11-08',endText:'2026-11-14'});expect(m.scope).toHaveBeenCalledWith(admin,employeeId);
+ expect(report.rows).toHaveLength(501);expect(report.historyPage).toEqual({startText:'2026-11-08',endText:'2026-11-14'});expect(m.scope).toHaveBeenCalledWith(admin,[employeeId]);
 });
 
 it('rejects oversized history instead of returning a silent partial day',async()=>{

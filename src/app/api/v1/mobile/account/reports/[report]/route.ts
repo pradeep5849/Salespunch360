@@ -12,6 +12,7 @@ export async function GET(
 ) {
   try {
     const u = new URL(r.url);
+    u.searchParams.delete("generate");
     return mobileJson(
       await mobileAccountReport(
         await authenticateMobileToken(r.headers.get("authorization")),

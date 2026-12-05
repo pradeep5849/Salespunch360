@@ -15,7 +15,7 @@ export async function attendanceReport(raw:SearchParams,providedActor?:ReportAct
  const startDate=new Date(indiaDateBoundary(today).getTime()-34*86400000);
  const startText=new Intl.DateTimeFormat("en-CA",{timeZone:REPORT_TIME_ZONE}).format(startDate);
  const effectiveRaw=salesDefault?{...raw,start:startText,end:today,pageSize:exportMode?(raw.pageSize??"10000"):"500"}:raw;
- const filters=parseReportFilters(effectiveRaw,undefined,exportMode?10000:salesDefault?500:undefined),userIds=await resolveAttendanceEmployeeScope(actor,filters.employeeId),branches=await operationalBranchContext(actor,typeof effectiveRaw.branchId==="string"?effectiveRaw.branchId:undefined);const status=effectiveRaw.status==="COMPLETED"||effectiveRaw.status==="OPEN"?effectiveRaw.status:"ALL";
+ const filters=parseReportFilters(effectiveRaw,undefined,exportMode?10000:salesDefault?500:undefined),userIds=await resolveAttendanceEmployeeScope(actor,filters.employeeIds??filters.employeeId),branches=await operationalBranchContext(actor,typeof effectiveRaw.branchId==="string"?effectiveRaw.branchId:undefined);const status=effectiveRaw.status==="COMPLETED"||effectiveRaw.status==="OPEN"?effectiveRaw.status:"ALL";
  const where:Prisma.AttendanceWhereInput={companyId:actor.companyId,branchId:branches.branchId,userId:{in:userIds},startedAt:{gte:filters.start,lt:filters.endExclusive},...(status==="COMPLETED"?{endedAt:{not:null}}:status==="OPEN"?{endedAt:null}:{})};
  const history=!exportMode&&(actor.salesRole==="SALES"||Boolean(filters.employeeId))?attendanceHistoryPage(filters.start,filters.endExclusive,filters.page):null;
  if(history)filters.page=history.page;

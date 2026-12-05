@@ -5,6 +5,11 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class AccountReportDataTest {
+    @Test fun asOfReportsMatchWebWithoutAnInventedFromDate(){
+        for(report in listOf("stock-category","stock-summary","low-stock-summary","item-serial","item-batch")){
+            assertEquals(mapOf("to" to "2026-11-01"),accountReportRequestFilters(buildJsonObject{},report,mapOf("from" to "2026-11-01","to" to "2026-11-01")))
+        }
+    }
     @Test fun sacTransactionScopeIsAppliedOnlyToSacReport(){
         val options=Json.parseToJsonElement("""{"catalogue":[{"key":"sac-sales","name":"SAC Report","group":"Tax","filters":["classificationSide"]}]}""").jsonObject
         assertEquals(mapOf("classificationSide" to "PURCHASES"),accountReportRequestFilters(options,"sac-sales",mapOf("classificationSide" to "PURCHASES","productId" to "stale")))
@@ -84,7 +89,7 @@ class AccountReportDataTest {
         val options=Json.parseToJsonElement("""{"catalogue":[{"key":"stock-category","name":"Stock Summary by Item Category","group":"Item/Stock reports","filters":[]}]}""").jsonObject
         assertEquals("stock-category",accountReportCatalogue(options,"stock summary").single().key)
         assertEquals(emptySet<String>(),accountReportSpecificFilters(options,"stock-category"))
-        assertEquals(mapOf("from" to "2026-10-18","to" to "2026-10-18","branchId" to "branch"),accountReportRequestFilters(options,"stock-category",mapOf("from" to "2026-10-18","to" to "2026-10-18","branchId" to "branch","projectId" to "project","productId" to "item")))
+        assertEquals(mapOf("to" to "2026-10-18","branchId" to "branch"),accountReportRequestFilters(options,"stock-category",mapOf("from" to "2026-10-18","to" to "2026-10-18","branchId" to "branch","projectId" to "project","productId" to "item")))
     }
     @Test fun suppliedReportResponseRetainsPrimitiveNamesColumnsAndArrayRows() {
         val options=Json.parseToJsonElement("""{"reports":["profit-loss","profit-withdrawal"]}""").jsonObject

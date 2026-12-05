@@ -306,11 +306,10 @@ export default async function Page({
           </select></label>}
           <label>As of<input type="date" name="asOf" defaultValue={query.asOf}/></label><button>Apply stock filters</button>
         </form>
-        <p data-branch-ui>
-          {branches.length<=1 ? "Stock positions" : scoped.context.mode === "COMPANY"
+        <p>
+          <span data-branch-ui>{scoped.context.mode === "COMPANY"
             ? "Company consolidated"
-            : scoped.context.branchName}{" "}
-          · As of {query.asOf ? <AccountDate value={query.asOf} /> : "today"}. Warehouse positions with recorded
+            : scoped.context.branchName} · </span>As of {query.asOf ? <AccountDate value={query.asOf} /> : "today"}. Warehouse positions with recorded
           movements; active warehouses only.
         </p>
         <div role="region" aria-label="Warehouse stock positions" tabIndex={0} style={{maxWidth:"100%",overflowX:"auto"}}>

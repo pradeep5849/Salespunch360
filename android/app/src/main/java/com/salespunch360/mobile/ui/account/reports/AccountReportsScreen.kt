@@ -39,7 +39,7 @@ import kotlinx.serialization.json.*
 fun AccountReportsScreen(initial: String?, padding: PaddingValues, vm: AccountReportViewModel = viewModel(), initialQuery:String="", onNavigate:(String)->Unit={}) {
     val state = vm.state.collectAsStateWithLifecycle().value
     val context = LocalContext.current
-    LaunchedEffect(initial,initialQuery) { vm.context(initialQuery); vm.choose(initial) }
+    LaunchedEffect(initial,initialQuery) { vm.choose(initial); vm.context(initialQuery) }
     LaunchedEffect(state.export) {
         state.export?.let { export ->
             val file = File(context.cacheDir, export.first)
@@ -129,7 +129,7 @@ fun AccountReportsScreen(initial: String?, padding: PaddingValues, vm: AccountRe
             Option("Bank account",state.moneyAccountId,listOf(choose)+state.options.array("bankAccounts")){vm.filter("moneyAccountId",it)}
         }
         if (com.salespunch360.mobile.account.accountReportAllowsItemSearch(state.options,state.report.orEmpty())) {
-            OutlinedTextField(state.itemSearch,{vm.filter("itemSearch",it.take(240))},label={Text(if(state.report=="item-discount")"Item name" else "Search items")},singleLine=true,trailingIcon={if(state.itemSearch.isNotEmpty())TextButton(onClick={vm.filter("itemSearch","");vm.run()}){Text("Clear")}})
+            OutlinedTextField(state.itemSearch,{vm.filter("itemSearch",it.take(240))},label={Text(if(state.report=="item-discount")"Item name" else "Search items")},singleLine=true,trailingIcon={if(state.itemSearch.isNotEmpty())TextButton(onClick={vm.filter("itemSearch","")}){Text("Clear")}})
         }
         if(state.report=="item-discount"){
             val all=buildJsonObject{put("id","");put("name","All")}
@@ -157,12 +157,13 @@ fun AccountReportsScreen(initial: String?, padding: PaddingValues, vm: AccountRe
         }
         if (state.report=="cash-bank" && applicable?.contains("accountType")==true) {
             LazyRow { items(listOf("" to "All accounts", "CASH" to "Cash", "BANK" to "Bank", "PETTY_CASH" to "Petty cash")) { (value,label) ->
-                FilterChip(selected=state.accountType==value,onClick={vm.filter("accountType",value);vm.run()},label={Text(label)})
+                FilterChip(selected=state.accountType==value,onClick={vm.filter("accountType",value)},label={Text(label)})
             } }
         }
         Row {
-            Button(onClick = vm::run) { Text("Run") }
-            listOf("csv", "xlsx", "pdf").forEach { format -> TextButton(onClick = { vm.export(format) }) { Text(format.uppercase()) } }
+            Button(onClick = vm::run,enabled=!state.loading) { Text("Generate Report") }
+            TextButton(onClick=vm::reset){Text("Reset")}
+            listOf("csv", "xlsx", "pdf").forEach { format -> TextButton(onClick = { vm.export(format) },enabled=state.data!=null&&!state.loading) { Text(format.uppercase()) } }
         }
         if (state.loading) LinearProgressIndicator(Modifier.fillMaxWidth())
         state.error?.let { Text(it, color = MaterialTheme.colorScheme.error) }

@@ -1,4 +1,4 @@
-import { beforeEach, it, expect, vi } from "vitest";
+import { afterEach, beforeEach, it, expect, vi } from "vitest";
 const m = vi.hoisted(() => ({
   register: vi.fn(),
   logo: vi.fn(),
@@ -25,7 +25,7 @@ vi.mock("@/lib/security/request", () => ({
 }));
 import { POST } from "./route";
 const data = {
-  productEdition: "SALESPUNCH360_ACCOUNT",
+  productEdition: "SALESPUNCH360",
   companyName: "Logo company",
   adminName: "Company admin",
   adminEmail: "admin@example.test",
@@ -35,6 +35,7 @@ const data = {
 };
 beforeEach(() => {
   vi.resetAllMocks();
+  vi.stubEnv("PHONE_VERIFICATION_ENABLED", "false");
   m.rate.mockResolvedValue(true);
   m.logo.mockResolvedValue(Buffer.from("processed-webp"));
   m.register.mockResolvedValue({
@@ -104,3 +105,6 @@ it("oversized declared uploads are rejected before parsing or persistence", asyn
   expect(r.status).toBe(413);
   expect(m.register).not.toHaveBeenCalled();
 });
+
+afterEach(()=>vi.unstubAllEnvs());
+it("rejects unsupported Account mobile registration without creating a company",async()=>{const r=await POST(new Request("https://example.test/api/v1/mobile/auth/register",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...data,productEdition:"SALESPUNCH360_ACCOUNT"})}));expect(r.status).toBe(400);expect(m.register).not.toHaveBeenCalled();expect(m.session).not.toHaveBeenCalled()});

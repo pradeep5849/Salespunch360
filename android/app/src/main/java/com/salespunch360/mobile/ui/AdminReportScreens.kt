@@ -50,7 +50,7 @@ fun AdminCheckInReportScreen(state:ReportsState,vm:ReportsViewModel,onBack:(()->
  if(linkedLeadsState.detail!=null){LeadsScreen(vm=linkedLeadsVm);return}
  val report=state.report
  val rows=report?.get("rows")?.jsonArray?:JsonArray(emptyList())
- val employees=report?.get("employees")?.jsonArray?:JsonArray(emptyList())
+ val employees=state.options["employees"]?.jsonArray?:JsonArray(emptyList())
  val totalPages=report?.get("totalPages")?.jsonPrimitive?.intOrNull?:1
 
  LazyColumn(
@@ -61,20 +61,22 @@ fun AdminCheckInReportScreen(state:ReportsState,vm:ReportsViewModel,onBack:(()->
   item{
    onBack?.let{TextButton(it,contentPadding=PaddingValues(0.dp)){Text("← Reports")}}
    Text("Check-in Report",style=MaterialTheme.typography.headlineSmall,fontWeight=FontWeight.Bold,color=SalesInk)
-   Text("Recent check-ins from all users are shown by default. Select an employee and date range for a specific report.",style=MaterialTheme.typography.bodySmall,color=SalesMuted)
+   Text("Select dates and employees, then Generate Report.",style=MaterialTheme.typography.bodySmall,color=SalesMuted)
   }
   item{
    OutlinedCard(Modifier.fillMaxWidth(),shape=RoundedCornerShape(16.dp),border=BorderStroke(1.dp,SalesLine)){
     Column(Modifier.padding(12.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
-     AdminEmployeeDropdown(state.employeeId,employees,vm::setEmployee,true)
+     ReportEmployeePicker(state,vm)
      Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(8.dp)){
       AdminDateButton("From Date",state.start,vm::setStart,Modifier.weight(1f))
       AdminDateButton("To Date",state.end,vm::setEnd,Modifier.weight(1f))
      }
+     CycleFilter("Customer",state.customerId,state.options["customers"]?.jsonArray?:JsonArray(emptyList()),vm::setCustomer)
+     AdminChoiceRow("Sentiment",state.sentiment,listOf("ALL","POSITIVE","NEUTRAL","NEGATIVE"),vm::setSentiment)
      AdminChoiceRow("Status",state.status,listOf("ALL","ACTIVE","COMPLETED"),vm::setStatus)
      Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(8.dp)){
-      Button({vm.load("check-ins")},enabled=!state.loading,modifier=Modifier.weight(1f)){Text("View Report")}
-      OutlinedButton(vm::reset,enabled=!state.loading){Text("Reset")}
+      Button({vm.load("check-ins")},enabled=!state.loading,modifier=Modifier.weight(1f)){Text("Generate Report")}
+      OutlinedButton(vm::reset){Text("Reset")}
      }
     }
    }
@@ -82,7 +84,7 @@ fun AdminCheckInReportScreen(state:ReportsState,vm:ReportsViewModel,onBack:(()->
   item{ReportExportControls(state,vm)}
   if(state.loading)item{LinearProgressIndicator(Modifier.fillMaxWidth())}
   state.message?.let{item{ContentCard("Report message",it)}}
-  if(!state.loading&&state.message==null&&rows.isEmpty())item{ContentCard("No check-ins","No check-ins match the selected employee and date range.")}
+  if(report!=null&&!state.loading&&state.message==null&&rows.isEmpty())item{ContentCard("No check-ins","No check-ins match the selected employee and date range.")}
   items(rows,key={it.jsonObject.adminText("id")?:it.toString()}){item->
    val row=item.jsonObject
    val id=row.adminText("id")
@@ -130,7 +132,7 @@ fun AdminCheckInReportScreen(state:ReportsState,vm:ReportsViewModel,onBack:(()->
 @Composable
 fun AdminAttendanceReportScreen(state:ReportsState,vm:ReportsViewModel,onBack:(()->Unit)?=null){
  val report=state.report
- val employees=report?.get("employees")?.jsonArray?:JsonArray(emptyList())
+ val employees=state.options["employees"]?.jsonArray?:JsonArray(emptyList())
  val rows=(report?.get("rows")?.jsonArray?:JsonArray(emptyList())).map{it.jsonObject}
  val selectedName=employees.firstOrNull{it.jsonObject.adminText("id")==state.employeeId}?.jsonObject?.adminText("name")
  val today=LocalDate.now(adminReportZone).toString()
@@ -153,15 +155,15 @@ fun AdminAttendanceReportScreen(state:ReportsState,vm:ReportsViewModel,onBack:((
   item{
    OutlinedCard(Modifier.fillMaxWidth(),shape=RoundedCornerShape(16.dp),border=BorderStroke(1.dp,SalesLine)){
     Column(Modifier.padding(12.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
-     AdminEmployeeDropdown(state.employeeId,employees,vm::setEmployee,false)
+     ReportEmployeePicker(state,vm)
      Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(8.dp)){
       AdminDateButton("From Date",state.start,vm::setStart,Modifier.weight(1f))
       AdminDateButton("To Date",state.end,vm::setEnd,Modifier.weight(1f))
      }
      AdminChoiceRow("Status",state.status,listOf("ALL","COMPLETED","OPEN"),vm::setStatus)
      Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(8.dp)){
-      Button({vm.load("attendance")},enabled=state.employeeId!=null&&!state.loading,modifier=Modifier.weight(1f)){Text("View Report")}
-      OutlinedButton(vm::reset,enabled=!state.loading){Text("Reset")}
+      Button({vm.load("attendance")},enabled=!state.loading&&!state.optionsLoading,modifier=Modifier.weight(1f)){Text("Generate Report")}
+      OutlinedButton(vm::reset){Text("Reset")}
      }
     }
    }
@@ -169,9 +171,13 @@ fun AdminAttendanceReportScreen(state:ReportsState,vm:ReportsViewModel,onBack:((
   item{ReportExportControls(state,vm)}
   if(state.loading)item{LinearProgressIndicator(Modifier.fillMaxWidth())}
   state.message?.let{item{ContentCard("Report message",it)}}
-  if(!state.loading&&state.message==null&&state.employeeId==null)item{ContentCard("Select employee","Choose an employee above, select the date range, then tap View Report.")}
-  if(!state.loading&&state.message==null&&state.employeeId!=null){
-   item{Text(selectedName?:"Employee",style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.Bold,color=SalesInk)}
+  if(report==null&&!state.loading&&state.message==null)item{ContentCard("Select employee","Choose an employee above, select the date range, then tap View Report.")}
+  if(report!=null&&state.employeeIds.size!=1){
+   item{SummaryCards(report["summary"]?.jsonObject)}
+   items(rows,key={it.adminText("id")?:it.toString()}){row->Column{Text(row["user"]?.jsonObject?.adminText("name")?:"Employee");AdminAttendanceSessionCard(row)}}
+  }
+  if(report!=null&&!state.loading&&state.message==null&&state.employeeIds.size==1){
+   item{Text(selectedName?:"Selected employees",style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.Bold,color=SalesInk)}
    item{
     Card(Modifier.fillMaxWidth(),shape=RoundedCornerShape(18.dp),colors=CardDefaults.cardColors(containerColor=Color(0xFFF7FAFF)),border=BorderStroke(1.dp,Color(0xFFDCE6F8))){
      Column(Modifier.padding(18.dp),verticalArrangement=Arrangement.spacedBy(4.dp)){

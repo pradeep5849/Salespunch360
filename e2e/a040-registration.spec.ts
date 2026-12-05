@@ -27,7 +27,10 @@ test("registration has sufficient contrast and associated recoverable validation
   }
   await expect(
     page.getByRole("radiogroup", { name: "Product edition" }),
-  ).toHaveAttribute("aria-describedby", "productEdition-error");
+  ).toHaveAttribute("aria-invalid", "false");
+  await expect(
+    page.getByRole("radio", { name: /SalesPunch360/ }),
+  ).toHaveAttribute("aria-checked", "true");
   await page
     .getByRole("button", { name: "Show password", exact: true })
     .click();

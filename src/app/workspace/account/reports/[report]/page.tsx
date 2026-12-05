@@ -1,3 +1,4 @@
+import {ReportForm,ReportResults} from "@/components/workspace/report-session";
 import {loanStatementOptions} from "@/lib/account/reports/loan-statement";
 import {itemDiscountCategories} from "@/lib/account/reports/item-discount";
 import {ProfitReportView} from "@/components/account/profit-report-view";
@@ -10,9 +11,9 @@ import {TransactionReportView} from "@/components/account/transaction-report-vie
 import {ReportSummary} from "@/components/account/report-summary";
 import {accountErrorMessage,isAccountDomainError} from "@/lib/account/action-feedback";
 import {ReportDateRange} from "@/components/account/report-date-range";
-import {ACCOUNT_REPORT_KEYS,reportSpecificFilters} from "@/lib/account/reports/catalogue";
+import {ACCOUNT_REPORT_KEYS,REPORT_CATALOGUE,reportSpecificFilters} from "@/lib/account/reports/catalogue";
 import { reportExportQuery } from "@/lib/account/reports/queries";
-import { reportCalendarDate, reportFinancialYearStart } from "@/lib/account/reports/dates";
+import { reportCalendarDate } from "@/lib/account/reports/dates";
 import { ReportTable } from "@/components/account/report-table";
 import {StockDetailView} from "@/components/account/stock-detail-view";
 import { notFound } from "next/navigation";
@@ -21,8 +22,7 @@ import {
   reportOptions,
   runFinancialReport,
 } from "@/lib/account/reports/service";
-const valid = new Set(ACCOUNT_REPORT_KEYS),
-  iso = (d: Date) => d.toISOString().slice(0, 10);
+const valid = new Set(ACCOUNT_REPORT_KEYS);
 export default async function Page({
   params,
   searchParams,
@@ -36,10 +36,13 @@ export default async function Page({
     options = await reportOptions(),
     projectLifetime = report === "projects" || report === "budget-vs-actual",
     applicableFilters = reportSpecificFilters(report),
-    to = q.to || q.asOf || (report === "day-book" ? q.from : undefined) || reportCalendarDate(),
-    from = report === "day-book" ? to : q.from || iso(reportFinancialYearStart(new Date(to)));
-  let data;
+    to = q.to || q.asOf || (report === "day-book" ? q.from : undefined) || "",
+    from = report === "day-book" ? to : q.from || "";
+  const generated=q.generate==="1";
+  let data: Awaited<ReturnType<typeof runFinancialReport>>={title:REPORT_CATALOGUE.find(entry=>entry.key===report)?.name??report.replaceAll("-"," "),columns:[],rows:[]};
   try {
+    if(generated) {
+    if(!projectLifetime&&(!to||(!["day-book","stock-category","stock-summary","low-stock-summary","item-serial","item-batch"].includes(report)&&!from)))throw new Error("Select the report dates first.");
     data = await runFinancialReport(
       report,
       projectLifetime
@@ -67,6 +70,7 @@ export default async function Page({
             stockLevel:q.stockLevel,
           },
     );
+    }
   } catch (e) {
     if (e instanceof AuthorizationError) throw e;
     data = {
@@ -76,9 +80,9 @@ export default async function Page({
       note: isAccountDomainError(e)?accountErrorMessage((e as Error).message):e instanceof Error ? e.message : "Unable to load report",
     };
   }
-  const loans = report==="loan-statement"&&data.columns.length?await loanStatementOptions():[];
-  const banks = report === "bank-statement" && data.columns.length ? await bankStatementOptions() : [];
-  const categories = report==="item-discount"&&data.columns.length?await itemDiscountCategories():["stock-detail","stock-summary","low-stock-summary"].includes(report) && data.columns.length ? await stockDetailCategories() : [];
+  const loans = report==="loan-statement"?await loanStatementOptions():[];
+  const banks = report === "bank-statement" ? await bankStatementOptions() : [];
+  const categories = report==="item-discount"?await itemDiscountCategories():["stock-detail","stock-summary","low-stock-summary"].includes(report) ? await stockDetailCategories() : [];
   const query = reportExportQuery(q,from,to,projectLifetime);
   const clearSearchQuery=new URLSearchParams(query);clearSearchQuery.delete("itemSearch");
   const hubQuery=new URLSearchParams([...new URLSearchParams(query)].filter(([key])=>["scope","from","to","asOf","branchId"].includes(key))).toString();
@@ -87,7 +91,7 @@ export default async function Page({
       <section className="employees-content">
         <Link className={tabsStyles.back} href={`/workspace/account/reports?${hubQuery}`} aria-label="Back to reports">← Reports</Link>
         <h1>{data.title}</h1>
-        <form method="get" className="stack">
+        <ReportForm className="stack">
           {q.scope === "all" ? <input type="hidden" name="scope" value="all" /> : null}
           {projectLifetime ? (
             <p>
@@ -164,15 +168,14 @@ export default async function Page({
             <Select name="itemStatus" label="Item status" value={q.itemStatus} rows={[{id:"ACTIVE",name:"Active"},{id:"INACTIVE",name:"Inactive"}]}/>
           </>}
           {report === "stock-summary" && <Select name="stockLevel" label="Stock level" value={q.stockLevel} rows={[{id:"AVAILABLE",name:"Available"},{id:"LOW",name:"Low"},{id:"NEGATIVE",name:"Negative"}]}/>}
-          <button>Run report</button>
-        </form>
-        <div>
+        </ReportForm>
+        {generated&&data.columns.length>0&&<ReportResults notice={false}><div>
           <a href={`/api/account/reports/${report}/csv?${query}`}>CSV</a> ·{" "}
           <a href={`/api/account/reports/${report}/xlsx?${query}`}>Excel</a> ·{" "}
           <a href={`/api/account/reports/${report}/pdf?${query}`}>PDF</a>
-        </div>
+        </div></ReportResults>}
         {report==="cash-bank"&&<nav aria-label="Cash and bank account types" className={tabsStyles.tabs}>{[["","All accounts"],["CASH","Cash"],["BANK","Bank"],["PETTY_CASH","Petty cash"]].map(([value,label])=>{const tab=new URLSearchParams(query);if(value)tab.set("accountType",value);else tab.delete("accountType");return <Link key={value} href={`/workspace/account/reports/cash-bank?${tab.toString()}`} aria-current={(q.accountType??"")===value?"page":undefined}>{label}</Link>})}</nav>}
-        {data.summary&&<ReportSummary items={data.summary}/>}
+        <ReportResults>{data.summary&&<ReportSummary items={data.summary}/>}
         {data.note && <p>{data.note}</p>}
         {data.columns.length > 0 && (
           <div
@@ -184,6 +187,7 @@ export default async function Page({
             {report==="item-discount"&&!data.rows.length?<p>No Items</p>:report==="stock-detail"?<StockDetailView data={data}/>: ["stock-summary","low-stock-summary"].includes(report)?<StockLevelView data={data}/>:["invoices","customers"].includes(report)?<ProfitReportView data={data} billWise={report==="invoices"}/>: ["sale-report","purchase-report","expense-transactions"].includes(report)?<TransactionReportView data={data}/>:<ReportTable data={data}/>}
           </div>
         )}
+        </ReportResults>
       </section>
     </div>
   );
@@ -209,6 +213,7 @@ function Select({
       {label}
       <select name={name} aria-label={label} defaultValue={value ?? ""}>
         <option value="">All / select</option>
+        {value&&!rows.some(row=>row.id===value)&&<option value={value}>Unavailable selection</option>}
         {rows.map((x) => (
           <option key={x.id} value={x.id}>
             {x.projectNumber ?? x.code ?? ""} {x.name}

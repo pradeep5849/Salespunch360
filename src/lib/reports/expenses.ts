@@ -8,7 +8,7 @@ export function summarizeTravelExpenses(rows:readonly {distanceMeters:number;amo
  return {totalDistanceKm:(rows.reduce((sum,row)=>sum+row.distanceMeters,0)/1000).toFixed(2),totalAmount:rows.reduce((sum,row)=>sum.plus(row.amount),new Prisma.Decimal(0)).toFixed(2)};
 }
 export async function expenseReport(raw:SearchParams,provided?:ReportActor){
- const actor=provided??await reportActor(),filters=parseReportFilters(raw),ids=await resolveEmployeeScope(actor,filters.employeeId),employees=await reportEmployeeOptions(actor),branches=await operationalBranchContext(actor,typeof raw.branchId==="string"?raw.branchId:undefined);
+ const actor=provided??await reportActor(),filters=parseReportFilters(raw),ids=await resolveEmployeeScope(actor,filters.employeeIds??filters.employeeId),employees=await reportEmployeeOptions(actor),branches=await operationalBranchContext(actor,typeof raw.branchId==="string"?raw.branchId:undefined);
  const [company,approvals]=await Promise.all([
   db.company.findUnique({where:{id:actor.companyId},select:{travelRatePerKm:true}}),
   db.dailyTravelApproval.findMany({where:{companyId:actor.companyId,branchId:branches.branchId,employeeId:{in:ids},businessDate:{gte:new Date(`${filters.startText}T00:00:00Z`),lte:new Date(`${filters.endText}T00:00:00Z`)}},include:{employee:{select:{name:true}}},orderBy:[{businessDate:"desc"},{employeeId:"asc"},{branchId:"asc"}]})

@@ -1,11 +1,12 @@
-import Link from "next/link";
+import {ReportResults} from "./report-session";
+import {appendReportQuery} from "@/lib/reports/selection";
 import type { SearchParams } from "@/lib/reports/validation";
 
-export function reportQueryWasRun(params:SearchParams){return typeof params.start==="string"&&typeof params.end==="string"&&Boolean(params.start&&params.end)}
+export {wasReportGenerated as reportQueryWasRun} from "@/lib/reports/request";
 
 export function DownloadExcel({report,params,ready=false}:{report:string;params:SearchParams;ready?:boolean}){
   if(!ready)return null;
   const query=new URLSearchParams();
-  for(const[key,value]of Object.entries(params)){if(key==="page"||value===undefined)continue;query.set(key,Array.isArray(value)?value[0]:value)}
-  return <Link className="download-excel" href={`/api/reports/${report}/excel?${query}`}>Download Excel</Link>;
+  appendReportQuery(query,params,["page"]);
+  return <ReportResults notice={false}><a className="download-excel" href={`/api/reports/${report}/excel?${query}`}>Download Excel</a></ReportResults>;
 }

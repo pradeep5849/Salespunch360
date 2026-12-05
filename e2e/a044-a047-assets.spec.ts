@@ -39,6 +39,14 @@ test.beforeAll(async () => {
       isPrimary: true,
     },
   });
+  // These scenarios exercise explicit branch selection; single-branch companies intentionally hide it.
+  await db.branch.create({
+    data: {
+      companyId,
+      name: "Secondary validation branch",
+      code: "VALIDATION-SECONDARY",
+    },
+  });
   await db.user.create({
     data: {
       id: userId,

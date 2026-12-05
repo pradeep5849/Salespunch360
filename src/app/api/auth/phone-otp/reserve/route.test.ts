@@ -29,6 +29,7 @@ const request = (phone: unknown) => new Request("https://example.invalid/api/aut
 describe("Firebase SMS reservation API", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    mocks.assertTrustedOrigin.mockResolvedValue(undefined);
     process.env.PHONE_VERIFICATION_ENABLED = "true";
     mocks.consumeRateLimit.mockResolvedValue(true);
     mocks.requestFingerprint.mockResolvedValue("fingerprint");

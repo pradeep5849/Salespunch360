@@ -1,3 +1,7 @@
+import {ReportForm,ReportEmployeeSelect,ReportResults} from "@/components/workspace/report-session";
+import {wasReportGenerated,requireReportDates} from "@/lib/reports/request";
+import {selectedEmployeeIds} from "@/lib/reports/selection";
+import {reportActor} from "@/lib/reports/scope";
 import {DownloadExcel} from "@/components/workspace/download-excel";
 import {gpsReport,type GpsTimelineEvent} from "@/lib/reports/gps";
 import type {SearchParams} from "@/lib/reports/validation";
@@ -15,16 +19,18 @@ const names:Record<GpsTimelineEvent["type"],string>={
 
 export default async function Page({searchParams}:{searchParams:Promise<SearchParams>}){
  const raw=await searchParams;
- const r=await gpsReport(raw);
+ const actor=await reportActor(),selected=selectedEmployeeIds(raw);
+ const controls=<ReportForm className="report-filters gps-daily-filters">{actor.salesRole!=="SALES"&&<ReportEmployeeSelect type="gps" selected={selected}/>}<label>Date<input type="date" name="date" defaultValue={typeof raw.date==="string"?raw.date:""} required/></label></ReportForm>;
+ if(!wasReportGenerated(raw))return <main className="reports-content"><ReportHeader title="GPS Report" description="Select employees and a calendar date to generate the report."/>{controls}</main>;
+ requireReportDates(raw,true);
+ const r=await gpsReport(raw,actor);
+
  return <main className="reports-content">
   <ReportHeader title="GPS Report" description="Choose an authorized employee and one calendar date. GPS distance is counted only while attendance is active."/>
   <DownloadExcel report="gps" params={raw} ready={Boolean(r.employee)}/>
-  <form className="report-filters gps-daily-filters">
-   {r.actor.salesRole!=="SALES"&&<label>Employee<select name="employeeId" defaultValue={r.employeeId||""} required><option value="">Select employee</option>{r.employees.map(e=><option value={e.id} key={e.id}>{e.name} · {e.salesRole}</option>)}</select></label>}
-   <label>Date<input type="date" name="date" defaultValue={r.date||""} required/></label>
-   <button>View Report</button>
-  </form>
+  {controls}<ReportResults>
   {r.employee&&<>
+   {"employeeReports" in r&&r.employeeReports?.map(person=><p key={person.employeeId}>{person.employee?.name}: {distance(person.routeDistanceMeters)} · {person.visitCount} visits</p>)}
    <Summary items={[
     {label:"Employee",value:r.employee.name},
     {label:"Measured GPS points",value:r.points.length},
@@ -47,5 +53,5 @@ export default async function Page({searchParams}:{searchParams:Promise<SearchPa
    <section className="gps-warning"><strong>Attendance-linked GPS</strong><p>The map and distance use the same quality-filtered GPS points captured while attendance was ON. Poor accuracy, jitter and implausible movement are excluded. Separate attendance periods and long recording gaps are not connected. Last spotted uses the latest stored GPS timestamp; it does not confirm current tracking.</p></section>
   </>}
   {!r.employee&&<div className="empty-state">Choose an employee and date to view the authorized daily GPS report.</div>}
- </main>;
+ </ReportResults></main>;
 }

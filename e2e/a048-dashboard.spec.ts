@@ -129,6 +129,9 @@ test("dashboard drill-downs retain context and disable inaccessible destinations
   await expect(
     page.getByText(/Warehouse positions with recorded movements/),
   ).toBeVisible();
+  // Single-branch presentation hides only branch context, not stock dates/help.
+  await expect(page.locator("p").filter({ hasText: /As of/ })).toBeVisible();
+  await expect(page.locator("[data-branch-ui]:visible")).toHaveCount(0);
   await page.goto(`/workspace/account/dashboard?branchId=${branchId}`);
   await page
     .getByRole("link", { name: "See all items →", exact: true })

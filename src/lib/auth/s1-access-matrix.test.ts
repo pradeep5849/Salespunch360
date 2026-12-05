@@ -52,7 +52,7 @@ describe("S1 final workspace authorization matrix", () => {
     expect(canUsePermission(additionalAdmin, "SALESPUNCH360", "SALES_BILLING")).toBe(false);
     const managerOnly = principal({ salesRole: "MANAGER", managerType: "MANAGER_ONLY", salesAccessActive: true });
     expect(canUsePermission(managerOnly, "SALESPUNCH360", "SALES_ATTENDANCE")).toBe(true);
-    expect(canUsePermissionForMutation(managerOnly, "SALESPUNCH360", "SALES_ATTENDANCE")).toBe(false);
+    expect(canUsePermissionForMutation(managerOnly, "SALESPUNCH360", "SALES_ATTENDANCE")).toBe(true);
     const malformedManager = principal({ salesRole: "MANAGER", managerType: null, salesAccessActive: true });
     expect(canUsePermissionForMutation(malformedManager, "SALESPUNCH360", "SALES_ATTENDANCE")).toBe(false);
     const roles: Array<[AccountRole, Parameters<typeof canUsePermission>[2]]> = [

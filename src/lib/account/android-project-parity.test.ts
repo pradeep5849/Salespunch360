@@ -37,7 +37,7 @@ describe("native Account Project parity", () => {
       "it.branchId==s.branchId&&s.projectCustomers[it.id]==s.customerId",
     );
     expect(normalized).toContain(
-      'if(!locked)vm.update{it.copy(projectId=value,invoiceId="",links=emptyMap())}',
+      'if(!locked)vm.update{it.copy(projectId=value,invoiceId="",discountAmount="",links=emptyMap())}',
     );
   });
 });

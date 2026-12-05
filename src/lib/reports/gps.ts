@@ -1,3 +1,4 @@
+import {selectedEmployeeIds} from "./selection";
 import {measuredGpsSegments,latestRecordedGpsPoint} from "./gps-route";
 import { operationalBranchContext } from "@/lib/branches/operational-scope";
 import {AuthorizationError} from "@/lib/auth/authorization";
@@ -19,9 +20,9 @@ export type GpsTimelineEvent={
  sessionId:string;
 };
 
-export async function gpsReport(raw:SearchParams,providedActor?:ReportActor){
+async function singleGpsReport(raw:SearchParams,providedActor?:ReportActor,providedEmployees?:Awaited<ReturnType<typeof reportEmployeeOptions>>){
  const actor=providedActor??await reportActor();
- const employees=await reportEmployeeOptions(actor);
+ const employees=providedEmployees??await reportEmployeeOptions(actor);
  const date=one(raw.date);
  const requested=reportUuid(raw,"employeeId");
  const employeeId=actor.salesRole==="SALES"?actor.id:requested;
@@ -142,5 +143,29 @@ export async function gpsReport(raw:SearchParams,providedActor?:ReportActor){
   actor,employees,date,employeeId,segments,points,markers,events,sessionDistances,routeDistanceMeters,dailyDistanceMeters:routeDistanceMeters,employee,
   lastSpottedAt,visitCount:seenVisits.size,geofence,quality,
   filters:{startText:date,endText:date},
+ };
+}
+
+/** Reuse the established per-person calculation; never connect different employees' paths. */
+export async function gpsReport(raw:SearchParams,providedActor?:ReportActor){
+ const actor=providedActor??await reportActor(),selected=selectedEmployeeIds(raw);
+ const employees=await reportEmployeeOptions(actor);
+ if(!one(raw.date))return singleGpsReport(raw,actor,employees);
+ const ids=selected?await resolveEmployeeScope(actor,selected):actor.salesRole==="SALES"?[actor.id]:employees.map(employee=>employee.id);
+ if(ids.length===1)return singleGpsReport({...raw,employeeId:actor.salesRole==="SALES"?undefined:ids[0]},actor,employees);
+ const reports:Awaited<ReturnType<typeof singleGpsReport>>[]=[];
+ // Bound database pressure and reuse the authorized roster without connecting different people's routes.
+ for(let offset=0;offset<ids.length;offset+=4)reports.push(...await Promise.all(ids.slice(offset,offset+4).map(id=>singleGpsReport({...raw,employeeId:id},actor,employees))));
+ const first=reports[0]??await singleGpsReport({...raw,employeeId:undefined},actor,employees);
+ return {...first,employeeId:undefined,employee:{id:"",name:`${ids.length} employees`,salesRole:null},
+  employeeReports:reports,
+  segments:reports.flatMap(r=>r.segments),points:reports.flatMap(r=>r.points),
+  markers:reports.flatMap(r=>r.markers.map(marker=>({...marker,label:`${r.employee?.name}: ${marker.label}`}))),
+  events:reports.flatMap(r=>r.events.map(event=>({...event,detail:`${r.employee?.name} · ${event.detail??""}`}))).sort((a,b)=>a.at.getTime()-b.at.getTime()||a.id.localeCompare(b.id)),
+  sessionDistances:reports.flatMap(r=>r.sessionDistances),
+  routeDistanceMeters:reports.reduce((sum,r)=>sum+r.routeDistanceMeters,0),dailyDistanceMeters:reports.reduce((sum,r)=>sum+r.dailyDistanceMeters,0),
+  visitCount:reports.reduce((sum,r)=>sum+r.visitCount,0),
+  lastSpottedAt:reports.reduce<Date|null>((latest,r)=>r.lastSpottedAt&&(!latest||r.lastSpottedAt>latest)?r.lastSpottedAt:latest,null),
+  quality:reports.reduce((total,r)=>({recordedPoints:total.recordedPoints+r.quality.recordedPoints,measuredPoints:total.measuredPoints+r.quality.measuredPoints,poorAccuracyPoints:total.poorAccuracyPoints+r.quality.poorAccuracyPoints,gapCount:total.gapCount+r.quality.gapCount,gapDurationMs:total.gapDurationMs+r.quality.gapDurationMs}),{recordedPoints:0,measuredPoints:0,poorAccuracyPoints:0,gapCount:0,gapDurationMs:0}),
  };
 }
