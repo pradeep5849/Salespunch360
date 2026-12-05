@@ -1,0 +1,33 @@
+id,severity,status,summary
+A202-F01,Medium,REPRODUCED_PENDING_IMPLEMENTATION,Document charges omitted from profit revenue
+A202-F02,Medium,REPRODUCED_PENDING_IMPLEMENTATION,Uncapped/unordered profit materialization
+A203-F01,Medium,REPRODUCED_PENDING_IMPLEMENTATION,Same-named parties indistinguishable
+A204-F01,Medium,REPRODUCED_PENDING_IMPLEMENTATION,Expense input tax omitted from GST report
+A205-F01,Medium,REPRODUCED_PENDING_IMPLEMENTATION,Budget value missing from Budget vs Actual display
+A208-F01,Low,RESOLVED_WITH_COMPONENT_BROWSER_EVIDENCE,Single-location editor leaves Branch fieldset legend
+A236-F01,Medium,CARRIED_FORWARD_SOURCE_UNCHANGED,Native Subcontract Purchase route missing
+A237-F01,Low,CARRIED_FORWARD_SOURCE_UNCHANGED,Unavailable transaction choice silently falls back
+N156-F01,Medium,CARRIED_FORWARD_SOURCE_UNCHANGED,Native shortcut loses source/branch context
+N263-F01,Medium,CARRIED_FORWARD_SOURCE_UNCHANGED,Native advance links ignore requested type
+N197-F01,Medium,PENDING_IMPLEMENTATION_REVALIDATION,Native saved import identity/list inaccessible
+N261-F01,Medium,IMPLEMENTATION_PRESENT_NATIVE_ACCEPTANCE_PENDING,Native report route drops context filters
+N156-F02,Medium,CARRIED_FORWARD_SOURCE_UNCHANGED,Native vendor bill link lacks handler
+API075-F01,Low,REPRODUCED_PENDING_IMPLEMENTATION,Missing detail mapped to500
+API045-F01,Low,REPRODUCED_PENDING_IMPLEMENTATION,Missing import file mapped to500
+SET0236-F01,Medium,CARRIED_FORWARD_SOURCE_UNCHANGED,Custom item zero tax conflicts with disabled item-wise tax
+TST326-F01,Low,RESOLVED_WITH_SOURCE_AND_AUTOMATED_EVIDENCE,Cleanup test mock lacks raw executor
+SVC230-F01,Medium,REPRODUCED_PENDING_IMPLEMENTATION,Source-visit retention violates lead constraint
+TELECALLING-SCOPE-F01,High,REPRODUCED_PENDING_IMPLEMENTATION,Manager search overwrites team scope in telecalling and main Web/mobile lead lists
+TELECALLING-STATE-F01,Medium,REPRODUCED_PENDING_IMPLEMENTATION,Stale handoff status can reopen completion
+TELECALLING-ASSIGN-F01,Medium,REPRODUCED_PENDING_IMPLEMENTATION,Lead reassignment leaves former handoff owner
+TELECALLING-NOTIFY-F01,Medium,REPRODUCED_PENDING_IMPLEMENTATION,New handoff does not notify Sales owner
+TST-TRAVEL-CLOCK-F01,Low,REPRODUCED_TEST_RELIABILITY_PENDING_IMPLEMENTATION,Travel test clock drifts from fixed fixture dates
+TST-BROWSER-CONTRACT-F01,Low,RESOLVED_WITH_SOURCE_AND_AUTOMATED_EVIDENCE,Browser assertions lag approved UI/backup/report contracts
+UI-RECEIPT-DISCOUNT-F01,Medium,RESOLVED_WITH_SOURCE_AND_AUTOMATED_EVIDENCE,New receipt ignores enabled payment discount
+ACT077-F02,Medium,REPRODUCED_PENDING_IMPLEMENTATION,Manager own-team lead creation blocked at legacy mutation and normal Field Manager Create Lead entry points
+UI-RECEIPT-OPENING-F01,Medium,REPRODUCED_PENDING_IMPLEMENTATION,Payment-In link picker omits customer opening-balance targets despite supplied scoped outstandings
+ACCOUNT-PROJECT-DOCUMENT-SCOPE-F01,High,REPRODUCED_PENDING_IMPLEMENTATION,Project Manager commercial detail and Sale attachment reads omit project assignment scope despite print restriction
+TENANT-PURGE-ACCOUNT-GUARD-F01,Medium,REPRODUCED_PENDING_IMPLEMENTATION,Tenant purge deletes protected additional-table attachments before setting their account cleanup marker
+TST-OTP-ISOLATION-F01,Low,RESOLVED_WITH_SOURCE_AND_AUTOMATED_EVIDENCE,"OTP route test mock rejection leaks across cases, with stale assigned-phone fixtures masking current behavior"
+API-CONSENT-ERROR-MAPPING-F01,Low,REPRODUCED_PENDING_IMPLEMENTATION,Consent API maps malformed/invalid mobile authentication and malformed JSON to503 availability errors
+UI-RECEIPT-CHEQUE-F01,Medium,REPRODUCED_PENDING_IMPLEMENTATION,Current Web Payment-In silently represents an existing CHEQUE draft as BANK and provides no cheque detail controls

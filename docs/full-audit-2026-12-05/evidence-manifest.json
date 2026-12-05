@@ -1,8 +1,8 @@
 [
   {
     "path": "docs/full-audit-2026-12-05/README.md",
-    "bytes": 9675,
-    "sha256": "679fdf549719d37f808a7433922e3eca13ca72b41b80e35fcdce80be9020557b"
+    "bytes": 10817,
+    "sha256": "9cc4ed5d49d396628bc08f84ac56695d2971ede62a58f83dc1bc6ae943f1e659"
   },
   {
     "path": "docs/full-audit-2026-12-05/api-method-index.json",
@@ -16,8 +16,33 @@
   },
   {
     "path": "docs/full-audit-2026-12-05/evidence/README.md",
-    "bytes": 2071,
-    "sha256": "21191ffc258b65c451118b5918ac8f3d9a8579c4d269518f655912ffa9794d06"
+    "bytes": 2368,
+    "sha256": "e321a239dfd8b5907a7a8d7d4cf0dfb4fb6d1c45ebf5a39ffe5d2082de17b90f"
+  },
+  {
+    "path": "docs/full-audit-2026-12-05/evidence/all-integration-case-ledger.json",
+    "bytes": 230307,
+    "sha256": "5c14d91f2262f6e058894aad0ce4b7982cee0b5a69986abf672d2d130fcf0942"
+  },
+  {
+    "path": "docs/full-audit-2026-12-05/evidence/audit-branch-browser.json",
+    "bytes": 4875,
+    "sha256": "434731bbb72cf197875058196c6cf270e70723de76b3b1718231b386e99b9403"
+  },
+  {
+    "path": "docs/full-audit-2026-12-05/evidence/audit-branch-render.json",
+    "bytes": 2523,
+    "sha256": "273f2bb422df8964b0645293eba22da6e15156c81394524343ebe33f41c25f72"
+  },
+  {
+    "path": "docs/full-audit-2026-12-05/evidence/audit-dec05-all-integration.json",
+    "bytes": 232150,
+    "sha256": "9cdae2b8065d1e7dd0c9fe0514555a4b3dd79c8c14a323cb28111b8f0d70a58c"
+  },
+  {
+    "path": "docs/full-audit-2026-12-05/evidence/audit-dec05-analytics-sql-recheck.json",
+    "bytes": 4340,
+    "sha256": "80396f99602d95ab432cfbf0f63bcc9f1d9b6070b54348dafbf4692a52bc5759"
   },
   {
     "path": "docs/full-audit-2026-12-05/evidence/audit-dec05-current-probes.json",
@@ -55,19 +80,34 @@
     "sha256": "41fa9ac6910ceb1f764a2f9960cd136b0c9e471153d8e01e06fdb65d0fe98086"
   },
   {
+    "path": "docs/full-audit-2026-12-05/evidence/execution-context.json",
+    "bytes": 855,
+    "sha256": "1a41711d684dfa58efbf6a109954f36998cdc411496e75d9dbf4fa59a433ce58"
+  },
+  {
     "path": "docs/full-audit-2026-12-05/evidence/validation-summary.json",
     "bytes": 1183,
     "sha256": "0ab370ec878f8701011026d831911f9dab330dd9e0796b74ce2ed2eeffb24642"
   },
   {
     "path": "docs/full-audit-2026-12-05/finding-register.json",
-    "bytes": 108498,
-    "sha256": "2ae3177c6fd05648e75821fe4f669b0260dde66c46efa1ccf7bb305e1f876caf"
+    "bytes": 108825,
+    "sha256": "f61efc88a4dfe34f20c9cafad8c857343ecf91189a84fbd9938a15a44aa5cd6e"
   },
   {
     "path": "docs/full-audit-2026-12-05/finding-summary.json",
     "bytes": 391,
-    "sha256": "a0766fc74acba1985d5ba063aecdf0c455a6714b7f0a63a22950328071c17c6d"
+    "sha256": "8968303fc41afbd4e3f849cc5d6c3c6411ddd9453ea6cb9c016ddd96f85e5586"
+  },
+  {
+    "path": "docs/full-audit-2026-12-05/findings-report.pdf",
+    "bytes": 51076,
+    "sha256": "c82346d790458f7857a301fd39d56f2211113ec1a7e3cf6c96d269529b56b602"
+  },
+  {
+    "path": "docs/full-audit-2026-12-05/findings.csv",
+    "bytes": 3827,
+    "sha256": "598624e078f1eed2c28f9cda882d46ef32d900a29303b93dfb5a8ef5bc57adc2"
   },
   {
     "path": "docs/full-audit-2026-12-05/inventory-ledger.json",
@@ -76,8 +116,8 @@
   },
   {
     "path": "docs/full-audit-2026-12-05/master-finding-index.json",
-    "bytes": 1668792,
-    "sha256": "867abf7af20d420361189aa6c97ccf2ded7d7f2873f05eb745af052ec4855927"
+    "bytes": 1668783,
+    "sha256": "42de1293dc78a5dc534e185e91c3feae3719273795a68a5d56237fb8cf5368e9"
   },
   {
     "path": "docs/full-audit-2026-12-05/pdf-reconciliation.json",
@@ -88,6 +128,16 @@
     "path": "docs/full-audit-2026-12-05/probes/account-deletion-boundary-current.test.ts.txt",
     "bytes": 2384,
     "sha256": "e43c9c37ba8ae7460dc5e3a914c022a78adf39489142100750ddc80fe338395d"
+  },
+  {
+    "path": "docs/full-audit-2026-12-05/probes/branch-browser.cjs.txt",
+    "bytes": 1826,
+    "sha256": "c3fb4bd24062ee6829babbb304cc418a028ba44e95718deb40a30cf62d6015ca"
+  },
+  {
+    "path": "docs/full-audit-2026-12-05/probes/branch-render-artifacts.test.ts.txt",
+    "bytes": 1323,
+    "sha256": "b336d4537ef6c1b6c5cca9b808c043410afccd73852b2b129ebedf8f33a24494"
   },
   {
     "path": "docs/full-audit-2026-12-05/probes/employee-branch-recheck.test.ts.txt",
@@ -113,6 +163,11 @@
     "path": "docs/full-audit-2026-12-05/probes/mobile-api-followup-2.test.ts.txt",
     "bytes": 4139,
     "sha256": "cf05023a17824a75636d495c2abbb973421566e53c9b033a52aef9cf1aa1e63a"
+  },
+  {
+    "path": "docs/full-audit-2026-12-05/probes/pdf-report-generator.py.txt",
+    "bytes": 7197,
+    "sha256": "d3091f574f1105772fff19cf0dfc6a217ff125b1dac92bd067d651cbc54dea58"
   },
   {
     "path": "docs/full-audit-2026-12-05/probes/profit-recheck.test.ts.txt",

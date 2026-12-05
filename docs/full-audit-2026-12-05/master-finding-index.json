@@ -27560,7 +27560,7 @@
       "fresh_probe": "probes/employee-branch-recheck.test.ts.txt",
       "evidence_limit": "Four role render checks confirm branch fieldset is tagged for existing hiding rules. No browser visual or Android acceptance performed."
     },
-    "dec05_disposition": "IMPLEMENTATION_PRESENT_BROWSER_ACCEPTANCE_PENDING"
+    "dec05_disposition": "RESOLVED_WITH_COMPONENT_BROWSER_EVIDENCE"
   },
   {
     "id": "A236-F01",

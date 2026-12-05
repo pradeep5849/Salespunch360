@@ -26,11 +26,15 @@ The previously uncommitted December 3 evidence is preserved in [full-audit-resum
 
 All temporary probe sources and machine-readable results are retained in [probes](probes/) and [evidence](evidence/). Their DB names, UUIDs, emails and credentials are synthetic local fixtures. No production business data was read or mutated.
 
+## Expanded integration and Web acceptance
+
+All **60 current integration files** were exercised with opt-in local database variables enabled. The first run produced 558 passing cases, two known travel-clock failures and nine cases blocked by two guards requiring the exact `/analytics_ci` database name. After supplying that exact isolated fixture, those nine cases passed without test changes. The combined per-case ledger has **567 passed, two failed, zero unexecuted across 569 cases**. This combines runs and does not claim a single all-green integration suite. It includes recovery, migration-upgrade, review-account provisioning, concurrency and SMTP cases beyond the configured CI skips. See `evidence/all-integration-case-ledger.json` and both original JSON outputs.
+
 ## Implementation queue after reconciliation
 
-[32 newer records](finding-register.json) now comprise **four resolved records and 28 active records: two High, 20 Medium and six Low**. Of the active records, two already have implementation present with acceptance pending (A208-F01 and N261-F01). The other **26 are implementation candidates**, including test reliability issues. These are not 28 confirmed missing screens or 28 security vulnerabilities.
+[32 newer records](finding-register.json) now comprise **five resolved records and 27 active records: two High, 20 Medium and five Low**. Of the active records, one already has implementation present with acceptance pending (N261-F01). The other **26 are implementation candidates**, including test reliability issues. These are not 27 confirmed missing screens or 27 security vulnerabilities.
 
-The four resolved records are UI-RECEIPT-DISCOUNT-F01, TST326-F01, TST-BROWSER-CONTRACT-F01 and TST-OTP-ISOLATION-F01, with bounded source/CI evidence from PR301 and its incorporated repairs. A new, separately reproduced Medium record, **UI-RECEIPT-CHEQUE-F01**, records the current Web receipt converting a CHEQUE draft to BANK without cheque fields. Android's existing cheque controls are not accused of that Web-specific omission.
+The five resolved records are UI-RECEIPT-DISCOUNT-F01, TST326-F01, TST-BROWSER-CONTRACT-F01, TST-OTP-ISOLATION-F01 and A208-F01, with bounded source/CI/browser evidence. A208-F01 now has eight current-component SSR renders and 16 real Chromium cases covering four target role-editor forms under an authorized synthetic creator, two branch modes and mobile/desktop widths; the Branch fieldset and legend hide in single-location mode and remain visible for multiple branches. This is component/browser evidence, not full application navigation or native-device acceptance. A new, separately reproduced Medium record, **UI-RECEIPT-CHEQUE-F01**, records the current Web receipt converting a CHEQUE draft to BANK without cheque fields. Android's existing cheque controls are not accused of that Web-specific omission.
 
 Priority remains:
 

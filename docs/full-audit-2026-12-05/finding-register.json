@@ -340,7 +340,7 @@
     "evidence": "docs/runtime-native-followup-11",
     "category": "APPLICATION",
     "historical_status": "OPEN_NOT_IMPLEMENTED_BY_AUDIT",
-    "status": "IMPLEMENTATION_PRESENT_BROWSER_ACCEPTANCE_PENDING",
+    "status": "RESOLVED_WITH_COMPONENT_BROWSER_EVIDENCE",
     "current_source_comparison": [
       {
         "path": "src/app/workspace/employees/account/new/[role]/page.tsx",
@@ -416,7 +416,8 @@
     "fresh_probe": "probes/employee-branch-recheck.test.ts.txt",
     "evidence_limit": "Four role render checks confirm branch fieldset is tagged for existing hiding rules. No browser visual or Android acceptance performed.",
     "previous_pass_status": "IMPLEMENTATION_PRESENT_BROWSER_ACCEPTANCE_PENDING",
-    "review_revision": "159a2acc9ed27b7654616511a660a3706f0957ed"
+    "review_revision": "159a2acc9ed27b7654616511a660a3706f0957ed",
+    "resolution_evidence": "Eight current page SSR fixtures and 16 real Chromium cases: four target Account-role editor forms under an authorized synthetic creator, single/multi-branch modes, mobile/desktop widths. Current CSS and current component markup; synthetic company/auth; not full app navigation or native-device acceptance."
   },
   {
     "id": "A236-F01",
