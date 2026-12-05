@@ -1,0 +1,3353 @@
+[
+  {
+    "id": "TST001",
+    "original_path_text": "android/app/src/test/java/com/salespunch360/mobile/AccountSaleCustomerFlowTest.kt",
+    "source": "android/app/src/test/java/com/salespunch360/mobile/AccountSaleCustomerFlowTest.kt",
+    "match": "EXACT",
+    "case_counts": {},
+    "status": "NATIVE_JVM_EXECUTED_BOTH_VARIANTS_DEVICE_PENDING",
+    "native_variant_results": {
+      "testDebugUnitTest": {
+        "junit_file": "docs/android-local-execution-2026-11-28/test-results/testDebugUnitTest/TEST-com.salespunch360.mobile.AccountSaleCustomerFlowTest.xml",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "testReleaseUnitTest": {
+        "junit_file": "docs/android-local-execution-2026-11-28/test-results/testReleaseUnitTest/TEST-com.salespunch360.mobile.AccountSaleCustomerFlowTest.xml",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    }
+  },
+  {
+    "id": "TST002",
+    "original_path_text": "android/app/src/test/java/com/salespunch360/mobile/F3MCorrectionTest.kt",
+    "source": "android/app/src/test/java/com/salespunch360/mobile/F3MCorrectionTest.kt",
+    "match": "EXACT",
+    "case_counts": {},
+    "status": "NATIVE_JVM_EXECUTED_BOTH_VARIANTS_DEVICE_PENDING",
+    "native_variant_results": {
+      "testDebugUnitTest": {
+        "junit_file": "docs/android-local-execution-2026-11-28/test-results/testDebugUnitTest/TEST-com.salespunch360.mobile.F3MCorrectionTest.xml",
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "testReleaseUnitTest": {
+        "junit_file": "docs/android-local-execution-2026-11-28/test-results/testReleaseUnitTest/TEST-com.salespunch360.mobile.F3MCorrectionTest.xml",
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    }
+  },
+  {
+    "id": "TST003",
+    "original_path_text": "android/app/src/test/java/com/salespunch360/mobile/FoundationTest.kt",
+    "source": "android/app/src/test/java/com/salespunch360/mobile/FoundationTest.kt",
+    "match": "EXACT",
+    "case_counts": {},
+    "status": "NATIVE_JVM_EXECUTED_BOTH_VARIANTS_DEVICE_PENDING",
+    "native_variant_results": {
+      "testDebugUnitTest": {
+        "junit_file": "docs/android-local-execution-2026-11-28/test-results/testDebugUnitTest/TEST-com.salespunch360.mobile.FoundationTest.xml",
+        "tests": 15,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "testReleaseUnitTest": {
+        "junit_file": "docs/android-local-execution-2026-11-28/test-results/testReleaseUnitTest/TEST-com.salespunch360.mobile.FoundationTest.xml",
+        "tests": 15,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    }
+  },
+  {
+    "id": "TST004",
+    "original_path_text": "android/app/src/test/java/com/salespunch360/mobile/data/AttendanceRequestTimestampTest.kt",
+    "source": "android/app/src/test/java/com/salespunch360/mobile/data/AttendanceRequestTimestampTest.kt",
+    "match": "EXACT",
+    "case_counts": {},
+    "status": "NATIVE_JVM_EXECUTED_BOTH_VARIANTS_DEVICE_PENDING",
+    "native_variant_results": {
+      "testDebugUnitTest": {
+        "junit_file": "docs/android-local-execution-2026-11-28/test-results/testDebugUnitTest/TEST-com.salespunch360.mobile.data.AttendanceRequestTimestampTest.xml",
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "testReleaseUnitTest": {
+        "junit_file": "docs/android-local-execution-2026-11-28/test-results/testReleaseUnitTest/TEST-com.salespunch360.mobile.data.AttendanceRequestTimestampTest.xml",
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    }
+  },
+  {
+    "id": "TST005",
+    "original_path_text": "android/app/src/test/java/com/salespunch360/mobile/data/SecureSessionRaceTest.kt",
+    "source": "android/app/src/test/java/com/salespunch360/mobile/data/SecureSessionRaceTest.kt",
+    "match": "EXACT",
+    "case_counts": {},
+    "status": "NATIVE_JVM_EXECUTED_BOTH_VARIANTS_DEVICE_PENDING",
+    "native_variant_results": {
+      "testDebugUnitTest": {
+        "junit_file": "docs/android-local-execution-2026-11-28/test-results/testDebugUnitTest/TEST-com.salespunch360.mobile.data.SecureSessionRaceTest.xml",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "testReleaseUnitTest": {
+        "junit_file": "docs/android-local-execution-2026-11-28/test-results/testReleaseUnitTest/TEST-com.salespunch360.mobile.data.SecureSessionRaceTest.xml",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    }
+  },
+  {
+    "id": "TST006",
+    "original_path_text": "android/app/src/test/java/com/salespunch360/mobile/data/WorkspaceStateTest.kt",
+    "source": "android/app/src/test/java/com/salespunch360/mobile/data/WorkspaceStateTest.kt",
+    "match": "EXACT",
+    "case_counts": {},
+    "status": "NATIVE_JVM_EXECUTED_BOTH_VARIANTS_DEVICE_PENDING",
+    "native_variant_results": {
+      "testDebugUnitTest": {
+        "junit_file": "docs/android-local-execution-2026-11-28/test-results/testDebugUnitTest/TEST-com.salespunch360.mobile.data.WorkspaceStateTest.xml",
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "testReleaseUnitTest": {
+        "junit_file": "docs/android-local-execution-2026-11-28/test-results/testReleaseUnitTest/TEST-com.salespunch360.mobile.data.WorkspaceStateTest.xml",
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    }
+  },
+  {
+    "id": "TST007",
+    "original_path_text": "android/app/src/test/java/com/salespunch360/mobile/location/DeviceLocationTimestampTest.kt",
+    "source": "android/app/src/test/java/com/salespunch360/mobile/location/DeviceLocationTimestampTest.kt",
+    "match": "EXACT",
+    "case_counts": {},
+    "status": "NATIVE_JVM_EXECUTED_BOTH_VARIANTS_DEVICE_PENDING",
+    "native_variant_results": {
+      "testDebugUnitTest": {
+        "junit_file": "docs/android-local-execution-2026-11-28/test-results/testDebugUnitTest/TEST-com.salespunch360.mobile.location.DeviceLocationTimestampTest.xml",
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "testReleaseUnitTest": {
+        "junit_file": "docs/android-local-execution-2026-11-28/test-results/testReleaseUnitTest/TEST-com.salespunch360.mobile.location.DeviceLocationTimestampTest.xml",
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    }
+  },
+  {
+    "id": "TST008",
+    "original_path_text": "android/app/src/test/java/com/salespunch360/mobile/location/LocationSyncEngineTest.kt",
+    "source": "android/app/src/test/java/com/salespunch360/mobile/location/LocationSyncEngineTest.kt",
+    "match": "EXACT",
+    "case_counts": {},
+    "status": "NATIVE_JVM_EXECUTED_BOTH_VARIANTS_DEVICE_PENDING",
+    "native_variant_results": {
+      "testDebugUnitTest": {
+        "junit_file": "docs/android-local-execution-2026-11-28/test-results/testDebugUnitTest/TEST-com.salespunch360.mobile.location.LocationSyncEngineTest.xml",
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "testReleaseUnitTest": {
+        "junit_file": "docs/android-local-execution-2026-11-28/test-results/testReleaseUnitTest/TEST-com.salespunch360.mobile.location.LocationSyncEngineTest.xml",
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    }
+  },
+  {
+    "id": "TST009",
+    "original_path_text": "e2e/accessibility-performance.spec.ts",
+    "source": "e2e/accessibility-performance.spec.ts",
+    "match": "EXACT",
+    "case_counts": {},
+    "status": "COMPLETED_BROWSER_EXECUTION_BOUNDED",
+    "browser_case_counts": {
+      "passed": 4
+    }
+  },
+  {
+    "id": "TST010",
+    "original_path_text": "e2e/account-release.spec.ts",
+    "source": "e2e/account-release.spec.ts",
+    "match": "EXACT",
+    "case_counts": {},
+    "status": "COMPLETED_BROWSER_EXECUTION_BOUNDED",
+    "browser_case_counts": {
+      "passed": 10
+    }
+  },
+  {
+    "id": "TST011",
+    "original_path_text": "e2e/sale-invoice-save.spec.ts",
+    "source": "e2e/sale-invoice-save.spec.ts",
+    "match": "EXACT",
+    "case_counts": {},
+    "status": "COMPLETED_BROWSER_EXECUTION_BOUNDED",
+    "browser_case_counts": {
+      "passed": 2
+    }
+  },
+  {
+    "id": "TST012",
+    "original_path_text": "e2e/stage10.spec.ts",
+    "source": "e2e/stage10.spec.ts",
+    "match": "EXACT",
+    "case_counts": {},
+    "status": "COMPLETED_BROWSER_EXECUTION_BOUNDED",
+    "browser_case_counts": {
+      "passed": 8
+    }
+  },
+  {
+    "id": "TST013",
+    "original_path_text": "prisma/migrations/20260911250000_a11_a14_final_accounting_corrections/migration.contract.test.ts",
+    "source": "prisma/migrations/20260911250000_a11_a14_final_accounting_corrections/migration.contract.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 2
+    }
+  },
+  {
+    "id": "TST014",
+    "original_path_text": "prisma/migrations/a1-account-core.contract.test.ts",
+    "source": "prisma/migrations/a1-account-core.contract.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 15
+    }
+  },
+  {
+    "id": "TST015",
+    "original_path_text": "prisma/migrations/a11-a14-expansion.contract.test.ts",
+    "source": "prisma/migrations/a11-a14-expansion.contract.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 4
+    }
+  },
+  {
+    "id": "TST016",
+    "original_path_text": "prisma/migrations/a15-a17-finalization.contract.test.ts",
+    "source": "prisma/migrations/a15-a17-finalization.contract.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 3
+    }
+  },
+  {
+    "id": "TST017",
+    "original_path_text": "prisma/migrations/a2-accounting-engine.contract.test.ts",
+    "source": "prisma/migrations/a2-accounting-engine.contract.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 10
+    }
+  },
+  {
+    "id": "TST018",
+    "original_path_text": "prisma/migrations/a2-journal-line-immutability.contract.test.ts",
+    "source": "prisma/migrations/a2-journal-line-immutability.contract.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 5
+    }
+  },
+  {
+    "id": "TST019",
+    "original_path_text": "prisma/migrations/a4-a5-hardening.contract.test.ts",
+    "source": "prisma/migrations/a4-a5-hardening.contract.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 21
+    }
+  },
+  {
+    "id": "TST020",
+    "original_path_text": "prisma/migrations/a4-a5-modules.contract.test.ts",
+    "source": "prisma/migrations/a4-a5-modules.contract.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 3
+    }
+  },
+  {
+    "id": "TST021",
+    "original_path_text": "prisma/migrations/f0-f6-final-closure.contract.test.ts",
+    "source": "prisma/migrations/f0-f6-final-closure.contract.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 4
+    }
+  },
+  {
+    "id": "TST022",
+    "original_path_text": "prisma/migrations/f0-f6-tenant-invariants.contract.test.ts",
+    "source": "prisma/migrations/f0-f6-tenant-invariants.contract.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 4
+    }
+  },
+  {
+    "id": "TST023",
+    "original_path_text": "prisma/migrations/f3kl-canonical-sales-billing.contract.test.ts",
+    "source": "prisma/migrations/f3kl-canonical-sales-billing.contract.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 5
+    }
+  },
+  {
+    "id": "TST024",
+    "original_path_text": "prisma/migrations/f4-registration-company-setup.contract.test.ts",
+    "source": "prisma/migrations/f4-registration-company-setup.contract.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 1
+    }
+  },
+  {
+    "id": "TST025",
+    "original_path_text": "prisma/migrations/minimal-employee-profile.contract.test.ts",
+    "source": "prisma/migrations/minimal-employee-profile.contract.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 1
+    }
+  },
+  {
+    "id": "TST026",
+    "original_path_text": "prisma/migrations/roles-permission-foundation.contract.test.ts",
+    "source": "prisma/migrations/roles-permission-foundation.contract.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 1
+    }
+  },
+  {
+    "id": "TST027",
+    "original_path_text": "prisma/migrations/workspace-lifecycle.contract.test.ts",
+    "source": "prisma/migrations/workspace-lifecycle.contract.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 5
+    }
+  },
+  {
+    "id": "TST028",
+    "original_path_text": "prisma/migrations/y02-y03-corrections.contract.test.ts",
+    "source": "prisma/migrations/y02-y03-corrections.contract.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 5
+    }
+  },
+  {
+    "id": "TST029",
+    "original_path_text": "scripts/check-production-health.test.ts",
+    "source": "scripts/check-production-health.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 10
+    }
+  },
+  {
+    "id": "TST030",
+    "original_path_text": "scripts/migrate-deploy-safe.contract.test.ts",
+    "source": "scripts/migrate-deploy-safe.contract.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 3
+    }
+  },
+  {
+    "id": "TST031",
+    "original_path_text": "scripts/recovery-drill.test.ts",
+    "source": "scripts/recovery-drill.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 4
+    }
+  },
+  {
+    "id": "TST032",
+    "original_path_text": "src/app/actions/auth.sign-in.test.ts",
+    "source": "src/app/actions/auth.sign-in.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 8
+    }
+  },
+  {
+    "id": "TST033",
+    "original_path_text": "src/app/actions/change-password.test.ts",
+    "source": "src/app/actions/change-password.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 7
+    }
+  },
+  {
+    "id": "TST034",
+    "original_path_text": "src/app/actions/commercial.test.ts",
+    "source": "src/app/actions/commercial.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 17
+    }
+  },
+  {
+    "id": "TST035",
+    "original_path_text": "src/app/actions/customers.r2.test.ts",
+    "source": "src/app/actions/customers.r2.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 3
+    }
+  },
+  {
+    "id": "TST036",
+    "original_path_text": "src/app/actions/email-verification.test.ts",
+    "source": "src/app/actions/email-verification.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 4
+    }
+  },
+  {
+    "id": "TST037",
+    "original_path_text": "src/app/actions/permanent-company-delete.test.ts",
+    "source": "src/app/actions/permanent-company-delete.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 2
+    }
+  },
+  {
+    "id": "TST038",
+    "original_path_text": "src/app/actions/visits.test.ts",
+    "source": "src/app/actions/visits.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 17
+    }
+  },
+  {
+    "id": "TST039",
+    "original_path_text": "src/app/admin/billing/f3kl-ui.regression.test.ts",
+    "source": "src/app/admin/billing/f3kl-ui.regression.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 2
+    }
+  },
+  {
+    "id": "TST040",
+    "original_path_text": "src/app/admin/companies/page.test.tsx",
+    "source": "src/app/admin/companies/page.test.tsx",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 1
+    }
+  },
+  {
+    "id": "TST041",
+    "original_path_text": "src/app/api/account/inventory/stock-summary/stock-summary-export.test.ts",
+    "source": "src/app/api/account/inventory/stock-summary/stock-summary-export.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 2
+    }
+  },
+  {
+    "id": "TST042",
+    "original_path_text": "src/app/api/account/print/[documentType]/[id]/route.test.ts",
+    "source": "src/app/api/account/print/[documentType]/[id]/route.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 4
+    }
+  },
+  {
+    "id": "TST043",
+    "original_path_text": "src/app/api/company-logo/route.test.ts",
+    "source": "src/app/api/company-logo/route.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 2
+    }
+  },
+  {
+    "id": "TST044",
+    "original_path_text": "src/app/api/reports/[report]/excel/route.test.ts",
+    "source": "src/app/api/reports/[report]/excel/route.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 2
+    }
+  },
+  {
+    "id": "TST045",
+    "original_path_text": "src/app/api/v1/mobile/leads-input.routes.test.ts",
+    "source": "src/app/api/v1/mobile/leads-input.routes.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 5
+    }
+  },
+  {
+    "id": "TST046",
+    "original_path_text": "src/app/api/v1/mobile/mobile-domain-error.routes.test.ts",
+    "source": "src/app/api/v1/mobile/mobile-domain-error.routes.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 17
+    }
+  },
+  {
+    "id": "TST047",
+    "original_path_text": "src/app/api/v1/mobile/mobile-error-contract.routes.test.ts",
+    "source": "src/app/api/v1/mobile/mobile-error-contract.routes.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 14
+    }
+  },
+  {
+    "id": "TST048",
+    "original_path_text": "src/app/api/v1/mobile/mobile-unauthorized.routes.test.ts",
+    "source": "src/app/api/v1/mobile/mobile-unauthorized.routes.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 14
+    }
+  },
+  {
+    "id": "TST049",
+    "original_path_text": "src/app/register/registration-form.contract.test.ts",
+    "source": "src/app/register/registration-form.contract.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 3
+    }
+  },
+  {
+    "id": "TST050",
+    "original_path_text": "src/app/workspace/account/transactions/money/money-form.test.ts",
+    "source": "src/app/workspace/account/transactions/money/money-form.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 4
+    }
+  },
+  {
+    "id": "TST051",
+    "original_path_text": "src/app/workspace/account/transactions/new/commercial-editor.test.ts",
+    "source": "src/app/workspace/account/transactions/new/commercial-editor.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 11
+    }
+  },
+  {
+    "id": "TST052",
+    "original_path_text": "src/app/workspace/account/transactions/new/commercial-projects.test.ts",
+    "source": "src/app/workspace/account/transactions/new/commercial-projects.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 3
+    }
+  },
+  {
+    "id": "TST053",
+    "original_path_text": "src/app/workspace/account/transactions/new/sale-invoice-editor.test.ts",
+    "source": "src/app/workspace/account/transactions/new/sale-invoice-editor.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 4
+    }
+  },
+  {
+    "id": "TST054",
+    "original_path_text": "src/app/workspace/account/transactions/new/sale-invoice-vyapar.test.ts",
+    "source": "src/app/workspace/account/transactions/new/sale-invoice-vyapar.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 3
+    }
+  },
+  {
+    "id": "TST055",
+    "original_path_text": "src/app/workspace/attendance/page.test.tsx",
+    "source": "src/app/workspace/attendance/page.test.tsx",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 2
+    }
+  },
+  {
+    "id": "TST056",
+    "original_path_text": "src/app/workspace/check-ins/ui.r egression.test.ts",
+    "source": "src/app/workspace/check-ins/ui.regression.test.ts",
+    "match": "PDF_SPACE_OR_DUPLICATED_L_NORMALIZATION",
+    "case_counts": {
+      "passed": 5
+    }
+  },
+  {
+    "id": "TST057",
+    "original_path_text": "src/app/workspace/checkin-address-ui.r egression.test.ts",
+    "source": "src/app/workspace/checkin-address-ui.regression.test.ts",
+    "match": "PDF_SPACE_OR_DUPLICATED_L_NORMALIZATION",
+    "case_counts": {
+      "passed": 4
+    }
+  },
+  {
+    "id": "TST058",
+    "original_path_text": "src/app/workspace/employees/directory-policy.test.ts",
+    "source": "src/app/workspace/employees/directory-policy.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 25
+    }
+  },
+  {
+    "id": "TST059",
+    "original_path_text": "src/app/workspace/employees/employee-controls.contract.test.ts",
+    "source": "src/app/workspace/employees/employee-controls.contract.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 9
+    }
+  },
+  {
+    "id": "TST060",
+    "original_path_text": "src/app/workspace/employees/f3kl-ui.r egression.test.ts",
+    "source": "src/app/workspace/employees/f3kl-ui.regression.test.ts",
+    "match": "PDF_SPACE_OR_DUPLICATED_L_NORMALIZATION",
+    "case_counts": {
+      "passed": 7
+    }
+  },
+  {
+    "id": "TST061",
+    "original_path_text": "src/app/workspace/employees/page.authorization.test.tsx",
+    "source": "src/app/workspace/employees/page.authorization.test.tsx",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 6
+    }
+  },
+  {
+    "id": "TST062",
+    "original_path_text": "src/app/workspace/employees/presentation.test.ts",
+    "source": "src/app/workspace/employees/presentation.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 2
+    }
+  },
+  {
+    "id": "TST063",
+    "original_path_text": "src/app/workspace/final-ui-batch.contract.test.ts",
+    "source": "src/app/workspace/final-ui-batch.contract.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 5
+    }
+  },
+  {
+    "id": "TST064",
+    "original_path_text": "src/app/workspace/leads/pending-phone-form.test.tsx",
+    "source": "src/app/workspace/leads/pending-phone-form.test.tsx",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 2
+    }
+  },
+  {
+    "id": "TST065",
+    "original_path_text": "src/app/workspace/live-tracking-navigation.test.ts",
+    "source": "src/app/workspace/live-tracking-navigation.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 3
+    }
+  },
+  {
+    "id": "TST066",
+    "original_path_text": "src/app/workspace/reports/expenses/authorization-ui.test.ts",
+    "source": "src/app/workspace/reports/expenses/authorization-ui.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 2
+    }
+  },
+  {
+    "id": "TST067",
+    "original_path_text": "src/app/workspace/ui-cleanup.regression.test.ts",
+    "source": "src/app/workspace/ui-cleanup.regression.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 3
+    }
+  },
+  {
+    "id": "TST068",
+    "original_path_text": "src/app/workspace/ui-sizing.regression.test.ts",
+    "source": "src/app/workspace/ui-sizing.regression.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 4
+    }
+  },
+  {
+    "id": "TST069",
+    "original_path_text": "src/app/workspace/w5b-ui.regression.test.ts",
+    "source": "src/app/workspace/w5b-ui.regression.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 4
+    }
+  },
+  {
+    "id": "TST070",
+    "original_path_text": "src/components/account/__tests__/account-mobile-home.contract.test.ts",
+    "source": "src/components/account/__tests__/account-mobile-home.contract.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 5
+    }
+  },
+  {
+    "id": "TST071",
+    "original_path_text": "src/components/account/__tests__/account-settings.contract.test.ts",
+    "source": "src/components/account/__tests__/account-settings.contract.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 12
+    }
+  },
+  {
+    "id": "TST072",
+    "original_path_text": "src/components/account/__tests__/party-items-ui.contract.test.ts",
+    "source": "src/components/account/__tests__/party-items-ui.contract.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 7
+    }
+  },
+  {
+    "id": "TST073",
+    "original_path_text": "src/components/account/__tests__/sale-settings-corrections.contract.test.ts",
+    "source": "src/components/account/__tests__/sale-settings-corrections.contract.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 5
+    }
+  },
+  {
+    "id": "TST074",
+    "original_path_text": "src/components/account/account-navigation-regression.test.ts",
+    "source": "src/components/account/account-navigation-regression.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 2
+    }
+  },
+  {
+    "id": "TST075",
+    "original_path_text": "src/components/account/account-ui.test.tsx",
+    "source": "src/components/account/account-ui.test.tsx",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 6
+    }
+  },
+  {
+    "id": "TST076",
+    "original_path_text": "src/components/account/d-final-ui.contract.test.ts",
+    "source": "src/components/account/d-final-ui.contract.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 6
+    }
+  },
+  {
+    "id": "TST077",
+    "original_path_text": "src/components/account/save-feedback.test.ts",
+    "source": "src/components/account/save-feedback.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 7
+    }
+  },
+  {
+    "id": "TST078",
+    "original_path_text": "src/components/brand-logo.test.tsx",
+    "source": "src/components/brand-logo.test.tsx",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 1
+    }
+  },
+  {
+    "id": "TST079",
+    "original_path_text": "src/components/public/inquir y-accessibility.test.ts",
+    "source": "src/components/public/inquiry-accessibility.test.ts",
+    "match": "PDF_SPACE_OR_DUPLICATED_L_NORMALIZATION",
+    "case_counts": {
+      "passed": 8
+    }
+  },
+  {
+    "id": "TST080",
+    "original_path_text": "src/components/workspace/company-identity-logo.test.tsx",
+    "source": "src/components/workspace/company-identity-logo.test.tsx",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 2
+    }
+  },
+  {
+    "id": "TST081",
+    "original_path_text": "src/components/workspace/download-excel.test.tsx",
+    "source": "src/components/workspace/download-excel.test.tsx",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 3
+    }
+  },
+  {
+    "id": "TST082",
+    "original_path_text": "src/components/workspace/profile-menu.test.ts",
+    "source": "src/components/workspace/profile-menu.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 1
+    }
+  },
+  {
+    "id": "TST083",
+    "original_path_text": "src/components/workspace/workspace-header.regression.test.ts",
+    "source": "src/components/workspace/workspace-header.regression.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 4
+    }
+  },
+  {
+    "id": "TST084",
+    "original_path_text": "src/components/workspace/workspace-page-header.test.tsx",
+    "source": "src/components/workspace/workspace-page-header.test.tsx",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 1
+    }
+  },
+  {
+    "id": "TST085",
+    "original_path_text": "src/lib/account/a1.test.ts",
+    "source": "src/lib/account/a1.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 6
+    }
+  },
+  {
+    "id": "TST086",
+    "original_path_text": "src/lib/account/a11-a14-runtime-closure.contract.test.ts",
+    "source": "src/lib/account/a11-a14-runtime-closure.contract.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 4
+    }
+  },
+  {
+    "id": "TST087",
+    "original_path_text": "src/lib/account/a15-imports.test.ts",
+    "source": "src/lib/account/a15-imports.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 3
+    }
+  },
+  {
+    "id": "TST088",
+    "original_path_text": "src/lib/account/a16-print-settings.test.ts",
+    "source": "src/lib/account/a16-print-settings.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 5
+    }
+  },
+  {
+    "id": "TST089",
+    "original_path_text": "src/lib/account/a17-navigation.test.ts",
+    "source": "src/lib/account/a17-navigation.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 13
+    }
+  },
+  {
+    "id": "TST090",
+    "original_path_text": "src/lib/account/a6-closure.contract.test.ts",
+    "source": "src/lib/account/a6-closure.contract.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 4
+    }
+  },
+  {
+    "id": "TST091",
+    "original_path_text": "src/lib/account/a6-migration.contract.test.ts",
+    "source": "src/lib/account/a6-migration.contract.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 3
+    }
+  },
+  {
+    "id": "TST092",
+    "original_path_text": "src/lib/account/a8-a10-closure-migration.contract.test.ts",
+    "source": "src/lib/account/a8-a10-closure-migration.contract.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 6
+    }
+  },
+  {
+    "id": "TST093",
+    "original_path_text": "src/lib/account/a8-a10-correction.contract.test.ts",
+    "source": "src/lib/account/a8-a10-correction.contract.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 5
+    }
+  },
+  {
+    "id": "TST094",
+    "original_path_text": "src/lib/account/account-home.test.ts",
+    "source": "src/lib/account/account-home.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 5
+    }
+  },
+  {
+    "id": "TST095",
+    "original_path_text": "src/lib/account/account-items-navigation.contract.test.ts",
+    "source": "src/lib/account/account-items-navigation.contract.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 3
+    }
+  },
+  {
+    "id": "TST096",
+    "original_path_text": "src/lib/account/android-project-parity.test.ts",
+    "source": "src/lib/account/android-project-parity.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 2
+    }
+  },
+  {
+    "id": "TST097",
+    "original_path_text": "src/lib/account/android-purchase-project-parity.test.ts",
+    "source": "src/lib/account/android-purchase-project-parity.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 7
+    }
+  },
+  {
+    "id": "TST098",
+    "original_path_text": "src/lib/account/assets.test.ts",
+    "source": "src/lib/account/assets.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 2
+    }
+  },
+  {
+    "id": "TST099",
+    "original_path_text": "src/lib/account/b1-b4-platform-parity.contract.test.ts",
+    "source": "src/lib/account/b1-b4-platform-parity.contract.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 1
+    }
+  },
+  {
+    "id": "TST100",
+    "original_path_text": "src/lib/account/b12-unified-project.contract.test.ts",
+    "source": "src/lib/account/b12-unified-project.contract.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 8
+    }
+  },
+  {
+    "id": "TST101",
+    "original_path_text": "src/lib/account/branch-dashboard.expenses.test.ts",
+    "source": "src/lib/account/branch-dashboard.expenses.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 1
+    }
+  },
+  {
+    "id": "TST102",
+    "original_path_text": "src/lib/account/commercial-action-errors.test.ts",
+    "source": "src/lib/account/commercial-action-errors.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 6
+    }
+  },
+  {
+    "id": "TST103",
+    "original_path_text": "src/lib/account/commercial-policy.test.ts",
+    "source": "src/lib/account/commercial-policy.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 13
+    }
+  },
+  {
+    "id": "TST104",
+    "original_path_text": "src/lib/account/commercial-project-input.test.ts",
+    "source": "src/lib/account/commercial-project-input.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 11
+    }
+  },
+  {
+    "id": "TST105",
+    "original_path_text": "src/lib/account/commercial-reminders.runtim e.test.ts",
+    "source": "src/lib/account/commercial-reminders.runtime.test.ts",
+    "match": "PDF_SPACE_OR_DUPLICATED_L_NORMALIZATION",
+    "case_counts": {
+      "passed": 4
+    }
+  },
+  {
+    "id": "TST106",
+    "original_path_text": "src/lib/account/commercial.contract.test.ts",
+    "source": "src/lib/account/commercial.contract.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 15
+    }
+  },
+  {
+    "id": "TST107",
+    "original_path_text": "src/lib/account/commercial.runtime.test.ts",
+    "source": "src/lib/account/commercial.runtime.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 12
+    }
+  },
+  {
+    "id": "TST108",
+    "original_path_text": "src/lib/account/customer-branch-isolation.test.ts",
+    "source": "src/lib/account/customer-branch-isolation.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 15
+    }
+  },
+  {
+    "id": "TST109",
+    "original_path_text": "src/lib/account/d-final-branch-context.test.ts",
+    "source": "src/lib/account/d-final-branch-context.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 4
+    }
+  },
+  {
+    "id": "TST110",
+    "original_path_text": "src/lib/account/dashboard-policy.test.ts",
+    "source": "src/lib/account/dashboard-policy.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 7
+    }
+  },
+  {
+    "id": "TST111",
+    "original_path_text": "src/lib/account/document-outstandings-batch.test.ts",
+    "source": "src/lib/account/document-outstandings-batch.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 1
+    }
+  },
+  {
+    "id": "TST112",
+    "original_path_text": "src/lib/account/expenses.test.ts",
+    "source": "src/lib/account/expenses.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 5
+    }
+  },
+  {
+    "id": "TST113",
+    "original_path_text": "src/lib/account/final-corrections.contract.test.ts",
+    "source": "src/lib/account/final-corrections.contract.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 3
+    }
+  },
+  {
+    "id": "TST114",
+    "original_path_text": "src/lib/account/final-corrections.test.ts",
+    "source": "src/lib/account/final-corrections.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 9
+    }
+  },
+  {
+    "id": "TST115",
+    "original_path_text": "src/lib/account/financial-reports.test.ts",
+    "source": "src/lib/account/financial-reports.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 7
+    }
+  },
+  {
+    "id": "TST116",
+    "original_path_text": "src/lib/account/general-settings.test.ts",
+    "source": "src/lib/account/general-settings.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 13
+    }
+  },
+  {
+    "id": "TST117",
+    "original_path_text": "src/lib/account/inventory-policy.test.ts",
+    "source": "src/lib/account/inventory-policy.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 7
+    }
+  },
+  {
+    "id": "TST118",
+    "original_path_text": "src/lib/account/inventory.test.ts",
+    "source": "src/lib/account/inventory.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 4
+    }
+  },
+  {
+    "id": "TST119",
+    "original_path_text": "src/lib/account/item-settings-policy.test.ts",
+    "source": "src/lib/account/item-settings-policy.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 5
+    }
+  },
+  {
+    "id": "TST120",
+    "original_path_text": "src/lib/account/mobile-home.test.ts",
+    "source": "src/lib/account/mobile-home.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 2
+    }
+  },
+  {
+    "id": "TST121",
+    "original_path_text": "src/lib/account/mobile-phase-completion.test.ts",
+    "source": "src/lib/account/mobile-phase-completion.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 3
+    }
+  },
+  {
+    "id": "TST122",
+    "original_path_text": "src/lib/account/module-setup.test.ts",
+    "source": "src/lib/account/module-setup.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 9
+    }
+  },
+  {
+    "id": "TST123",
+    "original_path_text": "src/lib/account/modules.runtime.test.ts",
+    "source": "src/lib/account/modules.runtime.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 9
+    }
+  },
+  {
+    "id": "TST124",
+    "original_path_text": "src/lib/account/modules.test.ts",
+    "source": "src/lib/account/modules.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 4
+    }
+  },
+  {
+    "id": "TST125",
+    "original_path_text": "src/lib/account/money-routes.contract.test.ts",
+    "source": "src/lib/account/money-routes.contract.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 6
+    }
+  },
+  {
+    "id": "TST126",
+    "original_path_text": "src/lib/account/money.test.ts",
+    "source": "src/lib/account/money.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 3
+    }
+  },
+  {
+    "id": "TST127",
+    "original_path_text": "src/lib/account/numbering-sales-invoice.test.ts",
+    "source": "src/lib/account/numbering-sales-invoice.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 2
+    }
+  },
+  {
+    "id": "TST128",
+    "original_path_text": "src/lib/account/numbering.runtime.test.ts",
+    "source": "src/lib/account/numbering.runtime.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 1
+    }
+  },
+  {
+    "id": "TST129",
+    "original_path_text": "src/lib/account/opening-balances.test.ts",
+    "source": "src/lib/account/opening-balances.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 7
+    }
+  },
+  {
+    "id": "TST130",
+    "original_path_text": "src/lib/account/p1-project-workflow.contract.test.ts",
+    "source": "src/lib/account/p1-project-workflow.contract.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 6
+    }
+  },
+  {
+    "id": "TST131",
+    "original_path_text": "src/lib/account/p2-branch-context.test.ts",
+    "source": "src/lib/account/p2-branch-context.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 4
+    }
+  },
+  {
+    "id": "TST132",
+    "original_path_text": "src/lib/account/party-settings.test.ts",
+    "source": "src/lib/account/party-settings.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 4
+    }
+  },
+  {
+    "id": "TST133",
+    "original_path_text": "src/lib/account/project-advance-acceptance.test.ts",
+    "source": "src/lib/account/project-advance-acceptance.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 3
+    }
+  },
+  {
+    "id": "TST134",
+    "original_path_text": "src/lib/account/project-advance.test.ts",
+    "source": "src/lib/account/project-advance.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 3
+    }
+  },
+  {
+    "id": "TST135",
+    "original_path_text": "src/lib/account/project-costing-material.test.ts",
+    "source": "src/lib/account/project-costing-material.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 2
+    }
+  },
+  {
+    "id": "TST136",
+    "original_path_text": "src/lib/account/project-costing.test.ts",
+    "source": "src/lib/account/project-costing.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 14
+    }
+  },
+  {
+    "id": "TST137",
+    "original_path_text": "src/lib/account/project-dashboard-metrics.test.ts",
+    "source": "src/lib/account/project-dashboard-metrics.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 2
+    }
+  },
+  {
+    "id": "TST138",
+    "original_path_text": "src/lib/account/project-material-acceptance.test.ts",
+    "source": "src/lib/account/project-material-acceptance.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 6
+    }
+  },
+  {
+    "id": "TST139",
+    "original_path_text": "src/lib/account/project-material-behavior.test.ts",
+    "source": "src/lib/account/project-material-behavior.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 3
+    }
+  },
+  {
+    "id": "TST140",
+    "original_path_text": "src/lib/account/project-material-consumption.test.ts",
+    "source": "src/lib/account/project-material-consumption.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 2
+    }
+  },
+  {
+    "id": "TST141",
+    "original_path_text": "src/lib/account/project-material-issue.test.ts",
+    "source": "src/lib/account/project-material-issue.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 3
+    }
+  },
+  {
+    "id": "TST142",
+    "original_path_text": "src/lib/account/project-material-ledger.test.ts",
+    "source": "src/lib/account/project-material-ledger.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 3
+    }
+  },
+  {
+    "id": "TST143",
+    "original_path_text": "src/lib/account/project-material-reports.test.ts",
+    "source": "src/lib/account/project-material-reports.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 5
+    }
+  },
+  {
+    "id": "TST144",
+    "original_path_text": "src/lib/account/project-material-return.test.ts",
+    "source": "src/lib/account/project-material-return.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 2
+    }
+  },
+  {
+    "id": "TST145",
+    "original_path_text": "src/lib/account/project-material-reversal.test.ts",
+    "source": "src/lib/account/project-material-reversal.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 2
+    }
+  },
+  {
+    "id": "TST146",
+    "original_path_text": "src/lib/account/project-material-security.test.ts",
+    "source": "src/lib/account/project-material-security.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 6
+    }
+  },
+  {
+    "id": "TST147",
+    "original_path_text": "src/lib/account/project-material-transfer.test.ts",
+    "source": "src/lib/account/project-material-transfer.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 2
+    }
+  },
+  {
+    "id": "TST148",
+    "original_path_text": "src/lib/account/project-material-workflows.contract.test.ts",
+    "source": "src/lib/account/project-material-workflows.contract.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 2
+    }
+  },
+  {
+    "id": "TST149",
+    "original_path_text": "src/lib/account/project-payment-in.test.ts",
+    "source": "src/lib/account/project-payment-in.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 2
+    }
+  },
+  {
+    "id": "TST150",
+    "original_path_text": "src/lib/account/project-purchase-inventory.runtime.test.ts",
+    "source": "src/lib/account/project-purchase-inventory.runtime.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 4
+    }
+  },
+  {
+    "id": "TST151",
+    "original_path_text": "src/lib/account/projects.authorization.test.ts",
+    "source": "src/lib/account/projects.authorization.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 2
+    }
+  },
+  {
+    "id": "TST152",
+    "original_path_text": "src/lib/account/projects.closure.test.ts",
+    "source": "src/lib/account/projects.closure.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 18
+    }
+  },
+  {
+    "id": "TST153",
+    "original_path_text": "src/lib/account/projects.security.test.ts",
+    "source": "src/lib/account/projects.security.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 6
+    }
+  },
+  {
+    "id": "TST154",
+    "original_path_text": "src/lib/account/projects.validation.test.ts",
+    "source": "src/lib/account/projects.validation.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 3
+    }
+  },
+  {
+    "id": "TST155",
+    "original_path_text": "src/lib/account/purchase-al ocations.test.ts",
+    "source": "src/lib/account/purchase-allocations.test.ts",
+    "match": "PDF_SPACE_OR_DUPLICATED_L_NORMALIZATION",
+    "case_counts": {
+      "passed": 7
+    }
+  },
+  {
+    "id": "TST156",
+    "original_path_text": "src/lib/account/purchase-classification.test.ts",
+    "source": "src/lib/account/purchase-classification.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 8
+    }
+  },
+  {
+    "id": "TST157",
+    "original_path_text": "src/lib/account/purchase-detail-history.test.ts",
+    "source": "src/lib/account/purchase-detail-history.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 2
+    }
+  },
+  {
+    "id": "TST158",
+    "original_path_text": "src/lib/account/purchase-document-details.test.ts",
+    "source": "src/lib/account/purchase-document-details.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 5
+    }
+  },
+  {
+    "id": "TST159",
+    "original_path_text": "src/lib/account/purchase-document-phase3.contract.test.ts",
+    "source": "src/lib/account/purchase-document-phase3.contract.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 3
+    }
+  },
+  {
+    "id": "TST160",
+    "original_path_text": "src/lib/account/purchase-posting-classification.test.ts",
+    "source": "src/lib/account/purchase-posting-classification.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 2
+    }
+  },
+  {
+    "id": "TST161",
+    "original_path_text": "src/lib/account/purchase-project-independence.test.ts",
+    "source": "src/lib/account/purchase-project-independence.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 7
+    }
+  },
+  {
+    "id": "TST162",
+    "original_path_text": "src/lib/account/r2-performance.test.ts",
+    "source": "src/lib/account/r2-performance.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 6
+    }
+  },
+  {
+    "id": "TST163",
+    "original_path_text": "src/lib/account/r2-project-history.test.ts",
+    "source": "src/lib/account/r2-project-history.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 5
+    }
+  },
+  {
+    "id": "TST164",
+    "original_path_text": "src/lib/account/sale-invoice-save.runtime.test.ts",
+    "source": "src/lib/account/sale-invoice-save.runtime.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 21
+    }
+  },
+  {
+    "id": "TST165",
+    "original_path_text": "src/lib/account/sale-warehouse.test.ts",
+    "source": "src/lib/account/sale-warehouse.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 6
+    }
+  },
+  {
+    "id": "TST166",
+    "original_path_text": "src/lib/account/service.runtime.test.ts",
+    "source": "src/lib/account/service.runtime.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 5
+    }
+  },
+  {
+    "id": "TST167",
+    "original_path_text": "src/lib/account/signatures.test.ts",
+    "source": "src/lib/account/signatures.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 3
+    }
+  },
+  {
+    "id": "TST168",
+    "original_path_text": "src/lib/account/tax.test.ts",
+    "source": "src/lib/account/tax.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 5
+    }
+  },
+  {
+    "id": "TST169",
+    "original_path_text": "src/lib/account/three-blockers.test.ts",
+    "source": "src/lib/account/three-blockers.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 15
+    }
+  },
+  {
+    "id": "TST170",
+    "original_path_text": "src/lib/account/transaction-settings.test.ts",
+    "source": "src/lib/account/transaction-settings.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 2
+    }
+  },
+  {
+    "id": "TST171",
+    "original_path_text": "src/lib/account/won-project-handoff.contract.test.ts",
+    "source": "src/lib/account/won-project-handoff.contract.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 4
+    }
+  },
+  {
+    "id": "TST172",
+    "original_path_text": "src/lib/account/y01-document-policy.test.ts",
+    "source": "src/lib/account/y01-document-policy.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 6
+    }
+  },
+  {
+    "id": "TST173",
+    "original_path_text": "src/lib/account/y04-print-coverage.test.ts",
+    "source": "src/lib/account/y04-print-coverage.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 52
+    }
+  },
+  {
+    "id": "TST174",
+    "original_path_text": "src/lib/account/y05-branch-pages.test.ts",
+    "source": "src/lib/account/y05-branch-pages.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 9
+    }
+  },
+  {
+    "id": "TST175",
+    "original_path_text": "src/lib/account/y06-prebuild-audit.test.ts",
+    "source": "src/lib/account/y06-prebuild-audit.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 3
+    }
+  },
+  {
+    "id": "TST176",
+    "original_path_text": "src/lib/accounting/accounting.test.ts",
+    "source": "src/lib/accounting/accounting.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 6
+    }
+  },
+  {
+    "id": "TST177",
+    "original_path_text": "src/lib/accounting/service.contract.test.ts",
+    "source": "src/lib/accounting/service.contract.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 5
+    }
+  },
+  {
+    "id": "TST178",
+    "original_path_text": "src/lib/accounting/service.runtime.test.ts",
+    "source": "src/lib/accounting/service.runtime.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 27
+    }
+  },
+  {
+    "id": "TST179",
+    "original_path_text": "src/lib/admin/dashboard.test.ts",
+    "source": "src/lib/admin/dashboard.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 3
+    }
+  },
+  {
+    "id": "TST180",
+    "original_path_text": "src/lib/admin/permanent-company-delete.test.ts",
+    "source": "src/lib/admin/permanent-company-delete.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 24
+    }
+  },
+  {
+    "id": "TST181",
+    "original_path_text": "src/lib/attendance/overview.security.test.ts",
+    "source": "src/lib/attendance/overview.security.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 2
+    }
+  },
+  {
+    "id": "TST182",
+    "original_path_text": "src/lib/attendance/policy.test.ts",
+    "source": "src/lib/attendance/policy.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 4
+    }
+  },
+  {
+    "id": "TST183",
+    "original_path_text": "src/lib/attendance/start.security.test.ts",
+    "source": "src/lib/attendance/start.security.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 3
+    }
+  },
+  {
+    "id": "TST184",
+    "original_path_text": "src/lib/attendance/validation.test.ts",
+    "source": "src/lib/attendance/validation.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 9
+    }
+  },
+  {
+    "id": "TST185",
+    "original_path_text": "src/lib/auth/account-capabilities.test.ts",
+    "source": "src/lib/auth/account-capabilities.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 3
+    }
+  },
+  {
+    "id": "TST186",
+    "original_path_text": "src/lib/auth/authorization.global-admin.test.ts",
+    "source": "src/lib/auth/authorization.global-admin.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 7
+    }
+  },
+  {
+    "id": "TST187",
+    "original_path_text": "src/lib/auth/authorization.mutation.test.ts",
+    "source": "src/lib/auth/authorization.mutation.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 2
+    }
+  },
+  {
+    "id": "TST188",
+    "original_path_text": "src/lib/auth/authorization.workspace.test.ts",
+    "source": "src/lib/auth/authorization.workspace.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 20
+    }
+  },
+  {
+    "id": "TST189",
+    "original_path_text": "src/lib/auth/customer-admin-mutation.regression.test.ts",
+    "source": "src/lib/auth/customer-admin-mutation.regression.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 2
+    }
+  },
+  {
+    "id": "TST190",
+    "original_path_text": "src/lib/auth/eligibility.test.ts",
+    "source": "src/lib/auth/eligibility.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 1
+    }
+  },
+  {
+    "id": "TST191",
+    "original_path_text": "src/lib/auth/email-verification.test.ts",
+    "source": "src/lib/auth/email-verification.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 10
+    }
+  },
+  {
+    "id": "TST192",
+    "original_path_text": "src/lib/auth/initial-super-admin.test.ts",
+    "source": "src/lib/auth/initial-super-admin.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 6
+    }
+  },
+  {
+    "id": "TST193",
+    "original_path_text": "src/lib/auth/lifecycle.test.ts",
+    "source": "src/lib/auth/lifecycle.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 11
+    }
+  },
+  {
+    "id": "TST194",
+    "original_path_text": "src/lib/auth/office-manager.test.ts",
+    "source": "src/lib/auth/office-manager.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 10
+    }
+  },
+  {
+    "id": "TST195",
+    "original_path_text": "src/lib/auth/p1-workspace.test.ts",
+    "source": "src/lib/auth/p1-workspace.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 8
+    }
+  },
+  {
+    "id": "TST196",
+    "original_path_text": "src/lib/auth/permissions.test.ts",
+    "source": "src/lib/auth/permissions.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 20
+    }
+  },
+  {
+    "id": "TST197",
+    "original_path_text": "src/lib/auth/registration.test.ts",
+    "source": "src/lib/auth/registration.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 2
+    }
+  },
+  {
+    "id": "TST198",
+    "original_path_text": "src/lib/auth/routing.test.ts",
+    "source": "src/lib/auth/routing.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 2
+    }
+  },
+  {
+    "id": "TST199",
+    "original_path_text": "src/lib/auth/s1-access-matrix.test.ts",
+    "source": "src/lib/auth/s1-access-matrix.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 5
+    }
+  },
+  {
+    "id": "TST200",
+    "original_path_text": "src/lib/auth/sales-header-policy.test.ts",
+    "source": "src/lib/auth/sales-header-policy.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 8
+    }
+  },
+  {
+    "id": "TST201",
+    "original_path_text": "src/lib/auth/sales-user-admin-permission.test.ts",
+    "source": "src/lib/auth/sales-user-admin-permission.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 4
+    }
+  },
+  {
+    "id": "TST202",
+    "original_path_text": "src/lib/auth/single-active-login.test.ts",
+    "source": "src/lib/auth/single-active-login.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 7
+    }
+  },
+  {
+    "id": "TST203",
+    "original_path_text": "src/lib/auth/validation.test.ts",
+    "source": "src/lib/auth/validation.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 18
+    }
+  },
+  {
+    "id": "TST204",
+    "original_path_text": "src/lib/auth/workspace-policy.test.ts",
+    "source": "src/lib/auth/workspace-policy.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 28
+    }
+  },
+  {
+    "id": "TST205",
+    "original_path_text": "src/lib/bil ing/bil ing.test.ts",
+    "source": "src/lib/billing/billing.test.ts",
+    "match": "PDF_SPACE_OR_DUPLICATED_L_NORMALIZATION",
+    "case_counts": {
+      "passed": 34
+    }
+  },
+  {
+    "id": "TST206",
+    "original_path_text": "src/lib/bil ing/combined-order.test.ts",
+    "source": "src/lib/billing/combined-order.test.ts",
+    "match": "PDF_SPACE_OR_DUPLICATED_L_NORMALIZATION",
+    "case_counts": {
+      "passed": 6
+    }
+  },
+  {
+    "id": "TST207",
+    "original_path_text": "src/lib/bil ing/current-term.test.ts",
+    "source": "src/lib/billing/current-term.test.ts",
+    "match": "PDF_SPACE_OR_DUPLICATED_L_NORMALIZATION",
+    "case_counts": {
+      "passed": 4
+    }
+  },
+  {
+    "id": "TST208",
+    "original_path_text": "src/lib/bil ing/entitlement.test.ts",
+    "source": "src/lib/billing/entitlement.test.ts",
+    "match": "PDF_SPACE_OR_DUPLICATED_L_NORMALIZATION",
+    "case_counts": {
+      "passed": 3
+    }
+  },
+  {
+    "id": "TST209",
+    "original_path_text": "src/lib/bil ing/global-admin-authorization.test.ts",
+    "source": "src/lib/billing/global-admin-authorization.test.ts",
+    "match": "PDF_SPACE_OR_DUPLICATED_L_NORMALIZATION",
+    "case_counts": {
+      "passed": 3
+    }
+  },
+  {
+    "id": "TST210",
+    "original_path_text": "src/lib/bil ing/manual-payment-flow.contract.test.ts",
+    "source": "src/lib/billing/manual-payment-flow.contract.test.ts",
+    "match": "PDF_SPACE_OR_DUPLICATED_L_NORMALIZATION",
+    "case_counts": {
+      "passed": 6
+    }
+  },
+  {
+    "id": "TST211",
+    "original_path_text": "src/lib/bil ing/order-serialization.test.ts",
+    "source": "src/lib/billing/order-serialization.test.ts",
+    "match": "PDF_SPACE_OR_DUPLICATED_L_NORMALIZATION",
+    "case_counts": {
+      "passed": 10
+    }
+  },
+  {
+    "id": "TST212",
+    "original_path_text": "src/lib/bil ing/price-versioning.test.ts",
+    "source": "src/lib/billing/price-versioning.test.ts",
+    "match": "PDF_SPACE_OR_DUPLICATED_L_NORMALIZATION",
+    "case_counts": {
+      "passed": 7
+    }
+  },
+  {
+    "id": "TST213",
+    "original_path_text": "src/lib/bil ing/retention.test.ts",
+    "source": "src/lib/billing/retention.test.ts",
+    "match": "PDF_SPACE_OR_DUPLICATED_L_NORMALIZATION",
+    "case_counts": {
+      "passed": 10
+    }
+  },
+  {
+    "id": "TST214",
+    "original_path_text": "src/lib/bil ing/sales-entitlement-isolation.test.ts",
+    "source": "src/lib/billing/sales-entitlement-isolation.test.ts",
+    "match": "PDF_SPACE_OR_DUPLICATED_L_NORMALIZATION",
+    "case_counts": {
+      "passed": 3
+    }
+  },
+  {
+    "id": "TST215",
+    "original_path_text": "src/lib/bil ing/seat-reduction.test.ts",
+    "source": "src/lib/billing/seat-reduction.test.ts",
+    "match": "PDF_SPACE_OR_DUPLICATED_L_NORMALIZATION",
+    "case_counts": {
+      "passed": 3
+    }
+  },
+  {
+    "id": "TST216",
+    "original_path_text": "src/lib/bil ing/service-concurrency.test.ts",
+    "source": "src/lib/billing/service-concurrency.test.ts",
+    "match": "PDF_SPACE_OR_DUPLICATED_L_NORMALIZATION",
+    "case_counts": {
+      "passed": 12
+    }
+  },
+  {
+    "id": "TST217",
+    "original_path_text": "src/lib/bil ing/telecaller-surface.contract.test.ts",
+    "source": "src/lib/billing/telecaller-surface.contract.test.ts",
+    "match": "PDF_SPACE_OR_DUPLICATED_L_NORMALIZATION",
+    "case_counts": {
+      "passed": 4
+    }
+  },
+  {
+    "id": "TST218",
+    "original_path_text": "src/lib/branches/assignment.test.ts",
+    "source": "src/lib/branches/assignment.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 19
+    }
+  },
+  {
+    "id": "TST219",
+    "original_path_text": "src/lib/branches/boundaries.r egression.test.ts",
+    "source": "src/lib/branches/boundaries.regression.test.ts",
+    "match": "PDF_SPACE_OR_DUPLICATED_L_NORMALIZATION",
+    "case_counts": {
+      "passed": 3
+    }
+  },
+  {
+    "id": "TST220",
+    "original_path_text": "src/lib/branches/management.test.ts",
+    "source": "src/lib/branches/management.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 2
+    }
+  },
+  {
+    "id": "TST221",
+    "original_path_text": "src/lib/branches/operational-scope.test.ts",
+    "source": "src/lib/branches/operational-scope.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 3
+    }
+  },
+  {
+    "id": "TST222",
+    "original_path_text": "src/lib/branches/runtime-integration.test.ts",
+    "source": "src/lib/branches/runtime-integration.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 4
+    }
+  },
+  {
+    "id": "TST223",
+    "original_path_text": "src/lib/branches/validation.test.ts",
+    "source": "src/lib/branches/validation.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 7
+    }
+  },
+  {
+    "id": "TST224",
+    "original_path_text": "src/lib/company/logo-contract.regression.test.ts",
+    "source": "src/lib/company/logo-contract.regression.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 4
+    }
+  },
+  {
+    "id": "TST225",
+    "original_path_text": "src/lib/company/logo.test.ts",
+    "source": "src/lib/company/logo.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 3
+    }
+  },
+  {
+    "id": "TST226",
+    "original_path_text": "src/lib/company/profile.security.test.ts",
+    "source": "src/lib/company/profile.security.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 19
+    }
+  },
+  {
+    "id": "TST227",
+    "original_path_text": "src/lib/customers/r2-corrections.test.ts",
+    "source": "src/lib/customers/r2-corrections.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 6
+    }
+  },
+  {
+    "id": "TST228",
+    "original_path_text": "src/lib/customers/service.security.test.ts",
+    "source": "src/lib/customers/service.security.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 4
+    }
+  },
+  {
+    "id": "TST229",
+    "original_path_text": "src/lib/customers/validation.test.ts",
+    "source": "src/lib/customers/validation.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 4
+    }
+  },
+  {
+    "id": "TST230",
+    "original_path_text": "src/lib/employees/authorization-boundary.test.ts",
+    "source": "src/lib/employees/authorization-boundary.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 10
+    }
+  },
+  {
+    "id": "TST231",
+    "original_path_text": "src/lib/employees/email-unique.test.ts",
+    "source": "src/lib/employees/email-unique.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 3
+    }
+  },
+  {
+    "id": "TST232",
+    "original_path_text": "src/lib/employees/financial-foundation.test.ts",
+    "source": "src/lib/employees/financial-foundation.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 3
+    }
+  },
+  {
+    "id": "TST233",
+    "original_path_text": "src/lib/employees/manager-type-transition.test.ts",
+    "source": "src/lib/employees/manager-type-transition.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 9
+    }
+  },
+  {
+    "id": "TST234",
+    "original_path_text": "src/lib/employees/manager-type.regression.test.ts",
+    "source": "src/lib/employees/manager-type.regression.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 3
+    }
+  },
+  {
+    "id": "TST235",
+    "original_path_text": "src/lib/employees/policy.test.ts",
+    "source": "src/lib/employees/policy.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 13
+    }
+  },
+  {
+    "id": "TST236",
+    "original_path_text": "src/lib/employees/profile-preservation.regression.test.ts",
+    "source": "src/lib/employees/profile-preservation.regression.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 3
+    }
+  },
+  {
+    "id": "TST237",
+    "original_path_text": "src/lib/employees/readiness.security.test.ts",
+    "source": "src/lib/employees/readiness.security.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 15
+    }
+  },
+  {
+    "id": "TST238",
+    "original_path_text": "src/lib/employees/role-sync.test.ts",
+    "source": "src/lib/employees/role-sync.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 2
+    }
+  },
+  {
+    "id": "TST239",
+    "original_path_text": "src/lib/employees/role-transition-policy.test.ts",
+    "source": "src/lib/employees/role-transition-policy.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 17
+    }
+  },
+  {
+    "id": "TST240",
+    "original_path_text": "src/lib/employees/service.test.ts",
+    "source": "src/lib/employees/service.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 5
+    }
+  },
+  {
+    "id": "TST241",
+    "original_path_text": "src/lib/employees/validation.test.ts",
+    "source": "src/lib/employees/validation.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 8
+    }
+  },
+  {
+    "id": "TST242",
+    "original_path_text": "src/lib/final-foundation-closure.contract.test.ts",
+    "source": "src/lib/final-foundation-closure.contract.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 4
+    }
+  },
+  {
+    "id": "TST243",
+    "original_path_text": "src/lib/fol ow-up-tasks/date.test.ts",
+    "source": "src/lib/follow-up-tasks/date.test.ts",
+    "match": "PDF_SPACE_OR_DUPLICATED_L_NORMALIZATION",
+    "case_counts": {
+      "passed": 4
+    }
+  },
+  {
+    "id": "TST244",
+    "original_path_text": "src/lib/fol ow-up-tasks/filter-scope.test.ts",
+    "source": "src/lib/follow-up-tasks/filter-scope.test.ts",
+    "match": "PDF_SPACE_OR_DUPLICATED_L_NORMALIZATION",
+    "case_counts": {
+      "passed": 10
+    }
+  },
+  {
+    "id": "TST245",
+    "original_path_text": "src/lib/fol ow-up-tasks/fol ow-up-create.regression.test.ts",
+    "source": "src/lib/follow-up-tasks/follow-up-create.regression.test.ts",
+    "match": "PDF_SPACE_OR_DUPLICATED_L_NORMALIZATION",
+    "case_counts": {
+      "passed": 3
+    }
+  },
+  {
+    "id": "TST246",
+    "original_path_text": "src/lib/fol ow-up-tasks/fol ow-up-workflow.regression.test.ts",
+    "source": "src/lib/follow-up-tasks/follow-up-workflow.regression.test.ts",
+    "match": "PDF_SPACE_OR_DUPLICATED_L_NORMALIZATION",
+    "case_counts": {
+      "passed": 5
+    }
+  },
+  {
+    "id": "TST247",
+    "original_path_text": "src/lib/fol ow-up-tasks/schema.regression.test.ts",
+    "source": "src/lib/follow-up-tasks/schema.regression.test.ts",
+    "match": "PDF_SPACE_OR_DUPLICATED_L_NORMALIZATION",
+    "case_counts": {
+      "passed": 4
+    }
+  },
+  {
+    "id": "TST248",
+    "original_path_text": "src/lib/fol ow-up-tasks/type.test.ts",
+    "source": "src/lib/follow-up-tasks/type.test.ts",
+    "match": "PDF_SPACE_OR_DUPLICATED_L_NORMALIZATION",
+    "case_counts": {
+      "passed": 3
+    }
+  },
+  {
+    "id": "TST249",
+    "original_path_text": "src/lib/geofence/authorization.test.ts",
+    "source": "src/lib/geofence/authorization.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 9
+    }
+  },
+  {
+    "id": "TST250",
+    "original_path_text": "src/lib/geofence/geofence.test.ts",
+    "source": "src/lib/geofence/geofence.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 18
+    }
+  },
+  {
+    "id": "TST251",
+    "original_path_text": "src/lib/leads/deletion.service.test.ts",
+    "source": "src/lib/leads/deletion.service.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 1
+    }
+  },
+  {
+    "id": "TST252",
+    "original_path_text": "src/lib/leads/deletion.test.ts",
+    "source": "src/lib/leads/deletion.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 3
+    }
+  },
+  {
+    "id": "TST253",
+    "original_path_text": "src/lib/leads/follow-up-filter.test.ts",
+    "source": "src/lib/leads/follow-up-filter.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 2
+    }
+  },
+  {
+    "id": "TST254",
+    "original_path_text": "src/lib/leads/follow-up-reassignment.test.ts",
+    "source": "src/lib/leads/follow-up-reassignment.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 7
+    }
+  },
+  {
+    "id": "TST255",
+    "original_path_text": "src/lib/leads/pipeline-fixes.test.ts",
+    "source": "src/lib/leads/pipeline-fixes.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 9
+    }
+  },
+  {
+    "id": "TST256",
+    "original_path_text": "src/lib/leads/policy.test.ts",
+    "source": "src/lib/leads/policy.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 5
+    }
+  },
+  {
+    "id": "TST257",
+    "original_path_text": "src/lib/leads/production-fixes.regression.test.ts",
+    "source": "src/lib/leads/production-fixes.regression.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 3
+    }
+  },
+  {
+    "id": "TST258",
+    "original_path_text": "src/lib/leads/service.restrictions.test.ts",
+    "source": "src/lib/leads/service.restrictions.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 1
+    }
+  },
+  {
+    "id": "TST259",
+    "original_path_text": "src/lib/leads/validation.test.ts",
+    "source": "src/lib/leads/validation.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 4
+    }
+  },
+  {
+    "id": "TST260",
+    "original_path_text": "src/lib/location/geo.test.ts",
+    "source": "src/lib/location/geo.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 2
+    }
+  },
+  {
+    "id": "TST261",
+    "original_path_text": "src/lib/location/travel-route.test.ts",
+    "source": "src/lib/location/travel-route.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 15
+    }
+  },
+  {
+    "id": "TST262",
+    "original_path_text": "src/lib/logging.test.ts",
+    "source": "src/lib/logging.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 3
+    }
+  },
+  {
+    "id": "TST263",
+    "original_path_text": "src/lib/maps/reverse-geocode.test.ts",
+    "source": "src/lib/maps/reverse-geocode.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 7
+    }
+  },
+  {
+    "id": "TST264",
+    "original_path_text": "src/lib/maps/server-key.regression.test.ts",
+    "source": "src/lib/maps/server-key.regression.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 1
+    }
+  },
+  {
+    "id": "TST265",
+    "original_path_text": "src/lib/mobile/account-accounting-reports.contract.test.ts",
+    "source": "src/lib/mobile/account-accounting-reports.contract.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 4
+    }
+  },
+  {
+    "id": "TST266",
+    "original_path_text": "src/lib/mobile/account-administration.contract.test.ts",
+    "source": "src/lib/mobile/account-administration.contract.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 3
+    }
+  },
+  {
+    "id": "TST267",
+    "original_path_text": "src/lib/mobile/account-expenses-inventory.contract.test.ts",
+    "source": "src/lib/mobile/account-expenses-inventory.contract.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 3
+    }
+  },
+  {
+    "id": "TST268",
+    "original_path_text": "src/lib/mobile/account-final-parity.contract.test.ts",
+    "source": "src/lib/mobile/account-final-parity.contract.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 3
+    }
+  },
+  {
+    "id": "TST269",
+    "original_path_text": "src/lib/mobile/account-master-references.test.ts",
+    "source": "src/lib/mobile/account-master-references.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 5
+    }
+  },
+  {
+    "id": "TST270",
+    "original_path_text": "src/lib/mobile/account-projects-money.contract.test.ts",
+    "source": "src/lib/mobile/account-projects-money.contract.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 4
+    }
+  },
+  {
+    "id": "TST271",
+    "original_path_text": "src/lib/mobile/account-purchases.contract.test.ts",
+    "source": "src/lib/mobile/account-purchases.contract.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 7
+    }
+  },
+  {
+    "id": "TST272",
+    "original_path_text": "src/lib/mobile/account-quotations.contract.test.ts",
+    "source": "src/lib/mobile/account-quotations.contract.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 4
+    }
+  },
+  {
+    "id": "TST273",
+    "original_path_text": "src/lib/mobile/account-route.contract.test.ts",
+    "source": "src/lib/mobile/account-route.contract.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 4
+    }
+  },
+  {
+    "id": "TST274",
+    "original_path_text": "src/lib/mobile/account-transactions.contract.test.ts",
+    "source": "src/lib/mobile/account-transactions.contract.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 10
+    }
+  },
+  {
+    "id": "TST275",
+    "original_path_text": "src/lib/mobile/android-f3m-correction.contract.test.ts",
+    "source": "src/lib/mobile/android-f3m-correction.contract.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 4
+    }
+  },
+  {
+    "id": "TST276",
+    "original_path_text": "src/lib/mobile/attendance.security.test.ts",
+    "source": "src/lib/mobile/attendance.security.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 10
+    }
+  },
+  {
+    "id": "TST277",
+    "original_path_text": "src/lib/mobile/auth.eligibility.test.ts",
+    "source": "src/lib/mobile/auth.eligibility.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 16
+    }
+  },
+  {
+    "id": "TST278",
+    "original_path_text": "src/lib/mobile/bootstrap-workspaces.test.ts",
+    "source": "src/lib/mobile/bootstrap-workspaces.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 3
+    }
+  },
+  {
+    "id": "TST279",
+    "original_path_text": "src/lib/mobile/company.test.ts",
+    "source": "src/lib/mobile/company.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 6
+    }
+  },
+  {
+    "id": "TST280",
+    "original_path_text": "src/lib/mobile/employee-travel-settings.test.ts",
+    "source": "src/lib/mobile/employee-travel-settings.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 8
+    }
+  },
+  {
+    "id": "TST281",
+    "original_path_text": "src/lib/mobile/employees.test.ts",
+    "source": "src/lib/mobile/employees.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 8
+    }
+  },
+  {
+    "id": "TST282",
+    "original_path_text": "src/lib/mobile/field-errors.test.ts",
+    "source": "src/lib/mobile/field-errors.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 2
+    }
+  },
+  {
+    "id": "TST283",
+    "original_path_text": "src/lib/mobile/field-safe-errors.test.ts",
+    "source": "src/lib/mobile/field-safe-errors.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 3
+    }
+  },
+  {
+    "id": "TST284",
+    "original_path_text": "src/lib/mobile/field.test.ts",
+    "source": "src/lib/mobile/field.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 5
+    }
+  },
+  {
+    "id": "TST285",
+    "original_path_text": "src/lib/mobile/final-parity.contract.test.ts",
+    "source": "src/lib/mobile/final-parity.contract.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 5
+    }
+  },
+  {
+    "id": "TST286",
+    "original_path_text": "src/lib/mobile/freeze-contract.test.ts",
+    "source": "src/lib/mobile/freeze-contract.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 4
+    }
+  },
+  {
+    "id": "TST287",
+    "original_path_text": "src/lib/mobile/leads-reports.test.ts",
+    "source": "src/lib/mobile/leads-reports.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 6
+    }
+  },
+  {
+    "id": "TST288",
+    "original_path_text": "src/lib/mobile/logout.push.test.ts",
+    "source": "src/lib/mobile/logout.push.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 1
+    }
+  },
+  {
+    "id": "TST289",
+    "original_path_text": "src/lib/mobile/mobile.test.ts",
+    "source": "src/lib/mobile/mobile.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 8
+    }
+  },
+  {
+    "id": "TST290",
+    "original_path_text": "src/lib/mobile/r2-errors.test.ts",
+    "source": "src/lib/mobile/r2-errors.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 3
+    }
+  },
+  {
+    "id": "TST291",
+    "original_path_text": "src/lib/mobile/report-actor.test.ts",
+    "source": "src/lib/mobile/report-actor.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 1
+    }
+  },
+  {
+    "id": "TST292",
+    "original_path_text": "src/lib/mobile/web-session-schema.contract.test.ts",
+    "source": "src/lib/mobile/web-session-schema.contract.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 2
+    }
+  },
+  {
+    "id": "TST293",
+    "original_path_text": "src/lib/product/branch-foundation.test.ts",
+    "source": "src/lib/product/branch-foundation.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 6
+    }
+  },
+  {
+    "id": "TST294",
+    "original_path_text": "src/lib/product/edition.test.ts",
+    "source": "src/lib/product/edition.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 3
+    }
+  },
+  {
+    "id": "TST295",
+    "original_path_text": "src/lib/product/entitlements.test.ts",
+    "source": "src/lib/product/entitlements.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 5
+    }
+  },
+  {
+    "id": "TST296",
+    "original_path_text": "src/lib/public-site/android-url.test.ts",
+    "source": "src/lib/public-site/android-url.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 16
+    }
+  },
+  {
+    "id": "TST297",
+    "original_path_text": "src/lib/public-site/navigation.test.ts",
+    "source": "src/lib/public-site/navigation.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 3
+    }
+  },
+  {
+    "id": "TST298",
+    "original_path_text": "src/lib/push/android-contract.test.ts",
+    "source": "src/lib/push/android-contract.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 3
+    }
+  },
+  {
+    "id": "TST299",
+    "original_path_text": "src/lib/push/checkout-integration.test.ts",
+    "source": "src/lib/push/checkout-integration.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 4
+    }
+  },
+  {
+    "id": "TST300",
+    "original_path_text": "src/lib/push/firebase.test.ts",
+    "source": "src/lib/push/firebase.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 3
+    }
+  },
+  {
+    "id": "TST301",
+    "original_path_text": "src/lib/push/integration-boundaries.test.ts",
+    "source": "src/lib/push/integration-boundaries.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 6
+    }
+  },
+  {
+    "id": "TST302",
+    "original_path_text": "src/lib/push/registration.test.ts",
+    "source": "src/lib/push/registration.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 2
+    }
+  },
+  {
+    "id": "TST303",
+    "original_path_text": "src/lib/push/service.test.ts",
+    "source": "src/lib/push/service.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 9
+    }
+  },
+  {
+    "id": "TST304",
+    "original_path_text": "src/lib/quotations/a3.contract.test.ts",
+    "source": "src/lib/quotations/a3.contract.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 16
+    }
+  },
+  {
+    "id": "TST305",
+    "original_path_text": "src/lib/quotations/a7-conversion.contract.test.ts",
+    "source": "src/lib/quotations/a7-conversion.contract.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 3
+    }
+  },
+  {
+    "id": "TST306",
+    "original_path_text": "src/lib/quotations/calculation.test.ts",
+    "source": "src/lib/quotations/calculation.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 23
+    }
+  },
+  {
+    "id": "TST307",
+    "original_path_text": "src/lib/quotations/pdf.test.ts",
+    "source": "src/lib/quotations/pdf.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 10
+    }
+  },
+  {
+    "id": "TST308",
+    "original_path_text": "src/lib/quotations/service.runtime.test.ts",
+    "source": "src/lib/quotations/service.runtime.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 57
+    }
+  },
+  {
+    "id": "TST309",
+    "original_path_text": "src/lib/reports/excel.regression.test.ts",
+    "source": "src/lib/reports/excel.regression.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 4
+    }
+  },
+  {
+    "id": "TST310",
+    "original_path_text": "src/lib/reports/export-authorization.test.ts",
+    "source": "src/lib/reports/export-authorization.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 6
+    }
+  },
+  {
+    "id": "TST311",
+    "original_path_text": "src/lib/reports/permission-authorization.test.ts",
+    "source": "src/lib/reports/permission-authorization.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 4
+    }
+  },
+  {
+    "id": "TST312",
+    "original_path_text": "src/lib/reports/reports.test.ts",
+    "source": "src/lib/reports/reports.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 31
+    }
+  },
+  {
+    "id": "TST313",
+    "original_path_text": "src/lib/sales-notifications/service.test.ts",
+    "source": "src/lib/sales-notifications/service.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 9
+    }
+  },
+  {
+    "id": "TST314",
+    "original_path_text": "src/lib/security/headers.test.ts",
+    "source": "src/lib/security/headers.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 2
+    }
+  },
+  {
+    "id": "TST315",
+    "original_path_text": "src/lib/security/security.test.ts",
+    "source": "src/lib/security/security.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 14
+    }
+  },
+  {
+    "id": "TST316",
+    "original_path_text": "src/lib/storage/deletion-queue.test.ts",
+    "source": "src/lib/storage/deletion-queue.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 4
+    }
+  },
+  {
+    "id": "TST317",
+    "original_path_text": "src/lib/storage/storage.test.ts",
+    "source": "src/lib/storage/storage.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 7
+    }
+  },
+  {
+    "id": "TST318",
+    "original_path_text": "src/lib/targets/authorization.test.ts",
+    "source": "src/lib/targets/authorization.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 7
+    }
+  },
+  {
+    "id": "TST319",
+    "original_path_text": "src/lib/targets/export.test.ts",
+    "source": "src/lib/targets/export.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 2
+    }
+  },
+  {
+    "id": "TST320",
+    "original_path_text": "src/lib/targets/mobile-target-layout.regression.test.ts",
+    "source": "src/lib/targets/mobile-target-layout.regression.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 1
+    }
+  },
+  {
+    "id": "TST321",
+    "original_path_text": "src/lib/targets/monthly-targets.regression.test.ts",
+    "source": "src/lib/targets/monthly-targets.regression.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 3
+    }
+  },
+  {
+    "id": "TST322",
+    "original_path_text": "src/lib/targets/r2-performance.test.ts",
+    "source": "src/lib/targets/r2-performance.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 2
+    }
+  },
+  {
+    "id": "TST323",
+    "original_path_text": "src/lib/targets/targets.test.ts",
+    "source": "src/lib/targets/targets.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 22
+    }
+  },
+  {
+    "id": "TST324",
+    "original_path_text": "src/lib/telecalling/lead-telecalling-ui.contract.test.ts",
+    "source": "src/lib/telecalling/lead-telecalling-ui.contract.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 6
+    }
+  },
+  {
+    "id": "TST325",
+    "original_path_text": "src/lib/telecalling/telecal er-permissions.test.ts",
+    "source": "src/lib/telecalling/telecaller-permissions.test.ts",
+    "match": "PDF_SPACE_OR_DUPLICATED_L_NORMALIZATION",
+    "case_counts": {
+      "passed": 2
+    }
+  },
+  {
+    "id": "TST326",
+    "original_path_text": "src/lib/tenant-cleanup-database.test.ts",
+    "source": "src/lib/tenant-cleanup-database.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 49,
+      "failed": 3
+    }
+  },
+  {
+    "id": "TST327",
+    "original_path_text": "src/lib/tenant-cleanup.test.ts",
+    "source": "src/lib/tenant-cleanup.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 41
+    }
+  },
+  {
+    "id": "TST328",
+    "original_path_text": "src/lib/time/india.test.ts",
+    "source": "src/lib/time/india.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 2
+    }
+  },
+  {
+    "id": "TST329",
+    "original_path_text": "src/lib/travel/authorization.test.ts",
+    "source": "src/lib/travel/authorization.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 17
+    }
+  },
+  {
+    "id": "TST330",
+    "original_path_text": "src/lib/trial/status.test.ts",
+    "source": "src/lib/trial/status.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 6
+    }
+  },
+  {
+    "id": "TST331",
+    "original_path_text": "src/lib/users/additional-admin.test.ts",
+    "source": "src/lib/users/additional-admin.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 11
+    }
+  },
+  {
+    "id": "TST332",
+    "original_path_text": "src/lib/users/employee-profile-validation.test.ts",
+    "source": "src/lib/users/employee-profile-validation.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 8
+    }
+  },
+  {
+    "id": "TST333",
+    "original_path_text": "src/lib/users/employee-profile.service.test.ts",
+    "source": "src/lib/users/employee-profile.service.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 15
+    }
+  },
+  {
+    "id": "TST334",
+    "original_path_text": "src/lib/users/primary-admin-policy.test.ts",
+    "source": "src/lib/users/primary-admin-policy.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 3
+    }
+  },
+  {
+    "id": "TST335",
+    "original_path_text": "src/lib/users/primary-admin-validation.test.ts",
+    "source": "src/lib/users/primary-admin-validation.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 1
+    }
+  },
+  {
+    "id": "TST336",
+    "original_path_text": "src/lib/users/primary-admin.service.test.ts",
+    "source": "src/lib/users/primary-admin.service.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 3
+    }
+  },
+  {
+    "id": "TST337",
+    "original_path_text": "src/lib/users/product-role-policy.test.ts",
+    "source": "src/lib/users/product-role-policy.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 7
+    }
+  },
+  {
+    "id": "TST338",
+    "original_path_text": "src/lib/users/product-user-management.test.ts",
+    "source": "src/lib/users/product-user-management.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 16
+    }
+  },
+  {
+    "id": "TST339",
+    "original_path_text": "src/lib/users/role-projection.test.ts",
+    "source": "src/lib/users/role-projection.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 7
+    }
+  },
+  {
+    "id": "TST340",
+    "original_path_text": "src/lib/users/validation.test.ts",
+    "source": "src/lib/users/validation.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 3
+    }
+  },
+  {
+    "id": "TST341",
+    "original_path_text": "src/lib/visits/add-phone-concurrency.test.ts",
+    "source": "src/lib/visits/add-phone-concurrency.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 12
+    }
+  },
+  {
+    "id": "TST342",
+    "original_path_text": "src/lib/visits/checkin-address.regression.test.ts",
+    "source": "src/lib/visits/checkin-address.regression.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 4
+    }
+  },
+  {
+    "id": "TST343",
+    "original_path_text": "src/lib/visits/field-checkin-stage.test.ts",
+    "source": "src/lib/visits/field-checkin-stage.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 28
+    }
+  },
+  {
+    "id": "TST344",
+    "original_path_text": "src/lib/visits/immutable-reference.test.ts",
+    "source": "src/lib/visits/immutable-reference.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 3
+    }
+  },
+  {
+    "id": "TST345",
+    "original_path_text": "src/lib/visits/lead-linked-new-checkin.test.ts",
+    "source": "src/lib/visits/lead-linked-new-checkin.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 2
+    }
+  },
+  {
+    "id": "TST346",
+    "original_path_text": "src/lib/visits/locking.regression.test.ts",
+    "source": "src/lib/visits/locking.regression.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 6
+    }
+  },
+  {
+    "id": "TST347",
+    "original_path_text": "src/lib/visits/nullable-customer-trigger.regression.test.ts",
+    "source": "src/lib/visits/nullable-customer-trigger.regression.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 6
+    }
+  },
+  {
+    "id": "TST348",
+    "original_path_text": "src/lib/visits/photo-compensation.test.ts",
+    "source": "src/lib/visits/photo-compensation.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 2
+    }
+  },
+  {
+    "id": "TST349",
+    "original_path_text": "src/lib/visits/photo.test.ts",
+    "source": "src/lib/visits/photo.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 2
+    }
+  },
+  {
+    "id": "TST350",
+    "original_path_text": "src/lib/visits/policy.test.ts",
+    "source": "src/lib/visits/policy.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 5
+    }
+  },
+  {
+    "id": "TST351",
+    "original_path_text": "src/lib/visits/retention.service.test.ts",
+    "source": "src/lib/visits/retention.service.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 1
+    }
+  },
+  {
+    "id": "TST352",
+    "original_path_text": "src/lib/visits/retention.test.ts",
+    "source": "src/lib/visits/retention.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 2
+    }
+  },
+  {
+    "id": "TST353",
+    "original_path_text": "src/lib/visits/validation.test.ts",
+    "source": "src/lib/visits/validation.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 10
+    }
+  },
+  {
+    "id": "TST354",
+    "original_path_text": "src/lib/workspace/dashboard-presentation.test.ts",
+    "source": "src/lib/workspace/dashboard-presentation.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 8
+    }
+  },
+  {
+    "id": "TST355",
+    "original_path_text": "src/lib/workspace/dashboard.test.ts",
+    "source": "src/lib/workspace/dashboard.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 5
+    }
+  },
+  {
+    "id": "TST356",
+    "original_path_text": "src/lib/workspace/final-ui.contract.test.ts",
+    "source": "src/lib/workspace/final-ui.contract.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 5
+    }
+  },
+  {
+    "id": "TST357",
+    "original_path_text": "src/proxy.csp.test.ts",
+    "source": "src/proxy.csp.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 2
+    }
+  },
+  {
+    "id": "TST358",
+    "original_path_text": "src/proxy.test.ts",
+    "source": "src/proxy.test.ts",
+    "match": "EXACT",
+    "case_counts": {
+      "passed": 27
+    }
+  }
+]

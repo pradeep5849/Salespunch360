@@ -1,0 +1,1630 @@
+[
+  {
+    "id": "A202-F01",
+    "severity": "Medium",
+    "summary": "Document charges omitted from profit revenue",
+    "evidence": "docs/runtime-native-followup-9",
+    "category": "APPLICATION",
+    "historical_status": "OPEN_NOT_IMPLEMENTED_BY_AUDIT",
+    "status": "REPRODUCED_PENDING_IMPLEMENTATION",
+    "current_source_comparison": [
+      {
+        "path": "src/lib/account/reports/service.ts",
+        "previous_sha256": "68330c1e98cff6533c47e418b40e57058a7b41636c3cb15c74cad161fd83fc26",
+        "current_sha256": "68330c1e98cff6533c47e418b40e57058a7b41636c3cb15c74cad161fd83fc26",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/account/commercial.ts",
+        "previous_sha256": "2ff129ec38ad9dea3566f6ea65f44afd6d57dd9a25b4bb3034223d9896fa506f",
+        "current_sha256": "2ff129ec38ad9dea3566f6ea65f44afd6d57dd9a25b4bb3034223d9896fa506f",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/mobile/account-transactions.ts",
+        "previous_sha256": "534f22c54116c87c28c08291a31599ef2c8f081eeb34d796be776c8fa7ea5385",
+        "current_sha256": "534f22c54116c87c28c08291a31599ef2c8f081eeb34d796be776c8fa7ea5385",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/account/sale-detail.ts",
+        "previous_sha256": "71c85f891005f0cb80ff8c06c982d550587e2f6c1cba9a9c08ba5efb9e137a01",
+        "current_sha256": "71c85f891005f0cb80ff8c06c982d550587e2f6c1cba9a9c08ba5efb9e137a01",
+        "unchanged": true
+      },
+      {
+        "path": "src/components/account/profit-report-view.tsx",
+        "previous_sha256": "f26b856cdaeb1d970d415f28d58ee32ff3c985b1414671814f4b0ccba2e05b4e",
+        "current_sha256": "f26b856cdaeb1d970d415f28d58ee32ff3c985b1414671814f4b0ccba2e05b4e",
+        "unchanged": true
+      },
+      {
+        "path": "android/app/src/main/java/com/salespunch360/mobile/ui/account/reports/AccountReportsScreen.kt",
+        "previous_sha256": "37dbaef9155b1f19e33c336ffe20174061bd47eac833e12a6bdaf39468121e3a",
+        "current_sha256": "37dbaef9155b1f19e33c336ffe20174061bd47eac833e12a6bdaf39468121e3a",
+        "unchanged": true
+      },
+      {
+        "path": "android/app/src/main/java/com/salespunch360/mobile/ui/account/sales/SalesDocumentDetail.kt",
+        "previous_sha256": "e09f33e50bd2923b849954e8dcf9317e7bbf2fa95bd7126f6abd912535f3243e",
+        "current_sha256": "e09f33e50bd2923b849954e8dcf9317e7bbf2fa95bd7126f6abd912535f3243e",
+        "unchanged": true
+      }
+    ],
+    "fresh_probe": "complete-pass/runtime-native-followup-9-sql.test.ts.txt",
+    "evidence_limit": "Real synthetic financial producers and report service in disposable PostgreSQL; no browser/device, production accounting or production-scale performance acceptance."
+  },
+  {
+    "id": "A202-F02",
+    "severity": "Medium",
+    "summary": "Uncapped/unordered profit materialization",
+    "evidence": "docs/runtime-native-followup-9",
+    "category": "APPLICATION",
+    "historical_status": "OPEN_NOT_IMPLEMENTED_BY_AUDIT",
+    "status": "REPRODUCED_PENDING_IMPLEMENTATION",
+    "current_source_comparison": [
+      {
+        "path": "src/lib/account/reports/service.ts",
+        "previous_sha256": "68330c1e98cff6533c47e418b40e57058a7b41636c3cb15c74cad161fd83fc26",
+        "current_sha256": "68330c1e98cff6533c47e418b40e57058a7b41636c3cb15c74cad161fd83fc26",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/account/commercial.ts",
+        "previous_sha256": "2ff129ec38ad9dea3566f6ea65f44afd6d57dd9a25b4bb3034223d9896fa506f",
+        "current_sha256": "2ff129ec38ad9dea3566f6ea65f44afd6d57dd9a25b4bb3034223d9896fa506f",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/mobile/account-transactions.ts",
+        "previous_sha256": "534f22c54116c87c28c08291a31599ef2c8f081eeb34d796be776c8fa7ea5385",
+        "current_sha256": "534f22c54116c87c28c08291a31599ef2c8f081eeb34d796be776c8fa7ea5385",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/account/sale-detail.ts",
+        "previous_sha256": "71c85f891005f0cb80ff8c06c982d550587e2f6c1cba9a9c08ba5efb9e137a01",
+        "current_sha256": "71c85f891005f0cb80ff8c06c982d550587e2f6c1cba9a9c08ba5efb9e137a01",
+        "unchanged": true
+      },
+      {
+        "path": "src/components/account/profit-report-view.tsx",
+        "previous_sha256": "f26b856cdaeb1d970d415f28d58ee32ff3c985b1414671814f4b0ccba2e05b4e",
+        "current_sha256": "f26b856cdaeb1d970d415f28d58ee32ff3c985b1414671814f4b0ccba2e05b4e",
+        "unchanged": true
+      },
+      {
+        "path": "android/app/src/main/java/com/salespunch360/mobile/ui/account/reports/AccountReportsScreen.kt",
+        "previous_sha256": "37dbaef9155b1f19e33c336ffe20174061bd47eac833e12a6bdaf39468121e3a",
+        "current_sha256": "37dbaef9155b1f19e33c336ffe20174061bd47eac833e12a6bdaf39468121e3a",
+        "unchanged": true
+      },
+      {
+        "path": "android/app/src/main/java/com/salespunch360/mobile/ui/account/sales/SalesDocumentDetail.kt",
+        "previous_sha256": "e09f33e50bd2923b849954e8dcf9317e7bbf2fa95bd7126f6abd912535f3243e",
+        "current_sha256": "e09f33e50bd2923b849954e8dcf9317e7bbf2fa95bd7126f6abd912535f3243e",
+        "unchanged": true
+      }
+    ],
+    "fresh_probe": "complete-pass/runtime-native-followup-9-sql.test.ts.txt",
+    "evidence_limit": "Real synthetic financial producers and report service in disposable PostgreSQL; no browser/device, production accounting or production-scale performance acceptance."
+  },
+  {
+    "id": "A203-F01",
+    "severity": "Medium",
+    "summary": "Same-named parties indistinguishable",
+    "evidence": "docs/runtime-native-followup-9",
+    "category": "APPLICATION",
+    "historical_status": "OPEN_NOT_IMPLEMENTED_BY_AUDIT",
+    "status": "REPRODUCED_PENDING_IMPLEMENTATION",
+    "current_source_comparison": [
+      {
+        "path": "src/lib/account/reports/service.ts",
+        "previous_sha256": "68330c1e98cff6533c47e418b40e57058a7b41636c3cb15c74cad161fd83fc26",
+        "current_sha256": "68330c1e98cff6533c47e418b40e57058a7b41636c3cb15c74cad161fd83fc26",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/account/commercial.ts",
+        "previous_sha256": "2ff129ec38ad9dea3566f6ea65f44afd6d57dd9a25b4bb3034223d9896fa506f",
+        "current_sha256": "2ff129ec38ad9dea3566f6ea65f44afd6d57dd9a25b4bb3034223d9896fa506f",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/mobile/account-transactions.ts",
+        "previous_sha256": "534f22c54116c87c28c08291a31599ef2c8f081eeb34d796be776c8fa7ea5385",
+        "current_sha256": "534f22c54116c87c28c08291a31599ef2c8f081eeb34d796be776c8fa7ea5385",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/account/sale-detail.ts",
+        "previous_sha256": "71c85f891005f0cb80ff8c06c982d550587e2f6c1cba9a9c08ba5efb9e137a01",
+        "current_sha256": "71c85f891005f0cb80ff8c06c982d550587e2f6c1cba9a9c08ba5efb9e137a01",
+        "unchanged": true
+      },
+      {
+        "path": "src/components/account/profit-report-view.tsx",
+        "previous_sha256": "f26b856cdaeb1d970d415f28d58ee32ff3c985b1414671814f4b0ccba2e05b4e",
+        "current_sha256": "f26b856cdaeb1d970d415f28d58ee32ff3c985b1414671814f4b0ccba2e05b4e",
+        "unchanged": true
+      },
+      {
+        "path": "android/app/src/main/java/com/salespunch360/mobile/ui/account/reports/AccountReportsScreen.kt",
+        "previous_sha256": "37dbaef9155b1f19e33c336ffe20174061bd47eac833e12a6bdaf39468121e3a",
+        "current_sha256": "37dbaef9155b1f19e33c336ffe20174061bd47eac833e12a6bdaf39468121e3a",
+        "unchanged": true
+      },
+      {
+        "path": "android/app/src/main/java/com/salespunch360/mobile/ui/account/sales/SalesDocumentDetail.kt",
+        "previous_sha256": "e09f33e50bd2923b849954e8dcf9317e7bbf2fa95bd7126f6abd912535f3243e",
+        "current_sha256": "e09f33e50bd2923b849954e8dcf9317e7bbf2fa95bd7126f6abd912535f3243e",
+        "unchanged": true
+      }
+    ],
+    "fresh_probe": "complete-pass/runtime-native-followup-9-sql.test.ts.txt",
+    "evidence_limit": "Real synthetic financial producers and report service in disposable PostgreSQL; no browser/device, production accounting or production-scale performance acceptance."
+  },
+  {
+    "id": "A204-F01",
+    "severity": "Medium",
+    "summary": "Expense input tax omitted from GST report",
+    "evidence": "docs/runtime-native-followup-10",
+    "category": "APPLICATION",
+    "historical_status": "OPEN_NOT_IMPLEMENTED_BY_AUDIT",
+    "status": "REPRODUCED_PENDING_IMPLEMENTATION",
+    "current_source_comparison": [
+      {
+        "path": "src/lib/account/reports/service.ts",
+        "previous_sha256": "68330c1e98cff6533c47e418b40e57058a7b41636c3cb15c74cad161fd83fc26",
+        "current_sha256": "68330c1e98cff6533c47e418b40e57058a7b41636c3cb15c74cad161fd83fc26",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/account/tax.ts",
+        "previous_sha256": "90ad7e7e431d8f102faf007b07a036cdf5ac51e1a7326137ebea6c2207077d79",
+        "current_sha256": "90ad7e7e431d8f102faf007b07a036cdf5ac51e1a7326137ebea6c2207077d79",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/account/tax-preferences.ts",
+        "previous_sha256": "48ff01a9f1c27c98a308145240a99ca19aef6bccb63fd3795ca6e69bb36ab8a7",
+        "current_sha256": "48ff01a9f1c27c98a308145240a99ca19aef6bccb63fd3795ca6e69bb36ab8a7",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/mobile/reference-settings.ts",
+        "previous_sha256": "0a2c81f02a21a9805a255718e2266486e4910131fb74ca2009ec600b6aca9f36",
+        "current_sha256": "0a2c81f02a21a9805a255718e2266486e4910131fb74ca2009ec600b6aca9f36",
+        "unchanged": true
+      },
+      {
+        "path": "src/app/api/v1/mobile/account/settings/[section]/route.ts",
+        "previous_sha256": "fbc3f385e7f5136bdc67e1bc446c15c389ba4f8b9a0a267f379ac02b7f07c927",
+        "current_sha256": "fbc3f385e7f5136bdc67e1bc446c15c389ba4f8b9a0a267f379ac02b7f07c927",
+        "unchanged": true
+      },
+      {
+        "path": "src/app/workspace/account/tax/[section]/page.tsx",
+        "previous_sha256": "ef09b9a061ba1fab7aba09d830c3ec2d6eb5fe15fb5d6b6af36839f7b9355e8b",
+        "current_sha256": "ef09b9a061ba1fab7aba09d830c3ec2d6eb5fe15fb5d6b6af36839f7b9355e8b",
+        "unchanged": true
+      },
+      {
+        "path": "android/app/src/main/java/com/salespunch360/mobile/ui/account/admin/ReferenceSettingsViews.kt",
+        "previous_sha256": "359191465fdaa94d98fde5f3d06b99862794c16879216d83f2f815f784687895",
+        "current_sha256": "359191465fdaa94d98fde5f3d06b99862794c16879216d83f2f815f784687895",
+        "unchanged": true
+      },
+      {
+        "path": "android/app/src/main/java/com/salespunch360/mobile/AccountAdministrationViewModel.kt",
+        "previous_sha256": "1eb03b4bee996d6921662186db273dd28b42cab8b89bee8b7fa9a6865c801d2b",
+        "current_sha256": "1eb03b4bee996d6921662186db273dd28b42cab8b89bee8b7fa9a6865c801d2b",
+        "unchanged": true
+      }
+    ],
+    "fresh_probe": "complete-pass/runtime-native-followup-10-sql.test.ts.txt",
+    "evidence_limit": "Real synthetic financial producers and report service in disposable PostgreSQL; no browser/device, production accounting or production-scale performance acceptance."
+  },
+  {
+    "id": "A205-F01",
+    "severity": "Medium",
+    "summary": "Budget value missing from Budget vs Actual display",
+    "evidence": "docs/runtime-native-followup-10",
+    "category": "APPLICATION",
+    "historical_status": "OPEN_NOT_IMPLEMENTED_BY_AUDIT",
+    "status": "REPRODUCED_PENDING_IMPLEMENTATION",
+    "current_source_comparison": [
+      {
+        "path": "src/lib/account/reports/service.ts",
+        "previous_sha256": "68330c1e98cff6533c47e418b40e57058a7b41636c3cb15c74cad161fd83fc26",
+        "current_sha256": "68330c1e98cff6533c47e418b40e57058a7b41636c3cb15c74cad161fd83fc26",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/account/tax.ts",
+        "previous_sha256": "90ad7e7e431d8f102faf007b07a036cdf5ac51e1a7326137ebea6c2207077d79",
+        "current_sha256": "90ad7e7e431d8f102faf007b07a036cdf5ac51e1a7326137ebea6c2207077d79",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/account/tax-preferences.ts",
+        "previous_sha256": "48ff01a9f1c27c98a308145240a99ca19aef6bccb63fd3795ca6e69bb36ab8a7",
+        "current_sha256": "48ff01a9f1c27c98a308145240a99ca19aef6bccb63fd3795ca6e69bb36ab8a7",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/mobile/reference-settings.ts",
+        "previous_sha256": "0a2c81f02a21a9805a255718e2266486e4910131fb74ca2009ec600b6aca9f36",
+        "current_sha256": "0a2c81f02a21a9805a255718e2266486e4910131fb74ca2009ec600b6aca9f36",
+        "unchanged": true
+      },
+      {
+        "path": "src/app/api/v1/mobile/account/settings/[section]/route.ts",
+        "previous_sha256": "fbc3f385e7f5136bdc67e1bc446c15c389ba4f8b9a0a267f379ac02b7f07c927",
+        "current_sha256": "fbc3f385e7f5136bdc67e1bc446c15c389ba4f8b9a0a267f379ac02b7f07c927",
+        "unchanged": true
+      },
+      {
+        "path": "src/app/workspace/account/tax/[section]/page.tsx",
+        "previous_sha256": "ef09b9a061ba1fab7aba09d830c3ec2d6eb5fe15fb5d6b6af36839f7b9355e8b",
+        "current_sha256": "ef09b9a061ba1fab7aba09d830c3ec2d6eb5fe15fb5d6b6af36839f7b9355e8b",
+        "unchanged": true
+      },
+      {
+        "path": "android/app/src/main/java/com/salespunch360/mobile/ui/account/admin/ReferenceSettingsViews.kt",
+        "previous_sha256": "359191465fdaa94d98fde5f3d06b99862794c16879216d83f2f815f784687895",
+        "current_sha256": "359191465fdaa94d98fde5f3d06b99862794c16879216d83f2f815f784687895",
+        "unchanged": true
+      },
+      {
+        "path": "android/app/src/main/java/com/salespunch360/mobile/AccountAdministrationViewModel.kt",
+        "previous_sha256": "1eb03b4bee996d6921662186db273dd28b42cab8b89bee8b7fa9a6865c801d2b",
+        "current_sha256": "1eb03b4bee996d6921662186db273dd28b42cab8b89bee8b7fa9a6865c801d2b",
+        "unchanged": true
+      }
+    ],
+    "fresh_probe": "complete-pass/runtime-native-followup-10-sql.test.ts.txt",
+    "evidence_limit": "Real synthetic financial producers and report service in disposable PostgreSQL; no browser/device, production accounting or production-scale performance acceptance."
+  },
+  {
+    "id": "A208-F01",
+    "severity": "Low",
+    "summary": "Single-location editor leaves Branch fieldset legend",
+    "evidence": "docs/runtime-native-followup-11",
+    "category": "APPLICATION",
+    "historical_status": "OPEN_NOT_IMPLEMENTED_BY_AUDIT",
+    "status": "IMPLEMENTATION_PRESENT_BROWSER_ACCEPTANCE_PENDING",
+    "current_source_comparison": [
+      {
+        "path": "src/app/workspace/employees/account/new/[role]/page.tsx",
+        "previous_sha256": "47115886e47166de0fe525041a1fa2b86a92f21335b918bad5bd8050b7dd2495",
+        "current_sha256": "f99773ce604ac2b0b7f4d984c4f5de52f04072220dc1a916bacd91460e78d08d",
+        "unchanged": false
+      },
+      {
+        "path": "src/app/globals.css",
+        "previous_sha256": "472907a57ff4c9d2ae0dbaeb1a6326230564f9c8691a38c49ff950039ac92117",
+        "current_sha256": "472907a57ff4c9d2ae0dbaeb1a6326230564f9c8691a38c49ff950039ac92117",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/users/product-user-management.ts",
+        "previous_sha256": "f528d497353a855630a19e01e33be8e85d8510fd268bb2938d64e0585fd195a9",
+        "current_sha256": "ffd8a7b09ebd02661385a933d93d21a54696aec3b207ab352c35379bd7c5ab70",
+        "unchanged": false
+      },
+      {
+        "path": "src/lib/users/additional-admin.ts",
+        "previous_sha256": "50a96e877f681e5d116d339689bf741ad87776161ddfeaea7d51693864b8232d",
+        "current_sha256": "50a96e877f681e5d116d339689bf741ad87776161ddfeaea7d51693864b8232d",
+        "unchanged": true
+      },
+      {
+        "path": "src/app/workspace/employees/sales/new/[kind]/page.tsx",
+        "previous_sha256": "6bebae91c61aa7272b3eed68cf35793c9de1db364d03f6912629b2bf5063906f",
+        "current_sha256": "b9a3cd51cd7de5a77c2e18def5736c3df3f6b6e63e8673a72f686b0c66a5d2c8",
+        "unchanged": false
+      },
+      {
+        "path": "src/app/workspace/employees/sales/new/[kind]/manager-create-form.tsx",
+        "previous_sha256": "8ba727fb32fb606eef3b806cba90c6ccec5627629ba1cd7c28839960bd626974",
+        "current_sha256": "3b7ac372473b9e92700d8e63535b42fec672a53e7a78349e1a16b4abcfdb0391",
+        "unchanged": false
+      },
+      {
+        "path": "src/app/workspace/employees/sales/new/[kind]/sales-create-form.tsx",
+        "previous_sha256": "4a4d7111eaf851ce4d5bdd66b0f05c0767aad2f360f95ad17ba34312009e68e6",
+        "current_sha256": "ac21545a23def8990a5eb40d32d5a65f441b59cd7a08ed8a190397f9b36f4208",
+        "unchanged": false
+      },
+      {
+        "path": "src/lib/employees/service.ts",
+        "previous_sha256": "3e7bc6a30c436cbbbcd0ada2d571ea38db542259d1f2e7bc6a3543acb328adde",
+        "current_sha256": "3e7bc6a30c436cbbbcd0ada2d571ea38db542259d1f2e7bc6a3543acb328adde",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/mobile/employees.ts",
+        "previous_sha256": "373b5c7b23d292c82425e7b28d27668c9b853c14e9a13d509d6a8dbeee8cc309",
+        "current_sha256": "371ce679020496bd5bd5c9bf4bd2e009050656b4f0dd2afccda714376a0d8fa1",
+        "unchanged": false
+      },
+      {
+        "path": "android/app/src/main/java/com/salespunch360/mobile/ui/EmployeesScreen.kt",
+        "previous_sha256": "61ad5d7f37767e74ea7e692d0a30b5baf37e05ae2b430df50fe79b7779f5d50b",
+        "current_sha256": "85b96d5d3ecaaf8dc789eefffba20ba761f6597d6f5c9bbf804f60c551a5aaeb",
+        "unchanged": false
+      }
+    ],
+    "fresh_probe": "probes/employee-branch-recheck.test.ts.txt",
+    "evidence_limit": "Four role render checks confirm branch fieldset is tagged for existing hiding rules. No browser visual or Android acceptance performed."
+  },
+  {
+    "id": "A236-F01",
+    "severity": "Medium",
+    "summary": "Native Subcontract Purchase route missing",
+    "evidence": "docs/runtime-native-followup-12",
+    "category": "APPLICATION",
+    "historical_status": "OPEN_NOT_IMPLEMENTED_BY_AUDIT",
+    "status": "CARRIED_FORWARD_SOURCE_UNCHANGED",
+    "current_source_comparison": [
+      {
+        "path": "src/app/(marketing)/features/[slug]/page.tsx",
+        "previous_sha256": "0253a55b7b204facff0e716b572aae6e0a99202110e963fd60281bc8833e35c5",
+        "current_sha256": "0253a55b7b204facff0e716b572aae6e0a99202110e963fd60281bc8833e35c5",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/public-site/content.ts",
+        "previous_sha256": "3c9965f0e3a74b92690055e5956420a9838675c6a9d094b658370744b79ae3cc",
+        "current_sha256": "3c9965f0e3a74b92690055e5956420a9838675c6a9d094b658370744b79ae3cc",
+        "unchanged": true
+      },
+      {
+        "path": "src/app/workspace/account/transactions/new/page.tsx",
+        "previous_sha256": "527ef2da94179e27fa72ca941f3b140c3287cdd1af4e09daad0177f11825ec88",
+        "current_sha256": "527ef2da94179e27fa72ca941f3b140c3287cdd1af4e09daad0177f11825ec88",
+        "unchanged": true
+      },
+      {
+        "path": "src/app/workspace/account/transactions/money/page.tsx",
+        "previous_sha256": "d3c4184cf1d71e8d13c34608f93082972832ea5588d45926dbe4655fac86e431",
+        "current_sha256": "d3c4184cf1d71e8d13c34608f93082972832ea5588d45926dbe4655fac86e431",
+        "unchanged": true
+      },
+      {
+        "path": "src/app/workspace/account/transactions/money/money-form.tsx",
+        "previous_sha256": "f297a3ecabe1ac8e0306f3455173b49a904a59d1a0ce1b83936fe3d5ad676caf",
+        "current_sha256": "f297a3ecabe1ac8e0306f3455173b49a904a59d1a0ce1b83936fe3d5ad676caf",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/account/payment-discount.ts",
+        "previous_sha256": "cdf0c86858d4d4a219868fde4e1371d4039219942f79713f49716bbd93a317f8",
+        "current_sha256": "cdf0c86858d4d4a219868fde4e1371d4039219942f79713f49716bbd93a317f8",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/mobile/account-transactions.ts",
+        "previous_sha256": "534f22c54116c87c28c08291a31599ef2c8f081eeb34d796be776c8fa7ea5385",
+        "current_sha256": "534f22c54116c87c28c08291a31599ef2c8f081eeb34d796be776c8fa7ea5385",
+        "unchanged": true
+      },
+      {
+        "path": "android/app/src/main/java/com/salespunch360/mobile/ui/account/NativeAccountApp.kt",
+        "previous_sha256": "17535de08f9b651acb60e3f109b8d10d70740a0301afd25672fcb20c8d2d74c6",
+        "current_sha256": "17535de08f9b651acb60e3f109b8d10d70740a0301afd25672fcb20c8d2d74c6",
+        "unchanged": true
+      },
+      {
+        "path": "src/app/error.tsx",
+        "previous_sha256": "a0c70a3be742e303d4d7cc2c35dc845f9ea3548bbceb680168425192f41aa968",
+        "current_sha256": "a0c70a3be742e303d4d7cc2c35dc845f9ea3548bbceb680168425192f41aa968",
+        "unchanged": true
+      },
+      {
+        "path": "src/app/not-found.tsx",
+        "previous_sha256": "de3ea57528abadcaa5d68531354cda25cd41e2db5bb171af865169a9609eaafe",
+        "current_sha256": "de3ea57528abadcaa5d68531354cda25cd41e2db5bb171af865169a9609eaafe",
+        "unchanged": true
+      }
+    ]
+  },
+  {
+    "id": "A237-F01",
+    "severity": "Low",
+    "summary": "Unavailable transaction choice silently falls back",
+    "evidence": "docs/runtime-native-followup-12",
+    "category": "APPLICATION",
+    "historical_status": "OPEN_NOT_IMPLEMENTED_BY_AUDIT",
+    "status": "CARRIED_FORWARD_SOURCE_UNCHANGED",
+    "current_source_comparison": [
+      {
+        "path": "src/app/(marketing)/features/[slug]/page.tsx",
+        "previous_sha256": "0253a55b7b204facff0e716b572aae6e0a99202110e963fd60281bc8833e35c5",
+        "current_sha256": "0253a55b7b204facff0e716b572aae6e0a99202110e963fd60281bc8833e35c5",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/public-site/content.ts",
+        "previous_sha256": "3c9965f0e3a74b92690055e5956420a9838675c6a9d094b658370744b79ae3cc",
+        "current_sha256": "3c9965f0e3a74b92690055e5956420a9838675c6a9d094b658370744b79ae3cc",
+        "unchanged": true
+      },
+      {
+        "path": "src/app/workspace/account/transactions/new/page.tsx",
+        "previous_sha256": "527ef2da94179e27fa72ca941f3b140c3287cdd1af4e09daad0177f11825ec88",
+        "current_sha256": "527ef2da94179e27fa72ca941f3b140c3287cdd1af4e09daad0177f11825ec88",
+        "unchanged": true
+      },
+      {
+        "path": "src/app/workspace/account/transactions/money/page.tsx",
+        "previous_sha256": "d3c4184cf1d71e8d13c34608f93082972832ea5588d45926dbe4655fac86e431",
+        "current_sha256": "d3c4184cf1d71e8d13c34608f93082972832ea5588d45926dbe4655fac86e431",
+        "unchanged": true
+      },
+      {
+        "path": "src/app/workspace/account/transactions/money/money-form.tsx",
+        "previous_sha256": "f297a3ecabe1ac8e0306f3455173b49a904a59d1a0ce1b83936fe3d5ad676caf",
+        "current_sha256": "f297a3ecabe1ac8e0306f3455173b49a904a59d1a0ce1b83936fe3d5ad676caf",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/account/payment-discount.ts",
+        "previous_sha256": "cdf0c86858d4d4a219868fde4e1371d4039219942f79713f49716bbd93a317f8",
+        "current_sha256": "cdf0c86858d4d4a219868fde4e1371d4039219942f79713f49716bbd93a317f8",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/mobile/account-transactions.ts",
+        "previous_sha256": "534f22c54116c87c28c08291a31599ef2c8f081eeb34d796be776c8fa7ea5385",
+        "current_sha256": "534f22c54116c87c28c08291a31599ef2c8f081eeb34d796be776c8fa7ea5385",
+        "unchanged": true
+      },
+      {
+        "path": "android/app/src/main/java/com/salespunch360/mobile/ui/account/NativeAccountApp.kt",
+        "previous_sha256": "17535de08f9b651acb60e3f109b8d10d70740a0301afd25672fcb20c8d2d74c6",
+        "current_sha256": "17535de08f9b651acb60e3f109b8d10d70740a0301afd25672fcb20c8d2d74c6",
+        "unchanged": true
+      },
+      {
+        "path": "src/app/error.tsx",
+        "previous_sha256": "a0c70a3be742e303d4d7cc2c35dc845f9ea3548bbceb680168425192f41aa968",
+        "current_sha256": "a0c70a3be742e303d4d7cc2c35dc845f9ea3548bbceb680168425192f41aa968",
+        "unchanged": true
+      },
+      {
+        "path": "src/app/not-found.tsx",
+        "previous_sha256": "de3ea57528abadcaa5d68531354cda25cd41e2db5bb171af865169a9609eaafe",
+        "current_sha256": "de3ea57528abadcaa5d68531354cda25cd41e2db5bb171af865169a9609eaafe",
+        "unchanged": true
+      }
+    ]
+  },
+  {
+    "id": "N156-F01",
+    "severity": "Medium",
+    "summary": "Native shortcut loses source/branch context",
+    "evidence": "docs/native-inventory-followup-1",
+    "category": "APPLICATION",
+    "historical_status": "OPEN_NOT_IMPLEMENTED_BY_AUDIT",
+    "status": "CARRIED_FORWARD_SOURCE_UNCHANGED",
+    "current_source_comparison": [
+      {
+        "path": "android/app/src/main/java/com/salespunch360/mobile/ui/account/NativeAccountApp.kt",
+        "previous_sha256": "17535de08f9b651acb60e3f109b8d10d70740a0301afd25672fcb20c8d2d74c6",
+        "current_sha256": "17535de08f9b651acb60e3f109b8d10d70740a0301afd25672fcb20c8d2d74c6",
+        "unchanged": true
+      },
+      {
+        "path": "android/app/src/main/java/com/salespunch360/mobile/ui/account/sales/AccountSalesScreen.kt",
+        "previous_sha256": "ea60904682fac1a06e4c6573c36da755b63cdc9239fd2c4adac59ebf03eb16f7",
+        "current_sha256": "ea60904682fac1a06e4c6573c36da755b63cdc9239fd2c4adac59ebf03eb16f7",
+        "unchanged": true
+      },
+      {
+        "path": "android/app/src/main/java/com/salespunch360/mobile/ui/account/purchase/VendorPaymentScreen.kt",
+        "previous_sha256": "6e985ca368bc8124af2880a3336eae8e5354031bc7bbf76f79fef547b83de031",
+        "current_sha256": "6e985ca368bc8124af2880a3336eae8e5354031bc7bbf76f79fef547b83de031",
+        "unchanged": true
+      },
+      {
+        "path": "android/app/src/main/java/com/salespunch360/mobile/CustomerReceiptViewModel.kt",
+        "previous_sha256": "66a1c8fc7029032ee23626e02b8e523fc7a04bd92070a7610be2cc6e21dfb1be",
+        "current_sha256": "66a1c8fc7029032ee23626e02b8e523fc7a04bd92070a7610be2cc6e21dfb1be",
+        "unchanged": true
+      },
+      {
+        "path": "android/app/src/main/java/com/salespunch360/mobile/VendorPaymentViewModel.kt",
+        "previous_sha256": "d0573da1f3986d8f2609f932853bc2b5f66724358251f31252264a6a378076e2",
+        "current_sha256": "d0573da1f3986d8f2609f932853bc2b5f66724358251f31252264a6a378076e2",
+        "unchanged": true
+      },
+      {
+        "path": "android/app/src/main/java/com/salespunch360/mobile/AccountSalesViewModel.kt",
+        "previous_sha256": "20be238a4912aa2944a170a66d266705f298d28c920efab83babb500bf50091f",
+        "current_sha256": "20be238a4912aa2944a170a66d266705f298d28c920efab83babb500bf50091f",
+        "unchanged": true
+      },
+      {
+        "path": "android/app/src/main/java/com/salespunch360/mobile/ui/account/sales/CustomerReceiptScreen.kt",
+        "previous_sha256": "8eab1671b318f63461e79ef4811917a1cae3081c65ad1498d1404d305cd28dce",
+        "current_sha256": "8eab1671b318f63461e79ef4811917a1cae3081c65ad1498d1404d305cd28dce",
+        "unchanged": true
+      },
+      {
+        "path": "android/app/src/main/java/com/salespunch360/mobile/ui/account/purchase/PurchaseScreen.kt",
+        "previous_sha256": "c77862e914ec43eadeef0196bc1bdb3fbb92e9052638fded44a52b8ba716e19a",
+        "current_sha256": "c77862e914ec43eadeef0196bc1bdb3fbb92e9052638fded44a52b8ba716e19a",
+        "unchanged": true
+      },
+      {
+        "path": "android/app/src/main/java/com/salespunch360/mobile/ui/account/sales/SalesDocumentEditor.kt",
+        "previous_sha256": "8dcf3df26d70d5d61a0426ae4b6558b32b5a90e0c885039aa30434c1e1f0cf2c",
+        "current_sha256": "8dcf3df26d70d5d61a0426ae4b6558b32b5a90e0c885039aa30434c1e1f0cf2c",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/account/navigation.ts",
+        "previous_sha256": "7bcb7a17e995e32de6b1813d541ac47db40a1b8aeff854e980e65acdcb402d25",
+        "current_sha256": "7bcb7a17e995e32de6b1813d541ac47db40a1b8aeff854e980e65acdcb402d25",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/mobile/account-purchases.ts",
+        "previous_sha256": "74d1125874c4500500099614f4dc6f93530c2fa02d9db2ba873fcfa1905e568a",
+        "current_sha256": "74d1125874c4500500099614f4dc6f93530c2fa02d9db2ba873fcfa1905e568a",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/mobile/account-transactions.ts",
+        "previous_sha256": "534f22c54116c87c28c08291a31599ef2c8f081eeb34d796be776c8fa7ea5385",
+        "current_sha256": "534f22c54116c87c28c08291a31599ef2c8f081eeb34d796be776c8fa7ea5385",
+        "unchanged": true
+      }
+    ]
+  },
+  {
+    "id": "N263-F01",
+    "severity": "Medium",
+    "summary": "Native advance links ignore requested type",
+    "evidence": "docs/native-inventory-followup-1",
+    "category": "APPLICATION",
+    "historical_status": "OPEN_NOT_IMPLEMENTED_BY_AUDIT",
+    "status": "CARRIED_FORWARD_SOURCE_UNCHANGED",
+    "current_source_comparison": [
+      {
+        "path": "android/app/src/main/java/com/salespunch360/mobile/ui/account/NativeAccountApp.kt",
+        "previous_sha256": "17535de08f9b651acb60e3f109b8d10d70740a0301afd25672fcb20c8d2d74c6",
+        "current_sha256": "17535de08f9b651acb60e3f109b8d10d70740a0301afd25672fcb20c8d2d74c6",
+        "unchanged": true
+      },
+      {
+        "path": "android/app/src/main/java/com/salespunch360/mobile/ui/account/sales/AccountSalesScreen.kt",
+        "previous_sha256": "ea60904682fac1a06e4c6573c36da755b63cdc9239fd2c4adac59ebf03eb16f7",
+        "current_sha256": "ea60904682fac1a06e4c6573c36da755b63cdc9239fd2c4adac59ebf03eb16f7",
+        "unchanged": true
+      },
+      {
+        "path": "android/app/src/main/java/com/salespunch360/mobile/ui/account/purchase/VendorPaymentScreen.kt",
+        "previous_sha256": "6e985ca368bc8124af2880a3336eae8e5354031bc7bbf76f79fef547b83de031",
+        "current_sha256": "6e985ca368bc8124af2880a3336eae8e5354031bc7bbf76f79fef547b83de031",
+        "unchanged": true
+      },
+      {
+        "path": "android/app/src/main/java/com/salespunch360/mobile/CustomerReceiptViewModel.kt",
+        "previous_sha256": "66a1c8fc7029032ee23626e02b8e523fc7a04bd92070a7610be2cc6e21dfb1be",
+        "current_sha256": "66a1c8fc7029032ee23626e02b8e523fc7a04bd92070a7610be2cc6e21dfb1be",
+        "unchanged": true
+      },
+      {
+        "path": "android/app/src/main/java/com/salespunch360/mobile/VendorPaymentViewModel.kt",
+        "previous_sha256": "d0573da1f3986d8f2609f932853bc2b5f66724358251f31252264a6a378076e2",
+        "current_sha256": "d0573da1f3986d8f2609f932853bc2b5f66724358251f31252264a6a378076e2",
+        "unchanged": true
+      },
+      {
+        "path": "android/app/src/main/java/com/salespunch360/mobile/AccountSalesViewModel.kt",
+        "previous_sha256": "20be238a4912aa2944a170a66d266705f298d28c920efab83babb500bf50091f",
+        "current_sha256": "20be238a4912aa2944a170a66d266705f298d28c920efab83babb500bf50091f",
+        "unchanged": true
+      },
+      {
+        "path": "android/app/src/main/java/com/salespunch360/mobile/ui/account/sales/CustomerReceiptScreen.kt",
+        "previous_sha256": "8eab1671b318f63461e79ef4811917a1cae3081c65ad1498d1404d305cd28dce",
+        "current_sha256": "8eab1671b318f63461e79ef4811917a1cae3081c65ad1498d1404d305cd28dce",
+        "unchanged": true
+      },
+      {
+        "path": "android/app/src/main/java/com/salespunch360/mobile/ui/account/purchase/PurchaseScreen.kt",
+        "previous_sha256": "c77862e914ec43eadeef0196bc1bdb3fbb92e9052638fded44a52b8ba716e19a",
+        "current_sha256": "c77862e914ec43eadeef0196bc1bdb3fbb92e9052638fded44a52b8ba716e19a",
+        "unchanged": true
+      },
+      {
+        "path": "android/app/src/main/java/com/salespunch360/mobile/ui/account/sales/SalesDocumentEditor.kt",
+        "previous_sha256": "8dcf3df26d70d5d61a0426ae4b6558b32b5a90e0c885039aa30434c1e1f0cf2c",
+        "current_sha256": "8dcf3df26d70d5d61a0426ae4b6558b32b5a90e0c885039aa30434c1e1f0cf2c",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/account/navigation.ts",
+        "previous_sha256": "7bcb7a17e995e32de6b1813d541ac47db40a1b8aeff854e980e65acdcb402d25",
+        "current_sha256": "7bcb7a17e995e32de6b1813d541ac47db40a1b8aeff854e980e65acdcb402d25",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/mobile/account-purchases.ts",
+        "previous_sha256": "74d1125874c4500500099614f4dc6f93530c2fa02d9db2ba873fcfa1905e568a",
+        "current_sha256": "74d1125874c4500500099614f4dc6f93530c2fa02d9db2ba873fcfa1905e568a",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/mobile/account-transactions.ts",
+        "previous_sha256": "534f22c54116c87c28c08291a31599ef2c8f081eeb34d796be776c8fa7ea5385",
+        "current_sha256": "534f22c54116c87c28c08291a31599ef2c8f081eeb34d796be776c8fa7ea5385",
+        "unchanged": true
+      }
+    ]
+  },
+  {
+    "id": "N197-F01",
+    "severity": "Medium",
+    "summary": "Native saved import identity/list inaccessible",
+    "evidence": "docs/native-inventory-followup-2",
+    "category": "APPLICATION",
+    "historical_status": "OPEN_NOT_IMPLEMENTED_BY_AUDIT",
+    "status": "PENDING_IMPLEMENTATION_REVALIDATION",
+    "current_source_comparison": [
+      {
+        "path": "android/app/src/main/java/com/salespunch360/mobile/ui/account/NativeAccountApp.kt",
+        "previous_sha256": "17535de08f9b651acb60e3f109b8d10d70740a0301afd25672fcb20c8d2d74c6",
+        "current_sha256": "17535de08f9b651acb60e3f109b8d10d70740a0301afd25672fcb20c8d2d74c6",
+        "unchanged": true
+      },
+      {
+        "path": "android/app/src/main/java/com/salespunch360/mobile/ui/account/admin/AccountUtilityScreen.kt",
+        "previous_sha256": "d473e4a4fcb2bc172b15fc8fbc0be25aa8249d687683d218a94ee30959aa2a00",
+        "current_sha256": "d473e4a4fcb2bc172b15fc8fbc0be25aa8249d687683d218a94ee30959aa2a00",
+        "unchanged": true
+      },
+      {
+        "path": "android/app/src/main/java/com/salespunch360/mobile/AccountUtilityViewModel.kt",
+        "previous_sha256": "526f3aa2531446b2358b5541a6a4acf0a0d62d15e93b25c48e529a4b2412fef5",
+        "current_sha256": "526f3aa2531446b2358b5541a6a4acf0a0d62d15e93b25c48e529a4b2412fef5",
+        "unchanged": true
+      },
+      {
+        "path": "android/app/src/main/java/com/salespunch360/mobile/AccountReportViewModel.kt",
+        "previous_sha256": "8b6c26843d56db00c377ee61347221bc7b67d241b45daccb01865c33482f96d8",
+        "current_sha256": "8b6c26843d56db00c377ee61347221bc7b67d241b45daccb01865c33482f96d8",
+        "unchanged": true
+      },
+      {
+        "path": "android/app/src/main/java/com/salespunch360/mobile/ui/account/reports/AccountReportsScreen.kt",
+        "previous_sha256": "37dbaef9155b1f19e33c336ffe20174061bd47eac833e12a6bdaf39468121e3a",
+        "current_sha256": "37dbaef9155b1f19e33c336ffe20174061bd47eac833e12a6bdaf39468121e3a",
+        "unchanged": true
+      },
+      {
+        "path": "android/app/src/main/java/com/salespunch360/mobile/account/AccountReportData.kt",
+        "previous_sha256": "abfee0e7cbc4474eeb8b765ff43c39fef17066bbdc1d6b8c7c3b30901e28e7e7",
+        "current_sha256": "abfee0e7cbc4474eeb8b765ff43c39fef17066bbdc1d6b8c7c3b30901e28e7e7",
+        "unchanged": true
+      },
+      {
+        "path": "android/app/src/main/java/com/salespunch360/mobile/ui/account/admin/AccountAdministrationScreen.kt",
+        "previous_sha256": "5666ce9b70a2d9b796ab6d57807ee6a22f4eabbba926b69fc301b00111796ae0",
+        "current_sha256": "5666ce9b70a2d9b796ab6d57807ee6a22f4eabbba926b69fc301b00111796ae0",
+        "unchanged": true
+      },
+      {
+        "path": "android/app/src/main/java/com/salespunch360/mobile/ui/account/admin/ReferenceSettingsViews.kt",
+        "previous_sha256": "359191465fdaa94d98fde5f3d06b99862794c16879216d83f2f815f784687895",
+        "current_sha256": "359191465fdaa94d98fde5f3d06b99862794c16879216d83f2f815f784687895",
+        "unchanged": true
+      },
+      {
+        "path": "android/app/src/main/java/com/salespunch360/mobile/data/ApiClient.kt",
+        "previous_sha256": "2fcf015afe151281db463f7f638e4eaab3e9113fa7ef64aab6960de2993416f3",
+        "current_sha256": "cc94d78b795a1afc9e554ef97dfdb7ca710a4e578410aa52d26c8cff7468a1b0",
+        "unchanged": false
+      },
+      {
+        "path": "src/lib/mobile/account-administration.ts",
+        "previous_sha256": "dcb83bef63d7821d8e9da7d638b2581bd533e7b2e69a5119bf3a002c238c3b15",
+        "current_sha256": "dcb83bef63d7821d8e9da7d638b2581bd533e7b2e69a5119bf3a002c238c3b15",
+        "unchanged": true
+      },
+      {
+        "path": "src/app/api/v1/mobile/account/imports/[id]/route.ts",
+        "previous_sha256": "08af2873d3ebd954166b93690e141a2355a0777dec3df107f8e76cf540642ff5",
+        "current_sha256": "08af2873d3ebd954166b93690e141a2355a0777dec3df107f8e76cf540642ff5",
+        "unchanged": true
+      },
+      {
+        "path": "src/app/workspace/account/utilities/import/[id]/page.tsx",
+        "previous_sha256": "d8151fdf8993f3bc9cdd4dca47eaf4bb65c49d14cf0183326706d493308dbd67",
+        "current_sha256": "d8151fdf8993f3bc9cdd4dca47eaf4bb65c49d14cf0183326706d493308dbd67",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/account/reports/service.ts",
+        "previous_sha256": "68330c1e98cff6533c47e418b40e57058a7b41636c3cb15c74cad161fd83fc26",
+        "current_sha256": "68330c1e98cff6533c47e418b40e57058a7b41636c3cb15c74cad161fd83fc26",
+        "unchanged": true
+      }
+    ]
+  },
+  {
+    "id": "N261-F01",
+    "severity": "Medium",
+    "summary": "Native report route drops context filters",
+    "evidence": "docs/native-inventory-followup-2",
+    "category": "APPLICATION",
+    "historical_status": "OPEN_NOT_IMPLEMENTED_BY_AUDIT",
+    "status": "PENDING_IMPLEMENTATION_REVALIDATION",
+    "current_source_comparison": [
+      {
+        "path": "android/app/src/main/java/com/salespunch360/mobile/ui/account/NativeAccountApp.kt",
+        "previous_sha256": "17535de08f9b651acb60e3f109b8d10d70740a0301afd25672fcb20c8d2d74c6",
+        "current_sha256": "17535de08f9b651acb60e3f109b8d10d70740a0301afd25672fcb20c8d2d74c6",
+        "unchanged": true
+      },
+      {
+        "path": "android/app/src/main/java/com/salespunch360/mobile/ui/account/admin/AccountUtilityScreen.kt",
+        "previous_sha256": "d473e4a4fcb2bc172b15fc8fbc0be25aa8249d687683d218a94ee30959aa2a00",
+        "current_sha256": "d473e4a4fcb2bc172b15fc8fbc0be25aa8249d687683d218a94ee30959aa2a00",
+        "unchanged": true
+      },
+      {
+        "path": "android/app/src/main/java/com/salespunch360/mobile/AccountUtilityViewModel.kt",
+        "previous_sha256": "526f3aa2531446b2358b5541a6a4acf0a0d62d15e93b25c48e529a4b2412fef5",
+        "current_sha256": "526f3aa2531446b2358b5541a6a4acf0a0d62d15e93b25c48e529a4b2412fef5",
+        "unchanged": true
+      },
+      {
+        "path": "android/app/src/main/java/com/salespunch360/mobile/AccountReportViewModel.kt",
+        "previous_sha256": "8b6c26843d56db00c377ee61347221bc7b67d241b45daccb01865c33482f96d8",
+        "current_sha256": "8b6c26843d56db00c377ee61347221bc7b67d241b45daccb01865c33482f96d8",
+        "unchanged": true
+      },
+      {
+        "path": "android/app/src/main/java/com/salespunch360/mobile/ui/account/reports/AccountReportsScreen.kt",
+        "previous_sha256": "37dbaef9155b1f19e33c336ffe20174061bd47eac833e12a6bdaf39468121e3a",
+        "current_sha256": "37dbaef9155b1f19e33c336ffe20174061bd47eac833e12a6bdaf39468121e3a",
+        "unchanged": true
+      },
+      {
+        "path": "android/app/src/main/java/com/salespunch360/mobile/account/AccountReportData.kt",
+        "previous_sha256": "abfee0e7cbc4474eeb8b765ff43c39fef17066bbdc1d6b8c7c3b30901e28e7e7",
+        "current_sha256": "abfee0e7cbc4474eeb8b765ff43c39fef17066bbdc1d6b8c7c3b30901e28e7e7",
+        "unchanged": true
+      },
+      {
+        "path": "android/app/src/main/java/com/salespunch360/mobile/ui/account/admin/AccountAdministrationScreen.kt",
+        "previous_sha256": "5666ce9b70a2d9b796ab6d57807ee6a22f4eabbba926b69fc301b00111796ae0",
+        "current_sha256": "5666ce9b70a2d9b796ab6d57807ee6a22f4eabbba926b69fc301b00111796ae0",
+        "unchanged": true
+      },
+      {
+        "path": "android/app/src/main/java/com/salespunch360/mobile/ui/account/admin/ReferenceSettingsViews.kt",
+        "previous_sha256": "359191465fdaa94d98fde5f3d06b99862794c16879216d83f2f815f784687895",
+        "current_sha256": "359191465fdaa94d98fde5f3d06b99862794c16879216d83f2f815f784687895",
+        "unchanged": true
+      },
+      {
+        "path": "android/app/src/main/java/com/salespunch360/mobile/data/ApiClient.kt",
+        "previous_sha256": "2fcf015afe151281db463f7f638e4eaab3e9113fa7ef64aab6960de2993416f3",
+        "current_sha256": "cc94d78b795a1afc9e554ef97dfdb7ca710a4e578410aa52d26c8cff7468a1b0",
+        "unchanged": false
+      },
+      {
+        "path": "src/lib/mobile/account-administration.ts",
+        "previous_sha256": "dcb83bef63d7821d8e9da7d638b2581bd533e7b2e69a5119bf3a002c238c3b15",
+        "current_sha256": "dcb83bef63d7821d8e9da7d638b2581bd533e7b2e69a5119bf3a002c238c3b15",
+        "unchanged": true
+      },
+      {
+        "path": "src/app/api/v1/mobile/account/imports/[id]/route.ts",
+        "previous_sha256": "08af2873d3ebd954166b93690e141a2355a0777dec3df107f8e76cf540642ff5",
+        "current_sha256": "08af2873d3ebd954166b93690e141a2355a0777dec3df107f8e76cf540642ff5",
+        "unchanged": true
+      },
+      {
+        "path": "src/app/workspace/account/utilities/import/[id]/page.tsx",
+        "previous_sha256": "d8151fdf8993f3bc9cdd4dca47eaf4bb65c49d14cf0183326706d493308dbd67",
+        "current_sha256": "d8151fdf8993f3bc9cdd4dca47eaf4bb65c49d14cf0183326706d493308dbd67",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/account/reports/service.ts",
+        "previous_sha256": "68330c1e98cff6533c47e418b40e57058a7b41636c3cb15c74cad161fd83fc26",
+        "current_sha256": "68330c1e98cff6533c47e418b40e57058a7b41636c3cb15c74cad161fd83fc26",
+        "unchanged": true
+      }
+    ]
+  },
+  {
+    "id": "N156-F02",
+    "severity": "Medium",
+    "summary": "Native vendor bill link lacks handler",
+    "evidence": "docs/native-inventory-followup-3",
+    "category": "APPLICATION",
+    "historical_status": "OPEN_NOT_IMPLEMENTED_BY_AUDIT",
+    "status": "CARRIED_FORWARD_SOURCE_UNCHANGED",
+    "current_source_comparison": [
+      {
+        "path": "src/lib/account/home-settlement.ts",
+        "previous_sha256": "7b62fb6811e9fb0949ac543e644a5ac6d9a1374cec465e121bc74ca0a0020362",
+        "current_sha256": "7b62fb6811e9fb0949ac543e644a5ac6d9a1374cec465e121bc74ca0a0020362",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/account/home-settlement-scope.ts",
+        "previous_sha256": "76c7f5c60855bfe04f04c44302b004aa37680d2112540201ced8983f1bb393e1",
+        "current_sha256": "76c7f5c60855bfe04f04c44302b004aa37680d2112540201ced8983f1bb393e1",
+        "unchanged": true
+      },
+      {
+        "path": "src/app/api/v1/mobile/account/settlements/[id]/route.ts",
+        "previous_sha256": "128009f005b88f5053593a10fc09f9c3da1129e9a6be7ca581d8e6f411c75c49",
+        "current_sha256": "128009f005b88f5053593a10fc09f9c3da1129e9a6be7ca581d8e6f411c75c49",
+        "unchanged": true
+      },
+      {
+        "path": "android/app/src/main/java/com/salespunch360/mobile/ui/account/PaymentDetailScreen.kt",
+        "previous_sha256": "15a6f61cf614c8879fb35e892affa2c8201f7daf1a83dae25e07a4967061b776",
+        "current_sha256": "15a6f61cf614c8879fb35e892affa2c8201f7daf1a83dae25e07a4967061b776",
+        "unchanged": true
+      },
+      {
+        "path": "android/app/src/main/java/com/salespunch360/mobile/ui/account/NativeAccountApp.kt",
+        "previous_sha256": "17535de08f9b651acb60e3f109b8d10d70740a0301afd25672fcb20c8d2d74c6",
+        "current_sha256": "17535de08f9b651acb60e3f109b8d10d70740a0301afd25672fcb20c8d2d74c6",
+        "unchanged": true
+      },
+      {
+        "path": "android/app/src/main/java/com/salespunch360/mobile/ui/account/purchase/PurchaseScreen.kt",
+        "previous_sha256": "c77862e914ec43eadeef0196bc1bdb3fbb92e9052638fded44a52b8ba716e19a",
+        "current_sha256": "c77862e914ec43eadeef0196bc1bdb3fbb92e9052638fded44a52b8ba716e19a",
+        "unchanged": true
+      },
+      {
+        "path": "android/app/src/main/java/com/salespunch360/mobile/ui/account/purchase/PurchaseDetail.kt",
+        "previous_sha256": "110570e206f14e4bee9ad6214fd993448738b8c4afc18f59a93b3126479618c1",
+        "current_sha256": "110570e206f14e4bee9ad6214fd993448738b8c4afc18f59a93b3126479618c1",
+        "unchanged": true
+      },
+      {
+        "path": "android/app/src/main/java/com/salespunch360/mobile/ui/account/project/ProjectScreen.kt",
+        "previous_sha256": "9cc3fe454cbbe66b13cbfd8ed016d2114ba5368da3f50089e2dd0ab477cc7ebb",
+        "current_sha256": "9cc3fe454cbbe66b13cbfd8ed016d2114ba5368da3f50089e2dd0ab477cc7ebb",
+        "unchanged": true
+      },
+      {
+        "path": "android/app/src/main/java/com/salespunch360/mobile/ui/account/expense/ExpenseScreen.kt",
+        "previous_sha256": "6bc74028bea85e4d7255f90ff2bd9ae5a620770a18db8e4a0d0832065f8f7eee",
+        "current_sha256": "6bc74028bea85e4d7255f90ff2bd9ae5a620770a18db8e4a0d0832065f8f7eee",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/mobile/account-transactions.ts",
+        "previous_sha256": "534f22c54116c87c28c08291a31599ef2c8f081eeb34d796be776c8fa7ea5385",
+        "current_sha256": "534f22c54116c87c28c08291a31599ef2c8f081eeb34d796be776c8fa7ea5385",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/mobile/account-projects.ts",
+        "previous_sha256": "ab1a26f3e41e509f7620b184c0893984a8b7340707e05d73edd9d6f9ccbaaccb",
+        "current_sha256": "ab1a26f3e41e509f7620b184c0893984a8b7340707e05d73edd9d6f9ccbaaccb",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/mobile/account-expenses.ts",
+        "previous_sha256": "647922ed83be90aeb20ba219bc408ead4e3796d37e0c6150c49f25aa525ba453",
+        "current_sha256": "647922ed83be90aeb20ba219bc408ead4e3796d37e0c6150c49f25aa525ba453",
+        "unchanged": true
+      }
+    ]
+  },
+  {
+    "id": "API075-F01",
+    "severity": "Low",
+    "summary": "Missing detail mapped to500",
+    "evidence": "docs/mobile-api-followup-2",
+    "category": "APPLICATION",
+    "historical_status": "OPEN_NOT_IMPLEMENTED_BY_AUDIT",
+    "status": "REPRODUCED_PENDING_IMPLEMENTATION",
+    "current_source_comparison": [
+      {
+        "path": "src/app/api/v1/mobile/account/transactions/[id]/route.ts",
+        "previous_sha256": "56a303121c12baa7c6b60263853c5133ec1d9bbfb294134ee4a2f238c1a9124f",
+        "current_sha256": "56a303121c12baa7c6b60263853c5133ec1d9bbfb294134ee4a2f238c1a9124f",
+        "unchanged": true
+      },
+      {
+        "path": "src/app/api/v1/mobile/account/expenses/[id]/route.ts",
+        "previous_sha256": "dff7ff02f25b6450ee3a3aa78fefb0de0e501a648b7e320164d4519ac012b594",
+        "current_sha256": "dff7ff02f25b6450ee3a3aa78fefb0de0e501a648b7e320164d4519ac012b594",
+        "unchanged": true
+      },
+      {
+        "path": "src/app/api/v1/mobile/account/expenses/[id]/action/route.ts",
+        "previous_sha256": "2ee05cf9a7004a4557cbaf1507e71efe038ce1c3713edfa6a52f83a639add4e5",
+        "current_sha256": "2ee05cf9a7004a4557cbaf1507e71efe038ce1c3713edfa6a52f83a639add4e5",
+        "unchanged": true
+      },
+      {
+        "path": "src/app/api/v1/mobile/account/projects/[id]/action/route.ts",
+        "previous_sha256": "8151678c77786caf7512b2b3312a571fdccf8b42bdc3d0968c118b628a59a561",
+        "current_sha256": "8151678c77786caf7512b2b3312a571fdccf8b42bdc3d0968c118b628a59a561",
+        "unchanged": true
+      },
+      {
+        "path": "src/app/api/v1/mobile/account/imports/[id]/execute/route.ts",
+        "previous_sha256": "a2c7232d5ab9f3d2a1927193293a220affad1718609e50c10af2d39827b5aa77",
+        "current_sha256": "a2c7232d5ab9f3d2a1927193293a220affad1718609e50c10af2d39827b5aa77",
+        "unchanged": true
+      },
+      {
+        "path": "src/app/api/v1/mobile/account/imports/route.ts",
+        "previous_sha256": "6a1084ec5747b902726a881948727408cb088beb98dafc7e7a37515907e3daa3",
+        "current_sha256": "6a1084ec5747b902726a881948727408cb088beb98dafc7e7a37515907e3daa3",
+        "unchanged": true
+      },
+      {
+        "path": "src/app/api/v1/mobile/account/transactions/[id]/confirm/route.ts",
+        "previous_sha256": "610fa8f931ede04a1dcab83923293132f0be209b85549044011441cdb77eb6bd",
+        "current_sha256": "610fa8f931ede04a1dcab83923293132f0be209b85549044011441cdb77eb6bd",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/mobile/http.ts",
+        "previous_sha256": "206f6e9e219e38c6b373abf5ea164cc2b799d0a308e6a108d6d64268767bc907",
+        "current_sha256": "38e439d6fbee5151533bfd164bcb48586f8d81df163bd4c6723d446138d1bc43",
+        "unchanged": false
+      },
+      {
+        "path": "src/lib/mobile/account-administration.ts",
+        "previous_sha256": "dcb83bef63d7821d8e9da7d638b2581bd533e7b2e69a5119bf3a002c238c3b15",
+        "current_sha256": "dcb83bef63d7821d8e9da7d638b2581bd533e7b2e69a5119bf3a002c238c3b15",
+        "unchanged": true
+      }
+    ],
+    "fresh_probe": "probes/mobile-api-followup-1.test.ts.txt",
+    "evidence_limit": "Current-main mocked route/service probe. No real DB, full HTTP network, browser or Android-device execution. No production-scale performance measurement."
+  },
+  {
+    "id": "API045-F01",
+    "severity": "Low",
+    "summary": "Missing import file mapped to500",
+    "evidence": "docs/mobile-api-followup-2",
+    "category": "APPLICATION",
+    "historical_status": "OPEN_NOT_IMPLEMENTED_BY_AUDIT",
+    "status": "REPRODUCED_PENDING_IMPLEMENTATION",
+    "current_source_comparison": [
+      {
+        "path": "src/app/api/v1/mobile/account/transactions/[id]/route.ts",
+        "previous_sha256": "56a303121c12baa7c6b60263853c5133ec1d9bbfb294134ee4a2f238c1a9124f",
+        "current_sha256": "56a303121c12baa7c6b60263853c5133ec1d9bbfb294134ee4a2f238c1a9124f",
+        "unchanged": true
+      },
+      {
+        "path": "src/app/api/v1/mobile/account/expenses/[id]/route.ts",
+        "previous_sha256": "dff7ff02f25b6450ee3a3aa78fefb0de0e501a648b7e320164d4519ac012b594",
+        "current_sha256": "dff7ff02f25b6450ee3a3aa78fefb0de0e501a648b7e320164d4519ac012b594",
+        "unchanged": true
+      },
+      {
+        "path": "src/app/api/v1/mobile/account/expenses/[id]/action/route.ts",
+        "previous_sha256": "2ee05cf9a7004a4557cbaf1507e71efe038ce1c3713edfa6a52f83a639add4e5",
+        "current_sha256": "2ee05cf9a7004a4557cbaf1507e71efe038ce1c3713edfa6a52f83a639add4e5",
+        "unchanged": true
+      },
+      {
+        "path": "src/app/api/v1/mobile/account/projects/[id]/action/route.ts",
+        "previous_sha256": "8151678c77786caf7512b2b3312a571fdccf8b42bdc3d0968c118b628a59a561",
+        "current_sha256": "8151678c77786caf7512b2b3312a571fdccf8b42bdc3d0968c118b628a59a561",
+        "unchanged": true
+      },
+      {
+        "path": "src/app/api/v1/mobile/account/imports/[id]/execute/route.ts",
+        "previous_sha256": "a2c7232d5ab9f3d2a1927193293a220affad1718609e50c10af2d39827b5aa77",
+        "current_sha256": "a2c7232d5ab9f3d2a1927193293a220affad1718609e50c10af2d39827b5aa77",
+        "unchanged": true
+      },
+      {
+        "path": "src/app/api/v1/mobile/account/imports/route.ts",
+        "previous_sha256": "6a1084ec5747b902726a881948727408cb088beb98dafc7e7a37515907e3daa3",
+        "current_sha256": "6a1084ec5747b902726a881948727408cb088beb98dafc7e7a37515907e3daa3",
+        "unchanged": true
+      },
+      {
+        "path": "src/app/api/v1/mobile/account/transactions/[id]/confirm/route.ts",
+        "previous_sha256": "610fa8f931ede04a1dcab83923293132f0be209b85549044011441cdb77eb6bd",
+        "current_sha256": "610fa8f931ede04a1dcab83923293132f0be209b85549044011441cdb77eb6bd",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/mobile/http.ts",
+        "previous_sha256": "206f6e9e219e38c6b373abf5ea164cc2b799d0a308e6a108d6d64268767bc907",
+        "current_sha256": "38e439d6fbee5151533bfd164bcb48586f8d81df163bd4c6723d446138d1bc43",
+        "unchanged": false
+      },
+      {
+        "path": "src/lib/mobile/account-administration.ts",
+        "previous_sha256": "dcb83bef63d7821d8e9da7d638b2581bd533e7b2e69a5119bf3a002c238c3b15",
+        "current_sha256": "dcb83bef63d7821d8e9da7d638b2581bd533e7b2e69a5119bf3a002c238c3b15",
+        "unchanged": true
+      }
+    ],
+    "fresh_probe": "probes/mobile-api-followup-2.test.ts.txt",
+    "evidence_limit": "Mocked service/route or server-render probe; no production data or installed-device execution. Historical consumer extensions are not all rerun."
+  },
+  {
+    "id": "SET0236-F01",
+    "severity": "Medium",
+    "summary": "Custom item zero tax conflicts with disabled item-wise tax",
+    "evidence": "docs/settings-enforcement-followup-2",
+    "category": "APPLICATION",
+    "historical_status": "OPEN_NOT_IMPLEMENTED_BY_AUDIT",
+    "status": "CARRIED_FORWARD_SOURCE_UNCHANGED",
+    "current_source_comparison": [
+      {
+        "path": "src/app/workspace/account/transactions/new/commercial-editor.tsx",
+        "previous_sha256": "90b05771fe66fd7070cd34f756183a7d0924d3bbe54615c23158b76cf5fccbb9",
+        "current_sha256": "90b05771fe66fd7070cd34f756183a7d0924d3bbe54615c23158b76cf5fccbb9",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/account/item-settings-policy.ts",
+        "previous_sha256": "01dff48907a7bb0082dbf48b98b07906964934fef28bc4d7010ec121bbbd8bc1",
+        "current_sha256": "01dff48907a7bb0082dbf48b98b07906964934fef28bc4d7010ec121bbbd8bc1",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/account/item-master-policy.ts",
+        "previous_sha256": "10b4695c31c9af3523acd11c2754e5cd14b9a00b7b62da1ae70c9b1296e30a06",
+        "current_sha256": "10b4695c31c9af3523acd11c2754e5cd14b9a00b7b62da1ae70c9b1296e30a06",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/account/commercial.ts",
+        "previous_sha256": "2ff129ec38ad9dea3566f6ea65f44afd6d57dd9a25b4bb3034223d9896fa506f",
+        "current_sha256": "2ff129ec38ad9dea3566f6ea65f44afd6d57dd9a25b4bb3034223d9896fa506f",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/account/item-workflow-settings.ts",
+        "previous_sha256": "bb7bebcfab986926f16f7f96ff349714f6700d0eedd87b0e7af07de2a1e124b7",
+        "current_sha256": "bb7bebcfab986926f16f7f96ff349714f6700d0eedd87b0e7af07de2a1e124b7",
+        "unchanged": true
+      }
+    ]
+  },
+  {
+    "id": "TST326-F01",
+    "severity": "Low",
+    "summary": "Cleanup test mock lacks raw executor",
+    "evidence": "docs/comprehensive-audit-verification",
+    "category": "TEST_RELIABILITY",
+    "historical_status": "OPEN_NOT_IMPLEMENTED_BY_AUDIT",
+    "status": "PENDING_IMPLEMENTATION_REVALIDATION",
+    "current_source_comparison": [
+      {
+        "path": "src/lib/tenant-cleanup-database.test.ts",
+        "previous_sha256": "5967abab38146738c40d914df7a70f366a107d35d2c1c107bb7a4fd2417527f2",
+        "current_sha256": "5967abab38146738c40d914df7a70f366a107d35d2c1c107bb7a4fd2417527f2",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/tenant-cleanup-database.ts",
+        "previous_sha256": "eae52402f9eae6bf7c380c44361cc0970c1b5221b26ab5e86f6da8dc3fa226da",
+        "current_sha256": "eae52402f9eae6bf7c380c44361cc0970c1b5221b26ab5e86f6da8dc3fa226da",
+        "unchanged": true
+      },
+      {
+        "path": "prisma/schema.prisma",
+        "previous_sha256": "8750ac65b7c5c5b1cd2730b5b68ed58a1b7feaffe2d90b4fdc951cb36dea0677",
+        "current_sha256": "d5334b388c61055e2902b2ff30fb0e9f644e4ad5a2e027ad81262af973c567d4",
+        "unchanged": false
+      },
+      {
+        "path": "android/app/build.gradle.kts",
+        "previous_sha256": "8554cc630a157bad13b13158b5a947109bea67283e77a8ddb6a867d873b52199",
+        "current_sha256": "31983b179a1e9fdc72077d44ecdc10a456a632294b701c4484b6bd617f63b3a7",
+        "unchanged": false
+      },
+      {
+        "path": "android/app/src/main/AndroidManifest.xml",
+        "previous_sha256": "ad82394f97a213c8bf1f570704704529dabe820707e53ccfb1c416162fc6f76e",
+        "current_sha256": "dae66122285e8d9361395b15ec1b662a44e35a2c0cdecf5d77e874da25275859",
+        "unchanged": false
+      },
+      {
+        "path": "android/app/src/main/res/xml/network_security_config.xml",
+        "previous_sha256": "750c0d147ef4305268c6825da1eb6093fa9d3696dc86bad4f3e048f7b0734b93",
+        "current_sha256": "750c0d147ef4305268c6825da1eb6093fa9d3696dc86bad4f3e048f7b0734b93",
+        "unchanged": true
+      },
+      {
+        "path": ".github/workflows/full-validation.yml",
+        "previous_sha256": "8901939d96f4d1dd0e884cb1558af7822a4b699b6f742e03822988ea6c9bda76",
+        "current_sha256": "6a35ee98dae67c0361d0281d01de9a417a44f0ee07fd8b0dea5314f05c6da32b",
+        "unchanged": false
+      },
+      {
+        "path": ".github/workflows/deploy-prisma-migrations.yml",
+        "previous_sha256": "af4cf7c4da3e2a2921104873c04bddddce8e94f1fca65692ef630ea7dedab27c",
+        "current_sha256": "af4cf7c4da3e2a2921104873c04bddddce8e94f1fca65692ef630ea7dedab27c",
+        "unchanged": true
+      },
+      {
+        "path": "next.config.ts",
+        "previous_sha256": "bca237a88689bf404a722eea34331c78a22d0c6306af46e84794465910d2a6ba",
+        "current_sha256": "7e9c383508782602ef9e14e69a8702f0c886e5b518fa55d45973343068420c2e",
+        "unchanged": false
+      },
+      {
+        "path": "package.json",
+        "previous_sha256": "3136f5bd13ccab06283c0f18f8c8680fe111a49c82dea540f76fe9b9706589b6",
+        "current_sha256": "3b7d5de8e62ea0ca9df2a54a91ef32b96856b5ec808de6d65710c7239505e683",
+        "unchanged": false
+      },
+      {
+        "path": "package-lock.json",
+        "previous_sha256": "871cbe30e9f56d791740c50821c046fef2a454e0a283fe99241321dbf5eaf4e6",
+        "current_sha256": "bd91a1ed0b41dc33e02247630b783a1cd6e15f5d2c5da6f949ee9d18b586941b",
+        "unchanged": false
+      },
+      {
+        "path": "playwright.config.ts",
+        "previous_sha256": "121af10feeb865b2d3c77078d5dabb2dd02285ac30b1556ca4af46b0c9229191",
+        "current_sha256": "121af10feeb865b2d3c77078d5dabb2dd02285ac30b1556ca4af46b0c9229191",
+        "unchanged": true
+      },
+      {
+        "path": "vitest.config.ts",
+        "previous_sha256": "cfabd29949407c9cb6e2edc1e123851158bc299b44a721a5dbdef5b71e357baa",
+        "current_sha256": "cfabd29949407c9cb6e2edc1e123851158bc299b44a721a5dbdef5b71e357baa",
+        "unchanged": true
+      },
+      {
+        "path": "vitest.global-coverage.config.mts",
+        "previous_sha256": "57cc8ca9af5cdaead1e8d20548bc3c47ac3b27b2416cb6022de1697ce1f9acf2",
+        "current_sha256": "57cc8ca9af5cdaead1e8d20548bc3c47ac3b27b2416cb6022de1697ce1f9acf2",
+        "unchanged": true
+      }
+    ]
+  },
+  {
+    "id": "SVC230-F01",
+    "severity": "Medium",
+    "summary": "Source-visit retention violates lead constraint",
+    "evidence": "docs/retention-enforcement-followup-1",
+    "category": "APPLICATION",
+    "historical_status": "OPEN_NOT_IMPLEMENTED_BY_AUDIT",
+    "status": "REPRODUCED_PENDING_IMPLEMENTATION",
+    "current_source_comparison": [
+      {
+        "path": "src/lib/visits/retention.ts",
+        "previous_sha256": "5428366510feab9dc70479b8b3754301b87088f1ff9022a3274cea35ad8404f1",
+        "current_sha256": "5428366510feab9dc70479b8b3754301b87088f1ff9022a3274cea35ad8404f1",
+        "unchanged": true
+      },
+      {
+        "path": "scripts/cleanup-checkins.ts",
+        "previous_sha256": "6d3bd4fdacb4c47f6b703589f8fdc1dd39113c0b25cf5570c510d2d04108bd56",
+        "current_sha256": "6d3bd4fdacb4c47f6b703589f8fdc1dd39113c0b25cf5570c510d2d04108bd56",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/tenant-cleanup.ts",
+        "previous_sha256": "51606e81dd8a4a7106b23964d927fec861498dee58aa3e34f6c9e556794833d4",
+        "current_sha256": "19536f603d1b959d31b1ac009be812858189ba559631e190bb3591c0ad683212",
+        "unchanged": false
+      },
+      {
+        "path": "src/lib/tenant-cleanup-database.ts",
+        "previous_sha256": "eae52402f9eae6bf7c380c44361cc0970c1b5221b26ab5e86f6da8dc3fa226da",
+        "current_sha256": "eae52402f9eae6bf7c380c44361cc0970c1b5221b26ab5e86f6da8dc3fa226da",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/account/recycle-retention.ts",
+        "previous_sha256": "77f6d5ce0809d746b2e994c8be86f5742570cf0d3fdc133e0d27aee1c3bc4a2d",
+        "current_sha256": "77f6d5ce0809d746b2e994c8be86f5742570cf0d3fdc133e0d27aee1c3bc4a2d",
+        "unchanged": true
+      },
+      {
+        "path": "src/app/api/internal/account-recycle-cleanup/route.ts",
+        "previous_sha256": "dced80ab0621fcb3d872962f52e737070d598c2b1e23890d56a8270b45bbd40c",
+        "current_sha256": "0c467e344cd78a8c895a9e69d7c50f3fb54822ef4500bbeeffa5727e45d984ac",
+        "unchanged": false
+      },
+      {
+        "path": "src/lib/storage/deletion-queue.ts",
+        "previous_sha256": "30946f18d563b695720c80cae7f45cb7d4680bee3f5648687f7957b0fefd5188",
+        "current_sha256": "30946f18d563b695720c80cae7f45cb7d4680bee3f5648687f7957b0fefd5188",
+        "unchanged": true
+      },
+      {
+        "path": "prisma/migrations/20260828050000_stage_6_leads_pipeline/migration.sql",
+        "previous_sha256": "1b3d6f0f3bc5956db8eeb23f717880b52b2325a329712b5876cbcd07539e0b41",
+        "current_sha256": "1b3d6f0f3bc5956db8eeb23f717880b52b2325a329712b5876cbcd07539e0b41",
+        "unchanged": true
+      },
+      {
+        "path": "prisma/schema.prisma",
+        "previous_sha256": "8750ac65b7c5c5b1cd2730b5b68ed58a1b7feaffe2d90b4fdc951cb36dea0677",
+        "current_sha256": "d5334b388c61055e2902b2ff30fb0e9f644e4ad5a2e027ad81262af973c567d4",
+        "unchanged": false
+      }
+    ],
+    "fresh_probe": "complete-pass/retention-recheck.test.ts.txt",
+    "evidence_limit": "Two real isolated SQL probes reproduce unlinked cleanup control and linked-source constraint failure. Storage deletion retries mocked; no live cleanup."
+  },
+  {
+    "id": "TELECALLING-SCOPE-F01",
+    "severity": "High",
+    "summary": "Manager search overwrites team scope in telecalling and main Web/mobile lead lists",
+    "evidence": "docs/telecalling-scope-audit-1",
+    "category": "APPLICATION",
+    "additional_evidence": [
+      "docs/lead-search-boundary-followup"
+    ],
+    "historical_status": "OPEN_NOT_IMPLEMENTED_BY_AUDIT",
+    "status": "REPRODUCED_PENDING_IMPLEMENTATION",
+    "current_source_comparison": [
+      {
+        "path": "src/lib/telecalling/service.ts",
+        "previous_sha256": "cc62beb157cbbfd73f7fa4b86b22a1ee569ea19f090d09e1acbe0923af98e1f8",
+        "current_sha256": "cc62beb157cbbfd73f7fa4b86b22a1ee569ea19f090d09e1acbe0923af98e1f8",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/telecalling/callback-task.ts",
+        "previous_sha256": "79aac46f28ddec7c8ff7fd11ee25836f7a0b1a556f257ed8e48faddae4537617",
+        "current_sha256": "79aac46f28ddec7c8ff7fd11ee25836f7a0b1a556f257ed8e48faddae4537617",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/leads/policy.ts",
+        "previous_sha256": "6b9639bdb8209484d2d1bf177c04044eae4f15d85d3a14da1e7a441e1d574f49",
+        "current_sha256": "6b9639bdb8209484d2d1bf177c04044eae4f15d85d3a14da1e7a441e1d574f49",
+        "unchanged": true
+      }
+    ],
+    "fresh_probe": "complete-pass/lead-boundary-sql-recheck.test.ts.txt",
+    "evidence_limit": "Real synthetic SQL fixture with current schema; covers actual main Web/mobile lead producers, Manager entry boundary, or actual commercial/print/attachment producers and transactional purge as named by the probe. Authentication principal/in-memory storage substituted; no production or installed-device acceptance."
+  },
+  {
+    "id": "TELECALLING-STATE-F01",
+    "severity": "Medium",
+    "summary": "Stale handoff status can reopen completion",
+    "evidence": "docs/telecalling-transition-audit-1",
+    "category": "APPLICATION",
+    "historical_status": "OPEN_NOT_IMPLEMENTED_BY_AUDIT",
+    "status": "REPRODUCED_PENDING_IMPLEMENTATION",
+    "current_source_comparison": [
+      {
+        "path": "src/lib/telecalling/service.ts",
+        "previous_sha256": "cc62beb157cbbfd73f7fa4b86b22a1ee569ea19f090d09e1acbe0923af98e1f8",
+        "current_sha256": "cc62beb157cbbfd73f7fa4b86b22a1ee569ea19f090d09e1acbe0923af98e1f8",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/mobile/telecalling.ts",
+        "previous_sha256": "9026c178e18e1de51434aa77d5aa3fa68c3fd238fdf8f4e33d6cf5215abcf464",
+        "current_sha256": "9026c178e18e1de51434aa77d5aa3fa68c3fd238fdf8f4e33d6cf5215abcf464",
+        "unchanged": true
+      },
+      {
+        "path": "src/app/workspace/telecalling/page.tsx",
+        "previous_sha256": "d0ae31e96f6a00279b444832968d3d58369976f5629c9037ddfe9ce629b13ca6",
+        "current_sha256": "d0ae31e96f6a00279b444832968d3d58369976f5629c9037ddfe9ce629b13ca6",
+        "unchanged": true
+      },
+      {
+        "path": "android/app/src/main/java/com/salespunch360/mobile/ui/SalesHandoffCard.kt",
+        "previous_sha256": "04f6d40f0850a2918c7fe3376902266e2880cf02d584ef87ce7941c0af982d3d",
+        "current_sha256": "04f6d40f0850a2918c7fe3376902266e2880cf02d584ef87ce7941c0af982d3d",
+        "unchanged": true
+      }
+    ],
+    "fresh_probe": "probes/telecalling-transition-audit-1.test.ts.txt",
+    "evidence_limit": "Mocked service/route or server-render probe; no production data or installed-device execution. Historical consumer extensions are not all rerun."
+  },
+  {
+    "id": "TELECALLING-ASSIGN-F01",
+    "severity": "Medium",
+    "summary": "Lead reassignment leaves former handoff owner",
+    "evidence": "docs/telecalling-reassignment-audit-1",
+    "category": "APPLICATION",
+    "historical_status": "OPEN_NOT_IMPLEMENTED_BY_AUDIT",
+    "status": "REPRODUCED_PENDING_IMPLEMENTATION",
+    "current_source_comparison": [
+      {
+        "path": "src/lib/leads/service.ts",
+        "previous_sha256": "f279c6e037b6a388177b12a5ac8869447fbb94f833a07725399e6b736819a8db",
+        "current_sha256": "f279c6e037b6a388177b12a5ac8869447fbb94f833a07725399e6b736819a8db",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/telecalling/service.ts",
+        "previous_sha256": "cc62beb157cbbfd73f7fa4b86b22a1ee569ea19f090d09e1acbe0923af98e1f8",
+        "current_sha256": "cc62beb157cbbfd73f7fa4b86b22a1ee569ea19f090d09e1acbe0923af98e1f8",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/mobile/telecalling.ts",
+        "previous_sha256": "9026c178e18e1de51434aa77d5aa3fa68c3fd238fdf8f4e33d6cf5215abcf464",
+        "current_sha256": "9026c178e18e1de51434aa77d5aa3fa68c3fd238fdf8f4e33d6cf5215abcf464",
+        "unchanged": true
+      },
+      {
+        "path": "prisma/migrations/20260923183000_telecalling_workflow/migration.sql",
+        "previous_sha256": "333fe1be1f3a6c1c60da02a9daf30704d33bc1badaf048d8e6fd268253c29c11",
+        "current_sha256": "333fe1be1f3a6c1c60da02a9daf30704d33bc1badaf048d8e6fd268253c29c11",
+        "unchanged": true
+      }
+    ],
+    "fresh_probe": "probes/telecalling-reassignment-audit-1.test.ts.txt",
+    "evidence_limit": "Mocked service/route or server-render probe; no production data or installed-device execution. Historical consumer extensions are not all rerun."
+  },
+  {
+    "id": "TELECALLING-NOTIFY-F01",
+    "severity": "Medium",
+    "summary": "New handoff does not notify Sales owner",
+    "evidence": "docs/telecalling-notification-audit-1",
+    "category": "APPLICATION",
+    "historical_status": "OPEN_NOT_IMPLEMENTED_BY_AUDIT",
+    "status": "REPRODUCED_PENDING_IMPLEMENTATION",
+    "current_source_comparison": [
+      {
+        "path": "src/lib/telecalling/service.ts",
+        "previous_sha256": "cc62beb157cbbfd73f7fa4b86b22a1ee569ea19f090d09e1acbe0923af98e1f8",
+        "current_sha256": "cc62beb157cbbfd73f7fa4b86b22a1ee569ea19f090d09e1acbe0923af98e1f8",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/mobile/telecalling.ts",
+        "previous_sha256": "9026c178e18e1de51434aa77d5aa3fa68c3fd238fdf8f4e33d6cf5215abcf464",
+        "current_sha256": "9026c178e18e1de51434aa77d5aa3fa68c3fd238fdf8f4e33d6cf5215abcf464",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/telecalling/callback-task.ts",
+        "previous_sha256": "79aac46f28ddec7c8ff7fd11ee25836f7a0b1a556f257ed8e48faddae4537617",
+        "current_sha256": "79aac46f28ddec7c8ff7fd11ee25836f7a0b1a556f257ed8e48faddae4537617",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/sales-notifications/service.ts",
+        "previous_sha256": "9b19b0ce3db9389ef84ff60942851fc04870b39b170ad9a913e9328e968fc74e",
+        "current_sha256": "9b19b0ce3db9389ef84ff60942851fc04870b39b170ad9a913e9328e968fc74e",
+        "unchanged": true
+      }
+    ],
+    "fresh_probe": "probes/telecalling-notification-audit-1.test.ts.txt",
+    "evidence_limit": "Mocked service/route or server-render probe; no production data or installed-device execution. Historical consumer extensions are not all rerun."
+  },
+  {
+    "id": "TST-TRAVEL-CLOCK-F01",
+    "severity": "Low",
+    "summary": "Travel test clock drifts from fixed fixture dates",
+    "evidence": "docs/full-inventory-sql-followup",
+    "category": "TEST_RELIABILITY",
+    "historical_status": "OPEN_NOT_IMPLEMENTED_BY_AUDIT",
+    "status": "PENDING_IMPLEMENTATION_REVALIDATION",
+    "current_source_comparison": []
+  },
+  {
+    "id": "TST-BROWSER-CONTRACT-F01",
+    "severity": "Low",
+    "summary": "Browser assertions lag approved UI/backup/report contracts",
+    "evidence": "docs/browser-contract-audit",
+    "category": "TEST_RELIABILITY",
+    "historical_status": "OPEN_NOT_IMPLEMENTED_BY_AUDIT",
+    "status": "PENDING_IMPLEMENTATION_REVALIDATION",
+    "current_source_comparison": []
+  },
+  {
+    "id": "UI-RECEIPT-DISCOUNT-F01",
+    "severity": "Medium",
+    "summary": "New receipt ignores enabled payment discount",
+    "evidence": "docs/receipt-discount-consumer-audit",
+    "category": "APPLICATION",
+    "historical_status": "OPEN_NOT_IMPLEMENTED_BY_AUDIT",
+    "status": "REPRODUCED_PENDING_IMPLEMENTATION",
+    "current_source_comparison": [
+      {
+        "path": "src/app/workspace/account/transactions/money/page.tsx",
+        "previous_sha256": "d3c4184cf1d71e8d13c34608f93082972832ea5588d45926dbe4655fac86e431",
+        "current_sha256": "d3c4184cf1d71e8d13c34608f93082972832ea5588d45926dbe4655fac86e431",
+        "unchanged": true
+      },
+      {
+        "path": "src/app/workspace/account/transactions/money/money-form.tsx",
+        "previous_sha256": "f297a3ecabe1ac8e0306f3455173b49a904a59d1a0ce1b83936fe3d5ad676caf",
+        "current_sha256": "f297a3ecabe1ac8e0306f3455173b49a904a59d1a0ce1b83936fe3d5ad676caf",
+        "unchanged": true
+      },
+      {
+        "path": "src/app/workspace/account/transactions/money/receipt-entry.tsx",
+        "previous_sha256": "daa0ebce5eccb1c29183613a23f3d9b2484080749b98bc7a0e4363c48c199df3",
+        "current_sha256": "daa0ebce5eccb1c29183613a23f3d9b2484080749b98bc7a0e4363c48c199df3",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/account/receipt-link-review.ts",
+        "previous_sha256": "305b40bf0faba97433df504626eff14b9d3fc836e9c71af6a7d5e2d2a7b06266",
+        "current_sha256": "305b40bf0faba97433df504626eff14b9d3fc836e9c71af6a7d5e2d2a7b06266",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/account/payment-discount.ts",
+        "previous_sha256": "cdf0c86858d4d4a219868fde4e1371d4039219942f79713f49716bbd93a317f8",
+        "current_sha256": "cdf0c86858d4d4a219868fde4e1371d4039219942f79713f49716bbd93a317f8",
+        "unchanged": true
+      }
+    ],
+    "fresh_probe": "probes/receipt-discount-consumer-audit.test.ts.txt",
+    "evidence_limit": "Mocked service/route or server-render probe; no production data or installed-device execution. Historical consumer extensions are not all rerun."
+  },
+  {
+    "id": "ACT077-F02",
+    "severity": "Medium",
+    "summary": "Manager own-team lead creation blocked at legacy mutation and normal Field Manager Create Lead entry points",
+    "evidence": "docs/manager-lead-permission-boundary-audit",
+    "category": "APPLICATION",
+    "additional_evidence": [
+      "docs/lead-search-boundary-followup"
+    ],
+    "historical_status": "OPEN_NOT_IMPLEMENTED_BY_AUDIT",
+    "status": "REPRODUCED_PENDING_IMPLEMENTATION",
+    "current_source_comparison": [],
+    "fresh_probe": "complete-pass/lead-boundary-sql-recheck.test.ts.txt",
+    "evidence_limit": "Real synthetic SQL fixture with current schema; covers actual main Web/mobile lead producers, Manager entry boundary, or actual commercial/print/attachment producers and transactional purge as named by the probe. Authentication principal/in-memory storage substituted; no production or installed-device acceptance."
+  },
+  {
+    "id": "UI-RECEIPT-OPENING-F01",
+    "severity": "Medium",
+    "summary": "Payment-In link picker omits customer opening-balance targets despite supplied scoped outstandings",
+    "evidence": "docs/receipt-opening-consumer-audit",
+    "category": "APPLICATION",
+    "historical_status": "OPEN_NOT_IMPLEMENTED_BY_AUDIT",
+    "status": "REPRODUCED_PENDING_IMPLEMENTATION",
+    "current_source_comparison": [
+      {
+        "path": "src/app/workspace/account/transactions/money/page.tsx",
+        "previous_sha256": "d3c4184cf1d71e8d13c34608f93082972832ea5588d45926dbe4655fac86e431",
+        "current_sha256": "d3c4184cf1d71e8d13c34608f93082972832ea5588d45926dbe4655fac86e431",
+        "unchanged": true
+      },
+      {
+        "path": "src/app/workspace/account/transactions/money/money-form.tsx",
+        "previous_sha256": "f297a3ecabe1ac8e0306f3455173b49a904a59d1a0ce1b83936fe3d5ad676caf",
+        "current_sha256": "f297a3ecabe1ac8e0306f3455173b49a904a59d1a0ce1b83936fe3d5ad676caf",
+        "unchanged": true
+      },
+      {
+        "path": "src/app/workspace/account/transactions/money/receipt-entry.tsx",
+        "previous_sha256": "daa0ebce5eccb1c29183613a23f3d9b2484080749b98bc7a0e4363c48c199df3",
+        "current_sha256": "daa0ebce5eccb1c29183613a23f3d9b2484080749b98bc7a0e4363c48c199df3",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/account/commercial.ts",
+        "previous_sha256": "2ff129ec38ad9dea3566f6ea65f44afd6d57dd9a25b4bb3034223d9896fa506f",
+        "current_sha256": "2ff129ec38ad9dea3566f6ea65f44afd6d57dd9a25b4bb3034223d9896fa506f",
+        "unchanged": true
+      }
+    ],
+    "fresh_probe": "probes/receipt-opening-consumer-audit.test.ts.txt",
+    "evidence_limit": "Mocked service/route or server-render probe; no production data or installed-device execution. Historical consumer extensions are not all rerun."
+  },
+  {
+    "id": "ACCOUNT-PROJECT-DOCUMENT-SCOPE-F01",
+    "severity": "High",
+    "summary": "Project Manager commercial detail and Sale attachment reads omit project assignment scope despite print restriction",
+    "evidence": "docs/project-document-boundary-followup",
+    "category": "APPLICATION",
+    "historical_status": "OPEN_NOT_IMPLEMENTED_BY_AUDIT",
+    "status": "REPRODUCED_PENDING_IMPLEMENTATION",
+    "current_source_comparison": [
+      {
+        "path": "src/lib/account/sale-attachments.ts",
+        "previous_sha256": "15f5e9386d1fc0cdcfce8a6e651948aa6e29d5becac0fd3e10880c6d0256890c",
+        "current_sha256": "15f5e9386d1fc0cdcfce8a6e651948aa6e29d5becac0fd3e10880c6d0256890c",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/account/commercial.ts",
+        "previous_sha256": "2ff129ec38ad9dea3566f6ea65f44afd6d57dd9a25b4bb3034223d9896fa506f",
+        "current_sha256": "2ff129ec38ad9dea3566f6ea65f44afd6d57dd9a25b4bb3034223d9896fa506f",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/account/print.ts",
+        "previous_sha256": "b06b42e2d7d25539e4e98f6e8c8ea9df34ce906eb1a03c2590b7050071bc2271",
+        "current_sha256": "b06b42e2d7d25539e4e98f6e8c8ea9df34ce906eb1a03c2590b7050071bc2271",
+        "unchanged": true
+      },
+      {
+        "path": "src/app/api/account/sale-attachments/[id]/route.ts",
+        "previous_sha256": "a6ac98125a497240a961629492c9556e14f9904c098ddd7e2987042dc251053c",
+        "current_sha256": "a6ac98125a497240a961629492c9556e14f9904c098ddd7e2987042dc251053c",
+        "unchanged": true
+      },
+      {
+        "path": "src/app/api/v1/mobile/account/sale-attachments/[id]/route.ts",
+        "previous_sha256": "4a097b477059919dd81c60a182d0e2164da9d2dee242e75570618a91070d0009",
+        "current_sha256": "4a097b477059919dd81c60a182d0e2164da9d2dee242e75570618a91070d0009",
+        "unchanged": true
+      },
+      {
+        "path": "src/lib/account/home-noncommercial.integration.test.ts",
+        "previous_sha256": "0504694a9d0a28900a5d0f05e88cfc82fb8e2319f0264d7952fb0cee08461db1",
+        "current_sha256": "0504694a9d0a28900a5d0f05e88cfc82fb8e2319f0264d7952fb0cee08461db1",
+        "unchanged": true
+      }
+    ],
+    "fresh_probe": "complete-pass/project-and-purge-sql-recheck.test.ts.txt",
+    "evidence_limit": "Real synthetic SQL fixture with current schema; covers actual main Web/mobile lead producers, Manager entry boundary, or actual commercial/print/attachment producers and transactional purge as named by the probe. Authentication principal/in-memory storage substituted; no production or installed-device acceptance."
+  },
+  {
+    "id": "TENANT-PURGE-ACCOUNT-GUARD-F01",
+    "severity": "Medium",
+    "summary": "Tenant purge deletes protected additional-table attachments before setting their account cleanup marker",
+    "evidence": "docs/tenant-purge-account-guard-followup",
+    "category": "APPLICATION",
+    "historical_status": "OPEN_NOT_IMPLEMENTED_BY_AUDIT",
+    "status": "REPRODUCED_PENDING_IMPLEMENTATION",
+    "current_source_comparison": [
+      {
+        "path": "src/lib/tenant-cleanup-database.ts",
+        "previous_sha256": "eae52402f9eae6bf7c380c44361cc0970c1b5221b26ab5e86f6da8dc3fa226da",
+        "current_sha256": "eae52402f9eae6bf7c380c44361cc0970c1b5221b26ab5e86f6da8dc3fa226da",
+        "unchanged": true
+      },
+      {
+        "path": "prisma/migrations/20261021010000_commercial_private_attachments/migration.sql",
+        "previous_sha256": "136dccbdb2c1c1e0b43e9b0e83cdec4525de7450d0229edc2c586486840fda05",
+        "current_sha256": "136dccbdb2c1c1e0b43e9b0e83cdec4525de7450d0229edc2c586486840fda05",
+        "unchanged": true
+      }
+    ],
+    "fresh_probe": "complete-pass/project-and-purge-sql-recheck.test.ts.txt",
+    "evidence_limit": "Real synthetic SQL fixture with current schema; covers actual main Web/mobile lead producers, Manager entry boundary, or actual commercial/print/attachment producers and transactional purge as named by the probe. Authentication principal/in-memory storage substituted; no production or installed-device acceptance."
+  },
+  {
+    "id": "TST-OTP-ISOLATION-F01",
+    "severity": "Low",
+    "summary": "OTP route test mock rejection leaks across cases, with stale assigned-phone fixtures masking current behavior",
+    "status": "CONFIRMED_TEST_RELIABILITY_PENDING_IMPLEMENTATION",
+    "category": "TEST_RELIABILITY",
+    "evidence": "docs/full-audit-resume-2026-12-03/complete-pass",
+    "source_files": [
+      "src/app/api/auth/phone-otp/confirm/route.test.ts",
+      "src/app/api/auth/phone-otp/reserve/route.test.ts"
+    ],
+    "evidence_limit": "Permanent suites have 14 failures. Reset-only temporary diagnostic yields 19/21 pass; two remaining assertions use pre-admin-assigned-phone contracts. Reset plus current assigned-phone fixtures yields 21/21. No permanent test or application source changed; no Firebase SMS sent."
+  },
+  {
+    "id": "API-CONSENT-ERROR-MAPPING-F01",
+    "severity": "Low",
+    "summary": "Consent API maps malformed/invalid mobile authentication and malformed JSON to503 availability errors",
+    "status": "REPRODUCED_PENDING_IMPLEMENTATION",
+    "category": "APPLICATION",
+    "evidence": "docs/full-audit-resume-2026-12-03/complete-pass",
+    "fresh_probe": "complete-pass/consent-error-boundary-recheck.test.ts.txt",
+    "source_files": [
+      "src/app/api/analytics/consent/route.ts",
+      "src/lib/mobile/auth.ts",
+      "android/app/src/main/java/com/salespunch360/mobile/data/ApiClient.kt"
+    ],
+    "evidence_limit": "Five current-route probes, real malformed-bearer parser, mocked session/database. Invalid bearer GET/POST returns503 rather than401; malformed authenticated JSON returns503 rather than400. Web unauthenticated401 and origin403 controls passed. No unauthorized access or data disclosure established. Android client source invalidates sessions on401; installed-device symptom not tested."
+  }
+]

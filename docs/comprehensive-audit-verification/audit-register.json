@@ -1,0 +1,19 @@
+{
+  "date": "2026-11-27",
+  "mode": "AUDIT_ONLY",
+  "findings": [
+    {
+      "id": "TST326-F01",
+      "severity": "Low",
+      "status": "OPEN_REPRODUCED_BROAD_TEST_FAILURE_DIAGNOSED_FIXTURE_ONLY",
+      "title": "Cleanup test mock lacks executeRawUnsafe used by current cleanup path",
+      "evidence": [
+        "Broad suite has three failing assertions in tenant-cleanup-database.test.ts at cleanup stageDEFER_TENANT_CONSTRAINTS.",
+        "Both mock transaction objects lack executeRawUnsafe; the implementation calls it to defer constraints.",
+        "A temporary diagnostic copy adding this mocked method passed all52 cases. Original test and implementation remain unchanged.",
+        "This establishes a fixture/regression gate defect, not a failure of real tenant cleanup or proof that deletion is safe. No tenant deletion was executed."
+      ],
+      "recommendation": "Update test transaction fixtures under separately authorized implementation/test maintenance, then rerun original suite. Retain checks for atomic lead detachment, append-only purge markers and rollback behavior."
+    }
+  ]
+}

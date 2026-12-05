@@ -1,0 +1,66 @@
+{
+  "web_page_files": {
+    "current_count": 194,
+    "previous_count": 186,
+    "added": [
+      "src/app/payment/checkout/page.tsx",
+      "src/app/payment/complete/page.tsx",
+      "src/app/payment/sandbox/complete/page.tsx",
+      "src/app/payment/sandbox/page.tsx",
+      "src/app/verify-mobile/page.tsx",
+      "src/app/workspace/billing/cancel/page.tsx",
+      "src/app/workspace/billing/cart/page.tsx",
+      "src/app/workspace/billing/success/page.tsx"
+    ],
+    "removed": [],
+    "scope": "SOURCE_DISCOVERY_NOT_WORKFLOW_ACCEPTANCE"
+  },
+  "api_route_files": {
+    "current_count": 236,
+    "previous_count": 213,
+    "added": [
+      "src/app/api/analytics/consent/route.ts",
+      "src/app/api/analytics/events/route.ts",
+      "src/app/api/auth/firebase-web-config/route.ts",
+      "src/app/api/auth/phone-otp/confirm/route.ts",
+      "src/app/api/auth/phone-otp/reserve/route.ts",
+      "src/app/api/billing/cart/route.ts",
+      "src/app/api/billing/cashfree/receipt/route.ts",
+      "src/app/api/billing/cashfree/route.ts",
+      "src/app/api/billing/cashfree/status/route.ts",
+      "src/app/api/billing/cashfree/webhook/route.ts",
+      "src/app/api/billing/web-push/config/route.ts",
+      "src/app/api/billing/web-push/route.ts",
+      "src/app/api/internal/checkin-retention/route.ts",
+      "src/app/api/mcp/route.ts",
+      "src/app/api/v1/mobile/analytics/route.ts",
+      "src/app/api/v1/mobile/auth/phone-config/route.ts",
+      "src/app/api/v1/mobile/auth/phone-otp/reserve/route.ts",
+      "src/app/api/v1/mobile/auth/verify-phone/reserve/route.ts",
+      "src/app/api/v1/mobile/auth/verify-phone/route.ts",
+      "src/app/api/v1/mobile/billing/cart/route.ts",
+      "src/app/api/v1/mobile/billing/cashfree/receipt/route.ts",
+      "src/app/api/v1/mobile/billing/cashfree/route.ts",
+      "src/app/api/v1/mobile/phone-otp/confirm/route.ts"
+    ],
+    "removed": [],
+    "scope": "SOURCE_DISCOVERY_NOT_WORKFLOW_ACCEPTANCE"
+  },
+  "migration_sql_files": {
+    "current_count": 178,
+    "previous_count": 169,
+    "added": [
+      "prisma/migrations/20261123123000_add_phone_verification_identity/migration.sql",
+      "prisma/migrations/20261123180000_phone_otp_send_reservations/migration.sql",
+      "prisma/migrations/20261126000100_web_push_devices/migration.sql",
+      "prisma/migrations/20261126000300_billing_cart/migration.sql",
+      "prisma/migrations/20261128000100_analytics_event_receipts/migration.sql",
+      "prisma/migrations/20261128000200_cashfree_payment_environment/migration.sql",
+      "prisma/migrations/20261130224000_telecaller_billing_role/migration.sql",
+      "prisma/migrations/20261130224100_telecaller_billing_prices/migration.sql",
+      "prisma/migrations/20261202120000_user_analytics_consent/migration.sql"
+    ],
+    "removed": [],
+    "scope": "SOURCE_DISCOVERY_NOT_WORKFLOW_ACCEPTANCE"
+  }
+}

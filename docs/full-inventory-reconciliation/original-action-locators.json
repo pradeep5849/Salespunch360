@@ -1,0 +1,989 @@
+[
+  {
+    "id": "ACT001",
+    "source": "src/app/actions/account-finalization.ts",
+    "name": "uploadAccountImport",
+    "line": 9,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT002",
+    "source": "src/app/actions/account-finalization.ts",
+    "name": "closeYearAction",
+    "line": 10,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT003",
+    "source": "src/app/actions/account-finalization.ts",
+    "name": "advancePeriodLockAction",
+    "line": 11,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT004",
+    "source": "src/app/actions/account-finalization.ts",
+    "name": "restoreMasterAction",
+    "line": 12,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT005",
+    "source": "src/app/actions/account-masters.ts",
+    "name": "saveAccountMaster",
+    "line": 21,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT006",
+    "source": "src/app/actions/account-masters.ts",
+    "name": "createAccountItemAction",
+    "line": 75,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT007",
+    "source": "src/app/actions/account-masters.ts",
+    "name": "createAccountUnitAction",
+    "line": 107,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT008",
+    "source": "src/app/actions/account-masters.ts",
+    "name": "createAccountCategoryAction",
+    "line": 125,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT009",
+    "source": "src/app/actions/account-masters.ts",
+    "name": "createSaleCustomerAction",
+    "line": 176,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT010",
+    "source": "src/app/actions/account-masters.ts",
+    "name": "updateAccountUnitAction",
+    "line": 200,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT011",
+    "source": "src/app/actions/account-masters.ts",
+    "name": "setItemsActiveAction",
+    "line": 218,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT012",
+    "source": "src/app/actions/account-masters.ts",
+    "name": "saveUnitConversionAction",
+    "line": 229,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT013",
+    "source": "src/app/actions/account-modules.ts",
+    "name": "saveAccountModules",
+    "line": 3,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT014",
+    "source": "src/app/actions/account-settings.ts",
+    "name": "updateAccountSettingsAction",
+    "line": 4,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT015",
+    "source": "src/app/actions/account-settings.ts",
+    "name": "uploadAuthorizedSignatureAction",
+    "line": 28,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT016",
+    "source": "src/app/actions/account-settings.ts",
+    "name": "removeAuthorizedSignatureAction",
+    "line": 37,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT017",
+    "source": "src/app/actions/account-settings.ts",
+    "name": "updateItemSettingsAction",
+    "line": 44,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT018",
+    "source": "src/app/actions/account-settings.ts",
+    "name": "updateGeneralSettingsAction",
+    "line": 71,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT019",
+    "source": "src/app/actions/account-settings.ts",
+    "name": "updateTransactionSettingsAction",
+    "line": 91,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT020",
+    "source": "src/app/actions/account-settings.ts",
+    "name": "updateSalesInvoicePrefixAction",
+    "line": 116,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT021",
+    "source": "src/app/actions/accounting.ts",
+    "name": "accountingAction",
+    "line": 14,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT022",
+    "source": "src/app/actions/additional-admins.ts",
+    "name": "manageAdditionalAdmin",
+    "line": 4,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT023",
+    "source": "src/app/actions/assets.ts",
+    "name": "createAssetAction",
+    "line": 12,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT024",
+    "source": "src/app/actions/assets.ts",
+    "name": "updateAssetAction",
+    "line": 21,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT025",
+    "source": "src/app/actions/assets.ts",
+    "name": "assignAssetAction",
+    "line": 29,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT026",
+    "source": "src/app/actions/assets.ts",
+    "name": "returnAssetAction",
+    "line": 40,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT027",
+    "source": "src/app/actions/assets.ts",
+    "name": "assetStatusAction",
+    "line": 47,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT028",
+    "source": "src/app/actions/attendance.ts",
+    "name": "startAttendanceAction",
+    "line": 9,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT029",
+    "source": "src/app/actions/attendance.ts",
+    "name": "endAttendanceAction",
+    "line": 17,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT030",
+    "source": "src/app/actions/attendance.ts",
+    "name": "uploadLocationPointAction",
+    "line": 25,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT031",
+    "source": "src/app/actions/attendance.ts",
+    "name": "updateOperationsAction",
+    "line": 34,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT032",
+    "source": "src/app/actions/auth.ts",
+    "name": "signIn",
+    "line": 18,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT033",
+    "source": "src/app/actions/auth.ts",
+    "name": "signOut",
+    "line": 43,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT034",
+    "source": "src/app/actions/auth.ts",
+    "name": "changePassword",
+    "line": 49,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT035",
+    "source": "src/app/actions/billing.ts",
+    "name": "createOrderAction",
+    "line": 4,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT036",
+    "source": "src/app/actions/billing.ts",
+    "name": "createAccountPackageOrderAction",
+    "line": 5,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT037",
+    "source": "src/app/actions/billing.ts",
+    "name": "changePriceAction",
+    "line": 6,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT038",
+    "source": "src/app/actions/billing.ts",
+    "name": "overrideSubscriptionAction",
+    "line": 7,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT039",
+    "source": "src/app/actions/billing.ts",
+    "name": "confirmManualPaymentAction",
+    "line": 9,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT040",
+    "source": "src/app/actions/branches-management.ts",
+    "name": "manageBranch",
+    "line": 3,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT041",
+    "source": "src/app/actions/branches.ts",
+    "name": "setEmployeeBranches",
+    "line": 2,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT042",
+    "source": "src/app/actions/commercial.ts",
+    "name": "saveCommercialDocument",
+    "line": 40,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT043",
+    "source": "src/app/actions/commercial.ts",
+    "name": "createCommercialDocumentAction",
+    "line": 51,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT044",
+    "source": "src/app/actions/commercial.ts",
+    "name": "submitSaleInvoiceAction",
+    "line": 73,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT045",
+    "source": "src/app/actions/commercial.ts",
+    "name": "finalizeCommercialAction",
+    "line": 104,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT046",
+    "source": "src/app/actions/commercial.ts",
+    "name": "postCommercialAction",
+    "line": 109,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT047",
+    "source": "src/app/actions/commercial.ts",
+    "name": "saveSettlementAction",
+    "line": 123,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT048",
+    "source": "src/app/actions/commercial.ts",
+    "name": "applyAdvanceAction",
+    "line": 127,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT049",
+    "source": "src/app/actions/commercial.ts",
+    "name": "saveReminderAction",
+    "line": 138,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT050",
+    "source": "src/app/actions/commercial.ts",
+    "name": "reminderStatusAction",
+    "line": 147,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT051",
+    "source": "src/app/actions/company-profile.ts",
+    "name": "saveCompanyProfile",
+    "line": 9,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT052",
+    "source": "src/app/actions/company-profile.ts",
+    "name": "replaceCompanyLogo",
+    "line": 10,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT053",
+    "source": "src/app/actions/customers.ts",
+    "name": "assignCustomerAction",
+    "line": 9,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT054",
+    "source": "src/app/actions/customers.ts",
+    "name": "manageCustomer",
+    "line": 12,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT055",
+    "source": "src/app/actions/customers.ts",
+    "name": "createCustomerAction",
+    "line": 23,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT056",
+    "source": "src/app/actions/email-verification.ts",
+    "name": "resendVerificationEmail",
+    "line": 9,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT057",
+    "source": "src/app/actions/email-verification.ts",
+    "name": "confirmVerification",
+    "line": 23,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT058",
+    "source": "src/app/actions/employees.ts",
+    "name": "manageEmployee",
+    "line": 19,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT059",
+    "source": "src/app/actions/employees.ts",
+    "name": "manageEmployeeForm",
+    "line": 93,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT060",
+    "source": "src/app/actions/expenses.ts",
+    "name": "createExpenseAction",
+    "line": 41,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT061",
+    "source": "src/app/actions/expenses.ts",
+    "name": "expenseLifecycleAction",
+    "line": 63,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT062",
+    "source": "src/app/actions/expenses.ts",
+    "name": "expenseAttachmentAction",
+    "line": 83,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT063",
+    "source": "src/app/actions/expenses.ts",
+    "name": "categoryAction",
+    "line": 92,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT064",
+    "source": "src/app/actions/expenses.ts",
+    "name": "recurringAction",
+    "line": 107,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT065",
+    "source": "src/app/actions/follow-up-tasks.ts",
+    "name": "addFollowUpTask",
+    "line": 7,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT066",
+    "source": "src/app/actions/follow-up-tasks.ts",
+    "name": "cancelFollowUpTaskAction",
+    "line": 8,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT067",
+    "source": "src/app/actions/follow-up-tasks.ts",
+    "name": "completeCallFollowUpTaskAction",
+    "line": 9,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT068",
+    "source": "src/app/actions/geofence.ts",
+    "name": "updateGeofenceAction",
+    "line": 5,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT069",
+    "source": "src/app/actions/inventory.ts",
+    "name": "warehouseAction",
+    "line": 24,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT070",
+    "source": "src/app/actions/inventory.ts",
+    "name": "inventoryProductAction",
+    "line": 33,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT071",
+    "source": "src/app/actions/inventory.ts",
+    "name": "batchAction",
+    "line": 37,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT072",
+    "source": "src/app/actions/inventory.ts",
+    "name": "serialAction",
+    "line": 41,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT073",
+    "source": "src/app/actions/inventory.ts",
+    "name": "priceAction",
+    "line": 45,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT074",
+    "source": "src/app/actions/inventory.ts",
+    "name": "openingAction",
+    "line": 59,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT075",
+    "source": "src/app/actions/inventory.ts",
+    "name": "adjustmentAction",
+    "line": 63,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT076",
+    "source": "src/app/actions/inventory.ts",
+    "name": "transferAction",
+    "line": 67,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT077",
+    "source": "src/app/actions/leads.ts",
+    "name": "saveLead",
+    "line": 25,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT078",
+    "source": "src/app/actions/leads.ts",
+    "name": "moveLead",
+    "line": 52,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT079",
+    "source": "src/app/actions/leads.ts",
+    "name": "deleteLeadAction",
+    "line": 84,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT080",
+    "source": "src/app/actions/money.ts",
+    "name": "moneyAccountAction",
+    "line": 14,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT081",
+    "source": "src/app/actions/money.ts",
+    "name": "transferAction",
+    "line": 18,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT082",
+    "source": "src/app/actions/money.ts",
+    "name": "chequeAction",
+    "line": 28,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT083",
+    "source": "src/app/actions/money.ts",
+    "name": "setupOwnerAction",
+    "line": 40,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT084",
+    "source": "src/app/actions/money.ts",
+    "name": "ownerTransactionAction",
+    "line": 47,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT085",
+    "source": "src/app/actions/money.ts",
+    "name": "loanAction",
+    "line": 51,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT086",
+    "source": "src/app/actions/money.ts",
+    "name": "loanPaymentAction",
+    "line": 55,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT087",
+    "source": "src/app/actions/party-settings.ts",
+    "name": "updatePartySettingsAction",
+    "line": 4,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT088",
+    "source": "src/app/actions/party-settings.ts",
+    "name": "savePartyAdditionalFieldsAction",
+    "line": 5,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT089",
+    "source": "src/app/actions/permanent-company-delete.ts",
+    "name": "permanentlyDeleteCompanyAction",
+    "line": 6,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT090",
+    "source": "src/app/actions/primary-admin.ts",
+    "name": "transferPrimaryAdminAction",
+    "line": 1,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT091",
+    "source": "src/app/actions/product-users.ts",
+    "name": "manageAccountUser",
+    "line": 4,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT092",
+    "source": "src/app/actions/product-users.ts",
+    "name": "manageAccountUserForm",
+    "line": 5,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT093",
+    "source": "src/app/actions/project-costing.ts",
+    "name": "changeOrderAction",
+    "line": 5,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT094",
+    "source": "src/app/actions/project-material.ts",
+    "name": "issueProjectMaterialAction",
+    "line": 27,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT095",
+    "source": "src/app/actions/project-material.ts",
+    "name": "consumeProjectMaterialAction",
+    "line": 33,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT096",
+    "source": "src/app/actions/project-material.ts",
+    "name": "returnProjectMaterialAction",
+    "line": 39,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT097",
+    "source": "src/app/actions/project-material.ts",
+    "name": "transferProjectMaterialAction",
+    "line": 45,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT098",
+    "source": "src/app/actions/project-material.ts",
+    "name": "reverseProjectMaterialAction",
+    "line": 51,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT099",
+    "source": "src/app/actions/projects.ts",
+    "name": "createProjectAction",
+    "line": 9,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT100",
+    "source": "src/app/actions/projects.ts",
+    "name": "updateProjectAction",
+    "line": 16,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT101",
+    "source": "src/app/actions/projects.ts",
+    "name": "addMilestoneAction",
+    "line": 17,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT102",
+    "source": "src/app/actions/projects.ts",
+    "name": "updateMilestoneAction",
+    "line": 18,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT103",
+    "source": "src/app/actions/projects.ts",
+    "name": "addTaskAction",
+    "line": 19,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT104",
+    "source": "src/app/actions/projects.ts",
+    "name": "updateTaskAction",
+    "line": 20,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT105",
+    "source": "src/app/actions/projects.ts",
+    "name": "replaceBudgetAction",
+    "line": 21,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT106",
+    "source": "src/app/actions/projects.ts",
+    "name": "linkBoqAction",
+    "line": 22,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT107",
+    "source": "src/app/actions/projects.ts",
+    "name": "completeProjectAction",
+    "line": 23,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT108",
+    "source": "src/app/actions/projects.ts",
+    "name": "addProjectDocumentAction",
+    "line": 24,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT109",
+    "source": "src/app/actions/projects.ts",
+    "name": "addProjectMemberAction",
+    "line": 25,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT110",
+    "source": "src/app/actions/public-inquiry.ts",
+    "name": "submitPublicInquiry",
+    "line": 32,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT111",
+    "source": "src/app/actions/quotations.ts",
+    "name": "saveQuotation",
+    "line": 8,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT112",
+    "source": "src/app/actions/quotations.ts",
+    "name": "saveRevision",
+    "line": 9,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT113",
+    "source": "src/app/actions/quotations.ts",
+    "name": "updateDraft",
+    "line": 10,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT114",
+    "source": "src/app/actions/quotations.ts",
+    "name": "transitionQuotationAction",
+    "line": 11,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT115",
+    "source": "src/app/actions/quotations.ts",
+    "name": "shareQuotationAction",
+    "line": 12,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT116",
+    "source": "src/app/actions/quotations.ts",
+    "name": "revokeQuotationShareAction",
+    "line": 13,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT117",
+    "source": "src/app/actions/register.ts",
+    "name": "register",
+    "line": 13,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT118",
+    "source": "src/app/actions/sale-amendments.ts",
+    "name": "deletePostedSaleAction",
+    "line": 7,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT119",
+    "source": "src/app/actions/sale-amendments.ts",
+    "name": "replacePostedSaleAction",
+    "line": 11,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT120",
+    "source": "src/app/actions/sales-notifications.ts",
+    "name": "markSalesNotificationReadAction",
+    "line": 4,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT121",
+    "source": "src/app/actions/sales-notifications.ts",
+    "name": "markAllSalesNotificationsReadAction",
+    "line": 5,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT122",
+    "source": "src/app/actions/targets.ts",
+    "name": "saveTargetAction",
+    "line": 2,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT123",
+    "source": "src/app/actions/targets.ts",
+    "name": "saveMonthlyTargetsAction",
+    "line": 4,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT124",
+    "source": "src/app/actions/tax.ts",
+    "name": "companyTaxAction",
+    "line": 1,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT125",
+    "source": "src/app/actions/tax.ts",
+    "name": "branchTaxAction",
+    "line": 1,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT126",
+    "source": "src/app/actions/telecaller-billing.ts",
+    "name": "createTelecallerOrderAction",
+    "line": 8,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT127",
+    "source": "src/app/actions/telecaller-billing.ts",
+    "name": "confirmTelecallerPaymentAction",
+    "line": 25,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT128",
+    "source": "src/app/actions/telecaller-team.ts",
+    "name": "createTelecallerEmployeeAction",
+    "line": 8,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT129",
+    "source": "src/app/actions/telecaller-team.ts",
+    "name": "setTelecallerActiveAction",
+    "line": 28,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT130",
+    "source": "src/app/actions/telecalling.ts",
+    "name": "saveLeadCall",
+    "line": 7,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT131",
+    "source": "src/app/actions/telecalling.ts",
+    "name": "changeSalesAction",
+    "line": 34,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT132",
+    "source": "src/app/actions/travel.ts",
+    "name": "updateCompanyTravelRateAction",
+    "line": 7,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT133",
+    "source": "src/app/actions/travel.ts",
+    "name": "updateEmployeeTravelSettingsAction",
+    "line": 13,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT134",
+    "source": "src/app/actions/travel.ts",
+    "name": "reviewDailyTravelAction",
+    "line": 30,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT135",
+    "source": "src/app/actions/visits.ts",
+    "name": "fieldCheckInAction",
+    "line": 9,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT136",
+    "source": "src/app/actions/visits.ts",
+    "name": "addPhoneToVisitAction",
+    "line": 10,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT137",
+    "source": "src/app/actions/visits.ts",
+    "name": "addPhoneToVisitFormAction",
+    "line": 11,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT138",
+    "source": "src/app/actions/visits.ts",
+    "name": "checkInAction",
+    "line": 13,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT139",
+    "source": "src/app/actions/visits.ts",
+    "name": "checkoutAction",
+    "line": 22,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT140",
+    "source": "src/app/actions/workspace-context.ts",
+    "name": "switchWorkspace",
+    "line": 10,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  },
+  {
+    "id": "ACT141",
+    "source": "src/app/actions/workspace-context.ts",
+    "name": "selectAccountBranch",
+    "line": 23,
+    "scope": "DECLARATION_AND_DIRECT_CALLS_ONLY_NOT_AUTHORIZATION_OR_EFFECT_ACCEPTANCE"
+  }
+]

@@ -1,0 +1,15 @@
+#!/usr/bin/env python3
+import sys,os,subprocess
+from urllib.parse import urlsplit,urlunsplit
+kind=os.path.basename(sys.argv[0]);args=sys.argv[1:]
+if '--dbname' not in args:raise SystemExit('Explicit isolated database required')
+i=args.index('--dbname')+1;u=urlsplit(args[i]);name=u.path.lstrip('/')
+if u.hostname!='127.0.0.1' or u.port!=55439 or u.username!='reports_ci' or not(name.startswith('audit_complete_') or name.startswith('a088_') and name.endswith('_restore_drill')):raise SystemExit('Task isolated database required')
+args[i]=urlunsplit((u.scheme,'reports_ci:reports_ci@127.0.0.1:5432',u.path,u.query,u.fragment))
+command=['docker','--host=unix:///var/run/docker.sock','exec','-i','sp360-reports-validation',kind]
+if kind=='pg_dump':
+ j=args.index('--file');filename=args[j+1];del args[j:j+2]
+ with open(filename,'wb') as out:raise SystemExit(subprocess.run(command+args,stdout=out).returncode)
+else:
+ filename=args.pop()
+ with open(filename,'rb') as inp:raise SystemExit(subprocess.run(command+args,stdin=inp).returncode)

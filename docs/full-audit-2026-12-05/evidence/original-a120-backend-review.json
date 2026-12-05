@@ -1,0 +1,27 @@
+{
+  "scope": "A120-F03 and A120-F04 original backend requirements; remaining A120 UI/device/access/performance criteria not universally accepted",
+  "verdicts": {
+    "A120-F03": "Transfer reconciler is wired into company verification and matches the current writer: exactly one OUT/IN per product/lot source, with product, quantity, warehouse/branch, direction, batch/serial, cost and date validation. Ten focused transfer cases pass; no new multi-line source model is invented.",
+    "A120-F04": "Company-wide verification explicitly calls canonical readiness derived from DEFAULT_LEDGER_ACCOUNTS, separate from existing-key uniqueness. Empty, initialized and partially missing/custom/duplicate key cases pass. This is software readiness, not certification of production books."
+  },
+  "evidence": "original-verification-acceptance.json",
+  "result": "41 focused cases passed, zero failed/skipped",
+  "sources": [
+    {
+      "path": "src/lib/account/utilities.ts",
+      "sha256": "030fa3a50f7ecdbe3c5091c67ec9d6b1bee518c18923bfd016eb69fb7ef12c9c"
+    },
+    {
+      "path": "src/lib/account/inventory.ts",
+      "sha256": "68647ace5810d461f64e65d45427fd90379fa8bb40340be25a5af4f8016bee70"
+    },
+    {
+      "path": "src/lib/account/verification-transfers.ts",
+      "sha256": "62c6adb6665754c6090045becb2c61be297301e4fcc77a12de39c15b24d30419"
+    },
+    {
+      "path": "src/lib/account/verification-ledgers.ts",
+      "sha256": "5002a5d159dbe3290c1ff9327f7893b24e52eda4bccc07386edd92050e6e4ba5"
+    }
+  ]
+}

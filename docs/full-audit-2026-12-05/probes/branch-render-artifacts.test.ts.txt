@@ -1,0 +1,6 @@
+import React from 'react';import {writeFileSync} from 'node:fs';import {renderToStaticMarkup} from 'react-dom/server';import {it,expect,vi} from 'vitest';
+const scenario=vi.hoisted(()=>({multiple:false}));
+vi.mock('@/app/actions/product-users',()=>({manageAccountUserForm:async()=>{}}));
+vi.mock('@/lib/users/product-user-management',()=>({getProductUserManagementContext:async()=>({canManageAccountUsers:true,accountUsage:{ACCOUNT_ADMIN:0,ACCOUNTANT:0,PROJECT_MANAGER:0,DATA_ENTRY:0},accountLimits:{ACCOUNT_ADMIN:2,ACCOUNTANT:2,PROJECT_MANAGER:2,DATA_ENTRY:2},branches:[{id:'fixture-branch',name:'Fixture head office',code:'HO'},...(scenario.multiple?[{id:'second',name:'Fixture second branch',code:'B2'}]:[])]})}));
+import Page from '@/app/workspace/employees/account/new/[role]/page';
+for(const multiple of [false,true])it.each(['account-admin','accountant','project-manager','data-entry'])('renders '+(multiple?'multiple':'single')+' %s current page',async role=>{scenario.multiple=multiple;const html=renderToStaticMarkup(await Page({params:Promise.resolve({role})}));expect(html).toContain('data-branch-ui');const mode=multiple?'multiple':'single';writeFileSync('/tmp/audit-branch-acceptance/'+role+'-'+mode+'.html','<!doctype html><html><body><div data-company-branch-ui="'+mode+'">'+html+'</div></body></html>')});

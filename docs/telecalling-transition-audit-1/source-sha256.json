@@ -1,0 +1,6 @@
+{
+  "src/lib/telecalling/service.ts": "cc62beb157cbbfd73f7fa4b86b22a1ee569ea19f090d09e1acbe0923af98e1f8",
+  "src/lib/mobile/telecalling.ts": "9026c178e18e1de51434aa77d5aa3fa68c3fd238fdf8f4e33d6cf5215abcf464",
+  "src/app/workspace/telecalling/page.tsx": "d0ae31e96f6a00279b444832968d3d58369976f5629c9037ddfe9ce629b13ca6",
+  "android/app/src/main/java/com/salespunch360/mobile/ui/SalesHandoffCard.kt": "04f6d40f0850a2918c7fe3376902266e2880cf02d584ef87ce7941c0af982d3d"
+}

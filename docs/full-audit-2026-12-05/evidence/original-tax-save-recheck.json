@@ -1,0 +1,28 @@
+{
+  "id": "A105-F05",
+  "web_strict_acceptance": "Failed in both Web viewports: expected mapped CGST/SGST error, actual generic unable-to-save alert. Evidence original-tax-browser-strict.json. Do not waive these failures.",
+  "web_diagnostic": "Both viewports pass retained-input and corrected-confirmed-save checks when asserting the actual generic message. These diagnostic passes do not close the strict failures.",
+  "android_source": "TaxListView calls vm.save then immediately add=false; ViewModel.save returns Unit and launches network coroutine. Save is not confirmation-bound. Source confirmed only.",
+  "files": [
+    {
+      "path": "android/app/src/main/java/com/salespunch360/mobile/ui/account/admin/ReferenceSettingsViews.kt",
+      "sha256": "359191465fdaa94d98fde5f3d06b99862794c16879216d83f2f815f784687895"
+    },
+    {
+      "path": "android/app/src/main/java/com/salespunch360/mobile/AccountAdministrationViewModel.kt",
+      "sha256": "1eb03b4bee996d6921662186db273dd28b42cab8b89bee8b7fa9a6865c801d2b"
+    },
+    {
+      "path": "src/app/workspace/account/tax/list/page.tsx",
+      "sha256": "6f3bc2c4f992edd7f057d4dce743a599b1b5a4aa9bc1e8b17c2c145eff072823"
+    },
+    {
+      "path": "src/components/account/save-feedback.tsx",
+      "sha256": "3ee1a06b5d4cf42e3d1bdde5d984e1a19d2d900db7a47f46b6fc8fc408d1e1b9"
+    },
+    {
+      "path": "src/components/account/tax-list-reference.tsx",
+      "sha256": "1fdcaf49ede4e8cf337d46cb334a5956b74b7c65158ae77590d363ace4f25e55"
+    }
+  ]
+}

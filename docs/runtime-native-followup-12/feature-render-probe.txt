@@ -1,0 +1,20 @@
+import React from 'react';
+import {renderToStaticMarkup} from 'react-dom/server';
+import {expect,it,vi} from 'vitest';
+vi.mock('next/navigation',()=>({notFound:()=>{throw new Error('AUDIT_NOT_FOUND')}}));
+import Page,{generateMetadata,generateStaticParams} from './[slug]/page';
+import {features} from '@/lib/public-site/content';
+it.each(features)('A215-A227 renders $slug with consistent metadata, availability and valid related links',async f=>{
+ const params=Promise.resolve({slug:f.slug});
+ const html=renderToStaticMarkup(await Page({params}));
+ expect(html).toContain(`<h1>${f.title.replaceAll('&','&amp;')}</h1>`);
+ for(const c of f.capabilities)expect(html).toContain(c.replaceAll('&','&amp;'));
+ expect(html).toContain('assigned role and branch permissions');
+ expect(html).toContain(f.group==='Field sales'?'/register?product=SALESPUNCH360"':'/register?product=SALESPUNCH360_ACCOUNT"');
+ const related=[...html.matchAll(/href="\/features\/([^"?]+)"/g)].map(m=>m[1]);
+ expect(related.length).toBeGreaterThan(0);
+ for(const slug of related){expect(features.some(x=>x.slug===slug)).toBe(true);expect(slug).not.toBe(f.slug)}
+ expect(await generateMetadata({params})).toEqual({title:f.title,description:f.problem,alternates:{canonical:`/features/${f.slug}`}});
+});
+it('rejects unknown feature instead of rendering a fabricated page',async()=>{await expect(Page({params:Promise.resolve({slug:'missing-audit-feature'})})).rejects.toThrow('AUDIT_NOT_FOUND')});
+it('static feature routes have no missing or duplicate slugs',()=>{const rows=generateStaticParams();expect(rows).toHaveLength(13);expect(new Set(rows.map(x=>x.slug)).size).toBe(13);expect(rows.map(x=>x.slug)).toEqual(features.map(x=>x.slug))});

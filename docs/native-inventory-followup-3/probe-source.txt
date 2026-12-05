@@ -1,0 +1,14 @@
+import {Prisma} from '@prisma/client';
+import {beforeEach,expect,it,vi} from 'vitest';
+const m=vi.hoisted(()=>({row:vi.fn(),applications:vi.fn(),modules:vi.fn()}));
+vi.mock('@/lib/db',()=>({db:{accountSettlement:{findFirst:m.row},advanceApplication:{findMany:m.applications}}}));
+vi.mock('./modules',()=>({requireAccountModules:m.modules}));
+import {homeSettlementForActor} from './home-settlement';
+const id='11111111-1111-4111-8111-111111111111',docId='22222222-2222-4222-8222-222222222222';
+const actor={id:'user',companyId:'company',accountRole:'ACCOUNT_ADMIN' as const,branchAccessScope:'SELECTED_BRANCHES' as const,branchIds:['branch']};
+const fixture=(type:string)=>({id,type:type==='PURCHASE_BILL'?'VENDOR_PAYMENT':'CUSTOMER_RECEIPT',settlementNumber:'AUDIT-1',transactionDate:new Date('2026-11-01'),status:'POSTED',amount:new Prisma.Decimal(10),remainingAmount:new Prisma.Decimal(0),discountAmount:new Prisma.Decimal(0),branch:{name:'Audit branch'},vendor:{name:'Vendor'},customer:{name:'Customer'},company:{accountSettings:null},attachments:[],openingAllocations:[],allocations:[{id:'allocation',documentId:docId,amount:new Prisma.Decimal(10),discountAmount:new Prisma.Decimal(0),document:{type,documentNumber:'DOC-1',status:'POSTED'}}]});
+beforeEach(()=>{vi.clearAllMocks();m.applications.mockResolvedValue([]);m.modules.mockResolvedValue(undefined)});
+it('native audit producer: vendor payment linked bill emits generic transaction route',async()=>{m.row.mockResolvedValue(fixture('PURCHASE_BILL'));const result=await homeSettlementForActor(actor,id);expect(result?.applications[0].href).toBe(`/workspace/account/transactions/${docId}`);expect(m.row.mock.calls[0][0].where).toEqual({id,companyId:'company',branchId:{in:['branch']}})});
+it('native audit producer: customer receipt linked invoice emits Sales detail route',async()=>{m.row.mockResolvedValue(fixture('SALES_INVOICE'));expect((await homeSettlementForActor(actor,id))?.applications[0].href).toBe(`/workspace/account/sales/${docId}`)});
+it('missing or out-of-scope settlement returns no detail',async()=>{m.row.mockResolvedValue(null);expect(await homeSettlementForActor(actor,id)).toBeNull();expect(m.applications).not.toHaveBeenCalled()});
+it('actor without an Account role cannot read settlement detail',async()=>{await expect(homeSettlementForActor({...actor,accountRole:null},id)).rejects.toThrow();expect(m.row).not.toHaveBeenCalled()});

@@ -1,0 +1,5 @@
+# Real PostgreSQL project-scope proof
+
+Fresh audit-owned PostgreSQL16 fixture with all169 migration SQL files applied. Four scenario assertions passed: scoped Home/print deny another project while direct commercial detail returns it; actual attachment queries list and return that project's checksum-verified in-memory bytes; own managed project detail/print work; foreign-tenant/empty-branch reads deny. No query results are mocked in these scenarios. Prisma reads/writes and posting are real; file storage is in-memory, no real HTTP session or provider/device acceptance.
+
+The overall run FAILED due to the afterAll tenant-purge hook, despite four case passes. The original output/results remain retained, not rewritten green. Classified replay and a rollback-only guard diagnostic establish a distinct cleanup-ordering finding in ../../tenant-purge-account-guard-followup/. The remaining synthetic rows are removed by disposal of the audit-owned container after evidence collection, not by disabling production constraints or claiming application cleanup succeeded.

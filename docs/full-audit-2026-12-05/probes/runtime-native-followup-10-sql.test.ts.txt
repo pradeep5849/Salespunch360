@@ -1,0 +1,63 @@
+import {beforeAll,afterAll,expect,it,vi} from 'vitest';
+import {PrismaClient,Prisma} from '@prisma/client';
+import {randomUUID} from 'node:crypto';
+const url=process.env.A204_AUDIT_DATABASE_URL;
+if(!url||!['127.0.0.1','localhost'].includes(new URL(url).hostname)||!new URL(url).pathname.endsWith('_ci'))throw new Error('ISOLATED_LOCAL_CI_DATABASE_REQUIRED');
+const client=new PrismaClient({datasourceUrl:url});
+vi.mock('@/lib/db',()=>({db:new Proxy({},{get:(_,key)=>{const value:unknown=Reflect.get(client,key);return typeof value==='function'?value.bind(client):value}})}));
+import {createCommercialDocumentForActor,postCommercialDocumentForActor} from '@/lib/account/commercial';
+import {createExpenseForActor} from '@/lib/account/expenses';
+import {createProjectForActor} from '@/lib/account/projects';
+import {mobileAccountReport} from '@/lib/mobile/account-reports';
+import type {MobileAppPrincipal} from '@/lib/mobile/auth';
+import {runFinancialReportForActor} from '@/lib/account/reports/service';
+import {DEFAULT_LEDGER_ACCOUNTS} from '@/lib/accounting/default-accounts';
+import type {ProjectActor} from '@/lib/account/projects';
+const companyId=randomUUID(),foreignId=randomUUID(),branchId=randomUUID(),secondId=randomUUID(),userId=randomUUID(),partyId=randomUUID();
+const actor={id:userId,name:'Audit admin',companyId,role:'ACCOUNT_USER',accountRole:'ACCOUNT_ADMIN',isActive:true,accountAccessActive:true,salesAccessActive:false,salesRole:null,managerType:null,branchAccessScope:'ALL_BRANCHES',branchIds:[]} as ProjectActor;
+beforeAll(async()=>{await client.company.createMany({data:[{id:companyId,name:'A202 audit fixture',slug:`a202-${companyId}`,productEdition:'SALESPUNCH360_ACCOUNT'},{id:foreignId,name:'Foreign audit fixture',slug:`a202-${foreignId}`,productEdition:'SALESPUNCH360_ACCOUNT'}]});await client.branch.createMany({data:[{id:branchId,companyId,name:'First',code:'FIRST',isPrimary:true},{id:secondId,companyId,name:'Second',code:'SECOND'},{id:foreignId,companyId:foreignId,name:'Foreign',code:'FOREIGN',isPrimary:true}]});await client.user.create({data:{id:userId,companyId,name:'Audit admin',email:`${userId}@example.invalid`,passwordHash:'fixture-only',role:'ACCOUNT_USER',accountRole:'ACCOUNT_ADMIN',accountAccessActive:true}});await client.customer.create({data:{id:partyId,companyId,branchId,name:'Audit party',isAccountCustomer:true}});await client.accountSettings.create({data:{companyId,enabledModules:[]}});await client.financialYear.create({data:{companyId,name:'2026-27',startDate:new Date('2026-04-01'),endDate:new Date('2027-03-31')}});await client.ledgerAccount.createMany({data:DEFAULT_LEDGER_ACCOUNTS.map(row=>({...row,companyId}))})});
+afterAll(async()=>client.$disconnect());
+async function sale(day:string,extra:Record<string,unknown>={}){const doc=await createCommercialDocumentForActor(actor,{type:'SALES_INVOICE',branchId,partyId,issueDate:day,lines:[{lineType:'CUSTOM',itemName:'Audit service',quantity:'1',rate:'100',taxRate:'0'}],...extra});await postCommercialDocumentForActor(actor,{documentId:doc.id});return client.commercialDocument.findUniqueOrThrow({where:{id:doc.id},include:{lines:true}})}
+const range=(date:string)=>({from:date,to:date});
+
+const cashId=randomUUID(),expenseCategory=randomUUID();
+let projectId:string;
+beforeAll(async()=>{
+ await client.accountSettings.update({where:{companyId},data:{enabledModules:['PROJECTS','PROJECT_COSTING','GST_ADVANCED']}});
+ await client.branch.update({where:{id:branchId},data:{gstStateCode:'29'}});
+ await client.customer.update({where:{id:partyId},data:{stateCode:'29'}});
+ const cash=await client.ledgerAccount.findFirstOrThrow({where:{companyId,systemKey:'CASH'}}),expense=await client.ledgerAccount.findFirstOrThrow({where:{companyId,systemKey:'GENERAL_EXPENSES'}});
+ await client.moneyAccount.create({data:{id:cashId,companyId,branchId,type:'CASH',name:'Audit cash',ledgerAccountId:cash.id}});
+ await client.expenseCategory.create({data:{id:expenseCategory,companyId,name:'Audit costs',scope:'EXPENSE',defaultLedgerAccountId:expense.id}});
+ projectId=(await createProjectForActor(actor,{branchId,customerId:partyId,name:'Audit budget project',projectValue:'1000'})).id;
+ await client.projectBudgetLine.create({data:{companyId,projectId,position:0,category:'Materials',title:'Audit budget',amount:'400'}});
+});
+const mobile=()=>({...actor,email:'audit@example.invalid',productEdition:'SALESPUNCH360_ACCOUNT',authorizedWorkspaces:['ACCOUNT'],mobileSessionId:'audit-fixture'} as MobileAppPrincipal);
+it('A204 saved posted tax components and signed credit notes remain exact',async()=>{
+ const invoice=await sale('2026-10-10',{lines:[{lineType:'CUSTOM',itemName:'Taxed service',quantity:'1',rate:'100',taxRate:'18'}]});
+ const credit=await createCommercialDocumentForActor(actor,{type:'CREDIT_NOTE',branchId,partyId,issueDate:'2026-10-11',sourceDocumentId:invoice.id,lines:[{lineType:'CUSTOM',itemName:'Taxed service',quantity:'0.25',sourceCommercialLineId:invoice.lines[0].id,taxRate:'18'}]});await postCommercialDocumentForActor(actor,{documentId:credit.id});
+ const report=await runFinancialReportForActor(actor,'tax',{from:'2026-10-10',to:'2026-10-11'});
+ expect(report.rows.map(r=>r.slice(4,9))).toEqual([['100','9','9','0','0'],['-25','-2.25','-2.25','0','0']]);
+ const native=await mobileAccountReport(mobile(),'tax',{from:'2026-10-10',to:'2026-10-11'});expect(native.rows).toHaveLength(2);expect(native.columns).toEqual(report.columns);
+});
+it('A204 audit probe: posted taxable expense appears in GSTR2 workings but not GST/Tax report',async()=>{
+ const expense=await createExpenseForActor(actor,{branchId,categoryId:expenseCategory,moneyAccountId:cashId,type:'OFFICE_EXPENSE',transactionDate:'2026-10-12',taxableAmount:'100',taxRate:'18',stateOfSupplyCode:'29',taxCreditTreatment:'ELIGIBLE',recordAsPaid:true,requestKey:randomUUID()});
+ const saved=await client.expenseTransaction.findUniqueOrThrow({where:{id:expense.id}});expect(saved.status).toBe('POSTED');expect(saved.cgstAmount.add(saved.sgstAmount).add(saved.igstAmount).toString()).toBe('18');
+ const report=await runFinancialReportForActor(actor,'tax',range('2026-10-12')),working=await runFinancialReportForActor(actor,'gstr-2',range('2026-10-12'));
+ expect(report.rows).toEqual([]);expect(working.rows.length).toBeGreaterThan(0);expect(working.summary?.some(r=>Number(r.value)===18)).toBe(true);
+});
+it('A204 denies scope expansion and Data Entry access',async()=>{
+ await expect(runFinancialReportForActor({...actor,branchAccessScope:'SELECTED_BRANCHES',branchIds:[branchId]},'tax',{...range('2026-10-10'),branchId:secondId})).rejects.toThrow();
+ await expect(runFinancialReportForActor({...actor,accountRole:'DATA_ENTRY'},'tax',range('2026-10-10'))).rejects.toThrow();
+});
+it('A205 audit probe: actual budget is absent despite Budget vs Actual heading',async()=>{
+ await createExpenseForActor(actor,{branchId,projectId,categoryId:expenseCategory,moneyAccountId:cashId,type:'PROJECT_EXPENSE',transactionDate:'2026-10-13',taxableAmount:'125',recordAsPaid:true,requestKey:randomUUID()});
+ const report=await runFinancialReportForActor(actor,'budget-vs-actual',{});
+ expect(report.rows).toHaveLength(1);expect(report.rows[0].slice(2)).toEqual(['1000','125','-125','275']);expect(report.columns).not.toContain('Budget');expect(report.columns).toContain('Budget Variance');expect(report.rowLinks).toBeUndefined();
+ const native=await mobileAccountReport(mobile(),'budget-vs-actual',{});expect(native.columns).toEqual(report.columns);
+});
+it('A205 lifetime values do not change with date window; project assignment and branch limits remain enforced',async()=>{
+ const early=await runFinancialReportForActor(actor,'budget-vs-actual',{from:'2020-01-01',to:'2020-01-02'}),late=await runFinancialReportForActor(actor,'budget-vs-actual',{from:'2026-10-01',to:'2026-11-27'});expect(early.rows).toEqual(late.rows);expect(early.note).toContain('Lifetime-to-date');
+ expect((await runFinancialReportForActor({...actor,accountRole:'PROJECT_MANAGER'},'budget-vs-actual',{})).rows).toEqual([]);
+ await expect(runFinancialReportForActor({...actor,branchAccessScope:'SELECTED_BRANCHES',branchIds:[secondId]},'budget-vs-actual',{branchId})).rejects.toThrow();
+});

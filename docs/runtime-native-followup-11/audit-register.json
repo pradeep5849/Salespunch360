@@ -1,0 +1,17 @@
+{
+  "shared_finding": "A208-F01",
+  "status": "OPEN_RENDER_CONFIRMED_RESIDUAL",
+  "severity": "Low",
+  "carried_forward": true,
+  "affected": [
+    "A208",
+    "A209",
+    "A210",
+    "A211",
+    "A213",
+    "A214"
+  ],
+  "title": "Single-location Account-user form retains branch fieldset legend",
+  "evidence": "All four SSR outputs contain <fieldset><legend>Selected Branches</legend>; fieldset has no data-branch-ui marker.",
+  "additional_evidence": "Manager and Sales web form source has same unmarked fieldset; Android editor hides its entire section."
+}

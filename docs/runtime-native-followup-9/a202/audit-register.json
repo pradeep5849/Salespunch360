@@ -1,0 +1,56 @@
+{
+  "page_id": "A202",
+  "title": "Invoice profitability",
+  "route": "/workspace/account/reports/invoices",
+  "date": "2026-11-23",
+  "mode": "AUDIT_ONLY",
+  "source_revision": "7ae78254574f101073e9bd0fb32cf71d53a5c30e",
+  "findings": [
+    {
+      "finding_id": "A202-F01",
+      "page": "A202",
+      "severity": "Medium",
+      "status": "OPEN_RUNTIME_CONFIRMED",
+      "title": "Bill-wise revenue/profit omits document charges recognized in posted sales income",
+      "evidence": "Synthetic posted line revenue100 + freight10 + other charges5 + roundOff0.25 produced income journal115.25, while invoice report showed revenue/profit100 (zero COGS). Difference15.25.",
+      "source": [
+        "src/lib/account/reports/service.ts:912",
+        "src/lib/account/commercial.ts:2320"
+      ],
+      "shared_with": [
+        "A201 items profitability",
+        "A203 party profitability"
+      ],
+      "recommendation": "Define document-versus-line profitability consistently; include posted charges with an explicit filtered allocation policy or disclose line-only figures and reconcile them to posted income."
+    },
+    {
+      "finding_id": "A202-F02",
+      "page": "A202",
+      "severity": "Medium",
+      "status": "OPEN_QUERY_CONFIRMED_SCALE_NOT_TESTED",
+      "title": "Profit reports materialize an uncapped, unordered document/line result",
+      "evidence": "Actual query spy found neither take nor orderBy. Service loads all matching documents/lines, then builds an IN-list of document IDs for stock costs. Row ordering changed between isolated runs; financial assertions were made order-independent. No large-volume memory/load failure was simulated.",
+      "source": [
+        "src/lib/account/reports/service.ts:852",
+        "src/lib/account/reports/service.ts:866"
+      ],
+      "shared_with": [
+        "A201 items profitability",
+        "A203 party profitability"
+      ],
+      "recommendation": "Use stable ordering and a bounded/paged or streamed report strategy with explicit limits; do not silently truncate financial totals."
+    }
+  ],
+  "shared_findings": [],
+  "validation": {
+    "shared_batch": "A202-A203",
+    "sql": 9,
+    "existing_baseline": 20,
+    "server_render": 3,
+    "failed": 0,
+    "skipped": 0,
+    "production_operations": false,
+    "browser_device_verified": false
+  },
+  "next_page": "A203"
+}

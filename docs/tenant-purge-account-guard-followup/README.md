@@ -1,0 +1,11 @@
+# Tenant purge account guard ordering audit
+
+28 November 2026, audit-only source7ae78254574f101073e9bd0fb32cf71d53a5c30e. New Medium TENANT-PURGE-ACCOUNT-GUARD-F01.
+
+A fresh isolated PostgreSQL16 database applied all169 current migration files. The project-document access fixture created posted Sales with private attachment metadata. Four access assertions passed, but the real tenant-cleanup afterAll hook failed and the overall run exited1. Classified metadata identifies DELETE_ADDITIONAL_TENANT_DATA, PrismaP2010 / databaseP0001. Repeating the actual purge reproduced the failure for the populated fixture, while the other empty synthetic tenant deleted successfully. This is not one of the three permanent unit-test failures caused by a missing mock executor.
+
+Root cause: tenant-cleanup-database.ts iterates additionalTenantTables, including commercial_attachments, before setting app.account_cleanup_company_id. The immutable attachment trigger explicitly requires that tenant marker to permit DELETE. A separate real SQL diagnostic proves deletion without the marker is rejected as COMMERCIAL_ATTACHMENT_HISTORY_IMMUTABLE; setting the marker admits both attachment deletions inside an explicitly rolled-back transaction. The two rows are still present afterwards. No purge fix or broad trigger disable was made.
+
+Impact: permanent company deletion is blocked for this populated attachment graph and rolls back atomically. No partial deletion or data loss was observed. Other protected additional-table families may need the same ordering review, but only this attachment graph is claimed as reproduced. A future correction must also preserve the remaining foreign-key/append-only cleanup order and file deletion-after-commit behavior; this audit does not claim moving one line is a complete universal fix.
+
+Evidence: ../project-document-boundary-followup/sql/attempt-1-access-pass-cleanup-hook-failed.json retains the failed-hook run; cleanup-diagnostic.json retains safe stage metadata; guard-state.json and results.json retain the explicit rollback proof. The passing diagnostic means the guard/failure was reproduced, not that tenant purge passed. The audit-owned database is removed after evidence collection; no production database, file or company was touched.

@@ -1,0 +1,40 @@
+{
+  "date": "2026-11-27",
+  "source_revision": "7ae78254574f101073e9bd0fb32cf71d53a5c30e",
+  "mode": "AUDIT_ONLY",
+  "broad_suite": {
+    "files": 725,
+    "passed": 4346,
+    "failed": 3,
+    "skipped": 525
+  },
+  "isolated_database_subset": {
+    "migration_sql_files_applied": 169,
+    "passed": 26,
+    "failed": 0,
+    "skipped": 0,
+    "synthetic_only": true,
+    "fixture_removed": true
+  },
+  "distinct_broad_cases_after_database_subset": {
+    "passed": 4372,
+    "failed": 3,
+    "still_gated": 499
+  },
+  "cleanup_fixture_diagnostic": {
+    "passed": 52,
+    "failed": 0,
+    "permanent_test_changed": false,
+    "not_a_fixed_full_suite": true
+  },
+  "lint": "PASSED",
+  "schema_validation": "PASSED_AFTER_LOCAL_ENV_CONFIGURATION",
+  "typecheck": "PASSED_AFTER_INCREASING_NODE_HEAP_TO_4096_MIB",
+  "live_dependency_advisory_check": "PASSED_AFTER_EXPLICIT_OWNER_APPROVAL_ZERO_NPM_REPORTED_VULNERABILITIES",
+  "android_build": "NOT_RUN_NO_LOCAL_ANDROID_SDK",
+  "browser_device_deployment": "NOT_EXECUTED",
+  "audit_complete": false,
+  "original_numbered_items_preserved": 4567,
+  "initial_live_dependency_advisory_check": "BLOCKED_AUTOMATIC_APPROVAL_REVIEW_METADATA_EXPORT",
+  "latest_dependency_advisory_evidence": "docs/dependency-advisory-followup/summary.json"
+}

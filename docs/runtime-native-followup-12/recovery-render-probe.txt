@@ -1,0 +1,7 @@
+import React from 'react';
+import {renderToStaticMarkup} from 'react-dom/server';
+import {expect,it} from 'vitest';
+import ErrorPage from './error';
+import NotFound from './not-found';
+it('A241 server error markup offers recovery without exposing exception detail',()=>{const html=renderToStaticMarkup(<ErrorPage error={new Error('PRIVATE_DATABASE_FAILURE_AUDIT')} reset={()=>{}}/>);expect(html).toContain('Try again');expect(html).toContain('href="/workspace"');expect(html).toContain('No changes should be assumed');expect(html).not.toContain('PRIVATE_DATABASE_FAILURE_AUDIT')});
+it('A242 missing-page markup provides scope-safe wording and a recovery destination',()=>{const html=renderToStaticMarkup(<NotFound/>);expect(html).toContain('Page not found');expect(html).toContain('outside your authorized scope');expect(html).toContain('href="/workspace"')});

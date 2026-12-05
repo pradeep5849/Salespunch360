@@ -1,0 +1,11 @@
+import React from 'react';
+import {renderToStaticMarkup} from 'react-dom/server';
+import {expect,it,vi} from 'vitest';
+vi.mock('@/app/actions/product-users',()=>({manageAccountUserForm:async()=>{}}));
+vi.mock('@/lib/users/product-user-management',()=>({getProductUserManagementContext:async()=>({canManageAccountUsers:true,accountUsage:{ACCOUNT_ADMIN:0,ACCOUNTANT:0,PROJECT_MANAGER:0,DATA_ENTRY:0},accountLimits:{ACCOUNT_ADMIN:2,ACCOUNTANT:2,PROJECT_MANAGER:2,DATA_ENTRY:2},branches:[{id:'fixture-branch',name:'Fixture head office',code:'HO'}]})}));
+import Page from './[role]/page';
+it.each(['account-admin','accountant','project-manager','data-entry'])('A208-A211 %s single-location markup leaves an unmarked branch legend',async role=>{
+ const html=renderToStaticMarkup(await Page({params:Promise.resolve({role})}));
+ expect(html).toContain('<fieldset><legend>Selected Branches</legend>');
+ expect(html).toContain('data-branch-ui');
+});

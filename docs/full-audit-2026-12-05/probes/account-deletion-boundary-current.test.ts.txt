@@ -1,0 +1,12 @@
+import {beforeEach,it,expect,vi} from 'vitest';
+const m=vi.hoisted(()=>({guard:vi.fn(),inquiry:vi.fn(),mail:vi.fn()}));
+vi.mock('@/lib/security/request',()=>({mutationGuard:m.guard}));
+vi.mock('@/lib/email/mailer',()=>({sendPublicInquiry:m.inquiry,sendTransactionalEmail:m.mail}));
+import {requestAccountDeletion} from '@/app/actions/account-deletion-request';
+beforeEach(()=>{vi.resetAllMocks();m.guard.mockResolvedValue(undefined);m.inquiry.mockResolvedValue(undefined);m.mail.mockResolvedValue(undefined)});
+function form(){const f=new FormData();f.set('email','owner@example.invalid');f.set('company','Synthetic audit company');f.set('reason','Audit fixture only');f.set('confirm','on');f.set('website','');return f}
+it('deletion form creates only an explicitly unverified support request and acknowledgment',async()=>{expect(await requestAccountDeletion({},form())).toEqual({ok:true});expect(m.guard).toHaveBeenCalledWith('public-account-deletion',8);expect(m.inquiry).toHaveBeenCalledWith('Account deletion request',expect.stringContaining('Verify identity and ownership before taking any action.'),'owner@example.invalid');expect(m.mail).toHaveBeenCalledWith('owner@example.invalid',expect.any(String),expect.stringContaining('No account or data has been deleted.'))});
+it('missing confirmation and bot honeypot stop before sending',async()=>{for(const key of ['confirm','website']){const f=form();f.set(key,'invalid');expect((await requestAccountDeletion({},f)).error).toBeTruthy()}expect(m.inquiry).not.toHaveBeenCalled()});
+it('invalid email and multiline company are rejected before sending',async()=>{for(const [key,value]of [['email','bad\r\nBcc: other@example.invalid'],['company','Company\nInjected']]){const f=form();f.set(key,value);expect((await requestAccountDeletion({},f)).error).toBeTruthy()}expect(m.inquiry).not.toHaveBeenCalled()});
+it('rate or origin rejection cannot send a request',async()=>{m.guard.mockRejectedValue(new Error('RATE_LIMITED'));expect((await requestAccountDeletion({},form())).error).toBeTruthy();expect(m.inquiry).not.toHaveBeenCalled();expect(m.mail).not.toHaveBeenCalled()});
+it('failed acknowledgment does not falsely claim support-request failure',async()=>{m.mail.mockRejectedValue(new Error('fixture'));expect(await requestAccountDeletion({},form())).toEqual({ok:true,copyFailed:true});expect(m.inquiry).toHaveBeenCalledTimes(1)});

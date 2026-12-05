@@ -1,0 +1,489 @@
+{
+  "config": {
+    "argv": [
+      "/home/agent/.npm/_npx/52027bd8fc0022aa/node_modules/node/bin/node",
+      "/tmp/sp360-security-dec05/node_modules/@playwright/test/cli.js",
+      "test",
+      "e2e/audit-original-tax-review.spec.ts",
+      "--reporter=json"
+    ],
+    "configFile": "/tmp/sp360-security-dec05/playwright.config.ts",
+    "rootDir": "/tmp/sp360-security-dec05/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/tmp/sp360-security-dec05/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "mobile-chromium",
+        "name": "mobile-chromium",
+        "testDir": "/tmp/sp360-security-dec05/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "/tmp/sp360-security-dec05/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "desktop-chromium",
+        "name": "desktop-chromium",
+        "testDir": "/tmp/sp360-security-dec05/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/tmp/sp360-security-dec05/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "mobile-chromium",
+        "testDir": "/tmp/sp360-security-dec05/e2e",
+        "snapshotDir": "/tmp/sp360-security-dec05/e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://127.0.0.1:3000",
+          "trace": "retain-on-failure",
+          "launchOptions": {
+            "executablePath": "/usr/bin/chromium"
+          },
+          "userAgent": "Mozilla/5.0 (Linux; Android 11; Pixel 5) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Mobile Safari/537.36",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "screen": {
+            "width": 393,
+            "height": 851
+          },
+          "deviceScaleFactor": 2.75,
+          "isMobile": true,
+          "hasTouch": true,
+          "defaultBrowserType": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "mobile-chromium"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/tmp/sp360-security-dec05/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "desktop-chromium",
+        "testDir": "/tmp/sp360-security-dec05/e2e",
+        "snapshotDir": "/tmp/sp360-security-dec05/e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://127.0.0.1:3000",
+          "trace": "retain-on-failure",
+          "launchOptions": {
+            "executablePath": "/usr/bin/chromium"
+          },
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "desktop-chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.1",
+    "workers": 1,
+    "webServer": {
+      "command": "npm run start -- --hostname 127.0.0.1",
+      "url": "http://127.0.0.1:3000/sign-in",
+      "reuseExistingServer": false,
+      "timeout": 120000
+    }
+  },
+  "suites": [
+    {
+      "title": "audit-original-tax-review.spec.ts",
+      "file": "audit-original-tax-review.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "original A105 refresh retains groups, custom tax and dialog keyboard state",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-chromium",
+              "projectName": "mobile-chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2851,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T06:57:49.323Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop-chromium",
+              "projectName": "desktop-chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2100,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T06:58:05.780Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2806a2ec1625498edfaf-6265f7c0fb2d3537aef4",
+          "file": "audit-original-tax-review.spec.ts",
+          "line": 147,
+          "column": 1
+        },
+        {
+          "title": "original A106 settings search and all nine information dialogs",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-chromium",
+              "projectName": "mobile-chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2373,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T06:57:52.938Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop-chromium",
+              "projectName": "desktop-chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2507,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T06:58:08.345Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2806a2ec1625498edfaf-fb42543963c179804733",
+          "file": "audit-original-tax-review.spec.ts",
+          "line": 160,
+          "column": 1
+        },
+        {
+          "title": "original A105 server rejection retains group values and allows corrected confirmed save",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-chromium",
+              "projectName": "mobile-chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 6562,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('dialog').getByRole('alert')\nExpected substring: \u001b[32m\"CGST and SGST must add up\"\u001b[39m\nReceived string:    \u001b[31m\"Unable to save. Check the details and try again.\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByRole('dialog').getByRole('alert') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog').getByRole('alert')\u001b[22m\n\u001b[2m    13 × locator resolved to <p role=\"alert\" class=\"account-save-feedback error\">Unable to save. Check the details and try again.</p>\u001b[22m\n\u001b[2m       - unexpected value \"Unable to save. Check the details and try again.\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('dialog').getByRole('alert')\nExpected substring: \u001b[32m\"CGST and SGST must add up\"\u001b[39m\nReceived string:    \u001b[31m\"Unable to save. Check the details and try again.\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByRole('dialog').getByRole('alert') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog').getByRole('alert')\u001b[22m\n\u001b[2m    13 × locator resolved to <p role=\"alert\" class=\"account-save-feedback error\">Unable to save. Check the details and try again.</p>\u001b[22m\n\u001b[2m       - unexpected value \"Unable to save. Check the details and try again.\"\u001b[22m\n\n    at /tmp/sp360-security-dec05/e2e/audit-original-tax-review.spec.ts:185:42",
+                    "location": {
+                      "file": "/tmp/sp360-security-dec05/e2e/audit-original-tax-review.spec.ts",
+                      "column": 42,
+                      "line": 185
+                    },
+                    "snippet": " \u001b[90m 183 |\u001b[39m  \u001b[36mawait\u001b[39m dialog\u001b[33m.\u001b[39mgetByLabel(\u001b[32m\"SGST %\"\u001b[39m\u001b[33m,\u001b[39m{exact\u001b[33m:\u001b[39m\u001b[36mtrue\u001b[39m})\u001b[33m.\u001b[39mfill(\u001b[32m\"8\"\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 184 |\u001b[39m  \u001b[36mawait\u001b[39m dialog\u001b[33m.\u001b[39mgetByRole(\u001b[32m\"button\"\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m\"Save\"\u001b[39m\u001b[33m,\u001b[39mexact\u001b[33m:\u001b[39m\u001b[36mtrue\u001b[39m})\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 185 |\u001b[39m  \u001b[36mawait\u001b[39m expect(dialog\u001b[33m.\u001b[39mgetByRole(\u001b[32m\"alert\"\u001b[39m))\u001b[33m.\u001b[39mtoContainText(\u001b[32m\"CGST and SGST must add up\"\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                          \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 186 |\u001b[39m  \u001b[36mawait\u001b[39m expect(dialog\u001b[33m.\u001b[39mgetByLabel(\u001b[32m\"Name\"\u001b[39m\u001b[33m,\u001b[39m{exact\u001b[33m:\u001b[39m\u001b[36mtrue\u001b[39m}))\u001b[33m.\u001b[39mtoHaveValue(name)\u001b[33m;\u001b[39m\n \u001b[90m 187 |\u001b[39m  \u001b[36mawait\u001b[39m expect(dialog\u001b[33m.\u001b[39mgetByLabel(\u001b[32m\"SGST %\"\u001b[39m\u001b[33m,\u001b[39m{exact\u001b[33m:\u001b[39m\u001b[36mtrue\u001b[39m}))\u001b[33m.\u001b[39mtoHaveValue(\u001b[32m\"8\"\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 188 |\u001b[39m  \u001b[36mawait\u001b[39m dialog\u001b[33m.\u001b[39mgetByLabel(\u001b[32m\"SGST %\"\u001b[39m\u001b[33m,\u001b[39m{exact\u001b[33m:\u001b[39m\u001b[36mtrue\u001b[39m})\u001b[33m.\u001b[39mfill(\u001b[32m\"9\"\u001b[39m)\u001b[33m;\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/tmp/sp360-security-dec05/e2e/audit-original-tax-review.spec.ts",
+                        "column": 42,
+                        "line": 185
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('dialog').getByRole('alert')\nExpected substring: \u001b[32m\"CGST and SGST must add up\"\u001b[39m\nReceived string:    \u001b[31m\"Unable to save. Check the details and try again.\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByRole('dialog').getByRole('alert') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog').getByRole('alert')\u001b[22m\n\u001b[2m    13 × locator resolved to <p role=\"alert\" class=\"account-save-feedback error\">Unable to save. Check the details and try again.</p>\u001b[22m\n\u001b[2m       - unexpected value \"Unable to save. Check the details and try again.\"\u001b[22m\n\n\n  183 |  await dialog.getByLabel(\"SGST %\",{exact:true}).fill(\"8\");\n  184 |  await dialog.getByRole(\"button\",{name:\"Save\",exact:true}).click();\n> 185 |  await expect(dialog.getByRole(\"alert\")).toContainText(\"CGST and SGST must add up\");\n      |                                          ^\n  186 |  await expect(dialog.getByLabel(\"Name\",{exact:true})).toHaveValue(name);\n  187 |  await expect(dialog.getByLabel(\"SGST %\",{exact:true})).toHaveValue(\"8\");\n  188 |  await dialog.getByLabel(\"SGST %\",{exact:true}).fill(\"9\");\n    at /tmp/sp360-security-dec05/e2e/audit-original-tax-review.spec.ts:185:42"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T06:57:55.323Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/sp360-security-dec05/test-results/audit-original-tax-review--d6bdc-ws-corrected-confirmed-save-mobile-chromium/error-context.md"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/sp360-security-dec05/test-results/audit-original-tax-review--d6bdc-ws-corrected-confirmed-save-mobile-chromium/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/tmp/sp360-security-dec05/test-results/audit-original-tax-review--d6bdc-ws-corrected-confirmed-save-mobile-chromium/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/tmp/sp360-security-dec05/e2e/audit-original-tax-review.spec.ts",
+                    "column": 42,
+                    "line": 185
+                  }
+                }
+              ],
+              "status": "unexpected"
+            },
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop-chromium",
+              "projectName": "desktop-chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 6832,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('dialog').getByRole('alert')\nExpected substring: \u001b[32m\"CGST and SGST must add up\"\u001b[39m\nReceived string:    \u001b[31m\"Unable to save. Check the details and try again.\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByRole('dialog').getByRole('alert') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog').getByRole('alert')\u001b[22m\n\u001b[2m    13 × locator resolved to <p role=\"alert\" class=\"account-save-feedback error\">Unable to save. Check the details and try again.</p>\u001b[22m\n\u001b[2m       - unexpected value \"Unable to save. Check the details and try again.\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('dialog').getByRole('alert')\nExpected substring: \u001b[32m\"CGST and SGST must add up\"\u001b[39m\nReceived string:    \u001b[31m\"Unable to save. Check the details and try again.\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByRole('dialog').getByRole('alert') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog').getByRole('alert')\u001b[22m\n\u001b[2m    13 × locator resolved to <p role=\"alert\" class=\"account-save-feedback error\">Unable to save. Check the details and try again.</p>\u001b[22m\n\u001b[2m       - unexpected value \"Unable to save. Check the details and try again.\"\u001b[22m\n\n    at /tmp/sp360-security-dec05/e2e/audit-original-tax-review.spec.ts:185:42",
+                    "location": {
+                      "file": "/tmp/sp360-security-dec05/e2e/audit-original-tax-review.spec.ts",
+                      "column": 42,
+                      "line": 185
+                    },
+                    "snippet": " \u001b[90m 183 |\u001b[39m  \u001b[36mawait\u001b[39m dialog\u001b[33m.\u001b[39mgetByLabel(\u001b[32m\"SGST %\"\u001b[39m\u001b[33m,\u001b[39m{exact\u001b[33m:\u001b[39m\u001b[36mtrue\u001b[39m})\u001b[33m.\u001b[39mfill(\u001b[32m\"8\"\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 184 |\u001b[39m  \u001b[36mawait\u001b[39m dialog\u001b[33m.\u001b[39mgetByRole(\u001b[32m\"button\"\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m\"Save\"\u001b[39m\u001b[33m,\u001b[39mexact\u001b[33m:\u001b[39m\u001b[36mtrue\u001b[39m})\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 185 |\u001b[39m  \u001b[36mawait\u001b[39m expect(dialog\u001b[33m.\u001b[39mgetByRole(\u001b[32m\"alert\"\u001b[39m))\u001b[33m.\u001b[39mtoContainText(\u001b[32m\"CGST and SGST must add up\"\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                          \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 186 |\u001b[39m  \u001b[36mawait\u001b[39m expect(dialog\u001b[33m.\u001b[39mgetByLabel(\u001b[32m\"Name\"\u001b[39m\u001b[33m,\u001b[39m{exact\u001b[33m:\u001b[39m\u001b[36mtrue\u001b[39m}))\u001b[33m.\u001b[39mtoHaveValue(name)\u001b[33m;\u001b[39m\n \u001b[90m 187 |\u001b[39m  \u001b[36mawait\u001b[39m expect(dialog\u001b[33m.\u001b[39mgetByLabel(\u001b[32m\"SGST %\"\u001b[39m\u001b[33m,\u001b[39m{exact\u001b[33m:\u001b[39m\u001b[36mtrue\u001b[39m}))\u001b[33m.\u001b[39mtoHaveValue(\u001b[32m\"8\"\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 188 |\u001b[39m  \u001b[36mawait\u001b[39m dialog\u001b[33m.\u001b[39mgetByLabel(\u001b[32m\"SGST %\"\u001b[39m\u001b[33m,\u001b[39m{exact\u001b[33m:\u001b[39m\u001b[36mtrue\u001b[39m})\u001b[33m.\u001b[39mfill(\u001b[32m\"9\"\u001b[39m)\u001b[33m;\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/tmp/sp360-security-dec05/e2e/audit-original-tax-review.spec.ts",
+                        "column": 42,
+                        "line": 185
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('dialog').getByRole('alert')\nExpected substring: \u001b[32m\"CGST and SGST must add up\"\u001b[39m\nReceived string:    \u001b[31m\"Unable to save. Check the details and try again.\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByRole('dialog').getByRole('alert') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog').getByRole('alert')\u001b[22m\n\u001b[2m    13 × locator resolved to <p role=\"alert\" class=\"account-save-feedback error\">Unable to save. Check the details and try again.</p>\u001b[22m\n\u001b[2m       - unexpected value \"Unable to save. Check the details and try again.\"\u001b[22m\n\n\n  183 |  await dialog.getByLabel(\"SGST %\",{exact:true}).fill(\"8\");\n  184 |  await dialog.getByRole(\"button\",{name:\"Save\",exact:true}).click();\n> 185 |  await expect(dialog.getByRole(\"alert\")).toContainText(\"CGST and SGST must add up\");\n      |                                          ^\n  186 |  await expect(dialog.getByLabel(\"Name\",{exact:true})).toHaveValue(name);\n  187 |  await expect(dialog.getByLabel(\"SGST %\",{exact:true})).toHaveValue(\"8\");\n  188 |  await dialog.getByLabel(\"SGST %\",{exact:true}).fill(\"9\");\n    at /tmp/sp360-security-dec05/e2e/audit-original-tax-review.spec.ts:185:42"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T06:58:10.879Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/sp360-security-dec05/test-results/audit-original-tax-review--d6bdc-ws-corrected-confirmed-save-desktop-chromium/error-context.md"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/sp360-security-dec05/test-results/audit-original-tax-review--d6bdc-ws-corrected-confirmed-save-desktop-chromium/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/tmp/sp360-security-dec05/test-results/audit-original-tax-review--d6bdc-ws-corrected-confirmed-save-desktop-chromium/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/tmp/sp360-security-dec05/e2e/audit-original-tax-review.spec.ts",
+                    "column": 42,
+                    "line": 185
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "2806a2ec1625498edfaf-13a10e6818391d9230c3",
+          "file": "audit-original-tax-review.spec.ts",
+          "line": 175,
+          "column": 1
+        },
+        {
+          "title": "original A104 legacy report route follows filter-first blank dates and retired utilities hub redirects",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-chromium",
+              "projectName": "mobile-chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1837,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T06:58:02.807Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop-chromium",
+              "projectName": "desktop-chromium",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1924,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T06:58:18.492Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2806a2ec1625498edfaf-8559cf23cfcfc72db46c",
+          "file": "audit-original-tax-review.spec.ts",
+          "line": 194,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-05T06:57:46.153Z",
+    "duration": 34898.645,
+    "expected": 6,
+    "skipped": 0,
+    "unexpected": 2,
+    "flaky": 0
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "date": "2026-11-27",
+  "mode": "AUDIT_ONLY",
+  "findings": [
+    {
+      "id": "SET0236-F01",
+      "severity": "Medium",
+      "status": "OPEN_ACTUAL_HELPER_POLICY_COMPOSITION_CONFIRMED_BROWSER_SAVE_NOT_TESTED",
+      "title": "Item-wise tax OFF rejects generic editor default untaxed custom line",
+      "evidence": [
+        "Actual newCommercialLine(CUSTOM) + commercialLinePayload produces taxRate0 even when itemWiseTax is OFF.",
+        "Actual assertCommercialItemLine rejects any explicit taxRate in OFF mode, including0. The authoritative snapshotLine calls this policy before snapshotting.",
+        "Changing only taxRate to empty causes the payload helper to omit it and the same policy accepts. Tax-enabled setting accepts the existing0 payload.",
+        "Generic editor passes lines through this payload helper and does not consume itemWiseTax to omit the override. No full browser save, SQL posting or installed-native case executed."
+      ],
+      "recommendation": "Align generic editor serialization with OFF-mode policy: omit the disallowed tax override for untaxed creation, without dropping historical saved tax or silently allowing nonzero overrides. Validate generic Sales Order and Purchase flows separately."
+    }
+  ],
+  "validation": {
+    "passed": 40,
+    "failed": 0,
+    "skipped": 0,
+    "new_actual_helper_policy_cases": 3,
+    "existing_cases": 37,
+    "real_database_or_browser_save": false,
+    "installed_device_acceptance": false
+  }
+}
