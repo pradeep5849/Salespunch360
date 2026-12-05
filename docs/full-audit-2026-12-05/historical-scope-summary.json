@@ -1,0 +1,95 @@
+{
+  "warning": "Historical acceptance labels and implementation labels are different axes. Do not add pending acceptance to confirmed missing application fixes. Only explicit December 5 dispositions supersede earlier records.",
+  "scopes": {
+    "A001\u2013A103": {
+      "records": 333,
+      "recorded_statuses": {
+        "COMPLETE": 68,
+        "NOT VERIFIED": 264,
+        "PARTIALLY COMPLETE": 1
+      },
+      "recorded_implementation": {
+        "MERGED \u2014 IMPLEMENTED OR ORIGINAL RESOLUTION PRESERVED": 333
+      },
+      "dec05_dispositions": {
+        "HISTORICAL_ONLY_NOT_GLOBALLY_RECERTIFIED": 333
+      }
+    },
+    "A104\u2013A117": {
+      "records": 74,
+      "recorded_statuses": {
+        "IMPLEMENTED_PENDING_FINAL_VALIDATION": 74
+      },
+      "recorded_implementation": {
+        "IMPLEMENTED_PENDING_FINAL_VALIDATION": 74
+      },
+      "dec05_dispositions": {
+        "HISTORICAL_ONLY_NOT_GLOBALLY_RECERTIFIED": 74
+      }
+    },
+    "A118\u2013A201": {
+      "records": 160,
+      "recorded_statuses": {
+        "IMPLEMENTED \u2014 ACCEPTANCE PENDING": 154,
+        "REQUIREMENT SUPERSEDED": 3,
+        "AUDIT CORRECTION \u2014 WITHDRAWN": 2,
+        "DISCLOSED LIMITATION": 1
+      },
+      "recorded_implementation": {
+        "IMPLEMENTED \u2014 ACCEPTANCE PENDING": 154,
+        "REQUIREMENT SUPERSEDED": 3,
+        "AUDIT CORRECTION \u2014 WITHDRAWN": 2,
+        "DISCLOSED LIMITATION": 1
+      },
+      "dec05_dispositions": {
+        "HISTORICAL_ONLY_NOT_GLOBALLY_RECERTIFIED": 160
+      }
+    },
+    "A202\u2013A242 and full-inventory follow-ups": {
+      "records": 31,
+      "recorded_statuses": {
+        "REPRODUCED_PENDING_IMPLEMENTATION": 18,
+        "IMPLEMENTATION_PRESENT_BROWSER_ACCEPTANCE_PENDING": 1,
+        "CARRIED_FORWARD_SOURCE_UNCHANGED": 6,
+        "PENDING_IMPLEMENTATION_REVALIDATION": 5,
+        "CONFIRMED_TEST_RELIABILITY_PENDING_IMPLEMENTATION": 1
+      },
+      "recorded_implementation": {
+        "NOT_RECORDED": 31
+      },
+      "dec05_dispositions": {
+        "REPRODUCED_PENDING_IMPLEMENTATION": 17,
+        "RESOLVED_WITH_COMPONENT_BROWSER_EVIDENCE": 1,
+        "CARRIED_FORWARD_SOURCE_UNCHANGED": 6,
+        "PENDING_IMPLEMENTATION_REVALIDATION": 1,
+        "IMPLEMENTATION_PRESENT_NATIVE_ACCEPTANCE_PENDING": 1,
+        "RESOLVED_WITH_SOURCE_AND_AUTOMATED_EVIDENCE": 4,
+        "REPRODUCED_TEST_RELIABILITY_PENDING_IMPLEMENTATION": 1
+      }
+    },
+    "Explicit withdrawn audit corrections": {
+      "records": 2,
+      "recorded_statuses": {
+        "AUDIT_CORRECTION_WITHDRAWN": 2
+      },
+      "recorded_implementation": {
+        "NOT_RECORDED": 2
+      },
+      "dec05_dispositions": {
+        "HISTORICAL_ONLY_NOT_GLOBALLY_RECERTIFIED": 2
+      }
+    },
+    "Full-inventory continuation December 5": {
+      "records": 1,
+      "recorded_statuses": {
+        "NOT_RECORDED": 1
+      },
+      "recorded_implementation": {
+        "NOT_RECORDED": 1
+      },
+      "dec05_dispositions": {
+        "REPRODUCED_PENDING_IMPLEMENTATION": 1
+      }
+    }
+  }
+}

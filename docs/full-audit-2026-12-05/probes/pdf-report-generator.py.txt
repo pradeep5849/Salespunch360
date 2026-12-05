@@ -41,5 +41,5 @@ def footer(canvas,doc):
  canvas.saveState();canvas.setFont('AuditSans',7);canvas.setFillColor(colors.HexColor('#52616b'));canvas.drawString(36,22,'SalesPunch360 | Audit only | 5 December 2026');canvas.drawRightString(A4[0]-36,22,str(doc.page));canvas.restoreState()
 file=root/'findings-report.pdf';doc=SimpleDocTemplate(str(file),pagesize=A4,rightMargin=36,leftMargin=36,topMargin=35,bottomMargin=36,title='SalesPunch360 audit findings — 5 December 2026',author='SalesPunch360 technical audit');doc.build(story,onFirstPage=footer,onLaterPages=footer)
 with (root/'findings.csv').open('w',newline='') as f:
- writer=csv.DictWriter(f,fieldnames=['id','severity','status','summary']);writer.writeheader();writer.writerows({k:r.get(k,'') for k in writer.fieldnames} for r in rows)
+ writer=csv.DictWriter(f,fieldnames=['id','severity','status','summary'],lineterminator='\n');writer.writeheader();writer.writerows({k:r.get(k,'') for k in writer.fieldnames} for r in rows)
 print(file)

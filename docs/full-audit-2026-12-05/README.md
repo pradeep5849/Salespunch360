@@ -4,6 +4,8 @@ This is the consolidated **source and automated audit pass**, resumed from the i
 
 **The entire application is not universally accepted or certified.** The executable continuation below is finished; device/provider acceptance and historical per-item acceptance gaps remain explicitly recorded. Mapping 4,567 inventory IDs or passing CI does not close those gaps. See the remaining verification table below before interpreting “complete.”
 
+[Download PDF](findings-report.pdf) · [CSV findings](findings.csv) · [Historical scope summary](historical-scope-summary.json)
+
 ## Scope recovered and preserved
 
 The original PDF SHA256 is `9c209c200a8c8bd4cfaf30a06249308516c4e473cfb15a39873ddf0e051a2613`. All **4,567 unique original IDs** match the supplied PDF with zero missing or extra IDs. This includes 242 Web destinations/modes, 273 native symbols, 130 original API entries, 141 exported actions, 234 services, 496 setting candidates, 53 permissions, 35 modules and other overlapping categories. These are not 4,567 independent user workflows.

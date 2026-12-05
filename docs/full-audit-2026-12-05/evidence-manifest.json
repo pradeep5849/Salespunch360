@@ -1,8 +1,8 @@
 [
   {
     "path": "docs/full-audit-2026-12-05/README.md",
-    "bytes": 10817,
-    "sha256": "9cc4ed5d49d396628bc08f84ac56695d2971ede62a58f83dc1bc6ae943f1e659"
+    "bytes": 10947,
+    "sha256": "ee074fea156cbf4c7fc6e1d7139ecea3056b8ddb044218bb23b81906b4ded21d"
   },
   {
     "path": "docs/full-audit-2026-12-05/api-method-index.json",
@@ -106,8 +106,13 @@
   },
   {
     "path": "docs/full-audit-2026-12-05/findings.csv",
-    "bytes": 3827,
-    "sha256": "598624e078f1eed2c28f9cda882d46ef32d900a29303b93dfb5a8ef5bc57adc2"
+    "bytes": 3794,
+    "sha256": "7198a03d9fa5955f8e0f08976e8dba6767fb98b2953217e1b75dcbd1c553c78b"
+  },
+  {
+    "path": "docs/full-audit-2026-12-05/historical-scope-summary.json",
+    "bytes": 3034,
+    "sha256": "da4b1b42fca17b2039cc04c1e76e77d0c48387b763f1116c35c0bbc9c8981e74"
   },
   {
     "path": "docs/full-audit-2026-12-05/inventory-ledger.json",
@@ -166,8 +171,8 @@
   },
   {
     "path": "docs/full-audit-2026-12-05/probes/pdf-report-generator.py.txt",
-    "bytes": 7197,
-    "sha256": "d3091f574f1105772fff19cf0dfc6a217ff125b1dac92bd067d651cbc54dea58"
+    "bytes": 7217,
+    "sha256": "e0f9d32ad541853149aec882f89d5b04b95c2e10c27986133eed6dd2607a06e7"
   },
   {
     "path": "docs/full-audit-2026-12-05/probes/profit-recheck.test.ts.txt",
