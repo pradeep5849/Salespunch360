@@ -6990,7 +6990,7 @@
     "id": "A120-F03",
     "scope": "A118\u2013A201",
     "historical_disposition": "IMPLEMENTED \u2014 ACCEPTANCE PENDING",
-    "acceptance_upgraded": false,
+    "acceptance_upgraded": true,
     "criteria_sources": [
       {
         "path": "docs/a120/audit-register.json",
@@ -7008,13 +7008,14 @@
         "sha256": "c63732b859ae76f5f02fe36b722e1a40ae1150684865ea6fc794cc15c34185b2"
       }
     ],
-    "current_acceptance": "NOT_GLOBALLY_RECERTIFIED"
+    "current_acceptance": "VERIFIED_BACKEND_REQUIREMENT",
+    "acceptance_note": "Transfer reconciler is wired into company verification and matches the current writer: exactly one OUT/IN per product/lot source, with product, quantity, warehouse/branch, direction, batch/serial, cost and date validation. Ten focused transfer cases pass; no new multi-line source model is invented."
   },
   {
     "id": "A120-F04",
     "scope": "A118\u2013A201",
     "historical_disposition": "IMPLEMENTED \u2014 ACCEPTANCE PENDING",
-    "acceptance_upgraded": false,
+    "acceptance_upgraded": true,
     "criteria_sources": [
       {
         "path": "docs/a120/audit-register.json",
@@ -7032,7 +7033,8 @@
         "sha256": "c63732b859ae76f5f02fe36b722e1a40ae1150684865ea6fc794cc15c34185b2"
       }
     ],
-    "current_acceptance": "NOT_GLOBALLY_RECERTIFIED"
+    "current_acceptance": "VERIFIED_BACKEND_REQUIREMENT",
+    "acceptance_note": "Company-wide verification explicitly calls canonical readiness derived from DEFAULT_LEDGER_ACCOUNTS, separate from existing-key uniqueness. Empty, initialized and partially missing/custom/duplicate key cases pass. This is software readiness, not certification of production books."
   },
   {
     "id": "A120-F05",

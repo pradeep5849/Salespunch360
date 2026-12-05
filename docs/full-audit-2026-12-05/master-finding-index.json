@@ -25347,7 +25347,7 @@
     "recorded_status": "IMPLEMENTED \u2014 ACCEPTANCE PENDING",
     "recorded_implementation": "IMPLEMENTED \u2014 ACCEPTANCE PENDING",
     "source_register": "docs/a118-a201-implementation/register.json",
-    "current_pass_status": "HISTORICAL_DISPOSITION_PRESERVED_NO_AUTOMATIC_PER_ID_ACCEPTANCE_UPGRADE",
+    "current_pass_status": "VERIFIED_BACKEND_REQUIREMENT",
     "original_record": {
       "finding_id": "A120-F03",
       "page": "A120",
@@ -25392,7 +25392,8 @@
         "exact_excerpt": "3. **A120-F03 \u2014 transfers can falsely pass (Medium, OPEN).** Pairing groups by sourceId and requires only both movement type names. A synthetic TRANSFER_IN of one unit of p1 and TRANSFER_OUT of 99 units of p2 with the same sourceId returns PASS. Product, quantity equality, warehouse/branch direction and duplicate leg cardinality are not reconciled. Use the transfer model's actual per-line/unit policy; multiple-line transfers require grouped quantities rather than blindly enforcing two rows globally. Include mismatch/duplicate/valid multiline cases.",
         "sha256": "c63732b859ae76f5f02fe36b722e1a40ae1150684865ea6fc794cc15c34185b2"
       }
-    ]
+    ],
+    "current_acceptance_note": "Transfer reconciler is wired into company verification and matches the current writer: exactly one OUT/IN per product/lot source, with product, quantity, warehouse/branch, direction, batch/serial, cost and date validation. Ten focused transfer cases pass; no new multi-line source model is invented."
   },
   {
     "id": "A120-F04",
@@ -25400,7 +25401,7 @@
     "recorded_status": "IMPLEMENTED \u2014 ACCEPTANCE PENDING",
     "recorded_implementation": "IMPLEMENTED \u2014 ACCEPTANCE PENDING",
     "source_register": "docs/a118-a201-implementation/register.json",
-    "current_pass_status": "HISTORICAL_DISPOSITION_PRESERVED_NO_AUTOMATIC_PER_ID_ACCEPTANCE_UPGRADE",
+    "current_pass_status": "VERIFIED_BACKEND_REQUIREMENT",
     "original_record": {
       "finding_id": "A120-F04",
       "page": "A120",
@@ -25446,7 +25447,8 @@
         "exact_excerpt": "4. **A120-F04 \u2014 system-ledger presence is not checked (Low, OPEN).** groupBy(systemKey) detects duplicate existing keys but no missing required canonical key. An empty system-ledger fixture returns PASS for System ledgers are unique. Uniqueness itself is correctly vacuously true; this is a coverage/initialization gap if treated as complete ledger-integrity verification. Distinguish not initialized/no applicable records from checked canonical readiness, using the company's required account policy rather than hardcoded assumptions.",
         "sha256": "c63732b859ae76f5f02fe36b722e1a40ae1150684865ea6fc794cc15c34185b2"
       }
-    ]
+    ],
+    "current_acceptance_note": "Company-wide verification explicitly calls canonical readiness derived from DEFAULT_LEDGER_ACCOUNTS, separate from existing-key uniqueness. Empty, initialized and partially missing/custom/duplicate key cases pass. This is software readiness, not certification of production books."
   },
   {
     "id": "A120-F05",

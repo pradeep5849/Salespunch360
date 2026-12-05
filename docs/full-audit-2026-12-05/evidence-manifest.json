@@ -1,8 +1,8 @@
 [
   {
     "path": "docs/full-audit-2026-12-05/README.md",
-    "bytes": 15816,
-    "sha256": "35d5bbf6504a993a197b6ade23bb5a5745526d0c2911b83dd3a5b100a943218a"
+    "bytes": 16668,
+    "sha256": "00ba16f7bb8665aa139694d88eaec7b9d63b524c748dec08146ff151811cfd56"
   },
   {
     "path": "docs/full-audit-2026-12-05/a104-a117-acceptance-review.json",
@@ -90,6 +90,11 @@
     "sha256": "1a41711d684dfa58efbf6a109954f36998cdc411496e75d9dbf4fa59a433ce58"
   },
   {
+    "path": "docs/full-audit-2026-12-05/evidence/original-a120-backend-review.json",
+    "bytes": 1513,
+    "sha256": "e0eb4b00a432dfca776dbc468cfd0474e367e3a18cd43d382762784bc22b62e0"
+  },
+  {
     "path": "docs/full-audit-2026-12-05/evidence/original-acceptance-unit.json",
     "bytes": 45085,
     "sha256": "bf94ce62198435bf1dbff3641d04fb99c62173918468612ff0cf32815641e1d8"
@@ -128,6 +133,11 @@
     "path": "docs/full-audit-2026-12-05/evidence/original-tax-save-recheck.json",
     "bytes": 1504,
     "sha256": "883df676bb90aafe9bf4d9df33bc1873f34f2e308a7aabe232da35984be43e0e"
+  },
+  {
+    "path": "docs/full-audit-2026-12-05/evidence/original-verification-acceptance.json",
+    "bytes": 14435,
+    "sha256": "ca597b47f4c76d29a7068fae8ee4674bc5fa74f73e7f7c36a1fa5fd8abaaa6ac"
   },
   {
     "path": "docs/full-audit-2026-12-05/evidence/post-security-source-reconciliation.json",
@@ -196,18 +206,18 @@
   },
   {
     "path": "docs/full-audit-2026-12-05/master-finding-index.json",
-    "bytes": 2230002,
-    "sha256": "e93d9b3991e6f41d485982eb78b95977014af4d2c573a873faf292fe0bea78fb"
+    "bytes": 2230565,
+    "sha256": "4830bb6feb5d4c4d002ba9da48fb072535d7578290f0fcb63333a79110cccd5a"
   },
   {
     "path": "docs/full-audit-2026-12-05/master-findings.csv",
-    "bytes": 163743,
-    "sha256": "5a0e092e90d0e1b0d14a6c6d16e41de99986ef6ce4add5569746e4aa51b2c7ed"
+    "bytes": 163657,
+    "sha256": "06bf8b461c49d1a92b4e519cc4c8efddcdb8d1b1940a51bd0a07a439f55c9231"
   },
   {
     "path": "docs/full-audit-2026-12-05/original-acceptance-criteria.json",
-    "bytes": 680393,
-    "sha256": "9d3ddb4dfa0a65fe232ccdff514b1af6575c3293be8258d0a815d22525d5290a"
+    "bytes": 681032,
+    "sha256": "22e8c80b9a419197ed4d9aa3a825a833b0eb48bff36bc18df2987d562f5440c7"
   },
   {
     "path": "docs/full-audit-2026-12-05/pdf-reconciliation.json",
@@ -330,6 +340,11 @@
     "sha256": "2300f35c871213ebab206a21d5bdf048a619eb3a4d287a18ee75a063f94f1082"
   },
   {
+    "path": "docs/full-audit-2026-12-05/probes/remaining-roadmap-generator.py.txt",
+    "bytes": 7324,
+    "sha256": "4bd0f8ea08ef738eca32bead752d8ad172d96625bc48f4179b71ad2dbdb5399b"
+  },
+  {
     "path": "docs/full-audit-2026-12-05/probes/retention-recheck.test.ts.txt",
     "bytes": 2652,
     "sha256": "9cdfc7d54dc0d3944d4458d9fb947fb7e29bdcde649591141522067c0b4cfecf"
@@ -373,5 +388,20 @@
     "path": "docs/full-audit-2026-12-05/probes/travel-clock-recheck.test.ts.txt",
     "bytes": 5150,
     "sha256": "da512ac88f157dec4edbfb257107f069e6d1994070fc450864d528a31290c9e6"
+  },
+  {
+    "path": "docs/full-audit-2026-12-05/remaining-roadmap.md",
+    "bytes": 2716,
+    "sha256": "e06d3a55aa3bd7d25c3d1a9525d6ecd18550bf7dafac130d79ef5b99a7440de9"
+  },
+  {
+    "path": "docs/full-audit-2026-12-05/remaining-work-ledger.json",
+    "bytes": 303376,
+    "sha256": "aeb137b92a2cf2680940ff1a2039f753ce0ba94dd4baefc387b6a94a950db011"
+  },
+  {
+    "path": "docs/full-audit-2026-12-05/remaining-work.csv",
+    "bytes": 187510,
+    "sha256": "e7df66ab1abf24fdbf1a86684a327aaf257a5c850e498edf9ed794f6d42150df"
   }
 ]
