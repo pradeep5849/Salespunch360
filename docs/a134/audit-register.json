@@ -1,0 +1,50 @@
+{
+  "page_id": "A134",
+  "title": "Branches",
+  "route": "/workspace/branches",
+  "mode": "AUDIT_ONLY",
+  "date": "2026-11-19",
+  "owner_policy": "docs/a134/owner-policy.json",
+  "findings": [
+    {
+      "finding_id": "A134-F01",
+      "severity": "Medium",
+      "title": "Automatic Head Office creation violates explicit opt-in",
+      "status": "SUPERSEDED_BY_OWNER_DECISION",
+      "resolution": "Internal Head Office is accepted; zero-branch operation is not required. No code fix made."
+    },
+    {
+      "finding_id": "A134-F02",
+      "severity": "High",
+      "title": "Core resolvers do not support zero-branch company operation",
+      "status": "SUPERSEDED_BY_OWNER_DECISION",
+      "resolution": "Internal Head Office is accepted; zero-branch operation is not required. No code fix made."
+    },
+    {
+      "finding_id": "A134-F03",
+      "severity": "Medium",
+      "title": "Branch UI is not hidden during single-location Head Office mode",
+      "status": "OPEN"
+    },
+    {
+      "finding_id": "A134-F04",
+      "severity": "Medium",
+      "title": "First additional branch lacks move-existing-data or keep-in-Head-Office choice",
+      "status": "OPEN"
+    }
+  ],
+  "validation": {
+    "passed": 30,
+    "failed": 0,
+    "skipped": 0,
+    "audit_probes": 18,
+    "existing_cases": 12,
+    "production_operations": false,
+    "browser_device_verified": false,
+    "real_database_verified": false,
+    "policy_revision_only_no_new_tests": true
+  },
+  "next_page": "A135",
+  "owner_policy_revision": 3,
+  "open_findings": 2
+}

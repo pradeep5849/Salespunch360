@@ -1,0 +1,2942 @@
+[
+  {
+    "path": "docs/a119/service-audit-probe.txt",
+    "source": "/workspace/Salespunch360/docs/a119/service-audit-probe.txt",
+    "sha256": "8a40e9c801f080111e74a6a800ca36bb328fa20c914fb03f779f033d30840ca6",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a119/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a119/audit-checkpoint.md",
+    "sha256": "4fdf085023575d2fbe149fa4403276d34564b42d1597d42b3666555c2391cc0b",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a119/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a119/audit-register.json",
+    "sha256": "43094f1443d7d3daf518a4ec4b537fcaee80c6eabd70d0f8ab290195b5eebfcc",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a120/service-audit-probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a120/service-audit-probe-output.txt",
+    "sha256": "0467027539c3828da7a6bf9bd49e4f7e992a938f6cb0bfa2e2ef38d188a2e667",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a120/service-audit-probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a120/service-audit-probe-source.txt",
+    "sha256": "35e013583390f5a8df4c074ff5aa5e83cb5919fc21ad538efa77e6143817364d",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a120/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a120/audit-checkpoint.md",
+    "sha256": "c63732b859ae76f5f02fe36b722e1a40ae1150684865ea6fc794cc15c34185b2",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a120/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a120/audit-register.json",
+    "sha256": "854c0b101b85bc3aec37ebfe8fbd192ba94f579fb96ee0ed7a9dbfa793ffb9a9",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a121/existing-checks-output.txt",
+    "source": "/workspace/Salespunch360/docs/a121/existing-checks-output.txt",
+    "sha256": "1404e0d5656b80a1207627557fdbe84b69a937d57084d3e0cd18987be94a8baa",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a121/controls-probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a121/controls-probe-source.txt",
+    "sha256": "c579d1e4a48781e00b706709c38f030416d26825ff9c68151503335f8dd41b9e",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a121/branch-probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a121/branch-probe-output.txt",
+    "sha256": "da3d9796728cde393da6031f51ec3801dc573fe0832eee7f5b610d8b0902dd90",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a121/controls-probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a121/controls-probe-output.txt",
+    "sha256": "2f7f247a7f0f651b944e2411742be28a1fe283777a786f13810ef8914ae4144a",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a121/branch-probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a121/branch-probe-source.txt",
+    "sha256": "9ab1434ec1e5d08a9bc0551d2ba9c4d2410411a3cc6868f0a695ae3eb3097475",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a121/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a121/audit-checkpoint.md",
+    "sha256": "3be1c1a14968539648ee7b8527463821d3bc1e298371a303ffdd3b0cda925546",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a121/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a121/audit-register.json",
+    "sha256": "93adc78a2a54a77570d74c9814b3b80a0dfc2c0c389b190859974b6c5b73bea8",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a122/page-probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a122/page-probe-source.txt",
+    "sha256": "5271676537256093179d4dac7398e84c484e28ef821cdcc2a1d4436e40ce5e3b",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a122/page-probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a122/page-probe-output.txt",
+    "sha256": "98a82319e9aade26271dc3a52dd1137a88d0b2776e276e49157e21650f4813b2",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a122/billing-checks-output.txt",
+    "source": "/workspace/Salespunch360/docs/a122/billing-checks-output.txt",
+    "sha256": "b004467f47cef9f46abddb8a4534bb9bc52700fbca62080895bea685c8c8f244",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a122/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a122/audit-checkpoint.md",
+    "sha256": "a54e892e4694c30d8467cf573acf63fbc8e6a7eea4cb2d680560362c2a04bca2",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a122/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a122/audit-register.json",
+    "sha256": "d0e59f1b183871c520a9c5a788729c819e258f1024d31af50c11d91dfe46bede",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a123/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a123/audit-checkpoint.md",
+    "sha256": "ea84883395dd510dd7ea3e64a173712a89c0da69527d4a84912401d249a062ab",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a123/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a123/audit-register.json",
+    "sha256": "6d3f9057a358650e771f5200952eb5f1495f40af6a43c12bd222f9b792026df2",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a124/price-probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a124/price-probe-source.txt",
+    "sha256": "e04a2005fb730b2efabdb97d83f6b3321061fe56a65f1b0cd6457b434ea5c2bd",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a124/page-probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a124/page-probe-source.txt",
+    "sha256": "59182bfbf1d6443537ee9f5c7eb666e801af9994dcc910315050c6b8bbf0486e",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a124/initial-fixture-output.txt",
+    "source": "/workspace/Salespunch360/docs/a124/initial-fixture-output.txt",
+    "sha256": "c0887011059fc999b358829a99a4aa46a1dff38373144286a14356d87bb12598",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a124/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a124/probe-output.txt",
+    "sha256": "96e5b041021a64147ada466faba62d414c4e8f5efd51031f164d76911ad3a095",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a124/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a124/audit-checkpoint.md",
+    "sha256": "e98cb9c0e34de2f85891e5a7987ab196cb699f55e4cf04aed0d80baeae9bcacb",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a124/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a124/audit-register.json",
+    "sha256": "5db810bfcd12b2e0e2814bc334a68189bb4152272051f1e780ce6dd4b6f76fe6",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a125/page-probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a125/page-probe-source.txt",
+    "sha256": "a4709af085c0b59b7711bdb9da86f162599e4fdbf21e48d11a60ae0415aab506",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a125/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a125/probe-output.txt",
+    "sha256": "3fb3dcd7a257b1f932125f0c1e042a09f041ad905f822ad032b1f5c70a4296b6",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a125/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a125/audit-checkpoint.md",
+    "sha256": "8b1a7491ba1f0e5c5826ce55b522b4b66887c49624aa7e5e8840276b23e99d45",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a125/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a125/audit-register.json",
+    "sha256": "0403e3cf190a7df1e7a30510a903a27ce66abbcd125cfe690355c4d40956fb5d",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a126/service-probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a126/service-probe-source.txt",
+    "sha256": "451f4892cef539f318266e42bd7b80b767f4fdbf40500fbdaced8690a6d08f9e",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a126/page-probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a126/page-probe-source.txt",
+    "sha256": "a06231a27e060eaa649417e08918dec8004ebb76d1c1dcd9536c7767304f9712",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a126/action-probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a126/action-probe-source.txt",
+    "sha256": "4033297fe857d562cf81c97f74ee42cb2d7aed44cfa78ae943ab2ed30864ba5e",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a126/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a126/probe-output.txt",
+    "sha256": "bb36b3ec8ef0d2f4d53b0eb942ba1511c85d923214f3d214fc882f7f5e4c546c",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a126/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a126/audit-checkpoint.md",
+    "sha256": "6fa314baf5dc148e413ba6f02df043569513213bafcf5cc35dad9cefd0cdd9b8",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a126/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a126/audit-register.json",
+    "sha256": "1a351eeb8ed51677d47ba0f38a46aeaf681c10d1e6b24c46bbebde2e405f5997",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a127/page-probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a127/page-probe-source.txt",
+    "sha256": "f6ae44e3ce32ab7d765219e7f291daaf604274436477f4ba0f195d9185a38baa",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a127/attachment-probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a127/attachment-probe-source.txt",
+    "sha256": "09b62b82fd6245433f58a65fec3caf9318d44eb6a3428cf64be993eb1f1e7d12",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a127/quote-probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a127/quote-probe-source.txt",
+    "sha256": "46bde892f98bdb16685afd657b382b3b0b84e45633cf4f9cca4efbe026d9dfce",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a127/action-probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a127/action-probe-source.txt",
+    "sha256": "66dac7039748f7920f289ba7c5bdfcfcc05fd1132725b7aabbbf55b02541f13d",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a127/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a127/probe-output.txt",
+    "sha256": "8c7d283f993eef8cb02ccfda8342795fea16a2ef3a939b8b4705b9aadd6fa36f",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a127/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a127/audit-checkpoint.md",
+    "sha256": "e9061b9560967447e79c1d5fcfaa8825f5457d073f8c43d9b288120376550740",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a127/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a127/audit-register.json",
+    "sha256": "0c60f5a560e53d780b6caf00a469b2113d21bef13097af22a92ae1cb85a33f0b",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a128/service-probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a128/service-probe-source.txt",
+    "sha256": "fdd7e2f40291fb46adc7d00b3546e45b3c96073180d0dddcf7020c8276890882",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a128/page-probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a128/page-probe-source.txt",
+    "sha256": "a3fb2240e8c09530f656ae17a6333f4d1d38ae76cbec001ab9c3def3b7e1eb70",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a128/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a128/probe-output.txt",
+    "sha256": "f6f6ee25d79dc557e6589682f3b7bbe6704e566725c4246458b632f4c1947270",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a128/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a128/audit-checkpoint.md",
+    "sha256": "ed2f435befa6f10efc92c3f5ef8f01b650cef39e88781d3e7a9c7f10bcb80e01",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a128/mobile-probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a128/mobile-probe-source.txt",
+    "sha256": "d562a95441725fde2f23386daaaba61afcfaf728f947f85183c19c3dd16891d5",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a128/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a128/audit-register.json",
+    "sha256": "befa55938f1d8a3468312bbbdbe9a6d97f36384d9e0a088a6467deeead5e0196",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a129/hub-probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a129/hub-probe-source.txt",
+    "sha256": "fa3058efa10b74a7ac371a9e5997fb271dfaea28b9186eaa0a7a525b1ca41035",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a129/policy-probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a129/policy-probe-source.txt",
+    "sha256": "a3426439c52cfcefb2ad38815dabf865134d4549b00aaab743cdf3d73ba698b5",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a129/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a129/probe-output.txt",
+    "sha256": "55eddc36dc4c45245bc9f1841f09ef27b15c69c036ad9947ba7234dc8bb054dd",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a129/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a129/audit-checkpoint.md",
+    "sha256": "bfe8149d95d8086a04d6515f49e6720dc243904b518e33d72f33fc3cb0af2319",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a129/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a129/audit-register.json",
+    "sha256": "b925b0416644daea218a1871af023ecf5987b8a338707d105af99a4f760ff2f5",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a130/service-probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a130/service-probe-source.txt",
+    "sha256": "f7a62c100aabb42eaf62d44e35722bec842f7f911c84e2d7ddf677c5ea716fc1",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a130/page-probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a130/page-probe-source.txt",
+    "sha256": "821f64210eb6d23022a225fa1bd08ed216593c1bfce5f91a32e1735381647527",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a130/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a130/probe-output.txt",
+    "sha256": "fbc2ca3cd0680470fbf7ebe504ff26354ec05eaa6879a6b7d4424428a21b856d",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a130/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a130/audit-checkpoint.md",
+    "sha256": "cafdcd1dd8956ccd6f4d0f4fa1b02ff1af026448f17991739c0e3aa396f2d3d8",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a130/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a130/audit-register.json",
+    "sha256": "5fe39d1329778f9be9a0ad57de3438d8eb6803aaef23e18d59585d6d984de00d",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a131/billing-probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a131/billing-probe-source.txt",
+    "sha256": "ae65e6bf1e1be2b6d7eb19bbde31adebbb7b5fe3eeda5188b4cb52d0975b500a",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a131/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a131/probe-output.txt",
+    "sha256": "7e5fe10fb7e4e885c690bd85f9ceca8e2c25437c9674ccce4c3781fe20cc84f9",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a131/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a131/audit-checkpoint.md",
+    "sha256": "d4f02cc69de183e2d12fddcdcc0fabf783d89d4a21a449751ca9efe253a32e09",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a131/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a131/audit-register.json",
+    "sha256": "10522dee220dac24246a73aa7885a671a2a9d19b663907e82b75abc3a520d208",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a132/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a132/audit-checkpoint.md",
+    "sha256": "ad2fd02ea6ae8a066810c2b74ca42ae7c0422ab94ca4866c72c69b5b2dfc7b6c",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a132/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a132/audit-register.json",
+    "sha256": "7fde7b5d88f967b067db5e18a5aa2e3005fe639976cc6dec2bdf80f69e831fa0",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a133/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a133/audit-checkpoint.md",
+    "sha256": "b59882d976071f1cfc9067876e922a0eae4978110c277d99a2f092c7b711992c",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a133/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a133/audit-register.json",
+    "sha256": "b508751032432999f087c373e303c73bfa2eda5026e35f993bdf38fad2d83761",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a134/owner-policy.json",
+    "source": "/workspace/Salespunch360/docs/a134/owner-policy.json",
+    "sha256": "936c39126b72e95e93bc8b8b0e5be62a126a5ef140e7736a12a13a1020f415c3",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a134/owner-probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a134/owner-probe-source.txt",
+    "sha256": "48222e73c07e80a330a2e2dabe43eb9fc85db766a7b4efdd427c6660aee6a27a",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a134/branch-probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a134/branch-probe-source.txt",
+    "sha256": "0ca00e840779ea8dbf92a490c1895bb244a57533cad0a361d9a4002dcdbaf783",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a134/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a134/probe-output.txt",
+    "sha256": "9cdbb618a6b26c3aa580389743837948d7f9ae224bc28bdf406693806db09d7b",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a134/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a134/audit-checkpoint.md",
+    "sha256": "ce8cb382316220211adeb58afe002f53cb2a06bae135a8ef2776170a13d445ef",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a134/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a134/audit-register.json",
+    "sha256": "6324ee6b1a4ca9da34150e3a0aeaa6ea677904f7398e89a753c9089dacb8658a",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a135/action-probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a135/action-probe-source.txt",
+    "sha256": "6675bfdc3ff067f7a82877624a7df0048223ad1cf795cab865f676c421db4466",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a135/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a135/probe-output.txt",
+    "sha256": "c7091ab0391eb2ac25bdbcabd09cb83bbacf48138ba29660cf9178765d6153a7",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a135/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a135/audit-checkpoint.md",
+    "sha256": "fc0f88ad45200a9fd047ae9186edc972c7be58bacb696746afb895d89f80ff85",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a135/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a135/audit-register.json",
+    "sha256": "361c8286700546f5c24045ff6754d59b6c1bf8f63b3d45afd5ff507350db32df",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a136/owner-policy.json",
+    "source": "/workspace/Salespunch360/docs/a136/owner-policy.json",
+    "sha256": "db9135f0675620ebe950fd9ac1ac2faebfdc8214a129075623f98793f20f9092",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a136/action-probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a136/action-probe-source.txt",
+    "sha256": "44246b159d883057eae97e4c9101aeea728172bbb0b7e9dfe3559d19fbbc1101",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a136/navigation-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a136/navigation-checkpoint.md",
+    "sha256": "3de64154fbe74e9815e2e6abcb6679d66888ea432bbf9ae418c9683bfd614ac2",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a136/report-probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a136/report-probe-source.txt",
+    "sha256": "104b8e3f181dff74a4fc1403d5f86c88a720b26ebdc723a60791bf4a7cfdd3e5",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a136/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a136/probe-output.txt",
+    "sha256": "d7c2637dea8cd7f72aa4e78fda694aad9889b439e5bae48156c2702fb5177917",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a136/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a136/audit-checkpoint.md",
+    "sha256": "658a18f1c20afb613ff8b6fc2ef2e18c151f5c0bb7c3ae1032d2c6f262815f2c",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a136/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a136/audit-register.json",
+    "sha256": "40e205674c1742c2678f1d24c5d95421a3518fb101acc8b686397515c257a91f",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a137/profile-probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a137/profile-probe-source.txt",
+    "sha256": "2cd3b428c2c8ca4bf40561ed7ff093bf6f0f2a4899e020c866237eadd2473ae3",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a137/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a137/probe-output.txt",
+    "sha256": "96e0f3702b44f5735860c75d11386c6d3d35780f5dba25d79256bb4c06ca9b6d",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a137/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a137/audit-checkpoint.md",
+    "sha256": "2a00c6ec089adf441eb74eb6e8af1110e2eab8426746d94d7f7417b311c7d788",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a137/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a137/audit-register.json",
+    "sha256": "3a80eff1e0e2cff9999e2521bb839c67b39eb86d8841d24e7d25e0cb91b3e779",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a138/service-probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a138/service-probe-source.txt",
+    "sha256": "f7511dc33778fad84ceb1c49566efde6ec3db8a089395189f5798d9916b5ff3f",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a138/action-probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a138/action-probe-source.txt",
+    "sha256": "e21f4c570d01b70ac148101ec410a4d9c94877ccba92db156bd1181078902abc",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a138/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a138/probe-output.txt",
+    "sha256": "d42307587f23861819d45ae46bfddcaf0e35fd6737449f04737ce3ab419b0450",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a138/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a138/audit-checkpoint.md",
+    "sha256": "edfd6cbf9e95830ced089f25ef6cc4648a76462a73a359041e02ec2befed14d8",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a138/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a138/audit-register.json",
+    "sha256": "c3d8ad54a2f894d10d8722b3ec322cd681a8348c40074e13bb9712d8ee49ed8e",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a139/customer-probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a139/customer-probe-source.txt",
+    "sha256": "b9949898f5352b338cf2d378839097499bba20c139184d2040c8db06ee69cc94",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a139/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a139/probe-output.txt",
+    "sha256": "af72bcd8246ee35a5bc336763250f388fff9e7446f1ea1d63ab744e672dfff91",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a139/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a139/audit-checkpoint.md",
+    "sha256": "f1a2958f16ae5fc43d23b403286f37b8c60d166025bc8ae26400b1f9b2d21e66",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a139/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a139/audit-register.json",
+    "sha256": "d95f2c71b00eda6a8a1c7bb8b60a7be24516c3bab41471d5d6941ae720e9bf36",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a140/service-probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a140/service-probe-source.txt",
+    "sha256": "118aed521e601a2322297510859fb876d497d048db0245770199fb5adac09b62",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a140/action-probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a140/action-probe-source.txt",
+    "sha256": "05733e002e224faa8c0415010672db32d7fac4be8a22c5310d041a749bf9ede6",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a140/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a140/probe-output.txt",
+    "sha256": "63fc161aab1a69e81b6d4a7bc0099d8a441a235c085de6d462276c457c5395db",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a140/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a140/audit-checkpoint.md",
+    "sha256": "ac6042b94581f36b282cd45de7a446f228b565f99895c3ffaecfcbc3151f6f04",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a140/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a140/audit-register.json",
+    "sha256": "9b48ead108c905dc33dd695cab4d1e5f5a859b9c38d089c14d03a52d22525fe1",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a141/creation-probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a141/creation-probe-source.txt",
+    "sha256": "f33eb64b733f3740f06427f0fe2430539346f0f81eb0aafa0dcce2a3453c91b8",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a141/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a141/probe-output.txt",
+    "sha256": "917856f287a85ae6a0f9f88808efa5a91aeec2e0ac01d726bd9b929fbd8960bf",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a141/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a141/audit-checkpoint.md",
+    "sha256": "f4ff043c5fe9db8f863a4fc0e387401e10b77376d6d5cb31bd1c56aadf186476",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a141/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a141/audit-register.json",
+    "sha256": "281f7f599af6e21edab4ee3ec363ff90a391e8542500db53da4169a58ab9d6f4",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a142/directory-probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a142/directory-probe-source.txt",
+    "sha256": "cb6e636e4ebe6fecf08c8434562e3dd90120fe6bd3b6d042d70dd5b4646a9f0d",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a142/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a142/probe-output.txt",
+    "sha256": "9f28c96db44a348e0ebfcbac501b427b68709352c868c9615a61f3815069c1ba",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a142/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a142/audit-checkpoint.md",
+    "sha256": "da04722f35303da05a27095e99bdb73bfc671542d2ff5f6be8e74892dc684b70",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a142/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a142/audit-register.json",
+    "sha256": "23fede77f32cc0c011dab3dfeb88ae13733395ada35bdc5aeec29b321c1fcbbd",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a143/edit-probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a143/edit-probe-source.txt",
+    "sha256": "cdcfe914d2c2562bbbf8a3d2f4a81dff53b9cabcbb0ec15740614d55a111c20f",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a143/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a143/probe-output.txt",
+    "sha256": "7d33f66648d5f967c391db807de4460dbcb5d7d56dc44df57e6f5448b9f833a9",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a143/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a143/audit-checkpoint.md",
+    "sha256": "815e31f38bf895cb747f730ec357b06cb756f48d8b4572b3b5a1ae33e00e03d3",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a143/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a143/audit-register.json",
+    "sha256": "1b83677ace013fa81cf40333ed31ee6d2eed2ca42963cda8bdd20c941a1b63b6",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a144/verification-probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a144/verification-probe-source.txt",
+    "sha256": "f2a60d13520d13e589f8d2d42a830dbf7c7a5df31bb89103b8ba020217a26d74",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a144/action-probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a144/action-probe-source.txt",
+    "sha256": "f721226b46556cda08645e9976e371db1785a082094cebcf97901d381cf0a931",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a144/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a144/probe-output.txt",
+    "sha256": "066962deb83a39fc805163ec4f3d1f10f41c374cd932ccf530690e8420c51111",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a144/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a144/audit-checkpoint.md",
+    "sha256": "4d71b6f3cb90cf6187233c04d452a9c064bcbef0c9b9b7c3d78c062db44dbd5c",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a144/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a144/audit-register.json",
+    "sha256": "2fba81ea4a56d345ba00b0e6fefb5c9aeb5b2f5601cfed83be29460e7b7f46fb",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a145/service-probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a145/service-probe-source.txt",
+    "sha256": "f30c02497524d16c4e2473dac622429f42a5b203736eab06addb11147f6924fb",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a145/page-probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a145/page-probe-source.txt",
+    "sha256": "44342cbc75b667e2a9383874f79cea49bbbc845dfc836c1adc519da9672f64a1",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a145/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a145/probe-output.txt",
+    "sha256": "37bd294c3dc7dbcea2a7bda0fd0983e3b651b98a99d41cafd9f1ac543e55d96e",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a145/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a145/audit-checkpoint.md",
+    "sha256": "f91568ca6ddaafe5dc361e7820a04b6e2bf74604ab0c559619972dd41f532bf8",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a145/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a145/audit-register.json",
+    "sha256": "d0f1b2d7132cd9f4d6cbc26ecaa4e94dad4076b8a040704747f4187fd687e3f6",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a146/audit-handoff.md",
+    "source": "/workspace/Salespunch360/docs/a146/audit-handoff.md",
+    "sha256": "d5f518497074aed812604f9b148f9130bc23e57621605ab19f5f3a67e00fc8ac",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a147/service-probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a147/service-probe-source.txt",
+    "sha256": "d8c1a3444eb1dc3e8aed1aa205a74d3d4d269c3a5c83433a8d01381431d9aa93",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a147/action-probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a147/action-probe-source.txt",
+    "sha256": "cef73caddd5b438589217ce0aa92cea14c45ab6e375ab3a0222afa3a735a79a9",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a147/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a147/probe-output.txt",
+    "sha256": "f150651d5842dfb3d1297c13378413e5747317c1f1c4c51fd5c61aa1a9a0a742",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a147/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a147/audit-checkpoint.md",
+    "sha256": "d72eeed66f744b3aa338068770e55855ed7a1e0290485b3cd740d69478e1634a",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a147/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a147/audit-register.json",
+    "sha256": "848b9454b9e828cd8267a1d99aaf28a41bda37567dfaef7391d30ca0f7f18f99",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a148/scheduling-probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a148/scheduling-probe-source.txt",
+    "sha256": "0137e2a1b3c0a2c055a5a08c66fda7eb0ceebe82a7bacd3435b123c54d85348a",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a148/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a148/probe-output.txt",
+    "sha256": "f2dfd1409de743678dc8fe79d75a99b156f54c9345a3a7e6a579d753a2accab0",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a148/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a148/audit-checkpoint.md",
+    "sha256": "ad72600a899b46a447906df8a2ccabfeb4df060d005065b6e8d5dfdd419572a1",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a148/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a148/audit-register.json",
+    "sha256": "9afe2dbf407ca310a00b974abac505b3469f25e19fdc31910ca2f5682209631a",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a149/linkage-probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a149/linkage-probe-source.txt",
+    "sha256": "95a269c620b70129a89012d5f0cdd90eb2138c939e8198ef8bb420ef59ce706f",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a149/action-probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a149/action-probe-source.txt",
+    "sha256": "af1ee64256690255bc7ff6584fd013ab64acb76ddb27232ea344edaa23e7bea0",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a149/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a149/probe-output.txt",
+    "sha256": "6c29582d67c9d4c390e00555bcd0fe00fc5ae58e26fb801cb417fdb321a5ebf8",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a149/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a149/audit-checkpoint.md",
+    "sha256": "71aafe2dd16e73a76bca081cdf87cdc85ddf56b453ca61ee23a4ff17d21dbc0e",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a149/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a149/audit-register.json",
+    "sha256": "a0381b4f6553febaad5128a6f20d4e6e74498c046aa9ce0b490eaee4d2326962",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a150/probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a150/probe-source.txt",
+    "sha256": "dd24c6ebf860e03d597afe225b614d8d83f7984dc4898e854f3520afd42de2a4",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a150/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a150/probe-output.txt",
+    "sha256": "cae19996c57d0f3f87e44b59eea760bf19c6763bef1807df674670658943e84e",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a150/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a150/audit-checkpoint.md",
+    "sha256": "2629a0df16273b377a6a9a03fe1aa1c71d45b4f31c979cb8d801320cda35ffc0",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a150/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a150/audit-register.json",
+    "sha256": "d8199359a6c9b68ccbb2ac1fd6be34f82e0667ef0720745ee1df47e8941444b1",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a151/probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a151/probe-source.txt",
+    "sha256": "071c08a5133c9fba436b10f0a7dd5ba68cd46f783c4ff12f7dd89de4960bf7cd",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a151/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a151/probe-output.txt",
+    "sha256": "e6a2686f899422755aa90a8bd66a6aa86dd7a1d978634b97d02d64ff85966a52",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a151/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a151/audit-checkpoint.md",
+    "sha256": "306a3e95df34967f7e584ef9a25ef71c023d9aa5c49816280b54037da35dc472",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a151/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a151/audit-register.json",
+    "sha256": "20aeaae0a1f465d87f4f519cab88f551ffc608044fbf8b14b2f32abedcd52eef",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a152/probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a152/probe-source.txt",
+    "sha256": "93cf60612d000b8b9cadbf97d4d03973d8f7e6e81452192ba03cf8b893da3ed5",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a152/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a152/probe-output.txt",
+    "sha256": "3329c8996195a842e048c8af36d9f808effc2976af06eab30a0b33fcef6e6aa9",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a152/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a152/audit-checkpoint.md",
+    "sha256": "ec90d201957e7e32decdda587e85ccdee63910d345c4460d646bc1624e2d835d",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a152/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a152/audit-register.json",
+    "sha256": "7e69213bfac9ba530c9042146b75c8015a4f67ad592f6702eedec6377f24a49e",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a153/probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a153/probe-source.txt",
+    "sha256": "2cfab06ef62455e1eef70a39510fe099f005a4ab88cb23e379042464c9150c0e",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a153/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a153/probe-output.txt",
+    "sha256": "cfcda1e03617a04e7da39d22170a85d62f5a9ea8449159c5a37449550ba49247",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a153/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a153/audit-checkpoint.md",
+    "sha256": "094ce7688f1aeaf859f7c743ecb13badc37fd2d9421e4e6d7eb75351826614dd",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a153/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a153/audit-register.json",
+    "sha256": "6b77695d60cc702f6d3aa563eb2796f27b6b1eb048a5e9dd141fbcb1d497cf16",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a154/probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a154/probe-source.txt",
+    "sha256": "b6386d786237fc18f3e8ee35f7be4047d55dccb4be3177b0339195135e85fbaa",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a154/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a154/probe-output.txt",
+    "sha256": "65be3409acd79c68f60c3d7c1d58485889313e2c979719dd0bcf8345e7c15dfe",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a154/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a154/audit-checkpoint.md",
+    "sha256": "20ef12c147212941c6384e17a6075126b35550bec7dc950a816eba718c47c6d3",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a154/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a154/audit-register.json",
+    "sha256": "56a64ddcefa687fb46df474b8c6a47c4b2ae2139d0fadba5b5e259a36e1abdbc",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a155/probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a155/probe-source.txt",
+    "sha256": "578d319054e059e709d46626b77f7e0403573bbacea4f9c645bd6c4e05569113",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a155/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a155/probe-output.txt",
+    "sha256": "d00fae9729dfc6b646fe7296a276a96b53998423c44ce6b9b208bea961b34267",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a155/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a155/audit-checkpoint.md",
+    "sha256": "6465d57519dee056c53d59bb1aea67161ab65b915fd33d8a9c10df6bda428ff4",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a155/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a155/audit-register.json",
+    "sha256": "25a007f47dd9ad2b329a0d02419a34cb9dab7fa381b285f87825f6c66ba8f496",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a156/probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a156/probe-source.txt",
+    "sha256": "7b19dfef82eaf8c53e4b719ca84c84253b3abd54741fadc67c4d05ff87ebedf0",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a156/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a156/probe-output.txt",
+    "sha256": "a60a2886cd88bc31bb7264f486ccdcb4bd017701f4b0c2a7d09fb11cfddca4b5",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a156/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a156/audit-checkpoint.md",
+    "sha256": "a7e6d4077d380a8e511ebb8774c360224e0c236ecb67e8569831b007605ebb0d",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a156/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a156/audit-register.json",
+    "sha256": "8302e9df4a4ae0401e98254cde31ed0c9b08c10def6e475f9121cfb76a771da9",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a157/probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a157/probe-source.txt",
+    "sha256": "ba015aa1619dcf4964e71a0ccfc35f23aaa74001d159ecdee60123fe056aa74d",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a157/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a157/probe-output.txt",
+    "sha256": "e7de088937c27a96ec0ce267ff5a3c608d4983d75bfb9d11256668fe730090dd",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a157/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a157/audit-checkpoint.md",
+    "sha256": "0a6e2d52381cccac78998a268f035153bd04b4ee557c71f5a15701236296d5f2",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a157/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a157/audit-register.json",
+    "sha256": "d8f0ebde4476ab7d2efd950643a2cf8a10e90b89a6da53fb58c060d2d19c46de",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a158/probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a158/probe-source.txt",
+    "sha256": "9f611ad517c1bb74ee55764932b3d56317d9a86310ebfe9ea39766e86b55f557",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a158/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a158/probe-output.txt",
+    "sha256": "b77399269b7f39002ca8331577f8ba837c020c7ae37e5e31742ba22ffbb02fd2",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a158/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a158/audit-checkpoint.md",
+    "sha256": "1083c82a2116e2942aef19a8350f90c7c9d9f2d34976ac1eac50f729327c7173",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a158/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a158/audit-register.json",
+    "sha256": "e5d59153e4e4f3a8a5d5894d51b15329ccdc498829814f59d74e2afbc17dd270",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a159/probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a159/probe-source.txt",
+    "sha256": "194c9e369e6f0ec9a0eeff6462bc10f519c205828edc137fdb963d6ddb4dc4db",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a159/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a159/probe-output.txt",
+    "sha256": "5bf800351003e388233b6218909990ebc08a2643db29a2d33c3579017d90ef9d",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a159/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a159/audit-checkpoint.md",
+    "sha256": "1c513b18864d38b2a0d348776c91984659b313a58aaa215ec7b5586d7aaf1f28",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a159/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a159/audit-register.json",
+    "sha256": "b62f0637a19abe8e9943dd188a8a13c29a519834effc801888e5af765ddc5809",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a160/probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a160/probe-source.txt",
+    "sha256": "1f8ce8155ceea8c594c5c4bd905c2f6e9457f2433ccc5cdd824303f58133ffd5",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a160/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a160/probe-output.txt",
+    "sha256": "b3c9970d87cbb76c9dfe0504e18845a3b7b567a79ceb96499c00904827387ce6",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a160/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a160/audit-checkpoint.md",
+    "sha256": "3a2101d897da90f8be7c9bc6dad16218a984512746bdf36b8b01791e0c27d28f",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a160/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a160/audit-register.json",
+    "sha256": "48375750f0a03c581c8449fa9f95f89553aac51f67aa98bac478324766628838",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a161/probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a161/probe-source.txt",
+    "sha256": "be706b21a40ccb93a5ff5f5920c60dad4ebc5834924364a66b8455f4d695d9c0",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a161/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a161/probe-output.txt",
+    "sha256": "371bc174fe744f1e630feb876930f64d2d9546499df1671f11e61964e49a8c91",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a161/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a161/audit-checkpoint.md",
+    "sha256": "328254b9195073e80cb2df6772d5037549fbb75c482289de382494f9ade239dc",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a161/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a161/audit-register.json",
+    "sha256": "311a86709dd6d7a8161f94d5b64218c7be1609910ee499f62c7363067de35743",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a162/probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a162/probe-source.txt",
+    "sha256": "fee994d7cd76c20072d7b9b29da9254ff354329abab5bc14f35aa91d0c8a67c1",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a162/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a162/probe-output.txt",
+    "sha256": "98f1c3bdf3b0511d4121922756c5f9985507b86639d96131c7637132e4d4a949",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a162/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a162/audit-checkpoint.md",
+    "sha256": "5ae1ac6fb211151797073ad3de74dba95bdcdfcad4038c2a6ff639de991b3c55",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a162/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a162/audit-register.json",
+    "sha256": "aebf442e6a9a724ceb2b1313f4f0c79c3e4a0dad03610b53b4656aae5519125c",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a163/probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a163/probe-source.txt",
+    "sha256": "bda4e86a555681dac349819dd55f9617f5ec582dd9c395fe20d6fae38a754eb0",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a163/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a163/probe-output.txt",
+    "sha256": "5d5d2e956a53131a27a258b4622e6fc90f99b129c07edd2f22812a3fe0e23cda",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a163/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a163/audit-checkpoint.md",
+    "sha256": "e93cc8190011633e1b28f06f1f18589c5459c6d9be3c9a46e1670406108649f5",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a163/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a163/audit-register.json",
+    "sha256": "a277315d0bdb61e21565d14a06f77b43b5d7ac6ed410d56f3910cec8dbfea86a",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a164/probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a164/probe-source.txt",
+    "sha256": "56dec457018ba28fafbc7419b90ba046ce00a27461e28f45d555b0b9638553fb",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a164/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a164/probe-output.txt",
+    "sha256": "cf2b2623d40496d91ae078d21706da37f568df00df1cd96f88b1b4642681d37d",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a164/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a164/audit-checkpoint.md",
+    "sha256": "5dfdae39033083a9b7e6a0e9f251354eff8a43e29106a2718270af4590cc27a5",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a164/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a164/audit-register.json",
+    "sha256": "2eadedbc379385884f7decaec20fb2b5e717f7c0565b6cc71a6e901df3c0024a",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a165/probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a165/probe-source.txt",
+    "sha256": "09a3c0e02c3f0831f123b45de714e5836125ff3bef7b0a76f10440f6a8740184",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a165/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a165/probe-output.txt",
+    "sha256": "28e28ea78004e8e7f1f15cb818d099ea137178170d77c2278cab7d3f84cdef4a",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a165/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a165/audit-checkpoint.md",
+    "sha256": "3c8106492f4babf21821672c275616bc39fab22831ea8b36b13e0185dd1b419e",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a165/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a165/audit-register.json",
+    "sha256": "15bf3accb598fbbd04e127be6c561bda33a6e219150e0b73daa3e4198d29365b",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a166/probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a166/probe-source.txt",
+    "sha256": "eb93451007a8cffc2c310c8da74f674a0caa5a9003ac29d27fc598a474472777",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a166/linkage-probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a166/linkage-probe-source.txt",
+    "sha256": "1851957b148a61ab53b25e50551dbb5c5e72a78d4b31b78fa0edf1d92b6222f5",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a166/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a166/probe-output.txt",
+    "sha256": "88902c68a995d66d0b69cd9115d3aea5e7e1af1286f757b26c2ba45ada02df7f",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a166/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a166/audit-checkpoint.md",
+    "sha256": "59db841af14ddc6ca39f0d66469920e2bb89650f7ce12ec5bafbf043e1303b88",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a166/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a166/audit-register.json",
+    "sha256": "8041d535bc9c37e10a9116bd80990974095c5055dd0f5865adf9b846c07f8dc3",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a167/probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a167/probe-source.txt",
+    "sha256": "67359a5660b1df57001ce174224734118f749599b5a13a6c9a090840bb61c329",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a167/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a167/probe-output.txt",
+    "sha256": "d131c3783f0ebb9a0caa760816907c3d2fec115e02b65b219f0a3904ad2bc603",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a167/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a167/audit-checkpoint.md",
+    "sha256": "fd85fadd820ee4260aaaaca4f098eef05312dd84c1d91a3f6d7cb038aee79f98",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a167/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a167/audit-register.json",
+    "sha256": "423e0b43547e36bd673e04f1d1359c67e4555bd71c32abf23b7de215869bfa02",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a168/probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a168/probe-source.txt",
+    "sha256": "a334a34b115ffae71c2dd1e0a10cf64e3e3fd7c96ed6becbf6babfe8e55f94b9",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a168/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a168/probe-output.txt",
+    "sha256": "ab11bd378816045e15b50a3a7596ef1f63d1dce95c8b55bd9be7b5ec9dd1e3da",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a168/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a168/audit-checkpoint.md",
+    "sha256": "f70ec1ce58b3512e5e8e2ee8d38f5fb8df64ce2aea0a8555a6fee856a52aef62",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a168/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a168/audit-register.json",
+    "sha256": "f116d62e52e60896b988334a8b6ffc1d9a13846230e2399c91af107d24b93856",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a169/probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a169/probe-source.txt",
+    "sha256": "25618ee0205e36ede4f1344f74009b1e3643cc0083942209ea5a27811d978374",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a169/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a169/probe-output.txt",
+    "sha256": "aeb5ce18dcb76af104d0d82b722e7ab14f2a4f1040acb09390db1c6cf0bd1604",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a169/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a169/audit-checkpoint.md",
+    "sha256": "f22e34cef08dcb09e86f466630b3533d260cd1b4ba189a44fd602abed7f85fd1",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a169/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a169/audit-register.json",
+    "sha256": "2d3b46193a854f8cedd8d1ffa11efef1b2dc08a8abe94c7021af2b6b2835106a",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a170/probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a170/probe-source.txt",
+    "sha256": "cce5e40c80742da247340014507b74e4767106f59d4794b1749bd126aa17fae9",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a170/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a170/probe-output.txt",
+    "sha256": "e078f7b3048b1639d3458672ceeed57cde27f578793f40a614533b425c1f7938",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a170/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a170/audit-checkpoint.md",
+    "sha256": "42ce7235e8ad52e5b82ed249e002fd38564e33b792877aa7096e1a7cc5ffec6c",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a170/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a170/audit-register.json",
+    "sha256": "f9511ec3a6d767f73148ff451411e064fe0af902857b02db36e1db768b63eee7",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a171/probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a171/probe-source.txt",
+    "sha256": "f5702f2589ec289f605ed9dd8397612427cd48104411f0145785c57ed98a139e",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a171/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a171/probe-output.txt",
+    "sha256": "f2aaf0713101b1fd8a7ba4ff22b65bfba7737251e00d7cc63b11bdc29edeba83",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a171/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a171/audit-checkpoint.md",
+    "sha256": "51f65f581c9f97fe503914d5ab8659c7344cbd827eb8cae3428cf68155e63224",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a171/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a171/audit-register.json",
+    "sha256": "8ab7e9b2ab8b8f63389fa47827b715a21f85629da06c7f161db332350f65b11e",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a172/probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a172/probe-source.txt",
+    "sha256": "5e8b68290240cd0207666d262300d1b2001e2598ea42afe8989a96f93da45e05",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a172/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a172/probe-output.txt",
+    "sha256": "b07e0831c833800d79a94c2eda7604d28268ff63954e11b48c8019620d362e12",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a172/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a172/audit-checkpoint.md",
+    "sha256": "01c5f617f89ce7d89a34ac96ba8c24e454d77d1e5393858afaa9575121e002d8",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a172/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a172/audit-register.json",
+    "sha256": "358af3e7f63017c7064a88669914ca69bcbd284818cd1431ada3a456c8a3ce80",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a173/probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a173/probe-source.txt",
+    "sha256": "8d4a42eae8c4136d9053e387aaa904b7ad3ee9fd91fe3b03197d94aaad59cf08",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a173/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a173/probe-output.txt",
+    "sha256": "9786e859f55a907ef9adb753ad57613683dd2bfa0a4e224b655275d4cc65368d",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a173/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a173/audit-checkpoint.md",
+    "sha256": "c713588f3f8ed616347b2582bc74bf6297b1b09608f7831b297027dddf49cc18",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a173/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a173/audit-register.json",
+    "sha256": "627fdab6b773799180e70f8e4be295207eae9809f1049f172c2fdcb24d70b66a",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a174/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a174/probe-output.txt",
+    "sha256": "7609ce1ee636a1aa0bc0a8766205a4410c4cf2594a061a0fe73471daf509b8f9",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a174/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a174/audit-checkpoint.md",
+    "sha256": "f8a257fd07823d9dd7ea537c967beeaf0259e26ae18fad749c59a0f4bf01feb2",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a174/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a174/audit-register.json",
+    "sha256": "eca92fa5dd53802d23a08fb06800a2f385d56f2eda01961a383840ca6eda197e",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a175/probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a175/probe-source.txt",
+    "sha256": "84bdb720396a591d8acec250cae3d30517712275ebb28702f784fb0c73c51cb0",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a175/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a175/probe-output.txt",
+    "sha256": "25cdbb9cc8c79fcbc70337ac38e7a06e9c32d153fc389ae92f7eea51fc4d26cd",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a175/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a175/audit-checkpoint.md",
+    "sha256": "c5b92a68c5fd4f981e4e26337f58b07d599df21b01a5f8300b66432e9b3763de",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a175/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a175/audit-register.json",
+    "sha256": "39fbddc2037e8f9f9f705edbfc54b99419a0bec1b18912ef3c81b1056eccbcbd",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a176/probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a176/probe-source.txt",
+    "sha256": "ff2c1c4c1545db93b78f086e72ff1cd18cc97aeabc7711d9c9854adc5a3e7363",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a176/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a176/probe-output.txt",
+    "sha256": "cb7fc589d2837a148467371748d1e2e5f7329f058e41190d5d41671def3a7daf",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a176/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a176/audit-checkpoint.md",
+    "sha256": "28969d6f5ecf5022687ac3f217a6f46d89bfc1928df57fdec821d4b2c6255dd5",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a176/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a176/audit-register.json",
+    "sha256": "29fd12f8ca0caa2e4b5fef2f115ed732290e693be1b482042fb29d9ab7b22aab",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a177/probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a177/probe-source.txt",
+    "sha256": "ff2c1c4c1545db93b78f086e72ff1cd18cc97aeabc7711d9c9854adc5a3e7363",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a177/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a177/probe-output.txt",
+    "sha256": "cb7fc589d2837a148467371748d1e2e5f7329f058e41190d5d41671def3a7daf",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a177/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a177/audit-checkpoint.md",
+    "sha256": "ef99393641b803465d9c5b31b23a42ec769d8aa3a5cc882f4006e541ef92f858",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a177/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a177/audit-register.json",
+    "sha256": "b8d4b613dff0283028eed64b3232e400453f897f0eb21c95348291245735a890",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a178/probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a178/probe-source.txt",
+    "sha256": "ff2c1c4c1545db93b78f086e72ff1cd18cc97aeabc7711d9c9854adc5a3e7363",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a178/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a178/probe-output.txt",
+    "sha256": "cb7fc589d2837a148467371748d1e2e5f7329f058e41190d5d41671def3a7daf",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a178/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a178/audit-checkpoint.md",
+    "sha256": "2ff3004202ca2d2595cae8a1732c8dc386e7d207c217d1b1275c98a2af0e4422",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a178/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a178/audit-register.json",
+    "sha256": "aacced47279c91b700e815fde2041fb0d08cd74296dcd823b824de8d80e3e416",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a179/probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a179/probe-source.txt",
+    "sha256": "ff2c1c4c1545db93b78f086e72ff1cd18cc97aeabc7711d9c9854adc5a3e7363",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a179/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a179/probe-output.txt",
+    "sha256": "cb7fc589d2837a148467371748d1e2e5f7329f058e41190d5d41671def3a7daf",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a179/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a179/audit-checkpoint.md",
+    "sha256": "a4ce06a116cb6c68aeb669fa98dfbc1178bf6127bf244d7f3800b566474e32bb",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a179/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a179/audit-register.json",
+    "sha256": "1ec7d332fcb4100b9557b2d9fdbc5ff78836d548777a130c5c859755f5f83f9d",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a180/probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a180/probe-source.txt",
+    "sha256": "020fd2ff6f557216cde693c213feafff1666c817f8391ff2efa73fdf1d1ac83d",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a180/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a180/probe-output.txt",
+    "sha256": "feabfa35ad9dbeb83e4fccb3ec6d897fc30a7b5d2e216c6fb4f3d04d65af32c6",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a180/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a180/audit-checkpoint.md",
+    "sha256": "4fee70fe7adfb012fdda6dafbe472cedf6ce8daf2a1ee2c8f3b04606507faac6",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a180/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a180/audit-register.json",
+    "sha256": "0c84ad844c8194586b98924df177ad0382d51d63a1bde64511ac05eb25ea4434",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a181/probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a181/probe-source.txt",
+    "sha256": "020fd2ff6f557216cde693c213feafff1666c817f8391ff2efa73fdf1d1ac83d",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a181/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a181/probe-output.txt",
+    "sha256": "feabfa35ad9dbeb83e4fccb3ec6d897fc30a7b5d2e216c6fb4f3d04d65af32c6",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a181/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a181/audit-checkpoint.md",
+    "sha256": "582c84ca30f84c797ee42f92c5705b51b67838fcac326511fe41aa083f44f8d1",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a181/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a181/audit-register.json",
+    "sha256": "f4cb94d1c2c4fb6b937d76e9e7f0af420c6eda7b7222c83e5b51381b8ce9bc7d",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a182/probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a182/probe-source.txt",
+    "sha256": "020fd2ff6f557216cde693c213feafff1666c817f8391ff2efa73fdf1d1ac83d",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a182/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a182/probe-output.txt",
+    "sha256": "feabfa35ad9dbeb83e4fccb3ec6d897fc30a7b5d2e216c6fb4f3d04d65af32c6",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a182/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a182/audit-checkpoint.md",
+    "sha256": "9051747e8879d6d253bf8b3bc7be0c26b92d70aae463934882813cf0bf58d777",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a182/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a182/audit-register.json",
+    "sha256": "ed79921f4268ad595d2787e1fb8a7a3469a18a5402c54a8d4756f0eac04d485a",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a183/probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a183/probe-source.txt",
+    "sha256": "020fd2ff6f557216cde693c213feafff1666c817f8391ff2efa73fdf1d1ac83d",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a183/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a183/probe-output.txt",
+    "sha256": "feabfa35ad9dbeb83e4fccb3ec6d897fc30a7b5d2e216c6fb4f3d04d65af32c6",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a183/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a183/audit-checkpoint.md",
+    "sha256": "da8bf08b88ed9493c8b4776ce0e52638321b21e7800edb5e23cbc8306c89dc15",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a183/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a183/audit-register.json",
+    "sha256": "fd3442ce2b954dbc2ab6300c3f4f84f3aeac0c69b54e8dcc8118898b46b55582",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a184/probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a184/probe-source.txt",
+    "sha256": "020fd2ff6f557216cde693c213feafff1666c817f8391ff2efa73fdf1d1ac83d",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a184/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a184/probe-output.txt",
+    "sha256": "feabfa35ad9dbeb83e4fccb3ec6d897fc30a7b5d2e216c6fb4f3d04d65af32c6",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a184/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a184/audit-checkpoint.md",
+    "sha256": "97058b3c5b7644fcb0b2bb3fe91382ec14bde3d8358e42890aaef7b51df20fde",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a184/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a184/audit-register.json",
+    "sha256": "dd0cbcdb943809ee4527c66eb8d3976add8bca4e11ac20c86ccd2eb5a1487bf8",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a185/probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a185/probe-source.txt",
+    "sha256": "020fd2ff6f557216cde693c213feafff1666c817f8391ff2efa73fdf1d1ac83d",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a185/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a185/probe-output.txt",
+    "sha256": "feabfa35ad9dbeb83e4fccb3ec6d897fc30a7b5d2e216c6fb4f3d04d65af32c6",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a185/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a185/audit-checkpoint.md",
+    "sha256": "7d13fa89fc28eb65f7bd33fc089919eead8358ab0ffc96b1f79accfc99379e88",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a185/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a185/audit-register.json",
+    "sha256": "30a6b1637fadb7c6456a437b19244cccc7b1ee2ec978b4c1cbe9db1d6c4a5d6e",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a186/probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a186/probe-source.txt",
+    "sha256": "020fd2ff6f557216cde693c213feafff1666c817f8391ff2efa73fdf1d1ac83d",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a186/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a186/probe-output.txt",
+    "sha256": "feabfa35ad9dbeb83e4fccb3ec6d897fc30a7b5d2e216c6fb4f3d04d65af32c6",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a186/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a186/audit-checkpoint.md",
+    "sha256": "84603d365351612a2f2f0c8ce44f62d3f1c04dcaa6c9bd4d8d0bc9c1d422cfd3",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a186/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a186/audit-register.json",
+    "sha256": "05fe5e83c34235a404c58fb50e11a9dc7459be9818a9e56445613a8b60f2c87b",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a187/probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a187/probe-source.txt",
+    "sha256": "020fd2ff6f557216cde693c213feafff1666c817f8391ff2efa73fdf1d1ac83d",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a187/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a187/probe-output.txt",
+    "sha256": "feabfa35ad9dbeb83e4fccb3ec6d897fc30a7b5d2e216c6fb4f3d04d65af32c6",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a187/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a187/audit-checkpoint.md",
+    "sha256": "adae4bb5e1348cbaa18e32df6f4cca7e21183c8b6935603510d04da14ddc4f45",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a187/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a187/audit-register.json",
+    "sha256": "ef594a7e3165214e92e1b0b8e329ff3eb7fbc78594f1bc72a071f5dbff456ce5",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a188/probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a188/probe-source.txt",
+    "sha256": "ac46f4d67ddaeb2945c4957e484aae8fb88d22f14e8ededaa3ea906f37de9eae",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a188/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a188/probe-output.txt",
+    "sha256": "f47fa7dc129582eeb2a24983f21c743708d1a97e12f3aa8778ee25ee74c87b52",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a188/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a188/audit-checkpoint.md",
+    "sha256": "6e62128cac36ecc4464c1690708e59208bcc3812b1322ee5a99b20e1725bd90b",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a188/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a188/audit-register.json",
+    "sha256": "2f2e37603acc6718293c04a4cd9103b30520da017812b6ba9400848890f359ae",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a189/probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a189/probe-source.txt",
+    "sha256": "ac46f4d67ddaeb2945c4957e484aae8fb88d22f14e8ededaa3ea906f37de9eae",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a189/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a189/probe-output.txt",
+    "sha256": "f47fa7dc129582eeb2a24983f21c743708d1a97e12f3aa8778ee25ee74c87b52",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a189/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a189/audit-checkpoint.md",
+    "sha256": "10d9111d2f3d3d359ca8454e5aafd15325e04766cf42891042df2047e04c35b8",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a189/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a189/audit-register.json",
+    "sha256": "b3b94d4b297befee6ba1f0c808c7a01432860a42c2911d8153a86561edb6eff9",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a190/probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a190/probe-source.txt",
+    "sha256": "ac46f4d67ddaeb2945c4957e484aae8fb88d22f14e8ededaa3ea906f37de9eae",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a190/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a190/probe-output.txt",
+    "sha256": "f47fa7dc129582eeb2a24983f21c743708d1a97e12f3aa8778ee25ee74c87b52",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a190/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a190/audit-checkpoint.md",
+    "sha256": "a3655b274475477cc8528b40adb831121baf5b8d9455baa27de706879d2eb54d",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a190/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a190/audit-register.json",
+    "sha256": "67a164120f2f9f9365459cb0c9e64886dcebf362848e06cdb217b4657ec4e899",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a191/probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a191/probe-source.txt",
+    "sha256": "ac46f4d67ddaeb2945c4957e484aae8fb88d22f14e8ededaa3ea906f37de9eae",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a191/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a191/probe-output.txt",
+    "sha256": "f47fa7dc129582eeb2a24983f21c743708d1a97e12f3aa8778ee25ee74c87b52",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a191/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a191/audit-checkpoint.md",
+    "sha256": "cfd3971d435a8e56f9647db3ad2efd6d80a8e67920ebf1302af92392baa018ec",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a191/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a191/audit-register.json",
+    "sha256": "f52431d09ae1d1ec967898e9e79b692d50eb0043276397843f9ab2273e8d9442",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a192/probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a192/probe-source.txt",
+    "sha256": "ac46f4d67ddaeb2945c4957e484aae8fb88d22f14e8ededaa3ea906f37de9eae",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a192/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a192/probe-output.txt",
+    "sha256": "f47fa7dc129582eeb2a24983f21c743708d1a97e12f3aa8778ee25ee74c87b52",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a192/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a192/audit-checkpoint.md",
+    "sha256": "9ffbb5ff0a4161ffc7f9891e2de4475a6d6fe76a96a3fc844532f11b5c1d59aa",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a192/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a192/audit-register.json",
+    "sha256": "b5e542a1bbe846199b9e6bfb6aa8d9290893886035e20a5ab58030b3cb22b3d8",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a193/probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a193/probe-source.txt",
+    "sha256": "ac46f4d67ddaeb2945c4957e484aae8fb88d22f14e8ededaa3ea906f37de9eae",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a193/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a193/probe-output.txt",
+    "sha256": "f47fa7dc129582eeb2a24983f21c743708d1a97e12f3aa8778ee25ee74c87b52",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a193/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a193/audit-checkpoint.md",
+    "sha256": "9734d8b9234b0e299d0f44ae4951dde6bd29c76c9a909f7f720620d3ffcfc2f4",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a193/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a193/audit-register.json",
+    "sha256": "0355a5dfc5f5f955dd9d4469d68a7243517af1959e0e47cb3cec25ed12aef8e3",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a194/probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a194/probe-source.txt",
+    "sha256": "ac46f4d67ddaeb2945c4957e484aae8fb88d22f14e8ededaa3ea906f37de9eae",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a194/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a194/probe-output.txt",
+    "sha256": "f47fa7dc129582eeb2a24983f21c743708d1a97e12f3aa8778ee25ee74c87b52",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a194/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a194/audit-checkpoint.md",
+    "sha256": "2b10ddbf641a3e3c293d951fcefedb3f642ec65bf5f58ca17b0faea81fb77b56",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a194/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a194/audit-register.json",
+    "sha256": "79879289f9b1cbd8b9f948355bc8937a37f1e1662207c12372a4b7f2040bdb06",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a195/probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a195/probe-source.txt",
+    "sha256": "ac46f4d67ddaeb2945c4957e484aae8fb88d22f14e8ededaa3ea906f37de9eae",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a195/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a195/probe-output.txt",
+    "sha256": "f47fa7dc129582eeb2a24983f21c743708d1a97e12f3aa8778ee25ee74c87b52",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a195/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a195/audit-checkpoint.md",
+    "sha256": "57238bb53fc209c50bc9bc9a328f7d13e0bc04474554dfb6ec565cf604db654c",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a195/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a195/audit-register.json",
+    "sha256": "94e3289d6beae096c2c0906cbcef2ff7951df0e8fe36bbd5959789b3218d5be3",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a196/probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a196/probe-source.txt",
+    "sha256": "ac46f4d67ddaeb2945c4957e484aae8fb88d22f14e8ededaa3ea906f37de9eae",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a196/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a196/probe-output.txt",
+    "sha256": "f47fa7dc129582eeb2a24983f21c743708d1a97e12f3aa8778ee25ee74c87b52",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a196/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a196/audit-checkpoint.md",
+    "sha256": "23f6f99cebf35e83d5544dd67972dae43a702a867772c6e76ba319835ca765c7",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a196/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a196/audit-register.json",
+    "sha256": "6bb5def29dace696387cad258f5252670d2212fe0abb8a8b7209a360aeada55c",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a197/probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a197/probe-source.txt",
+    "sha256": "ac46f4d67ddaeb2945c4957e484aae8fb88d22f14e8ededaa3ea906f37de9eae",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a197/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a197/probe-output.txt",
+    "sha256": "f47fa7dc129582eeb2a24983f21c743708d1a97e12f3aa8778ee25ee74c87b52",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a197/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a197/audit-checkpoint.md",
+    "sha256": "f37aac52031c03b9e30b6649054d18b8ee5c752a20a476e1064ff9e6aaa3198c",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a197/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a197/audit-register.json",
+    "sha256": "be97db5d961296f4f5dba4526182882a487a1e355dbbfffead85b26a7de90480",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a198/probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a198/probe-source.txt",
+    "sha256": "ac46f4d67ddaeb2945c4957e484aae8fb88d22f14e8ededaa3ea906f37de9eae",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a198/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a198/probe-output.txt",
+    "sha256": "f47fa7dc129582eeb2a24983f21c743708d1a97e12f3aa8778ee25ee74c87b52",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a198/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a198/audit-checkpoint.md",
+    "sha256": "52d12baa0e0c087e4979083aa29e2d901b6824a3f7b54fd3dfdadf1b78b08a0a",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a198/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a198/audit-register.json",
+    "sha256": "10ae06a6a0626486f961da163396e7ffe9165398fda8f5052cbccbaeeecb7652",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a199/probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a199/probe-source.txt",
+    "sha256": "ac46f4d67ddaeb2945c4957e484aae8fb88d22f14e8ededaa3ea906f37de9eae",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a199/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a199/probe-output.txt",
+    "sha256": "f47fa7dc129582eeb2a24983f21c743708d1a97e12f3aa8778ee25ee74c87b52",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a199/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a199/audit-checkpoint.md",
+    "sha256": "98933d23beaf33733bfb04b782c5f76a5455ac45594b463980ece09257cace5f",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a199/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a199/audit-register.json",
+    "sha256": "983e12fef29f6b366207414ea67792cdf4296725550b51f8b0789655510a105c",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a200/probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a200/probe-source.txt",
+    "sha256": "ac46f4d67ddaeb2945c4957e484aae8fb88d22f14e8ededaa3ea906f37de9eae",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a200/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a200/probe-output.txt",
+    "sha256": "f47fa7dc129582eeb2a24983f21c743708d1a97e12f3aa8778ee25ee74c87b52",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a200/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a200/audit-checkpoint.md",
+    "sha256": "fa55350fd5abe7d9bcba5c04c19618d1b86ccb9d0d9497dcac7cea22e65b925c",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a200/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a200/audit-register.json",
+    "sha256": "048ecf08f0fe4b116110adf3bf031bdd95d71236b2fc77ee45d480e310a2d413",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a201/probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a201/probe-source.txt",
+    "sha256": "ac46f4d67ddaeb2945c4957e484aae8fb88d22f14e8ededaa3ea906f37de9eae",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a201/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a201/probe-output.txt",
+    "sha256": "f47fa7dc129582eeb2a24983f21c743708d1a97e12f3aa8778ee25ee74c87b52",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a201/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a201/audit-checkpoint.md",
+    "sha256": "06cf2b7b6f0f3e7c622ac84209572bed1baec947563792e5a3433311c320e690",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a201/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a201/audit-register.json",
+    "sha256": "f4feaeb2c29d28b68c5691a8cc68bee07679f286991d6cff26763ab5263f16dc",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a202/probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a202/probe-source.txt",
+    "sha256": "ac46f4d67ddaeb2945c4957e484aae8fb88d22f14e8ededaa3ea906f37de9eae",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a202/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a202/probe-output.txt",
+    "sha256": "f47fa7dc129582eeb2a24983f21c743708d1a97e12f3aa8778ee25ee74c87b52",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a202/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a202/audit-checkpoint.md",
+    "sha256": "e455c3174f94f16d6cd698aa580a9f3b403d9e720c48ad7702f5d0d07046846d",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a202/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a202/audit-register.json",
+    "sha256": "860f872988c8136ed2dec16d59495d216d1272b7c62bf6610719cb37ac7a942e",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a203/probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a203/probe-source.txt",
+    "sha256": "ac46f4d67ddaeb2945c4957e484aae8fb88d22f14e8ededaa3ea906f37de9eae",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a203/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a203/probe-output.txt",
+    "sha256": "f47fa7dc129582eeb2a24983f21c743708d1a97e12f3aa8778ee25ee74c87b52",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a203/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a203/audit-checkpoint.md",
+    "sha256": "e315e3b87daa6aacae1577d50507a5d4ceece1a2a9c92f41fb7e806cd0e750a6",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a203/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a203/audit-register.json",
+    "sha256": "ec5115ef2d3620e1e2a28968cddcf0bf16c9c42291dac13a1998df97d66523c5",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a204/probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a204/probe-source.txt",
+    "sha256": "ac46f4d67ddaeb2945c4957e484aae8fb88d22f14e8ededaa3ea906f37de9eae",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a204/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a204/probe-output.txt",
+    "sha256": "f47fa7dc129582eeb2a24983f21c743708d1a97e12f3aa8778ee25ee74c87b52",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a204/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a204/audit-checkpoint.md",
+    "sha256": "e49b3cef7dede03a625ec8adabeae334562d408c093471f37df5ef4bb84eb136",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a204/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a204/audit-register.json",
+    "sha256": "ffb53f3b91a65f5f7cecfbac53e38a7e91ea5fce0f23369d0b43bf88adb24e4e",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a205/probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a205/probe-source.txt",
+    "sha256": "ac46f4d67ddaeb2945c4957e484aae8fb88d22f14e8ededaa3ea906f37de9eae",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a205/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a205/probe-output.txt",
+    "sha256": "f47fa7dc129582eeb2a24983f21c743708d1a97e12f3aa8778ee25ee74c87b52",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a205/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a205/audit-checkpoint.md",
+    "sha256": "28a3b7359704984b71b9fbc80a4dab2979b60ea182c56d7e602f953848ee2e41",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a205/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a205/audit-register.json",
+    "sha256": "c7b6fd8b1736aa598bd47dafb3160a062b0a0156a27405e5b2a09a2a23636e38",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a206/probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a206/probe-source.txt",
+    "sha256": "52e52baf2b75e6c9fb61d30e935fd25121afe347a49e9cff61108388937646a4",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a206/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a206/probe-output.txt",
+    "sha256": "1b60794a69d72610fd5dfdc56804ab28d0f96520b90b3d00801a4ecd4436ebf0",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a206/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a206/audit-checkpoint.md",
+    "sha256": "ee31b3f55d3350d2469a60319d322ff6ea6f65e8592a8be483804b8ffaa783d5",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a206/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a206/audit-register.json",
+    "sha256": "1fcd596259ff4566b412cefaeda7c6199929f85e77cc710838a6df6a8bad31da",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a207/probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a207/probe-source.txt",
+    "sha256": "52e52baf2b75e6c9fb61d30e935fd25121afe347a49e9cff61108388937646a4",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a207/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a207/probe-output.txt",
+    "sha256": "1b60794a69d72610fd5dfdc56804ab28d0f96520b90b3d00801a4ecd4436ebf0",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a207/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a207/audit-checkpoint.md",
+    "sha256": "d9ab43b3625120be8319e086007ea7722aa6bceec3bcedc60a410ece54289528",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a207/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a207/audit-register.json",
+    "sha256": "2ea8dab9a57a0cfc84cefcec5c17e88c76fb7f74307100f8aec0a6d1a5afc6da",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a208/probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a208/probe-source.txt",
+    "sha256": "52e52baf2b75e6c9fb61d30e935fd25121afe347a49e9cff61108388937646a4",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a208/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a208/probe-output.txt",
+    "sha256": "1b60794a69d72610fd5dfdc56804ab28d0f96520b90b3d00801a4ecd4436ebf0",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a208/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a208/audit-checkpoint.md",
+    "sha256": "54671d4f41da4f1bb0d19f2c484ae589f546dc6c956d9a18d8e8f7c00a3ae389",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a208/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a208/audit-register.json",
+    "sha256": "8fd9da10ee37da87a3ee372fcaeb1f56bd64e35252f43fcbc5b264973cdfc52c",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a209/probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a209/probe-source.txt",
+    "sha256": "52e52baf2b75e6c9fb61d30e935fd25121afe347a49e9cff61108388937646a4",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a209/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a209/probe-output.txt",
+    "sha256": "1b60794a69d72610fd5dfdc56804ab28d0f96520b90b3d00801a4ecd4436ebf0",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a209/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a209/audit-checkpoint.md",
+    "sha256": "33fe737f6ed4b33eb6c47f4681a90893b3e61044fd1831888b655fd8228516d0",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a209/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a209/audit-register.json",
+    "sha256": "af9a08d4f6847336390d9bb5d3d7c0fe7365f6511ecc5f79e73115ff82124cd7",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a210/probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a210/probe-source.txt",
+    "sha256": "52e52baf2b75e6c9fb61d30e935fd25121afe347a49e9cff61108388937646a4",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a210/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a210/probe-output.txt",
+    "sha256": "1b60794a69d72610fd5dfdc56804ab28d0f96520b90b3d00801a4ecd4436ebf0",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a210/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a210/audit-checkpoint.md",
+    "sha256": "00fec5f219b62480362f691a0b9196c685b8610b1daeaab6378bc1d8231b3fcb",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a210/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a210/audit-register.json",
+    "sha256": "fe79de5ec6ad2941bcc798741e074afc1234b5069109cd809e0883bd1616956d",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a211/probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a211/probe-source.txt",
+    "sha256": "52e52baf2b75e6c9fb61d30e935fd25121afe347a49e9cff61108388937646a4",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a211/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a211/probe-output.txt",
+    "sha256": "1b60794a69d72610fd5dfdc56804ab28d0f96520b90b3d00801a4ecd4436ebf0",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a211/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a211/audit-checkpoint.md",
+    "sha256": "3ee5c682c543f2725add047a6d81267a88d44059324698c933d9852f3af655b5",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a211/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a211/audit-register.json",
+    "sha256": "359dcf94a9613a6771b4a19eb651ea12f2e4c19274cdf614493cd870ff31e564",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a212/probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a212/probe-source.txt",
+    "sha256": "52e52baf2b75e6c9fb61d30e935fd25121afe347a49e9cff61108388937646a4",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a212/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a212/probe-output.txt",
+    "sha256": "1b60794a69d72610fd5dfdc56804ab28d0f96520b90b3d00801a4ecd4436ebf0",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a212/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a212/audit-checkpoint.md",
+    "sha256": "81347c612bb37050adf95f4d8faa7d900817260c718194567374c9335384bc32",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a212/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a212/audit-register.json",
+    "sha256": "e8fcf7ce3119c9998d899e9887b8e8dc4f05a5089a0ef4e4eb7fd40e06eb214b",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a213/probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a213/probe-source.txt",
+    "sha256": "52e52baf2b75e6c9fb61d30e935fd25121afe347a49e9cff61108388937646a4",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a213/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a213/probe-output.txt",
+    "sha256": "1b60794a69d72610fd5dfdc56804ab28d0f96520b90b3d00801a4ecd4436ebf0",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a213/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a213/audit-checkpoint.md",
+    "sha256": "925fcafb870261c881c857134bb33a0de3fabbdbf08690b712f6c17126c4b2f1",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a213/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a213/audit-register.json",
+    "sha256": "65b8a646a6dc89f85aa65dc42166c6b425bdf5682a8ee22d257040d57adbd030",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a214/probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a214/probe-source.txt",
+    "sha256": "52e52baf2b75e6c9fb61d30e935fd25121afe347a49e9cff61108388937646a4",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a214/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a214/probe-output.txt",
+    "sha256": "1b60794a69d72610fd5dfdc56804ab28d0f96520b90b3d00801a4ecd4436ebf0",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a214/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a214/audit-checkpoint.md",
+    "sha256": "800ba1be14db4c9d566826e4cf4f6540dbc65631ab4d2dfe92368bb1459371a6",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a214/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a214/audit-register.json",
+    "sha256": "2d3ffc4fe276b4d0143f8157f6c7f202121dd4df5f96c94ca340dff711b02f6c",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a215/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a215/probe-output.txt",
+    "sha256": "3abe4fc61f1585ca091ad58d1e7399006728a2289261d5ec72130a3516cc7ab8",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a215/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a215/audit-checkpoint.md",
+    "sha256": "b3c274b3467b837362ffef6f64977b09d0f21b933708df8f6cf74c643ce60b3c",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a215/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a215/audit-register.json",
+    "sha256": "79f8aebc99c806351a0cbd5af29b3b4a1725e3541a8a48593335af4c711cdca5",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a216/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a216/probe-output.txt",
+    "sha256": "3abe4fc61f1585ca091ad58d1e7399006728a2289261d5ec72130a3516cc7ab8",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a216/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a216/audit-checkpoint.md",
+    "sha256": "9f4de768d1f5f9d37e50c1c186c59f57f225bbccad1a441675aef29d34ff3432",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a216/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a216/audit-register.json",
+    "sha256": "22757c36d7da96c6a619b29299e3889fe0a889314f0f303219ed4ca966a209b3",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a217/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a217/probe-output.txt",
+    "sha256": "3abe4fc61f1585ca091ad58d1e7399006728a2289261d5ec72130a3516cc7ab8",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a217/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a217/audit-checkpoint.md",
+    "sha256": "44663b7389137bdaf0c075700a3997758a2c569045629ea1557ec843824a1ae4",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a217/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a217/audit-register.json",
+    "sha256": "cf4caed93865ee971d0be06f649a331cf29aa74bcc176eec7af236e966ab489c",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a218/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a218/probe-output.txt",
+    "sha256": "3abe4fc61f1585ca091ad58d1e7399006728a2289261d5ec72130a3516cc7ab8",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a218/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a218/audit-checkpoint.md",
+    "sha256": "43fdb30e28b5bde1f4df799eb5293554db3c44cb4677bde394eb2c0a60ac418b",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a218/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a218/audit-register.json",
+    "sha256": "6e206031bdcd72e369f8a0f88379b8df4d46455c2fdda0e4b0587887f200176c",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a219/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a219/probe-output.txt",
+    "sha256": "3abe4fc61f1585ca091ad58d1e7399006728a2289261d5ec72130a3516cc7ab8",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a219/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a219/audit-checkpoint.md",
+    "sha256": "a9f1a0349a8695852b553f329320ca592e21b85abdfe63159b59c894fa1de989",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a219/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a219/audit-register.json",
+    "sha256": "30920f87373857a53d66209b67764de417c65b5a6cdf24aac02292fa1b8348ac",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a220/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a220/probe-output.txt",
+    "sha256": "3abe4fc61f1585ca091ad58d1e7399006728a2289261d5ec72130a3516cc7ab8",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a220/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a220/audit-checkpoint.md",
+    "sha256": "d6e8c3ffb33e8a297672a1e5b285dc88efcf1aa5f090beb74446c8d76528e230",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a220/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a220/audit-register.json",
+    "sha256": "92a1225283e4b1b20bc0581dfa0772b055970b0b9d3aa86fcecc413cc347592c",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a221/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a221/probe-output.txt",
+    "sha256": "3abe4fc61f1585ca091ad58d1e7399006728a2289261d5ec72130a3516cc7ab8",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a221/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a221/audit-checkpoint.md",
+    "sha256": "548bc8b8dd757e6162ddea7f4424986208f0e6e22c818b188e91ac752c1043a4",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a221/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a221/audit-register.json",
+    "sha256": "7c2bf2b5fd87744f397916fcb3d785807ee812a74176df281a46a61c1f2f8953",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a222/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a222/probe-output.txt",
+    "sha256": "3abe4fc61f1585ca091ad58d1e7399006728a2289261d5ec72130a3516cc7ab8",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a222/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a222/audit-checkpoint.md",
+    "sha256": "b9f6b54ee60ecababa19935776d44614134992942d136352d7533079f6050800",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a222/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a222/audit-register.json",
+    "sha256": "77d2c753806ef78b1aa4b22f408f428d8e9df173592f9dd3fb837e9d9b5d93f2",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a223/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a223/probe-output.txt",
+    "sha256": "3abe4fc61f1585ca091ad58d1e7399006728a2289261d5ec72130a3516cc7ab8",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a223/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a223/audit-checkpoint.md",
+    "sha256": "721ba7ffff54e0056d1525f9d7a305648f483f25cedb5600dd2d00b00cfb9298",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a223/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a223/audit-register.json",
+    "sha256": "dbfb8d2580482978fd794b5b79490300d3a11910dbac535848911cf8f31c60b8",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a224/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a224/probe-output.txt",
+    "sha256": "3abe4fc61f1585ca091ad58d1e7399006728a2289261d5ec72130a3516cc7ab8",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a224/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a224/audit-checkpoint.md",
+    "sha256": "0642d5c387ce53829aa657bc7ac7afb681ba280e19a11fd091e59f3abe4c0314",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a224/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a224/audit-register.json",
+    "sha256": "dd371c9bd42713917242fafe80a6db4f9764bb12db72b2169d044f6071778c79",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a225/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a225/probe-output.txt",
+    "sha256": "3abe4fc61f1585ca091ad58d1e7399006728a2289261d5ec72130a3516cc7ab8",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a225/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a225/audit-checkpoint.md",
+    "sha256": "5d2275b263759f0315ecc90afc9ce96e886019b40bd9a1e7a9a6743a9eeb7270",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a225/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a225/audit-register.json",
+    "sha256": "01ecf5f277a522ae7ab4880bd912f02fb2e7aa2a953d87719c0c12dbd4574ebf",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a226/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a226/probe-output.txt",
+    "sha256": "3abe4fc61f1585ca091ad58d1e7399006728a2289261d5ec72130a3516cc7ab8",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a226/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a226/audit-checkpoint.md",
+    "sha256": "044631ed34b0b05b2b9b02ebc9a91b97efe8cf3bb03d491a3b89c2f46c1d4364",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a226/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a226/audit-register.json",
+    "sha256": "78d008acb137f8f98df0dfd3d0eb28cf833d619f95a15d3cdf5ed828d155f937",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a227/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a227/probe-output.txt",
+    "sha256": "3abe4fc61f1585ca091ad58d1e7399006728a2289261d5ec72130a3516cc7ab8",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a227/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a227/audit-checkpoint.md",
+    "sha256": "a69e334ce9254986da254b711c8e634cfc7c0748c8b94483dad572f1bdba8dce",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a227/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a227/audit-register.json",
+    "sha256": "7531d2e28504927b766952bb1b4a0c34d7ce852f87049380e3c0ae0e81fc2f5b",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a228/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a228/probe-output.txt",
+    "sha256": "68aedb8e6594da862ee0616c25824dc98c5f2b95c6459cb15454f93802a8d4d4",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a228/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a228/audit-checkpoint.md",
+    "sha256": "164cfe18460c9ab7879c280084469c9924e162cabb2c8fb82e13fecef54c6774",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a228/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a228/audit-register.json",
+    "sha256": "0d73c95f993630714339fecb5aa6875bf2c53abd22c378b3e6a8a280c7db405c",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a229/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a229/probe-output.txt",
+    "sha256": "68aedb8e6594da862ee0616c25824dc98c5f2b95c6459cb15454f93802a8d4d4",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a229/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a229/audit-checkpoint.md",
+    "sha256": "4b827f069a2ca3cac60a91cb45052008d66f86480247738f2faf570bb3dd7643",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a229/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a229/audit-register.json",
+    "sha256": "7989e493e2887ad8e8c95f1e79f22206f296ceb4b50902fecf27fbfdb365a4d9",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a230/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a230/probe-output.txt",
+    "sha256": "68aedb8e6594da862ee0616c25824dc98c5f2b95c6459cb15454f93802a8d4d4",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a230/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a230/audit-checkpoint.md",
+    "sha256": "6bc8168aa1c2e034b0a3b2f745d89c7f9118127f0971867b8ef37cc93cbdaac9",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a230/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a230/audit-register.json",
+    "sha256": "47ddb9ede2c30c3651b71ed3efcaa0df62b2952fea2162fef7a88e055517c883",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a231/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a231/probe-output.txt",
+    "sha256": "68aedb8e6594da862ee0616c25824dc98c5f2b95c6459cb15454f93802a8d4d4",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a231/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a231/audit-checkpoint.md",
+    "sha256": "c9f6746f7322c6d3b7e59467b094e1d1a9aa9a1fcab03b9ff4845d3172a50619",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a231/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a231/audit-register.json",
+    "sha256": "2b8cf8af25998934e4325729e3fa0ebcb4425c91207e806464a758ec9908efb9",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a232/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a232/probe-output.txt",
+    "sha256": "68aedb8e6594da862ee0616c25824dc98c5f2b95c6459cb15454f93802a8d4d4",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a232/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a232/audit-checkpoint.md",
+    "sha256": "64bd6ac7950ea4630bf7e20dba96417c4930bb7983fef3fab15a3322ab1d8c95",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a232/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a232/audit-register.json",
+    "sha256": "cac2e5974dd68f54f911ae7964b32bd538c8e1d980db762e527637ad806d3820",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a233/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a233/probe-output.txt",
+    "sha256": "68aedb8e6594da862ee0616c25824dc98c5f2b95c6459cb15454f93802a8d4d4",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a233/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a233/audit-checkpoint.md",
+    "sha256": "5be1bf54030f00b68fdb35dc84b934ffa50ce7cff021c462c9360398ed07f94c",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a233/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a233/audit-register.json",
+    "sha256": "b4bc5b267fa17d05da8badbc3d5444e3df21596680891c27bccb6312be49a22a",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a234/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a234/probe-output.txt",
+    "sha256": "68aedb8e6594da862ee0616c25824dc98c5f2b95c6459cb15454f93802a8d4d4",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a234/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a234/audit-checkpoint.md",
+    "sha256": "6c8a75cb23280df4f604a46046d95d6a645a3b4442965b22479aee65266a39f1",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a234/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a234/audit-register.json",
+    "sha256": "d7ee9855a7f0600a33f6ae901ddaff9615a4f61c55bc6db287707fcc6b07f335",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a235/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a235/probe-output.txt",
+    "sha256": "68aedb8e6594da862ee0616c25824dc98c5f2b95c6459cb15454f93802a8d4d4",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a235/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a235/audit-checkpoint.md",
+    "sha256": "d664df8833c91e4f6997b7d48e0bec18da866a4abc5e1b269570c04753a9b352",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a235/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a235/audit-register.json",
+    "sha256": "2db20ba072b4fd96edbfea930c08500a98144c9313e2e26243b421085ad043c5",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a236/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a236/probe-output.txt",
+    "sha256": "68aedb8e6594da862ee0616c25824dc98c5f2b95c6459cb15454f93802a8d4d4",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a236/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a236/audit-checkpoint.md",
+    "sha256": "ef4840ff7b94d03c06a50a9d4779854becc27575e54c888da6716f29952df696",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a236/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a236/audit-register.json",
+    "sha256": "dc54175584225feb57cc1be7e2f5960460a5ce3bd802faee90b6f066ebfff26c",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a237/probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a237/probe-source.txt",
+    "sha256": "cd49b39dffb5b5919f0d7d8c604d2d282f3e0772edaed3dc91667ad55b633690",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a237/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a237/probe-output.txt",
+    "sha256": "f5e6f5f48584289fde0856d7e9646450eec512b4799ac7b417be3b8d8d095dc3",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a237/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a237/audit-checkpoint.md",
+    "sha256": "56bcdfb479238ea09e9cdbc4945d48cbf50b706ea4d4b8bf2e42f810c4c474f4",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a237/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a237/audit-register.json",
+    "sha256": "4959fd5cc01ddfb4b84a456e58dea2b8a9a3315861ecc1492e90b017331ebca3",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a238/probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a238/probe-source.txt",
+    "sha256": "cd49b39dffb5b5919f0d7d8c604d2d282f3e0772edaed3dc91667ad55b633690",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a238/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a238/probe-output.txt",
+    "sha256": "f5e6f5f48584289fde0856d7e9646450eec512b4799ac7b417be3b8d8d095dc3",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a238/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a238/audit-checkpoint.md",
+    "sha256": "7db594dcb19eb3ca96df694eed68c3e839b048ab20d7885a02712d914755bce7",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a238/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a238/audit-register.json",
+    "sha256": "76c54729f4635089e51eeaa505b0474929783071ed17df987ad6fee6d7a3f219",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a239/probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a239/probe-source.txt",
+    "sha256": "cd49b39dffb5b5919f0d7d8c604d2d282f3e0772edaed3dc91667ad55b633690",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a239/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a239/probe-output.txt",
+    "sha256": "f5e6f5f48584289fde0856d7e9646450eec512b4799ac7b417be3b8d8d095dc3",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a239/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a239/audit-checkpoint.md",
+    "sha256": "f403dae048a589eb4281d81b205a4b1a1c83091807d39d49b78b562a990c0044",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a239/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a239/audit-register.json",
+    "sha256": "13f0a64256294b75c9eb1e7d8fd767a43317a5f9c8b062486acff0bfe8055dd5",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a240/probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a240/probe-source.txt",
+    "sha256": "cd49b39dffb5b5919f0d7d8c604d2d282f3e0772edaed3dc91667ad55b633690",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a240/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a240/probe-output.txt",
+    "sha256": "f5e6f5f48584289fde0856d7e9646450eec512b4799ac7b417be3b8d8d095dc3",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a240/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a240/audit-checkpoint.md",
+    "sha256": "62573b0191c524a5b391b416e5bae876aae96a6493eea439cec26f6d0ff9ac7a",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a240/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a240/audit-register.json",
+    "sha256": "4daef5b625cacb6bd931b7a7fd84e01665276b4309805aa108a6287537ff9456",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a241/probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a241/probe-source.txt",
+    "sha256": "cd49b39dffb5b5919f0d7d8c604d2d282f3e0772edaed3dc91667ad55b633690",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a241/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a241/probe-output.txt",
+    "sha256": "f5e6f5f48584289fde0856d7e9646450eec512b4799ac7b417be3b8d8d095dc3",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a241/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a241/audit-checkpoint.md",
+    "sha256": "d522c1dfe460c8a75f27243b1beab673255b53c79c50f2332723a3ba14ddfcc6",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a241/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a241/audit-register.json",
+    "sha256": "0f867ac6e50378b27c8a9666b5572c13c356b93d0f0f5ab0178c03a92000c80a",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a242/probe-source.txt",
+    "source": "/workspace/Salespunch360/docs/a242/probe-source.txt",
+    "sha256": "cd49b39dffb5b5919f0d7d8c604d2d282f3e0772edaed3dc91667ad55b633690",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a242/probe-output.txt",
+    "source": "/workspace/Salespunch360/docs/a242/probe-output.txt",
+    "sha256": "f5e6f5f48584289fde0856d7e9646450eec512b4799ac7b417be3b8d8d095dc3",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a242/audit-checkpoint.md",
+    "source": "/workspace/Salespunch360/docs/a242/audit-checkpoint.md",
+    "sha256": "7ffca64227000478c51e9e9dcabacfa563d1c733758cffb4c408ecac5653b849",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  },
+  {
+    "path": "docs/a242/audit-register.json",
+    "source": "/workspace/Salespunch360/docs/a242/audit-register.json",
+    "sha256": "0a8cd6fa3eca08987a7325d0436395e62bfe66a7628eccb6e463fe2cf1cf359a",
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+  }
+]

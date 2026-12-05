@@ -1,13 +1,13 @@
 {
-  "record_count": 32,
+  "record_count": 33,
   "resolved_records": 5,
-  "active_records": 27,
+  "active_records": 28,
   "active_severities": {
-    "High": 2,
-    "Medium": 20,
-    "Low": 5
+    "Medium": 21,
+    "Low": 5,
+    "High": 2
   },
   "implementation_present_acceptance_pending": 1,
-  "implementation_candidates": 26,
-  "caution": "Includes test reliability findings. Neither record totals nor green CI establish universal device/provider/production or per-ID acceptance."
+  "implementation_candidates": 27,
+  "caution": "The current queue includes re-opened original A105-F05, not a new master ID. Historical implementation and acceptance remain separate. Passing defect diagnostics are not fixes."
 }

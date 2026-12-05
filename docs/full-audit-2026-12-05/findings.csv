@@ -31,3 +31,4 @@ TENANT-PURGE-ACCOUNT-GUARD-F01,Medium,REPRODUCED_PENDING_IMPLEMENTATION,Tenant p
 TST-OTP-ISOLATION-F01,Low,RESOLVED_WITH_SOURCE_AND_AUTOMATED_EVIDENCE,"OTP route test mock rejection leaks across cases, with stale assigned-phone fixtures masking current behavior"
 API-CONSENT-ERROR-MAPPING-F01,Low,REPRODUCED_PENDING_IMPLEMENTATION,Consent API maps malformed/invalid mobile authentication and malformed JSON to503 availability errors
 UI-RECEIPT-CHEQUE-F01,Medium,REPRODUCED_PENDING_IMPLEMENTATION,Current Web Payment-In silently represents an existing CHEQUE draft as BANK and provides no cheque detail controls
+A105-F05,Medium,REOPENED_ORIGINAL_REQUIREMENT_PENDING_IMPLEMENTATION,Original tax-save acceptance incomplete: Android closes before confirmation; production Web loses specific validation feedback

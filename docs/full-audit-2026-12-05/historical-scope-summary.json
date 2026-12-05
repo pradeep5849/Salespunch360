@@ -91,5 +91,18 @@
         "REPRODUCED_PENDING_IMPLEMENTATION": 1
       }
     }
+  },
+  "original_requirement_continuation": {
+    "current_criteria_records": 601,
+    "four_verified_backend_requirements": [
+      "A105-F04",
+      "A113-F05",
+      "A115-F01",
+      "A115-F06"
+    ],
+    "reopened_original_id": "A105-F05",
+    "date_default_superseded_by_owner": "A104-F03",
+    "web_verified_native_still_pending": "A001-F05",
+    "warning": "Historical recorded statuses remain unchanged; these new bounded dispositions must be read alongside them."
   }
 }

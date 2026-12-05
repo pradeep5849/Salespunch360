@@ -1918,5 +1918,16 @@
       "src/app/workspace/account/transactions/money/money-form.tsx"
     ],
     "required_implementation": "Implement separately after audit approval, with mode/cheque field and posting-versus-pending regression tests."
+  },
+  {
+    "id": "A105-F05",
+    "severity": "Medium",
+    "summary": "Original tax-save acceptance incomplete: Android closes before confirmation; production Web loses specific validation feedback",
+    "category": "APPLICATION",
+    "historical_status": "IMPLEMENTED_PENDING_FINAL_VALIDATION",
+    "status": "REOPENED_ORIGINAL_REQUIREMENT_PENDING_IMPLEMENTATION",
+    "evidence": "docs/full-audit-2026-12-05/evidence/original-tax-save-recheck.json",
+    "original_id_reused": true,
+    "limits": "Web issue reproduced in actual production-build Chromium on desktop and mobile. Native immediate-close behavior is source-confirmed, not a device interaction result. No financial posting was made."
   }
 ]

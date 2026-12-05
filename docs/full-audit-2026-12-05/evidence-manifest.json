@@ -1,8 +1,13 @@
 [
   {
     "path": "docs/full-audit-2026-12-05/README.md",
-    "bytes": 11868,
-    "sha256": "6c2b658f1483034304fe8b7f970a45f1dba29714155fcb0ed1813d26b605e98f"
+    "bytes": 15707,
+    "sha256": "39f4cb3d695594a409b4a359aa569af088d698e813591f78c930b2777d3e9a28"
+  },
+  {
+    "path": "docs/full-audit-2026-12-05/a104-a117-acceptance-review.json",
+    "bytes": 603850,
+    "sha256": "0d2ab8f1a0c18ef0558729dcd4e9e2d4d32a79b7b4f1ce235b5b311a900150be"
   },
   {
     "path": "docs/full-audit-2026-12-05/api-method-index.json",
@@ -85,6 +90,46 @@
     "sha256": "1a41711d684dfa58efbf6a109954f36998cdc411496e75d9dbf4fa59a433ce58"
   },
   {
+    "path": "docs/full-audit-2026-12-05/evidence/original-acceptance-unit.json",
+    "bytes": 45085,
+    "sha256": "bf94ce62198435bf1dbff3641d04fb99c62173918468612ff0cf32815641e1d8"
+  },
+  {
+    "path": "docs/full-audit-2026-12-05/evidence/original-browser-invalid-fixture.json",
+    "bytes": 4855,
+    "sha256": "293208b529b2516b3ed27016942bc249f6189af361b2c3b082a67c5a6e5687f6"
+  },
+  {
+    "path": "docs/full-audit-2026-12-05/evidence/original-browser.json",
+    "bytes": 27660,
+    "sha256": "ba6a2c8433c835da95e1e5841548e62d6118ef197194b4d6fe662b2b2348ed00"
+  },
+  {
+    "path": "docs/full-audit-2026-12-05/evidence/original-checkpoint-recovery.json",
+    "bytes": 141479,
+    "sha256": "f95037f1385e1822404edde5fd065839a242fb5f26cf27eceb73c7a6b74798db"
+  },
+  {
+    "path": "docs/full-audit-2026-12-05/evidence/original-export-boundaries.json",
+    "bytes": 3793,
+    "sha256": "212790a6cd1a5a0fffb2f709b1eac221cf35477cf19158a1d594c040b68b9fbb"
+  },
+  {
+    "path": "docs/full-audit-2026-12-05/evidence/original-tax-browser-strict.json",
+    "bytes": 26381,
+    "sha256": "ce94e42dde402b1a216d6d677a26365f7021231dcc5f9759d41ddca1b891ab08"
+  },
+  {
+    "path": "docs/full-audit-2026-12-05/evidence/original-tax-rejection-diagnostic.json",
+    "bytes": 6919,
+    "sha256": "938a68e1f56c0be0f382fb95fc408e800b912925d9154175b484d09564c2cc1f"
+  },
+  {
+    "path": "docs/full-audit-2026-12-05/evidence/original-tax-save-recheck.json",
+    "bytes": 1504,
+    "sha256": "883df676bb90aafe9bf4d9df33bc1873f34f2e308a7aabe232da35984be43e0e"
+  },
+  {
     "path": "docs/full-audit-2026-12-05/evidence/post-security-source-reconciliation.json",
     "bytes": 429,
     "sha256": "078b53b7f0b885c79b9564c6f40b1349ae5b9466de9bd9401263552ad1833a75"
@@ -116,28 +161,28 @@
   },
   {
     "path": "docs/full-audit-2026-12-05/finding-register.json",
-    "bytes": 108825,
-    "sha256": "f61efc88a4dfe34f20c9cafad8c857343ecf91189a84fbd9938a15a44aa5cd6e"
+    "bytes": 109524,
+    "sha256": "ddf5c76ea390515bc55ba4ac806ed7f0a1b942aa2b9ac73b8700222c7ca913a8"
   },
   {
     "path": "docs/full-audit-2026-12-05/finding-summary.json",
-    "bytes": 391,
-    "sha256": "8968303fc41afbd4e3f849cc5d6c3c6411ddd9453ea6cb9c016ddd96f85e5586"
+    "bytes": 428,
+    "sha256": "a67791febddd6d2b0f8c989f011f39beca2869efbebb014b36981d3976803313"
   },
   {
     "path": "docs/full-audit-2026-12-05/findings-report.pdf",
-    "bytes": 51073,
-    "sha256": "0dc6d44a960f718d46c69c6a27011392a1feef75fca7cb0e7a3ad564ba720930"
+    "bytes": 51607,
+    "sha256": "bcfb7bf13601aa08b0f7a779493a6515c2ca1ec1d2dd47fe0e4d3dae85d179f8"
   },
   {
     "path": "docs/full-audit-2026-12-05/findings.csv",
-    "bytes": 3794,
-    "sha256": "7198a03d9fa5955f8e0f08976e8dba6767fb98b2953217e1b75dcbd1c553c78b"
+    "bytes": 3990,
+    "sha256": "9114a2aed698451ecc3c887df70017856183c83cd8df61c9b605afeb3b17ee25"
   },
   {
     "path": "docs/full-audit-2026-12-05/historical-scope-summary.json",
-    "bytes": 3034,
-    "sha256": "da4b1b42fca17b2039cc04c1e76e77d0c48387b763f1116c35c0bbc9c8981e74"
+    "bytes": 3508,
+    "sha256": "d529aa30db2da5b132a43d667a1f96145bc791ab7c17c4bc774304b73e20a683"
   },
   {
     "path": "docs/full-audit-2026-12-05/inventory-ledger.json",
@@ -146,13 +191,18 @@
   },
   {
     "path": "docs/full-audit-2026-12-05/master-finding-index.json",
-    "bytes": 1668783,
-    "sha256": "42de1293dc78a5dc534e185e91c3feae3719273795a68a5d56237fb8cf5368e9"
+    "bytes": 2230002,
+    "sha256": "e93d9b3991e6f41d485982eb78b95977014af4d2c573a873faf292fe0bea78fb"
   },
   {
     "path": "docs/full-audit-2026-12-05/master-findings.csv",
-    "bytes": 152815,
-    "sha256": "397751e587cb8dfbe82dda48f800d678d187d46990928a692d1c4a37ee21d40f"
+    "bytes": 163743,
+    "sha256": "5a0e092e90d0e1b0d14a6c6d16e41de99986ef6ce4add5569746e4aa51b2c7ed"
+  },
+  {
+    "path": "docs/full-audit-2026-12-05/original-acceptance-criteria.json",
+    "bytes": 680393,
+    "sha256": "9d3ddb4dfa0a65fe232ccdff514b1af6575c3293be8258d0a815d22525d5290a"
   },
   {
     "path": "docs/full-audit-2026-12-05/pdf-reconciliation.json",
@@ -210,9 +260,34 @@
     "sha256": "cf05023a17824a75636d495c2abbb973421566e53c9b033a52aef9cf1aa1e63a"
   },
   {
+    "path": "docs/full-audit-2026-12-05/probes/original-acceptance-update.py.txt",
+    "bytes": 10830,
+    "sha256": "81fba9a268083ed4d6e3ef459ddd0b934aa94e2921512b92757b4c88c430fd2a"
+  },
+  {
+    "path": "docs/full-audit-2026-12-05/probes/original-criteria-reconciliation.py.txt",
+    "bytes": 2532,
+    "sha256": "3cd4a103c58ed0c7fda290b6f56aca8566fed1199f40fa065214a8ed4db750db"
+  },
+  {
+    "path": "docs/full-audit-2026-12-05/probes/original-export-boundaries.test.ts.txt",
+    "bytes": 1634,
+    "sha256": "2727d7c0d27a9f58d5460732f65e66be4bcc077fd399de4bf57c1ff419815e58"
+  },
+  {
+    "path": "docs/full-audit-2026-12-05/probes/original-tax-browser-diagnostic.spec.ts.txt",
+    "bytes": 8246,
+    "sha256": "234e25791df1ffc8364da513e68e365b8a448bbaba16e966a0d8f5d006fd874d"
+  },
+  {
+    "path": "docs/full-audit-2026-12-05/probes/original-tax-browser-strict.spec.ts.txt",
+    "bytes": 8223,
+    "sha256": "b858c552dc5c4f93476771fe6501386eaff0cceae3b3093959039bc4ba24c954"
+  },
+  {
     "path": "docs/full-audit-2026-12-05/probes/pdf-report-generator.py.txt",
-    "bytes": 7253,
-    "sha256": "086523ce57bae8ee70f956a7f437258fe85962f91d065342697df10480560eaf"
+    "bytes": 7894,
+    "sha256": "4e7b7365a942817cd64e2701a1bb0a584c73f504cffc5809f90506b9c5c176a3"
   },
   {
     "path": "docs/full-audit-2026-12-05/probes/profit-recheck.test.ts.txt",
