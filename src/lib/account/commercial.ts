@@ -1,3 +1,4 @@
+import { commercialReadProjectScope } from "./commercial-read-scope";
 import {calendarDateInput} from "./calendar-date-input";
 import {saleInvoiceIdentity} from "./sale-invoice-identity";
 import {retainedSerialReturnQuantityInTx,assertSaleReturnQuantitiesInTx} from "./sale-return-revisions";
@@ -3294,7 +3295,7 @@ export async function listCommercialDocumentsForActor(actor: Actor) {
 export async function getCommercialDocumentForActor(actor: Actor, id: string, transaction?: Prisma.TransactionClient) {
   const reader = transaction ?? db;
   const row = await reader.commercialDocument.findFirst({
-    where: { id, companyId: actor.companyId, ...scope(actor) },
+    where: { id, companyId: actor.companyId, ...scope(actor), ...commercialReadProjectScope(actor) },
     include: {
       branch: true,
       journalEntry: { select: { status: true } },
