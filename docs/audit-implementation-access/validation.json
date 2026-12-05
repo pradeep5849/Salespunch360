@@ -1,0 +1,604 @@
+{
+  "baseline": {
+    "passed": 6,
+    "failed": 6,
+    "skipped": 0,
+    "cases": [
+      {
+        "name": "assigned project document and evidence reads real SQL Home scope and print deny the other project and commercial detail deny the other project",
+        "status": "failed"
+      },
+      {
+        "name": "assigned project document and evidence reads real SQL attachment metadata and bytes deny the other project",
+        "status": "failed"
+      },
+      {
+        "name": "assigned project document and evidence reads own managed project remains readable and printable",
+        "status": "passed"
+      },
+      {
+        "name": "assigned project document and evidence reads empty branch scope and foreign tenant still deny actual file reads",
+        "status": "passed"
+      },
+      {
+        "name": "lead search access regression no-search Field Manager list and detail enforce own/team restrictions in real SQL",
+        "status": "passed"
+      },
+      {
+        "name": "lead search access regression Web search retains both own and team scope",
+        "status": "failed"
+      },
+      {
+        "name": "lead search access regression Android API lead producer retains own and team scope while searching",
+        "status": "failed"
+      },
+      {
+        "name": "lead search access regression explicit selected teammate retains scalar scope even during search",
+        "status": "passed"
+      },
+      {
+        "name": "lead search access regression telecalling search retains Manager team scope",
+        "status": "failed"
+      },
+      {
+        "name": "lead search access regression stage counts use the same search and visibility intersection",
+        "status": "failed"
+      },
+      {
+        "name": "lead search access regression Manager-only, Sales and administrator retain their distinct search visibility",
+        "status": "passed"
+      },
+      {
+        "name": "lead search access regression unmatched searches return neither rows nor stage counts",
+        "status": "passed"
+      }
+    ]
+  },
+  "patched": {
+    "passed": 41,
+    "failed": 0,
+    "skipped": 0,
+    "cases": [
+      {
+        "name": "requires the same-company assigned project for a Project Manager",
+        "status": "passed"
+      },
+      {
+        "name": "retains existing ACCOUNT_ADMIN document rules",
+        "status": "passed"
+      },
+      {
+        "name": "retains existing ACCOUNTANT document rules",
+        "status": "passed"
+      },
+      {
+        "name": "retains existing DATA_ENTRY document rules",
+        "status": "passed"
+      },
+      {
+        "name": "fails closed on a missing Manager identity: {\"id\":\"\"}",
+        "status": "passed"
+      },
+      {
+        "name": "fails closed on a missing Manager identity: {\"companyId\":\"\"}",
+        "status": "passed"
+      },
+      {
+        "name": "assigned project document and evidence reads real SQL Home scope and print deny the other project and commercial detail deny the other project",
+        "status": "passed"
+      },
+      {
+        "name": "assigned project document and evidence reads real SQL attachment metadata and bytes deny the other project",
+        "status": "passed"
+      },
+      {
+        "name": "assigned project document and evidence reads own managed project remains readable and printable",
+        "status": "passed"
+      },
+      {
+        "name": "assigned project document and evidence reads empty branch scope and foreign tenant still deny actual file reads",
+        "status": "passed"
+      },
+      {
+        "name": "assigned project document and evidence reads own-project private evidence and administrator access remain available",
+        "status": "passed"
+      },
+      {
+        "name": "assigned project document and evidence reads commercial detail and metadata preserve branch and tenant restrictions",
+        "status": "passed"
+      },
+      {
+        "name": "A086/A087 private Sale attachments commit boundary blank and omitted payment references preserve file Save retry identity in both orders (true)",
+        "status": "passed"
+      },
+      {
+        "name": "A086/A087 private Sale attachments commit boundary blank and omitted payment references preserve file Save retry identity in both orders (false)",
+        "status": "passed"
+      },
+      {
+        "name": "A086/A087 private Sale attachments commit boundary posts one balanced Sale with one private file under concurrent retry",
+        "status": "passed"
+      },
+      {
+        "name": "A086/A087 private Sale attachments commit boundary rejects changed filename, bytes or removed selection using the same Save key",
+        "status": "passed"
+      },
+      {
+        "name": "A086/A087 private Sale attachments commit boundary binds receipt intent to a file Save key so a changed retry cannot add a payment",
+        "status": "passed"
+      },
+      {
+        "name": "A086/A087 private Sale attachments commit boundary rolls back files, document, numbering and journals if storing a later file fails",
+        "status": "passed"
+      },
+      {
+        "name": "A086/A087 private Sale attachments commit boundary rolls back attachments and posting if receipt validation fails later in Save",
+        "status": "passed"
+      },
+      {
+        "name": "A086/A087 private Sale attachments commit boundary denies foreign company, unassigned branch and missing permissions before storage",
+        "status": "passed"
+      },
+      {
+        "name": "A086/A087 private Sale attachments commit boundary detects corrupted private bytes and blocks DB changes to posted attachment history",
+        "status": "passed"
+      },
+      {
+        "name": "A086/A087 private Sale attachments commit boundary rejects invalid files and missing stable Save keys before any write",
+        "status": "passed"
+      },
+      {
+        "name": "A086/A087 private Sale attachments commit boundary retains original and replacement file history through an atomic financial correction and retry",
+        "status": "passed"
+      },
+      {
+        "name": "A086/A087 private Sale attachments commit boundary adds newly selected files with a financial correction once and retains all original file references",
+        "status": "passed"
+      },
+      {
+        "name": "A086/A087 private Sale attachments commit boundary retains and independently clears invoice descriptions without rewriting original terms or posted history",
+        "status": "passed"
+      },
+      {
+        "name": "A086/A087 private Sale attachments commit boundary retains the printed invoice number across immutable correction revisions",
+        "status": "passed"
+      },
+      {
+        "name": "A086/A087 private Sale attachments commit boundary rolls back a file-bearing correction completely when its new upload fails",
+        "status": "passed"
+      },
+      {
+        "name": "A086/A087 private Sale attachments commit boundary enforces Account edition/module availability before reading or uploading private bytes",
+        "status": "passed"
+      },
+      {
+        "name": "A086/A087 private Sale attachments commit boundary appends supporting files once without changing paid invoice, receipt, numbering or ledger history",
+        "status": "passed"
+      },
+      {
+        "name": "A086/A087 private Sale attachments commit boundary rolls back the append audit and all new files on storage failure, then safely retries",
+        "status": "passed"
+      },
+      {
+        "name": "A086/A087 private Sale attachments commit boundary denies append on foreign/unassigned/unauthorized documents before storage and rejects cross-document key reuse",
+        "status": "passed"
+      },
+      {
+        "name": "A086/A087 private Sale attachments commit boundary protects append audit history and rejects incomplete posted-file append transactions at commit",
+        "status": "passed"
+      },
+      {
+        "name": "A086/A087 private Sale attachments commit boundary enforces the total stored-file limit without writing an append event or blob",
+        "status": "passed"
+      },
+      {
+        "name": "lead search access regression no-search Field Manager list and detail enforce own/team restrictions in real SQL",
+        "status": "passed"
+      },
+      {
+        "name": "lead search access regression Web search retains both own and team scope",
+        "status": "passed"
+      },
+      {
+        "name": "lead search access regression Android API lead producer retains own and team scope while searching",
+        "status": "passed"
+      },
+      {
+        "name": "lead search access regression explicit selected teammate retains scalar scope even during search",
+        "status": "passed"
+      },
+      {
+        "name": "lead search access regression telecalling search retains Manager team scope",
+        "status": "passed"
+      },
+      {
+        "name": "lead search access regression stage counts use the same search and visibility intersection",
+        "status": "passed"
+      },
+      {
+        "name": "lead search access regression Manager-only, Sales and administrator retain their distinct search visibility",
+        "status": "passed"
+      },
+      {
+        "name": "lead search access regression unmatched searches return neither rows nor stage counts",
+        "status": "passed"
+      }
+    ]
+  },
+  "existing_focused": {
+    "passed": 76,
+    "failed": 0,
+    "skipped": 16,
+    "cases": [
+      {
+        "name": "Lead delete visit/reference integrity deletes direct and source-only visits, queues its photo, and detaches shared references only",
+        "status": "passed"
+      },
+      {
+        "name": "permanent Lead deletion authorization allows Sales and Manager only for personally assigned Leads",
+        "status": "passed"
+      },
+      {
+        "name": "permanent Lead deletion authorization allows same-company Admin but denies cross-company deletion",
+        "status": "passed"
+      },
+      {
+        "name": "permanent Lead deletion authorization includes and deduplicates source-visit-only history",
+        "status": "passed"
+      },
+      {
+        "name": "turns explicit web blanks into database null for saved optional fields",
+        "status": "passed"
+      },
+      {
+        "name": "does not clear omitted optional fields",
+        "status": "passed"
+      },
+      {
+        "name": "preserves validated nonblank values and trims contact text",
+        "status": "passed"
+      },
+      {
+        "name": "preserves Android explicit null instead of falling back to old data",
+        "status": "passed"
+      },
+      {
+        "name": "preserves old Android values only when the property is omitted",
+        "status": "passed"
+      },
+      {
+        "name": "Lead follow-up India-date filters changes business day exactly at India midnight",
+        "status": "passed"
+      },
+      {
+        "name": "Lead follow-up India-date filters builds overdue and upcoming around the India business date",
+        "status": "passed"
+      },
+      {
+        "name": "Lead follow-up reassignment moves unstarted pending tasks to the new employee so old Sales cannot act and new Sales can",
+        "status": "passed"
+      },
+      {
+        "name": "Lead follow-up reassignment keeps COMPLETED task ownership historical",
+        "status": "passed"
+      },
+      {
+        "name": "Lead follow-up reassignment keeps CANCELLED task ownership historical",
+        "status": "passed"
+      },
+      {
+        "name": "Lead follow-up reassignment rejects reassignment while a FOLLOW_UP visit is open",
+        "status": "passed"
+      },
+      {
+        "name": "Lead follow-up reassignment rejects reassignment while a pending task has a started visit",
+        "status": "passed"
+      },
+      {
+        "name": "Lead follow-up reassignment clears explicitly blank saved contact fields in the shared update",
+        "status": "passed"
+      },
+      {
+        "name": "Lead follow-up reassignment notifies both the new and former owners for transferred pending tasks",
+        "status": "passed"
+      },
+      {
+        "name": "loads a bounded next page under existing company, own-user and branch predicates",
+        "status": "passed"
+      },
+      {
+        "name": "pending check-in visibility limits Sales to their own pending NEW visits",
+        "status": "passed"
+      },
+      {
+        "name": "pending check-in visibility gives managers their own and direct-report Sales only",
+        "status": "passed"
+      },
+      {
+        "name": "pending check-in visibility gives admins company scope without cross-company leakage",
+        "status": "passed"
+      },
+      {
+        "name": "pending check-in visibility defines pending as no-phone, unlinked NEW visits",
+        "status": "passed"
+      },
+      {
+        "name": "lead-specific visit count counts a manual lead as zero",
+        "status": "passed"
+      },
+      {
+        "name": "lead-specific visit count counts a linked originating visit once",
+        "status": "passed"
+      },
+      {
+        "name": "lead-specific visit count counts an unlinked source visit",
+        "status": "passed"
+      },
+      {
+        "name": "lead-specific visit count does not double-count the source and increments repeats",
+        "status": "passed"
+      },
+      {
+        "name": "lead-specific visit count does not count unrelated customer visits",
+        "status": "passed"
+      },
+      {
+        "name": "lead authorization enforces assignment hierarchy and active status",
+        "status": "passed"
+      },
+      {
+        "name": "lead authorization requires active Sales lifecycle access for every assignee",
+        "status": "passed"
+      },
+      {
+        "name": "lead authorization derives visibility from current manager relationship",
+        "status": "passed"
+      },
+      {
+        "name": "lead authorization never derives Sales authority from legacy Role",
+        "status": "passed"
+      },
+      {
+        "name": "lead authorization enforces the sequential pipeline without reopening or skipping",
+        "status": "passed"
+      },
+      {
+        "name": "pending conversion regression contracts uses the existing phone lock and tenant phone deduplication before creating a lead",
+        "status": "passed"
+      },
+      {
+        "name": "pending conversion regression contracts creates the Lead and links both sides of the originating visit",
+        "status": "passed"
+      },
+      {
+        "name": "pending conversion regression contracts keeps Pending a pseudo-view instead of a LeadStage",
+        "status": "passed"
+      },
+      {
+        "name": "lead creation restrictions rejects standalone lead creation by SALES before any database work",
+        "status": "passed"
+      },
+      {
+        "name": "lead validation rejects mass assignment and browser lifecycle state",
+        "status": "passed"
+      },
+      {
+        "name": "lead validation normalizes safe fields",
+        "status": "passed"
+      },
+      {
+        "name": "lead validation validates decimal strings without floating point",
+        "status": "passed"
+      },
+      {
+        "name": "lead validation requires a lost reason",
+        "status": "passed"
+      },
+      {
+        "name": "Won Account customer handoff without Projects promotes the existing Sales identity without creating a project or new customer",
+        "status": "passed"
+      },
+      {
+        "name": "Won Account customer handoff without Projects creates and links one Account customer when the Won lead has no identity",
+        "status": "passed"
+      },
+      {
+        "name": "Won Account customer handoff without Projects keeps Sales-only companies out of Account",
+        "status": "passed"
+      },
+      {
+        "name": "Won Account customer handoff without Projects requires the company-scoped Won lead before promotion",
+        "status": "passed"
+      },
+      {
+        "name": "Won Account customer handoff without Projects preserves project creation when the module is enabled",
+        "status": "passed"
+      },
+      {
+        "name": "mobile leads and reports boundary scopes lead listing and transitions with authenticated principal",
+        "status": "passed"
+      },
+      {
+        "name": "mobile leads and reports boundary loads lead activity only through the authoritative scoped detail service",
+        "status": "passed"
+      },
+      {
+        "name": "mobile leads and reports boundary injects current field user assignment when creating from own visit",
+        "status": "passed"
+      },
+      {
+        "name": "mobile leads and reports boundary passes authenticated role and tenant into authoritative reports",
+        "status": "passed"
+      },
+      {
+        "name": "mobile leads and reports boundary rejects unknown report types",
+        "status": "passed"
+      },
+      {
+        "name": "forwards explicit Android clears instead of restoring saved contact and amount",
+        "status": "passed"
+      },
+      {
+        "name": "keeps a date-only Call due today in Today while timestamp callbacks remain time-sensitive",
+        "status": "passed"
+      },
+      {
+        "name": "moves an unattended date-only task to overdue on the next India day",
+        "status": "passed"
+      },
+      {
+        "name": "keeps linked timestamp callbacks time-sensitive after task conversion",
+        "status": "passed"
+      },
+      {
+        "name": "Lead and Telecalling UI contract keeps Lead list actions compact and All Leads continuous",
+        "status": "passed"
+      },
+      {
+        "name": "Lead and Telecalling UI contract keeps Call result out of Lead detail while retaining Call History",
+        "status": "passed"
+      },
+      {
+        "name": "Lead and Telecalling UI contract keeps duplicate Add Follow-up out of Lead detail",
+        "status": "passed"
+      },
+      {
+        "name": "Lead and Telecalling UI contract does not dump all company leads on Telecalling load",
+        "status": "passed"
+      },
+      {
+        "name": "Lead and Telecalling UI contract supports paid Telecaller Call follow-up assignment",
+        "status": "passed"
+      },
+      {
+        "name": "Lead and Telecalling UI contract matches the Android Lead and Telecalling flow",
+        "status": "passed"
+      },
+      {
+        "name": "revokes web/native sessions and keeps field access disabled when deactivating",
+        "status": "skipped"
+      },
+      {
+        "name": "reactivates into the independent paid Call seat without field Sales access",
+        "status": "skipped"
+      },
+      {
+        "name": "rejects reactivation when another Telecaller occupies the paid seat",
+        "status": "skipped"
+      },
+      {
+        "name": "commits Web Call and linked task completion together",
+        "status": "skipped"
+      },
+      {
+        "name": "rolls back task completion and cache when Call storage fails",
+        "status": "skipped"
+      },
+      {
+        "name": "does not save a Call for another assignee linked task",
+        "status": "skipped"
+      },
+      {
+        "name": "uses the same atomic completion for native Call recording",
+        "status": "skipped"
+      },
+      {
+        "name": "stores the Telecaller assignment notification with its task",
+        "status": "skipped"
+      },
+      {
+        "name": "notifies the new and former pending owners after lead handover",
+        "status": "skipped"
+      },
+      {
+        "name": "creates one shared timestamp Call task and a notification atomically with the callback",
+        "status": "skipped"
+      },
+      {
+        "name": "a later call closes only its own source callback and queues the next callback once",
+        "status": "skipped"
+      },
+      {
+        "name": "completion and cancellation disappear from callbacks without returning the old raw row",
+        "status": "skipped"
+      },
+      {
+        "name": "another caller cannot finish the callback and an unrelated outcome does not close it",
+        "status": "skipped"
+      },
+      {
+        "name": "failed Call storage leaves the prior pending source task unchanged",
+        "status": "skipped"
+      },
+      {
+        "name": "shared filters distinguish elapsed timestamp callbacks from date-only work today",
+        "status": "skipped"
+      },
+      {
+        "name": "backfills only unsuperseded raw callbacks and keeps the original India date/time without duplicates",
+        "status": "skipped"
+      },
+      {
+        "name": "locked Telecaller permissions can read all same-company leads and work follow-ups",
+        "status": "passed"
+      },
+      {
+        "name": "locked Telecaller permissions cannot use field, GPS, team, settings, target, or billing functions",
+        "status": "passed"
+      },
+      {
+        "name": "allows office attendance while keeping Telecaller field workflows blocked",
+        "status": "passed"
+      },
+      {
+        "name": "A4/A5 runtime derives partially-paid invoice outstanding",
+        "status": "passed"
+      },
+      {
+        "name": "A4/A5 runtime derives paid",
+        "status": "passed"
+      },
+      {
+        "name": "A4/A5 runtime rejects negative outstanding",
+        "status": "passed"
+      },
+      {
+        "name": "A4/A5 runtime denies a direct outstanding lookup outside selected Branch authority",
+        "status": "passed"
+      },
+      {
+        "name": "A4/A5 runtime blocks DATA_ENTRY from posting documents",
+        "status": "passed"
+      },
+      {
+        "name": "A4/A5 runtime blocks PROJECT_MANAGER from posting documents",
+        "status": "passed"
+      },
+      {
+        "name": "A4/A5 runtime blocks DATA_ENTRY from money entry",
+        "status": "passed"
+      },
+      {
+        "name": "A4/A5 runtime blocks PROJECT_MANAGER from money entry",
+        "status": "passed"
+      },
+      {
+        "name": "A4/A5 runtime rechecks cumulative CREDIT_NOTE limit while source is locked",
+        "status": "passed"
+      },
+      {
+        "name": "A4/A5 runtime rechecks cumulative DEBIT_NOTE limit while source is locked",
+        "status": "passed"
+      },
+      {
+        "name": "bounded scoped commercial list loads 51 rows to expose a stable 50-row cursor page without reading lines",
+        "status": "passed"
+      },
+      {
+        "name": "bounded scoped commercial list rejects unauthorized branches, foreign cursors and cross-family types before reading a page",
+        "status": "passed"
+      }
+    ]
+  },
+  "scope": "Synthetic isolated PostgreSQL; authenticated actors substituted. Not physical Android, live provider or production financial acceptance."
+}

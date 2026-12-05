@@ -70,7 +70,7 @@ export async function listTelecallingLeads(search?:string):Promise<TelecallingQu
  if(!actor.salesRole||!(isTelecaller(actor)||actor.salesRole==="PRIMARY_ADMIN"||actor.salesRole==="ADMIN"||actor.salesRole==="MANAGER"))throw new Error("NOT_AUTHORIZED");
  await assertActorTelecallerEntitlement(actor);
  const leads=await db.lead.findMany({
-  where:{companyId:actor.companyId,...actorLeadWhere(actor),...(search?.trim()?{OR:[{title:{contains:search.trim(),mode:"insensitive"}},{contactName:{contains:search.trim(),mode:"insensitive"}},{phone:{contains:search.trim()}}]}:{})},
+  where:{companyId:actor.companyId,AND:[actorLeadWhere(actor)],...(search?.trim()?{OR:[{title:{contains:search.trim(),mode:"insensitive"}},{contactName:{contains:search.trim(),mode:"insensitive"}},{phone:{contains:search.trim()}}]}:{})},
   select:{id:true,title:true,contactName:true,phone:true,stage:true,assignedUserId:true,assignedUser:{select:{name:true}}},
   orderBy:{updatedAt:"desc"},take:250,
  });
