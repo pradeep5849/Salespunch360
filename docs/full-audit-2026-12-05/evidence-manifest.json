@@ -15,6 +15,11 @@
     "sha256": "5f35ba2da0536983fe28382d9acdf80f58423b1f24b8107127b852b325a42b45"
   },
   {
+    "path": "docs/full-audit-2026-12-05/evidence/README.md",
+    "bytes": 2071,
+    "sha256": "21191ffc258b65c451118b5918ac8f3d9a8579c4d269518f655912ffa9794d06"
+  },
+  {
     "path": "docs/full-audit-2026-12-05/evidence/audit-dec05-current-probes.json",
     "bytes": 28888,
     "sha256": "c48d991c755e7a35b764e3dcae82b1aad2c460469015822dd82fa61a1587ab0a"
@@ -23,6 +28,11 @@
     "path": "docs/full-audit-2026-12-05/evidence/audit-dec05-final-probes.json",
     "bytes": 30482,
     "sha256": "9e661f590b1ce8b6690151c8788ce2c79fd86887647e6d12277855b481e454f6"
+  },
+  {
+    "path": "docs/full-audit-2026-12-05/evidence/audit-dec05-recovered-probes.json",
+    "bytes": 32142,
+    "sha256": "535e8fcaced631f67d4821fb99ed2701fc5ef3b47a07edb833c625c6926d32e3"
   },
   {
     "path": "docs/full-audit-2026-12-05/evidence/audit-dec05-sql.json",
@@ -38,6 +48,11 @@
     "path": "docs/full-audit-2026-12-05/evidence/audit-dec05-travel-original.json",
     "bytes": 3001,
     "sha256": "6d96085d7b64b1a0bd73f973f42393e4138dce68869a3c7e2516720362c07954"
+  },
+  {
+    "path": "docs/full-audit-2026-12-05/evidence/audit-receipt-recheck.json",
+    "bytes": 2156,
+    "sha256": "41fa9ac6910ceb1f764a2f9960cd136b0c9e471153d8e01e06fdb65d0fe98086"
   },
   {
     "path": "docs/full-audit-2026-12-05/evidence/validation-summary.json",
