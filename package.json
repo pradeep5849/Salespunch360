@@ -36,7 +36,7 @@
     "firebase": "^12.7.0",
     "firebase-admin": "^14.5.1",
     "next": "16.4.6",
-    "nodemailer": "10.6.1",
+    "nodemailer": "10.6.3",
     "pdf-lib": "^1.17.1",
     "pdfjs-dist": "6.5.438",
     "postcss": "8.5.23",
@@ -68,7 +68,7 @@
     "node": "22.x"
   },
   "overrides": {
-    "cross-spawn": "7.1.0",
+    "cross-spawn": "7.1.1",
     "esbuild": "0.28.1",
     "exceljs": {
       "uuid": "11.1.1"
@@ -81,7 +81,7 @@
       "rimraf": {
         "glob": {
           ".": "14.0.6",
-          "minimatch": "11.0.8"
+          "minimatch": "11.0.10"
         }
       }
     },
@@ -90,18 +90,18 @@
     },
     "vite": "8.3.5",
     "@typescript-eslint/typescript-estree": {
-      "minimatch": "11.0.8"
+      "minimatch": "11.0.10"
     },
     "eslint": {
-      "minimatch": "11.0.8"
+      "minimatch": "11.0.10"
     },
     "@eslint/config-array": {
-      "minimatch": "11.0.8"
+      "minimatch": "11.0.10"
     },
     "rimraf@>=4": {
       "glob": {
         ".": "14.0.6",
-        "minimatch": "11.0.8"
+        "minimatch": "11.0.10"
       }
     },
     "websocket-driver": "0.8.3",
@@ -111,13 +111,13 @@
       "rimraf": {
         "glob": {
           ".": "14.0.6",
-          "minimatch": "11.0.8"
+          "minimatch": "11.0.10"
         }
       },
-      "minimatch": "11.0.8",
+      "minimatch": "11.0.10",
       "glob": {
         ".": "14.0.6",
-        "minimatch": "11.0.8"
+        "minimatch": "11.0.10"
       }
     },
     "glob@>=9 <14": "14.0.6",
