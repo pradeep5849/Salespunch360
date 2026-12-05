@@ -27,12 +27,23 @@ export async function GET(r: Request) {
 }
 export async function POST(r: Request) {
   try {
-    const d = await r.formData(),
-      file = d.get("file");
-    if (!(file instanceof File)) throw new Error("INVALID_IMPORT_FILE");
+    const actor = await authenticateMobileToken(r.headers.get("authorization"));
+    let d: FormData;
+    try {
+      d = await r.formData();
+    } catch {
+      return mobileJson({ error: "INVALID_IMPORT_FILE" }, 400);
+    }
+    const file = d.get("file");
+    if (
+      !(file instanceof File) ||
+      file.size === 0 ||
+      file.size > 10 * 1024 * 1024
+    )
+      return mobileJson({ error: "INVALID_IMPORT_FILE" }, 400);
     return mobileJson(
       await mobileImportPreview(
-        await authenticateMobileToken(r.headers.get("authorization")),
+        actor,
         String(d.get("type")),
         file,
         d.get("updateExisting") === "true",
