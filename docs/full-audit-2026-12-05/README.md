@@ -4,7 +4,7 @@ This is the consolidated **source and automated audit pass**, resumed from the i
 
 **The entire application is not universally accepted or certified.** The executable continuation below is finished; device/provider acceptance and historical per-item acceptance gaps remain explicitly recorded. Mapping 4,567 inventory IDs or passing CI does not close those gaps. See the remaining verification table below before interpreting “complete.”
 
-[Download PDF](findings-report.pdf) · [CSV findings](findings.csv) · [Historical scope summary](historical-scope-summary.json)
+[Download PDF](findings-report.pdf) · [Current CSV findings](findings.csv) · [All historical/current records CSV](master-findings.csv) · [Historical scope summary](historical-scope-summary.json)
 
 ## Scope recovered and preserved
 
