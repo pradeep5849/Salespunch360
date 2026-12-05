@@ -9,4 +9,3 @@ Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
       Tests  57 passed (57)
    Start at  02:25:34
    Duration  900ms (transform 579ms, setup 0ms, import 1.43s, tests 112ms, environment 3ms)
-

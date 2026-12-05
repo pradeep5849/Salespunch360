@@ -20,6 +20,7 @@ styles['Title'].fontName='AuditSansBold';styles['Title'].fontSize=21;styles['Tit
 styles['Heading1'].fontName='AuditSansBold';styles['Heading1'].fontSize=13;styles['Heading1'].leading=18
 styles.add(ParagraphStyle(name='SmallAudit',fontName='AuditSans',fontSize=7.5,leading=11))
 styles.add(ParagraphStyle(name='CellAudit',fontName='AuditSans',fontSize=7.3,leading=10))
+styles.add(ParagraphStyle(name='IdAudit',fontName='AuditSans',fontSize=5.4,leading=9))
 def p(s,style='Normal'):return Paragraph(escape(s).replace('\n','<br/>'),styles[style])
 story=[p('SalesPunch360 audit findings','Title'),p('5 December 2026 | Source and automated continuation','Heading2'),p('Implementation is deferred. Original-finding acceptance review is continuing; universal device, provider and historical per-item acceptance is not certified.'),Spacer(1,12)]
 for title,text in [
@@ -34,7 +35,7 @@ story.append(PageBreak());story.append(p('Newer finding register','Title'));stor
 header=[p(x,'SmallAudit') for x in ['ID','Severity','Disposition','Finding']];data=[header]
 for r in rows:
  status=r['status'];short='Resolved' if status.startswith('RESOLVED') else 'Code present; acceptance pending' if status.startswith('IMPLEMENTATION_PRESENT') else 'Carried source evidence' if status.startswith('CARRIED') else 'Revalidation' if status.startswith('PENDING_') else 'Open / reproduced'
- data.append([p(r['id'],'CellAudit'),p(r['severity'],'CellAudit'),p(short,'CellAudit'),p(r['summary'],'CellAudit')])
+ data.append([p(r['id'],'IdAudit'),p(r['severity'],'CellAudit'),p(short,'CellAudit'),p(r['summary'],'CellAudit')])
 t=LongTable(data,colWidths=[126,44,92,261],repeatRows=1,hAlign='LEFT')
 t.setStyle(TableStyle([('BACKGROUND',(0,0),(-1,0),colors.HexColor('#e6eff4')),('VALIGN',(0,0),(-1,-1),'TOP'),('GRID',(0,0),(-1,-1),0.3,colors.HexColor('#d1d8dc')),('TOPPADDING',(0,0),(-1,-1),6),('BOTTOMPADDING',(0,0),(-1,-1),6)]));story.append(t);story.append(Spacer(1,14))
 story.extend([p('Remaining verification boundaries','Heading1'),p('No connected Android test device or emulator was used for OS permissions, camera, GPS/background operation or installed navigation. No real Cashfree payment, live SMS/push round trip, production financial-data certification, complete provider/storage recovery or every historical role/setting branch is claimed. Real payments remain prohibited without separate owner approval. These are recorded gaps, not hidden passes.'),Spacer(1,9),p('Implementation handoff','Heading1'),p('Address the two High scope findings first. Then review financial report omissions, retention/purge, telecalling lifecycle and notifications, Manager lead creation, opening-balance receipt targets and Web cheque-mode preservation. Keep native/context acceptance, controlled API errors and test reliability distinct. No finding was implemented by this audit branch.'),Spacer(1,9),p('Evidence and review links','Heading1'),p('Audit PR: https://github.com/pradeep5849/Salespunch360/pull/308\nSecurity PR: https://github.com/pradeep5849/Salespunch360/pull/307\nMachine-readable findings, exact cases and historical evidence: docs/full-audit-2026-12-05/ on branch audit/complete-dec05.','SmallAudit')])

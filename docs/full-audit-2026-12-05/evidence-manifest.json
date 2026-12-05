@@ -1,8 +1,8 @@
 [
   {
     "path": "docs/full-audit-2026-12-05/README.md",
-    "bytes": 15707,
-    "sha256": "39f4cb3d695594a409b4a359aa569af088d698e813591f78c930b2777d3e9a28"
+    "bytes": 15816,
+    "sha256": "35d5bbf6504a993a197b6ade23bb5a5745526d0c2911b83dd3a5b100a943218a"
   },
   {
     "path": "docs/full-audit-2026-12-05/a104-a117-acceptance-review.json",
@@ -106,8 +106,8 @@
   },
   {
     "path": "docs/full-audit-2026-12-05/evidence/original-checkpoint-recovery.json",
-    "bytes": 141479,
-    "sha256": "f95037f1385e1822404edde5fd065839a242fb5f26cf27eceb73c7a6b74798db"
+    "bytes": 159092,
+    "sha256": "a94ce3b1e3978819929a9704b90e6a69496ff68cfb694f09cb2003157c55f981"
   },
   {
     "path": "docs/full-audit-2026-12-05/evidence/original-export-boundaries.json",
@@ -138,6 +138,11 @@
     "path": "docs/full-audit-2026-12-05/evidence/production-security-release.json",
     "bytes": 707,
     "sha256": "b4e1d0ff0b5534f9d8b7332f70d51fdbe1bcf405b7b87ec49f32081a2aea78c5"
+  },
+  {
+    "path": "docs/full-audit-2026-12-05/evidence/recovered-file-git-provenance.json",
+    "bytes": 628,
+    "sha256": "71ed7e1d4889f16d1225b52e32a3206022d7e5ded7e144e96ac2c31080132063"
   },
   {
     "path": "docs/full-audit-2026-12-05/evidence/security-final-ci-summary.json",
@@ -171,8 +176,8 @@
   },
   {
     "path": "docs/full-audit-2026-12-05/findings-report.pdf",
-    "bytes": 51607,
-    "sha256": "bcfb7bf13601aa08b0f7a779493a6515c2ca1ec1d2dd47fe0e4d3dae85d179f8"
+    "bytes": 51658,
+    "sha256": "361372a7b01ccfb8baccc6502d31a7aca046678cf25a1c80e29426b0b1aef118"
   },
   {
     "path": "docs/full-audit-2026-12-05/findings.csv",
@@ -286,8 +291,8 @@
   },
   {
     "path": "docs/full-audit-2026-12-05/probes/pdf-report-generator.py.txt",
-    "bytes": 7894,
-    "sha256": "4e7b7365a942817cd64e2701a1bb0a584c73f504cffc5809f90506b9c5c176a3"
+    "bytes": 7979,
+    "sha256": "cd5cf43703e8575af869780556bc32da0d7767bb188a3228df1fb4f49f26c27d"
   },
   {
     "path": "docs/full-audit-2026-12-05/probes/profit-recheck.test.ts.txt",

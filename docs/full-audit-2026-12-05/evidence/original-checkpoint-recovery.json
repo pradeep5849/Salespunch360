@@ -3,7 +3,9 @@
     "path": "docs/a119/service-audit-probe.txt",
     "source": "/workspace/Salespunch360/docs/a119/service-audit-probe.txt",
     "sha256": "8a40e9c801f080111e74a6a800ca36bb328fa20c914fb03f779f033d30840ca6",
-    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade",
+    "published_sha256": "510bcd3b2e6b3e61309d38bb072c799771414058af08a0e1e43a483db9a77786",
+    "normalization": "Terminal blank lines removed for repository whitespace validation. sha256 is the unchanged original-source hash; published_sha256 identifies the normalized copy. No log content/result changed."
   },
   {
     "path": "docs/a119/audit-checkpoint.md",
@@ -21,7 +23,9 @@
     "path": "docs/a120/service-audit-probe-output.txt",
     "source": "/workspace/Salespunch360/docs/a120/service-audit-probe-output.txt",
     "sha256": "0467027539c3828da7a6bf9bd49e4f7e992a938f6cb0bfa2e2ef38d188a2e667",
-    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade",
+    "published_sha256": "bb11947174a9ebccb2b587c8f6b9b1edde83383b512a6b953feb35fc3f6eaa6b",
+    "normalization": "Terminal blank lines removed for repository whitespace validation. sha256 is the unchanged original-source hash; published_sha256 identifies the normalized copy. No log content/result changed."
   },
   {
     "path": "docs/a120/service-audit-probe-source.txt",
@@ -45,7 +49,9 @@
     "path": "docs/a121/existing-checks-output.txt",
     "source": "/workspace/Salespunch360/docs/a121/existing-checks-output.txt",
     "sha256": "1404e0d5656b80a1207627557fdbe84b69a937d57084d3e0cd18987be94a8baa",
-    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade",
+    "published_sha256": "3d39a3866da5fe9d2fe34446a86c9414d38fa8f50467aa7d08f80a2cda76723d",
+    "normalization": "Terminal blank lines removed for repository whitespace validation. sha256 is the unchanged original-source hash; published_sha256 identifies the normalized copy. No log content/result changed."
   },
   {
     "path": "docs/a121/controls-probe-source.txt",
@@ -57,13 +63,17 @@
     "path": "docs/a121/branch-probe-output.txt",
     "source": "/workspace/Salespunch360/docs/a121/branch-probe-output.txt",
     "sha256": "da3d9796728cde393da6031f51ec3801dc573fe0832eee7f5b610d8b0902dd90",
-    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade",
+    "published_sha256": "aeeaa1c340e5a4f893b07c268a6ba66cba435e9404fc241a0e4d2c522b1dd69a",
+    "normalization": "Terminal blank lines removed for repository whitespace validation. sha256 is the unchanged original-source hash; published_sha256 identifies the normalized copy. No log content/result changed."
   },
   {
     "path": "docs/a121/controls-probe-output.txt",
     "source": "/workspace/Salespunch360/docs/a121/controls-probe-output.txt",
     "sha256": "2f7f247a7f0f651b944e2411742be28a1fe283777a786f13810ef8914ae4144a",
-    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade",
+    "published_sha256": "5274360f6bb8f6c54ff64c88b90a2f747ad4b085a7122bed61c7cf52febcd584",
+    "normalization": "Terminal blank lines removed for repository whitespace validation. sha256 is the unchanged original-source hash; published_sha256 identifies the normalized copy. No log content/result changed."
   },
   {
     "path": "docs/a121/branch-probe-source.txt",
@@ -93,13 +103,17 @@
     "path": "docs/a122/page-probe-output.txt",
     "source": "/workspace/Salespunch360/docs/a122/page-probe-output.txt",
     "sha256": "98a82319e9aade26271dc3a52dd1137a88d0b2776e276e49157e21650f4813b2",
-    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade",
+    "published_sha256": "03e5bc90214efa29658a017bb74693ca78718e2469945515e68ee6baa582eb6a",
+    "normalization": "Terminal blank lines removed for repository whitespace validation. sha256 is the unchanged original-source hash; published_sha256 identifies the normalized copy. No log content/result changed."
   },
   {
     "path": "docs/a122/billing-checks-output.txt",
     "source": "/workspace/Salespunch360/docs/a122/billing-checks-output.txt",
     "sha256": "b004467f47cef9f46abddb8a4534bb9bc52700fbca62080895bea685c8c8f244",
-    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade",
+    "published_sha256": "82cd5f0e243316e89bd0bb8799e04e955df7ff5948f7fd652ace2913fb57528b",
+    "normalization": "Terminal blank lines removed for repository whitespace validation. sha256 is the unchanged original-source hash; published_sha256 identifies the normalized copy. No log content/result changed."
   },
   {
     "path": "docs/a122/audit-checkpoint.md",
@@ -141,13 +155,17 @@
     "path": "docs/a124/initial-fixture-output.txt",
     "source": "/workspace/Salespunch360/docs/a124/initial-fixture-output.txt",
     "sha256": "c0887011059fc999b358829a99a4aa46a1dff38373144286a14356d87bb12598",
-    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade",
+    "published_sha256": "87c4d75797572b6f8b66ba78dfba85fe16c4b13a7439b911849c484f77710a7f",
+    "normalization": "Terminal blank lines removed for repository whitespace validation. sha256 is the unchanged original-source hash; published_sha256 identifies the normalized copy. No log content/result changed."
   },
   {
     "path": "docs/a124/probe-output.txt",
     "source": "/workspace/Salespunch360/docs/a124/probe-output.txt",
     "sha256": "96e5b041021a64147ada466faba62d414c4e8f5efd51031f164d76911ad3a095",
-    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade",
+    "published_sha256": "53fdd237c638dab366c044c45b809cafeb5a130141cf6807fdb37b2cce357305",
+    "normalization": "Terminal blank lines removed for repository whitespace validation. sha256 is the unchanged original-source hash; published_sha256 identifies the normalized copy. No log content/result changed."
   },
   {
     "path": "docs/a124/audit-checkpoint.md",
@@ -171,7 +189,9 @@
     "path": "docs/a125/probe-output.txt",
     "source": "/workspace/Salespunch360/docs/a125/probe-output.txt",
     "sha256": "3fb3dcd7a257b1f932125f0c1e042a09f041ad905f822ad032b1f5c70a4296b6",
-    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade",
+    "published_sha256": "00ac2f86fc6c6134ee6e5d2200f79d4b2a109902f418f918009768f0fd288f46",
+    "normalization": "Terminal blank lines removed for repository whitespace validation. sha256 is the unchanged original-source hash; published_sha256 identifies the normalized copy. No log content/result changed."
   },
   {
     "path": "docs/a125/audit-checkpoint.md",
@@ -207,7 +227,9 @@
     "path": "docs/a126/probe-output.txt",
     "source": "/workspace/Salespunch360/docs/a126/probe-output.txt",
     "sha256": "bb36b3ec8ef0d2f4d53b0eb942ba1511c85d923214f3d214fc882f7f5e4c546c",
-    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade",
+    "published_sha256": "8da155d6e43c4c067c4660950556d4a45838fecac1020b75346c565242829a1d",
+    "normalization": "Terminal blank lines removed for repository whitespace validation. sha256 is the unchanged original-source hash; published_sha256 identifies the normalized copy. No log content/result changed."
   },
   {
     "path": "docs/a126/audit-checkpoint.md",
@@ -249,7 +271,9 @@
     "path": "docs/a127/probe-output.txt",
     "source": "/workspace/Salespunch360/docs/a127/probe-output.txt",
     "sha256": "8c7d283f993eef8cb02ccfda8342795fea16a2ef3a939b8b4705b9aadd6fa36f",
-    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade",
+    "published_sha256": "49bbb2fcc861ab09950fd4993cb034f8e38cfbab0de94e43adb40c3f3c030bce",
+    "normalization": "Terminal blank lines removed for repository whitespace validation. sha256 is the unchanged original-source hash; published_sha256 identifies the normalized copy. No log content/result changed."
   },
   {
     "path": "docs/a127/audit-checkpoint.md",
@@ -279,7 +303,9 @@
     "path": "docs/a128/probe-output.txt",
     "source": "/workspace/Salespunch360/docs/a128/probe-output.txt",
     "sha256": "f6f6ee25d79dc557e6589682f3b7bbe6704e566725c4246458b632f4c1947270",
-    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade",
+    "published_sha256": "13b0d62ed8d1ee406f71eff256e16983e2afb91d00bad64b49ffb5d241438977",
+    "normalization": "Terminal blank lines removed for repository whitespace validation. sha256 is the unchanged original-source hash; published_sha256 identifies the normalized copy. No log content/result changed."
   },
   {
     "path": "docs/a128/audit-checkpoint.md",
@@ -315,7 +341,9 @@
     "path": "docs/a129/probe-output.txt",
     "source": "/workspace/Salespunch360/docs/a129/probe-output.txt",
     "sha256": "55eddc36dc4c45245bc9f1841f09ef27b15c69c036ad9947ba7234dc8bb054dd",
-    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade",
+    "published_sha256": "acba8bfdfe7f7b56966877d3623a7ff4aa6c774a9fc79f31848fd3ce0a0f6758",
+    "normalization": "Terminal blank lines removed for repository whitespace validation. sha256 is the unchanged original-source hash; published_sha256 identifies the normalized copy. No log content/result changed."
   },
   {
     "path": "docs/a129/audit-checkpoint.md",
@@ -345,7 +373,9 @@
     "path": "docs/a130/probe-output.txt",
     "source": "/workspace/Salespunch360/docs/a130/probe-output.txt",
     "sha256": "fbc2ca3cd0680470fbf7ebe504ff26354ec05eaa6879a6b7d4424428a21b856d",
-    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade",
+    "published_sha256": "d2ed0eb9ef4d16e68e264c4cbdcd5414016fbb8e61752a228c336f22b57420ad",
+    "normalization": "Terminal blank lines removed for repository whitespace validation. sha256 is the unchanged original-source hash; published_sha256 identifies the normalized copy. No log content/result changed."
   },
   {
     "path": "docs/a130/audit-checkpoint.md",
@@ -369,7 +399,9 @@
     "path": "docs/a131/probe-output.txt",
     "source": "/workspace/Salespunch360/docs/a131/probe-output.txt",
     "sha256": "7e5fe10fb7e4e885c690bd85f9ceca8e2c25437c9674ccce4c3781fe20cc84f9",
-    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade",
+    "published_sha256": "3c439f940f4675f70b1d4c5cca25548f615231b8e455e55e525c593d42eac36e",
+    "normalization": "Terminal blank lines removed for repository whitespace validation. sha256 is the unchanged original-source hash; published_sha256 identifies the normalized copy. No log content/result changed."
   },
   {
     "path": "docs/a131/audit-checkpoint.md",
@@ -429,7 +461,9 @@
     "path": "docs/a134/probe-output.txt",
     "source": "/workspace/Salespunch360/docs/a134/probe-output.txt",
     "sha256": "9cdbb618a6b26c3aa580389743837948d7f9ae224bc28bdf406693806db09d7b",
-    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade",
+    "published_sha256": "c9ce12821c4e37e2684be92c3a6d84ce1477f6d21987803689727761c1e19ab1",
+    "normalization": "Terminal blank lines removed for repository whitespace validation. sha256 is the unchanged original-source hash; published_sha256 identifies the normalized copy. No log content/result changed."
   },
   {
     "path": "docs/a134/audit-checkpoint.md",
@@ -453,7 +487,9 @@
     "path": "docs/a135/probe-output.txt",
     "source": "/workspace/Salespunch360/docs/a135/probe-output.txt",
     "sha256": "c7091ab0391eb2ac25bdbcabd09cb83bbacf48138ba29660cf9178765d6153a7",
-    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade",
+    "published_sha256": "ccbddcd87650aea17ef5251ed379e8d1e89244be43f9569afcf4bf9020a65fe8",
+    "normalization": "Terminal blank lines removed for repository whitespace validation. sha256 is the unchanged original-source hash; published_sha256 identifies the normalized copy. No log content/result changed."
   },
   {
     "path": "docs/a135/audit-checkpoint.md",
@@ -495,7 +531,9 @@
     "path": "docs/a136/probe-output.txt",
     "source": "/workspace/Salespunch360/docs/a136/probe-output.txt",
     "sha256": "d7c2637dea8cd7f72aa4e78fda694aad9889b439e5bae48156c2702fb5177917",
-    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade",
+    "published_sha256": "f82e134dc8a15b86dda8df357821cd1e42ff71ae306eeafbdb7b0aa5e2cfcc21",
+    "normalization": "Terminal blank lines removed for repository whitespace validation. sha256 is the unchanged original-source hash; published_sha256 identifies the normalized copy. No log content/result changed."
   },
   {
     "path": "docs/a136/audit-checkpoint.md",
@@ -519,7 +557,9 @@
     "path": "docs/a137/probe-output.txt",
     "source": "/workspace/Salespunch360/docs/a137/probe-output.txt",
     "sha256": "96e0f3702b44f5735860c75d11386c6d3d35780f5dba25d79256bb4c06ca9b6d",
-    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade",
+    "published_sha256": "765e540b71b89147f701b81afef6c67e1ca44c80648c3dbd59a030e4036a3fcc",
+    "normalization": "Terminal blank lines removed for repository whitespace validation. sha256 is the unchanged original-source hash; published_sha256 identifies the normalized copy. No log content/result changed."
   },
   {
     "path": "docs/a137/audit-checkpoint.md",
@@ -549,7 +589,9 @@
     "path": "docs/a138/probe-output.txt",
     "source": "/workspace/Salespunch360/docs/a138/probe-output.txt",
     "sha256": "d42307587f23861819d45ae46bfddcaf0e35fd6737449f04737ce3ab419b0450",
-    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade",
+    "published_sha256": "aec173cfa1ed1111b76e90bbbf73e6b815c9f004ccabd6dc7ce2a84682dc04bd",
+    "normalization": "Terminal blank lines removed for repository whitespace validation. sha256 is the unchanged original-source hash; published_sha256 identifies the normalized copy. No log content/result changed."
   },
   {
     "path": "docs/a138/audit-checkpoint.md",
@@ -573,7 +615,9 @@
     "path": "docs/a139/probe-output.txt",
     "source": "/workspace/Salespunch360/docs/a139/probe-output.txt",
     "sha256": "af72bcd8246ee35a5bc336763250f388fff9e7446f1ea1d63ab744e672dfff91",
-    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade",
+    "published_sha256": "80a719a8cc92f1c9dafc045b3801bf666daacdb468b47156210e76999b3ef9d3",
+    "normalization": "Terminal blank lines removed for repository whitespace validation. sha256 is the unchanged original-source hash; published_sha256 identifies the normalized copy. No log content/result changed."
   },
   {
     "path": "docs/a139/audit-checkpoint.md",
@@ -603,7 +647,9 @@
     "path": "docs/a140/probe-output.txt",
     "source": "/workspace/Salespunch360/docs/a140/probe-output.txt",
     "sha256": "63fc161aab1a69e81b6d4a7bc0099d8a441a235c085de6d462276c457c5395db",
-    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade",
+    "published_sha256": "5a1459724256acda7402278457b268c5be35c482cdc0e2540efe2ef2758f6d96",
+    "normalization": "Terminal blank lines removed for repository whitespace validation. sha256 is the unchanged original-source hash; published_sha256 identifies the normalized copy. No log content/result changed."
   },
   {
     "path": "docs/a140/audit-checkpoint.md",
@@ -627,7 +673,9 @@
     "path": "docs/a141/probe-output.txt",
     "source": "/workspace/Salespunch360/docs/a141/probe-output.txt",
     "sha256": "917856f287a85ae6a0f9f88808efa5a91aeec2e0ac01d726bd9b929fbd8960bf",
-    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade",
+    "published_sha256": "fbb708ca5949ba9507e607bf4f2d36e4fb4a91dae16e7f8e761ef63d52822188",
+    "normalization": "Terminal blank lines removed for repository whitespace validation. sha256 is the unchanged original-source hash; published_sha256 identifies the normalized copy. No log content/result changed."
   },
   {
     "path": "docs/a141/audit-checkpoint.md",
@@ -651,7 +699,9 @@
     "path": "docs/a142/probe-output.txt",
     "source": "/workspace/Salespunch360/docs/a142/probe-output.txt",
     "sha256": "9f28c96db44a348e0ebfcbac501b427b68709352c868c9615a61f3815069c1ba",
-    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade",
+    "published_sha256": "74f150135cc624212bf73c38b5e2b62c32c96fabebf351339a782c7f1fcbc996",
+    "normalization": "Terminal blank lines removed for repository whitespace validation. sha256 is the unchanged original-source hash; published_sha256 identifies the normalized copy. No log content/result changed."
   },
   {
     "path": "docs/a142/audit-checkpoint.md",
@@ -675,7 +725,9 @@
     "path": "docs/a143/probe-output.txt",
     "source": "/workspace/Salespunch360/docs/a143/probe-output.txt",
     "sha256": "7d33f66648d5f967c391db807de4460dbcb5d7d56dc44df57e6f5448b9f833a9",
-    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade",
+    "published_sha256": "96a163720342ba1bdda174f4b744143daf886ed1da1fdd87eee41cb654528b21",
+    "normalization": "Terminal blank lines removed for repository whitespace validation. sha256 is the unchanged original-source hash; published_sha256 identifies the normalized copy. No log content/result changed."
   },
   {
     "path": "docs/a143/audit-checkpoint.md",
@@ -705,7 +757,9 @@
     "path": "docs/a144/probe-output.txt",
     "source": "/workspace/Salespunch360/docs/a144/probe-output.txt",
     "sha256": "066962deb83a39fc805163ec4f3d1f10f41c374cd932ccf530690e8420c51111",
-    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade",
+    "published_sha256": "cd6ae605257df55b4c47988705d2763b42b35d145fa064cfc0e743d7507acee5",
+    "normalization": "Terminal blank lines removed for repository whitespace validation. sha256 is the unchanged original-source hash; published_sha256 identifies the normalized copy. No log content/result changed."
   },
   {
     "path": "docs/a144/audit-checkpoint.md",
@@ -735,7 +789,9 @@
     "path": "docs/a145/probe-output.txt",
     "source": "/workspace/Salespunch360/docs/a145/probe-output.txt",
     "sha256": "37bd294c3dc7dbcea2a7bda0fd0983e3b651b98a99d41cafd9f1ac543e55d96e",
-    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade",
+    "published_sha256": "daed5d6222a21c3569c8b7201bb666264c3503f9d68e24cefe3a856a5cd1d982",
+    "normalization": "Terminal blank lines removed for repository whitespace validation. sha256 is the unchanged original-source hash; published_sha256 identifies the normalized copy. No log content/result changed."
   },
   {
     "path": "docs/a145/audit-checkpoint.md",
@@ -771,7 +827,9 @@
     "path": "docs/a147/probe-output.txt",
     "source": "/workspace/Salespunch360/docs/a147/probe-output.txt",
     "sha256": "f150651d5842dfb3d1297c13378413e5747317c1f1c4c51fd5c61aa1a9a0a742",
-    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade",
+    "published_sha256": "e42c92ba9eb7a01d0f978305ed8c26494db383d1cf47d304a16317e6b05af8e2",
+    "normalization": "Terminal blank lines removed for repository whitespace validation. sha256 is the unchanged original-source hash; published_sha256 identifies the normalized copy. No log content/result changed."
   },
   {
     "path": "docs/a147/audit-checkpoint.md",
@@ -795,7 +853,9 @@
     "path": "docs/a148/probe-output.txt",
     "source": "/workspace/Salespunch360/docs/a148/probe-output.txt",
     "sha256": "f2dfd1409de743678dc8fe79d75a99b156f54c9345a3a7e6a579d753a2accab0",
-    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade",
+    "published_sha256": "429a23e88af29ef1ec94ce0585df3768cfd1709083cf1e961f781e7162ed07b7",
+    "normalization": "Terminal blank lines removed for repository whitespace validation. sha256 is the unchanged original-source hash; published_sha256 identifies the normalized copy. No log content/result changed."
   },
   {
     "path": "docs/a148/audit-checkpoint.md",
@@ -825,7 +885,9 @@
     "path": "docs/a149/probe-output.txt",
     "source": "/workspace/Salespunch360/docs/a149/probe-output.txt",
     "sha256": "6c29582d67c9d4c390e00555bcd0fe00fc5ae58e26fb801cb417fdb321a5ebf8",
-    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade",
+    "published_sha256": "405853f387feeee6490c89b1a83623fb1aba96d2e1ed47ecbaae60a3ece01d93",
+    "normalization": "Terminal blank lines removed for repository whitespace validation. sha256 is the unchanged original-source hash; published_sha256 identifies the normalized copy. No log content/result changed."
   },
   {
     "path": "docs/a149/audit-checkpoint.md",
@@ -849,7 +911,9 @@
     "path": "docs/a150/probe-output.txt",
     "source": "/workspace/Salespunch360/docs/a150/probe-output.txt",
     "sha256": "cae19996c57d0f3f87e44b59eea760bf19c6763bef1807df674670658943e84e",
-    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade",
+    "published_sha256": "2df061ca4bda44e99b50768dfedbad57811683308585c8173c1a3e486a1b3fef",
+    "normalization": "Terminal blank lines removed for repository whitespace validation. sha256 is the unchanged original-source hash; published_sha256 identifies the normalized copy. No log content/result changed."
   },
   {
     "path": "docs/a150/audit-checkpoint.md",
@@ -873,7 +937,9 @@
     "path": "docs/a151/probe-output.txt",
     "source": "/workspace/Salespunch360/docs/a151/probe-output.txt",
     "sha256": "e6a2686f899422755aa90a8bd66a6aa86dd7a1d978634b97d02d64ff85966a52",
-    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade",
+    "published_sha256": "01f9385be591172c948bd1566081a0c889f51081dd2f3bfc5480ee7bbc518677",
+    "normalization": "Terminal blank lines removed for repository whitespace validation. sha256 is the unchanged original-source hash; published_sha256 identifies the normalized copy. No log content/result changed."
   },
   {
     "path": "docs/a151/audit-checkpoint.md",
@@ -897,7 +963,9 @@
     "path": "docs/a152/probe-output.txt",
     "source": "/workspace/Salespunch360/docs/a152/probe-output.txt",
     "sha256": "3329c8996195a842e048c8af36d9f808effc2976af06eab30a0b33fcef6e6aa9",
-    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade",
+    "published_sha256": "f9b5b81fea06a67f3bf14192bcecf5fe0bcb1e912b882453e4e24dc68073827c",
+    "normalization": "Terminal blank lines removed for repository whitespace validation. sha256 is the unchanged original-source hash; published_sha256 identifies the normalized copy. No log content/result changed."
   },
   {
     "path": "docs/a152/audit-checkpoint.md",
@@ -921,7 +989,9 @@
     "path": "docs/a153/probe-output.txt",
     "source": "/workspace/Salespunch360/docs/a153/probe-output.txt",
     "sha256": "cfcda1e03617a04e7da39d22170a85d62f5a9ea8449159c5a37449550ba49247",
-    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade",
+    "published_sha256": "7e516885af8fe58965c23a042c035fdba55d0695d3e45b8c2f419ea7db220e64",
+    "normalization": "Terminal blank lines removed for repository whitespace validation. sha256 is the unchanged original-source hash; published_sha256 identifies the normalized copy. No log content/result changed."
   },
   {
     "path": "docs/a153/audit-checkpoint.md",
@@ -945,7 +1015,9 @@
     "path": "docs/a154/probe-output.txt",
     "source": "/workspace/Salespunch360/docs/a154/probe-output.txt",
     "sha256": "65be3409acd79c68f60c3d7c1d58485889313e2c979719dd0bcf8345e7c15dfe",
-    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade",
+    "published_sha256": "0498bfacda27a844f6e4813ec87c65e1158880e5152e12865b3f868106bb6b83",
+    "normalization": "Terminal blank lines removed for repository whitespace validation. sha256 is the unchanged original-source hash; published_sha256 identifies the normalized copy. No log content/result changed."
   },
   {
     "path": "docs/a154/audit-checkpoint.md",
@@ -969,7 +1041,9 @@
     "path": "docs/a155/probe-output.txt",
     "source": "/workspace/Salespunch360/docs/a155/probe-output.txt",
     "sha256": "d00fae9729dfc6b646fe7296a276a96b53998423c44ce6b9b208bea961b34267",
-    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade",
+    "published_sha256": "d990df2d292af90f4de3e91dbda750aea532ea91168f021e307966f0c929fe81",
+    "normalization": "Terminal blank lines removed for repository whitespace validation. sha256 is the unchanged original-source hash; published_sha256 identifies the normalized copy. No log content/result changed."
   },
   {
     "path": "docs/a155/audit-checkpoint.md",
@@ -993,7 +1067,9 @@
     "path": "docs/a156/probe-output.txt",
     "source": "/workspace/Salespunch360/docs/a156/probe-output.txt",
     "sha256": "a60a2886cd88bc31bb7264f486ccdcb4bd017701f4b0c2a7d09fb11cfddca4b5",
-    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade",
+    "published_sha256": "9064f9383a0968a81b9af5f440df653c4c84ec10d4c575890b449af693b78baf",
+    "normalization": "Terminal blank lines removed for repository whitespace validation. sha256 is the unchanged original-source hash; published_sha256 identifies the normalized copy. No log content/result changed."
   },
   {
     "path": "docs/a156/audit-checkpoint.md",
@@ -1017,7 +1093,9 @@
     "path": "docs/a157/probe-output.txt",
     "source": "/workspace/Salespunch360/docs/a157/probe-output.txt",
     "sha256": "e7de088937c27a96ec0ce267ff5a3c608d4983d75bfb9d11256668fe730090dd",
-    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade",
+    "published_sha256": "e6af837be205cdabc4f3e854224e551b1d0f8532b2828dcc65400581f2a49093",
+    "normalization": "Terminal blank lines removed for repository whitespace validation. sha256 is the unchanged original-source hash; published_sha256 identifies the normalized copy. No log content/result changed."
   },
   {
     "path": "docs/a157/audit-checkpoint.md",
@@ -1041,7 +1119,9 @@
     "path": "docs/a158/probe-output.txt",
     "source": "/workspace/Salespunch360/docs/a158/probe-output.txt",
     "sha256": "b77399269b7f39002ca8331577f8ba837c020c7ae37e5e31742ba22ffbb02fd2",
-    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade",
+    "published_sha256": "1b4e524bb39ddea64678677c4e19ba17989581acc494b8d28218ba526ffb5978",
+    "normalization": "Terminal blank lines removed for repository whitespace validation. sha256 is the unchanged original-source hash; published_sha256 identifies the normalized copy. No log content/result changed."
   },
   {
     "path": "docs/a158/audit-checkpoint.md",
@@ -1065,7 +1145,9 @@
     "path": "docs/a159/probe-output.txt",
     "source": "/workspace/Salespunch360/docs/a159/probe-output.txt",
     "sha256": "5bf800351003e388233b6218909990ebc08a2643db29a2d33c3579017d90ef9d",
-    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade",
+    "published_sha256": "6d099e989c3160e261c2152b95e75f162948cfbf543ee997858c4e807f824676",
+    "normalization": "Terminal blank lines removed for repository whitespace validation. sha256 is the unchanged original-source hash; published_sha256 identifies the normalized copy. No log content/result changed."
   },
   {
     "path": "docs/a159/audit-checkpoint.md",
@@ -1089,7 +1171,9 @@
     "path": "docs/a160/probe-output.txt",
     "source": "/workspace/Salespunch360/docs/a160/probe-output.txt",
     "sha256": "b3c9970d87cbb76c9dfe0504e18845a3b7b567a79ceb96499c00904827387ce6",
-    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade",
+    "published_sha256": "24afddc3367d947f483fd12ea30a81aaa77ffff0ece532dfdaf48a381868be15",
+    "normalization": "Terminal blank lines removed for repository whitespace validation. sha256 is the unchanged original-source hash; published_sha256 identifies the normalized copy. No log content/result changed."
   },
   {
     "path": "docs/a160/audit-checkpoint.md",
@@ -1113,7 +1197,9 @@
     "path": "docs/a161/probe-output.txt",
     "source": "/workspace/Salespunch360/docs/a161/probe-output.txt",
     "sha256": "371bc174fe744f1e630feb876930f64d2d9546499df1671f11e61964e49a8c91",
-    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade",
+    "published_sha256": "e26b4069ef49af66756e3022c29ccf84f52e5b570ad5dbbbf18af79b0f4e1937",
+    "normalization": "Terminal blank lines removed for repository whitespace validation. sha256 is the unchanged original-source hash; published_sha256 identifies the normalized copy. No log content/result changed."
   },
   {
     "path": "docs/a161/audit-checkpoint.md",
@@ -1137,7 +1223,9 @@
     "path": "docs/a162/probe-output.txt",
     "source": "/workspace/Salespunch360/docs/a162/probe-output.txt",
     "sha256": "98f1c3bdf3b0511d4121922756c5f9985507b86639d96131c7637132e4d4a949",
-    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade",
+    "published_sha256": "3e22d2bc093c8b2e2f50bc1b04dab41571ee43ed6e04b20deb903d9f74f6921c",
+    "normalization": "Terminal blank lines removed for repository whitespace validation. sha256 is the unchanged original-source hash; published_sha256 identifies the normalized copy. No log content/result changed."
   },
   {
     "path": "docs/a162/audit-checkpoint.md",
@@ -1161,7 +1249,9 @@
     "path": "docs/a163/probe-output.txt",
     "source": "/workspace/Salespunch360/docs/a163/probe-output.txt",
     "sha256": "5d5d2e956a53131a27a258b4622e6fc90f99b129c07edd2f22812a3fe0e23cda",
-    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade",
+    "published_sha256": "46cfbe7011e310c44effabc9e35a8312d4188bfabf647138c87ca610c65c965e",
+    "normalization": "Terminal blank lines removed for repository whitespace validation. sha256 is the unchanged original-source hash; published_sha256 identifies the normalized copy. No log content/result changed."
   },
   {
     "path": "docs/a163/audit-checkpoint.md",
@@ -1185,7 +1275,9 @@
     "path": "docs/a164/probe-output.txt",
     "source": "/workspace/Salespunch360/docs/a164/probe-output.txt",
     "sha256": "cf2b2623d40496d91ae078d21706da37f568df00df1cd96f88b1b4642681d37d",
-    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade",
+    "published_sha256": "edb775533615b5bb9969354958e07c26d3032e0f59bf14a1d1dcbbb0a637da06",
+    "normalization": "Terminal blank lines removed for repository whitespace validation. sha256 is the unchanged original-source hash; published_sha256 identifies the normalized copy. No log content/result changed."
   },
   {
     "path": "docs/a164/audit-checkpoint.md",
@@ -1209,7 +1301,9 @@
     "path": "docs/a165/probe-output.txt",
     "source": "/workspace/Salespunch360/docs/a165/probe-output.txt",
     "sha256": "28e28ea78004e8e7f1f15cb818d099ea137178170d77c2278cab7d3f84cdef4a",
-    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade",
+    "published_sha256": "60367f20fc3b9b2f7e6a67a0a8ae60152fdbab7be6d6b27879e96e178eda1371",
+    "normalization": "Terminal blank lines removed for repository whitespace validation. sha256 is the unchanged original-source hash; published_sha256 identifies the normalized copy. No log content/result changed."
   },
   {
     "path": "docs/a165/audit-checkpoint.md",
@@ -1239,7 +1333,9 @@
     "path": "docs/a166/probe-output.txt",
     "source": "/workspace/Salespunch360/docs/a166/probe-output.txt",
     "sha256": "88902c68a995d66d0b69cd9115d3aea5e7e1af1286f757b26c2ba45ada02df7f",
-    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade",
+    "published_sha256": "2cedfe9369e284cdf644ba608915a1464553bce37b6fe3a7064d9dc4dd2d5dd8",
+    "normalization": "Terminal blank lines removed for repository whitespace validation. sha256 is the unchanged original-source hash; published_sha256 identifies the normalized copy. No log content/result changed."
   },
   {
     "path": "docs/a166/audit-checkpoint.md",
@@ -1263,7 +1359,9 @@
     "path": "docs/a167/probe-output.txt",
     "source": "/workspace/Salespunch360/docs/a167/probe-output.txt",
     "sha256": "d131c3783f0ebb9a0caa760816907c3d2fec115e02b65b219f0a3904ad2bc603",
-    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade",
+    "published_sha256": "8618bb27da7ad035ee8132e9960737eb7031359b4545f48ce39c3e3725ca811b",
+    "normalization": "Terminal blank lines removed for repository whitespace validation. sha256 is the unchanged original-source hash; published_sha256 identifies the normalized copy. No log content/result changed."
   },
   {
     "path": "docs/a167/audit-checkpoint.md",
@@ -1287,7 +1385,9 @@
     "path": "docs/a168/probe-output.txt",
     "source": "/workspace/Salespunch360/docs/a168/probe-output.txt",
     "sha256": "ab11bd378816045e15b50a3a7596ef1f63d1dce95c8b55bd9be7b5ec9dd1e3da",
-    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade",
+    "published_sha256": "7eea56e5ac5339a92051c63761c98b9f929b564fae1326e603896f6f4e890ce8",
+    "normalization": "Terminal blank lines removed for repository whitespace validation. sha256 is the unchanged original-source hash; published_sha256 identifies the normalized copy. No log content/result changed."
   },
   {
     "path": "docs/a168/audit-checkpoint.md",
@@ -1311,7 +1411,9 @@
     "path": "docs/a169/probe-output.txt",
     "source": "/workspace/Salespunch360/docs/a169/probe-output.txt",
     "sha256": "aeb5ce18dcb76af104d0d82b722e7ab14f2a4f1040acb09390db1c6cf0bd1604",
-    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade",
+    "published_sha256": "36724d4d0f6a0c1296de2fe1046d085aac3e7307be9eec664503a9191af01a1c",
+    "normalization": "Terminal blank lines removed for repository whitespace validation. sha256 is the unchanged original-source hash; published_sha256 identifies the normalized copy. No log content/result changed."
   },
   {
     "path": "docs/a169/audit-checkpoint.md",
@@ -1335,7 +1437,9 @@
     "path": "docs/a170/probe-output.txt",
     "source": "/workspace/Salespunch360/docs/a170/probe-output.txt",
     "sha256": "e078f7b3048b1639d3458672ceeed57cde27f578793f40a614533b425c1f7938",
-    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade",
+    "published_sha256": "a1af57235f9f82cadf5ffd10f60bfeb12c8aaab3095e4d1ed1d27d4be201dcbf",
+    "normalization": "Terminal blank lines removed for repository whitespace validation. sha256 is the unchanged original-source hash; published_sha256 identifies the normalized copy. No log content/result changed."
   },
   {
     "path": "docs/a170/audit-checkpoint.md",
@@ -1359,7 +1463,9 @@
     "path": "docs/a171/probe-output.txt",
     "source": "/workspace/Salespunch360/docs/a171/probe-output.txt",
     "sha256": "f2aaf0713101b1fd8a7ba4ff22b65bfba7737251e00d7cc63b11bdc29edeba83",
-    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade",
+    "published_sha256": "ee023e81342ff5f87d494be7305b17bb1ca101bf959a2e7f914f008e8f8ac7c6",
+    "normalization": "Terminal blank lines removed for repository whitespace validation. sha256 is the unchanged original-source hash; published_sha256 identifies the normalized copy. No log content/result changed."
   },
   {
     "path": "docs/a171/audit-checkpoint.md",
@@ -1383,7 +1489,9 @@
     "path": "docs/a172/probe-output.txt",
     "source": "/workspace/Salespunch360/docs/a172/probe-output.txt",
     "sha256": "b07e0831c833800d79a94c2eda7604d28268ff63954e11b48c8019620d362e12",
-    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade",
+    "published_sha256": "c9cc19db9598df72cc7a74f74f91a6bd7702545ccef45433053e4b695c90540d",
+    "normalization": "Terminal blank lines removed for repository whitespace validation. sha256 is the unchanged original-source hash; published_sha256 identifies the normalized copy. No log content/result changed."
   },
   {
     "path": "docs/a172/audit-checkpoint.md",
@@ -1407,7 +1515,9 @@
     "path": "docs/a173/probe-output.txt",
     "source": "/workspace/Salespunch360/docs/a173/probe-output.txt",
     "sha256": "9786e859f55a907ef9adb753ad57613683dd2bfa0a4e224b655275d4cc65368d",
-    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade",
+    "published_sha256": "dbb5bfe945565ed9d5ea4267ad9be85ba4945d5f99c461debd301298ee7ab1cf",
+    "normalization": "Terminal blank lines removed for repository whitespace validation. sha256 is the unchanged original-source hash; published_sha256 identifies the normalized copy. No log content/result changed."
   },
   {
     "path": "docs/a173/audit-checkpoint.md",
@@ -1425,7 +1535,9 @@
     "path": "docs/a174/probe-output.txt",
     "source": "/workspace/Salespunch360/docs/a174/probe-output.txt",
     "sha256": "7609ce1ee636a1aa0bc0a8766205a4410c4cf2594a061a0fe73471daf509b8f9",
-    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade",
+    "published_sha256": "ae44d57127ddbdd3aff393afba2f9dee9e77c977460feb257a2e886f562f2837",
+    "normalization": "Terminal blank lines removed for repository whitespace validation. sha256 is the unchanged original-source hash; published_sha256 identifies the normalized copy. No log content/result changed."
   },
   {
     "path": "docs/a174/audit-checkpoint.md",
@@ -1449,7 +1561,9 @@
     "path": "docs/a175/probe-output.txt",
     "source": "/workspace/Salespunch360/docs/a175/probe-output.txt",
     "sha256": "25cdbb9cc8c79fcbc70337ac38e7a06e9c32d153fc389ae92f7eea51fc4d26cd",
-    "scope": "Recovered historical evidence; not a new run or acceptance upgrade"
+    "scope": "Recovered historical evidence; not a new run or acceptance upgrade",
+    "published_sha256": "2dcd5c7fa2a33a071e77b729601ecb7a27705a3811c326642303b5f68b9d9333",
+    "normalization": "Terminal blank lines removed for repository whitespace validation. sha256 is the unchanged original-source hash; published_sha256 identifies the normalized copy. No log content/result changed."
   },
   {
     "path": "docs/a175/audit-checkpoint.md",
