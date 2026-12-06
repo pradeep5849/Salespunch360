@@ -65,8 +65,12 @@ data class VendorPaymentState(
     val message: String? = null
 )
 
+internal fun initialVendorPaymentType(requestedType:String?,allowedTypes:List<String>,currentType:String):String =
+    if(requestedType==null)currentType.takeIf{it in allowedTypes}?:allowedTypes.firstOrNull().orEmpty()
+    else requestedType.takeIf{it in allowedTypes}.orEmpty()
+
 class VendorPaymentViewModel(app: Application) : AndroidViewModel(app) {
-    private var initialBranchApplied=false
+    private var initialRouteKey:String?=null
     private val api = ApiClient(SecureSession(app))
     private val _state = MutableStateFlow(VendorPaymentState())
     val state: StateFlow<VendorPaymentState> = _state
@@ -121,7 +125,8 @@ class VendorPaymentViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
-    fun initialBranch(branch:String?){if(initialBranchApplied)return;initialBranchApplied=true;if(branch!=null&&_state.value.branchId!=branch&&_state.value.branches.any{it.id==branch})update{it.copy(branchId=branch,vendorId="",billId="",openingId="")}}
+    fun initialRoute(requestedType:String?,branch:String?,duplicateId:String?){if(_state.value.loading)return;val key=listOf(requestedType.orEmpty(),branch.orEmpty(),duplicateId.orEmpty()).joinToString("\u0000");if(key==initialRouteKey)return;initialRouteKey=key;val s=_state.value;val selected=initialVendorPaymentType(requestedType,s.allowedTypes,s.type);val selectedBranch=branch?.takeIf{id->s.branches.any{it.id==id}}?:s.branchId;update{it.copy(type=selected,branchId=selectedBranch,vendorId="",billId="",openingId="",linkAmount="",links=emptyMap(),multipleLinks=false,error=if(requestedType!=null&&selected.isBlank())"Requested vendor payment type is unavailable for this account."else null)}}
+    fun resetInitialRoute(){initialRouteKey=null}
 
     private var duplicateApplied:String?=null
     fun duplicate(id:String?){if(id==null||_state.value.loading||duplicateApplied==id)return;duplicateApplied=id;update{it.copy(loading=true)};viewModelScope.launch{try{val draft=api.accountSettlement(id,true);val s=_state.value;require(draft.str("type") in s.allowedTypes&&s.branches.any{it.id==draft.str("branchId")}&&s.vendors.any{it.id==draft.str("partyId")}){"This duplicate is unavailable in your current context."};update{it.copy(loading=false,type=draft.str("type"),branchId=draft.str("branchId"),vendorId=draft.str("partyId"),billId="",openingId="",multipleLinks=true,links=emptyMap(),amount=draft.str("amount"),mode=draft.str("paymentMode"),accountId=draft.str("moneyAccountId"),notes=draft.str("notes"),reference="",linkAmount="",date=com.salespunch360.mobile.account.accountReportToday().toString(),requestKey=UUID.randomUUID().toString(),message="Independent unlinked payment prepared. Review it before posting.")}}catch(e:Exception){fail(e)}}}

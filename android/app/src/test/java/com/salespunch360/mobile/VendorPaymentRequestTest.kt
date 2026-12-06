@@ -1,4 +1,5 @@
 package com.salespunch360.mobile
+import com.salespunch360.mobile.initialVendorPaymentType
 import kotlinx.serialization.json.*
 import org.junit.Assert.*
 import org.junit.Test
@@ -7,4 +8,5 @@ class VendorPaymentRequestTest {
  @Test fun partialLinksKeepOneCashAmountAndStableRetryKey(){val s=state();assertNull(vendorPaymentValidation(s));val payload=vendorPaymentPayload(s);assertEquals("150",payload["amount"]!!.jsonPrimitive.content);assertEquals("100",payload["allocations"]!!.jsonArray[0].jsonObject["amount"]!!.jsonPrimitive.content);assertEquals(payload,vendorPaymentPayload(s))}
  @Test fun foreignBillsAndOverAllocationAreRejected(){assertNotNull(vendorPaymentValidation(state().copy(vendorId="other")));assertNotNull(vendorPaymentValidation(state().copy(amount="90")));assertNotNull(vendorPaymentValidation(state().copy(amount="1e3")))}
  @Test fun unusedAdvanceHasNoFakeBillLink(){val s=state().copy(type="VENDOR_ADVANCE");assertNull(vendorPaymentValidation(s));assertEquals(0,vendorPaymentPayload(s)["allocations"]!!.jsonArray.size)}
+ @Test fun requestedAdvanceTypeIsPreservedOnlyWhenServerAllowsIt(){val allowed=listOf("VENDOR_PAYMENT","VENDOR_ADVANCE");assertEquals("VENDOR_ADVANCE",initialVendorPaymentType("VENDOR_ADVANCE",allowed,"VENDOR_PAYMENT"));assertEquals("VENDOR_PAYMENT",initialVendorPaymentType(null,allowed,"VENDOR_PAYMENT"));assertEquals("",initialVendorPaymentType("VENDOR_ADVANCE",listOf("VENDOR_PAYMENT"),"VENDOR_PAYMENT"))}
 }

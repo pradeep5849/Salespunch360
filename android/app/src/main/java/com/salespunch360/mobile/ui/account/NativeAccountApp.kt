@@ -5,6 +5,7 @@ import kotlinx.coroutines.launch
 import com.salespunch360.mobile.account.prepareDocumentShare
 import com.salespunch360.mobile.account.launchDocumentShare
 import com.salespunch360.mobile.account.nativePurchaseType
+import com.salespunch360.mobile.account.nativeVendorPaymentType
 import android.content.Intent
 import android.net.Uri
 import androidx.activity.compose.BackHandler
@@ -159,6 +160,7 @@ fun NativeAccountAuthenticatedApp(
     ){padding->
         val sales=salesType(state.selectedPath)
         val purchase=nativePurchaseType(state.selectedPath)
+        val vendorPaymentType=nativeVendorPaymentType(state.selectedPath)
         when{
             state.selectedPath==ACCOUNT_HOME->AccountHomeScreen(navigation,state.home,state.homeQuery,state.homeTypes,padding,vm::select,vm::searchHome,vm::downloadDocumentPdf,launcher=account?.transactionLauncher.orEmpty(),initialPartyMode=state.homePartyMode,onPartyMode=vm::setHomePartyMode,initialQuery=com.salespunch360.mobile.account.accountBranchQuery(state.selectedPath,account?.branch?.branchId,account?.branch?.mode=="COMPANY"))
             state.selectedPath==ACCOUNT_DASHBOARD->AccountDashboardScreen(state.dashboard,account?.branch?.branchName,state.refreshing,{vm.load(true)},padding,vm::select)
@@ -207,7 +209,7 @@ fun NativeAccountAuthenticatedApp(
             state.selectedPath.substringBefore("?").endsWith("/inventory/stock-summary")->com.salespunch360.mobile.ui.account.inventory.StockSummaryScreen(padding,initialQuery=android.net.Uri.parse(state.selectedPath).query.orEmpty())
             inventoryMode(state.selectedPath)!=null->InventoryScreen(inventoryMode(state.selectedPath)!!,padding,initialQuery=android.net.Uri.parse(state.selectedPath).query.orEmpty())
             state.selectedPath.startsWith("/workspace/account/quotations")->QuotationScreen(padding,navigate=vm::select,initialDocumentId=android.net.Uri.parse(state.selectedPath).lastPathSegment?.takeIf{it!="quotations"&&it!="new"})
-            state.selectedPath.startsWith("/workspace/account/transactions/money?type=VENDOR_")->VendorPaymentScreen(padding,duplicateId=queryValue(state.selectedPath,"duplicateId"),initialBranchId=android.net.Uri.parse(state.selectedPath).getQueryParameter("branchId"))
+            vendorPaymentType!=null->VendorPaymentScreen(padding,duplicateId=queryValue(state.selectedPath,"duplicateId"),initialBranchId=android.net.Uri.parse(state.selectedPath).getQueryParameter("branchId"),requestedType=vendorPaymentType)
             purchase!=null->PurchaseScreen(purchase,padding,queryValue(state.selectedPath,"projectId"),initialOrderId=queryValue(state.selectedPath,"orderId"),initialBranchId=queryValue(state.selectedPath,"branchId"),navigate=vm::select)
             (state.selectedPath.startsWith("/workspace/account/transactions/money?type=CUSTOMER_")||state.selectedPath.startsWith("/workspace/account/transactions/money?type=APPLY_ADVANCE"))->CustomerReceiptScreen(padding,duplicateId=queryValue(state.selectedPath,"duplicateId"),initialProjectId=android.net.Uri.parse(state.selectedPath).getQueryParameter("projectId"),requestedType=android.net.Uri.parse(state.selectedPath).getQueryParameter("type"),initialBranchId=android.net.Uri.parse(state.selectedPath).getQueryParameter("branchId"))
             sales!=null->AccountSalesScreen(sales,padding,vm::select,initialOrderId=queryValue(state.selectedPath,"orderId"),initialQuotationId=queryValue(state.selectedPath,"quotationId"),initialQuotationRevisionId=queryValue(state.selectedPath,"quotationRevisionId"),initialDuplicateId=queryValue(state.selectedPath,"duplicateId"),initialProjectId=queryValue(state.selectedPath,"projectId"),projectMode=queryValue(state.selectedPath,"project")!=null||queryValue(state.selectedPath,"projectId")!=null)
