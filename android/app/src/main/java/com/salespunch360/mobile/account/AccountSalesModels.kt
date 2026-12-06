@@ -24,6 +24,22 @@ fun SalesOptions.defaultSalesDraft(type:String,branchId:String,projectRequired:B
  return SalesEditorDraft(type=type,branchId=branchId,projectRequired=projectRequired,issueDate=date.toString(),dueDate=if(days>0&&type=="SALES_INVOICE")date.plusDays(days.toLong()).toString() else "",notes=if(type=="SALES_INVOICE")terms else "",stateOfSupplyCode=defaultStateCode,receivedInFull=type=="SALES_INVOICE"&&transactionPreference("cashSaleByDefault"),transactionTime=if(transactionPreference("transactionTime"))java.time.LocalTime.now().withSecond(0).withNano(0).toString() else "")
 }
 
+data class SalesShortcutContext(val branchId:String,val customerId:String="",val sourceDocumentId:String="")
+fun salesShortcutContext(options:SalesOptions,requestedBranchId:String?,requestedSourceDocumentId:String?,sourceDocument:JsonObject?=null):SalesShortcutContext? {
+ val sourceId=requestedSourceDocumentId?.takeIf{it.isNotBlank()}
+ if(sourceId!=null){
+  val source=sourceDocument?.takeIf{it.str("id")==sourceId&&it.str("type")=="SALES_INVOICE"}?:return null
+  val branchId=source.str("branchId")
+  if(requestedBranchId!=null&&requestedBranchId!=branchId)return null
+  val customerId=source.str("partyId").ifBlank{source.str("customerId")}
+  if(options.branches.none{it.id==branchId}||options.customers.none{it.id==customerId&&it.branchId==branchId})return null
+  return SalesShortcutContext(branchId,customerId,sourceId)
+ }
+ val branchId=requestedBranchId?:options.branches.firstOrNull()?.id?:return null
+ if(options.branches.none{it.id==branchId})return null
+ return SalesShortcutContext(branchId)
+}
+
 fun saleLinesWithFreeItem(line:SalesLineDraft,freeQuantity:String,trackingMode:String,freeSerialId:String=""):List<SalesLineDraft> {
  val free=freeQuantity.ifBlank{"0"}.toBigDecimalOrNull()?:throw IllegalArgumentException("Enter a valid free quantity.")
  require(free.signum()>=0){"Free quantity cannot be negative."}

@@ -23,7 +23,36 @@ class AccountSalesViewModel(app:Application):AndroidViewModel(app){private val s
  fun cancelQuotationConversion(){val job=quotationConversionJob;quotationConversionJob=null;if(job?.isActive==true){job.cancel();_state.value=_state.value.copy(loading=false)}}
  fun prepareOrder(id:String){if(_state.value.saving)return;cancelQuotationConversion();_state.value=_state.value.copy(loading=true,editor=null,detail=null,error=null);quotationConversionJob=viewModelScope.launch{try{val preview=api.accountOrderSalePreparation(id);val draft=orderSaleDraft(preview,_state.value.options,id);creationIdentity.reset();_state.value=_state.value.copy(loading=false,editor=draft,message="Review remaining order quantities. Nothing is saved until Save.")}catch(e:kotlinx.coroutines.CancellationException){throw e}catch(e:Exception){_state.value=_state.value.copy(loading=false,error=errorText(e))}}}
  fun convertQuotation(documentId:String,revisionId:String,type:String){if(_state.value.saving)return;cancelQuotationConversion();_state.value=_state.value.copy(loading=true,editor=null,detail=null,error=null);quotationConversionJob=viewModelScope.launch{try{val preview=api.quotationConversionPreview(documentId,revisionId,type);val draft=quotationConversionDraft(preview,_state.value.options,documentId,revisionId,type);creationIdentity.reset();_state.value=_state.value.copy(loading=false,editor=draft,message="Review the estimate details. Nothing is saved until you choose Save.")}catch(e:kotlinx.coroutines.CancellationException){throw e}catch(e:Exception){_state.value=_state.value.copy(loading=false,error=errorText(e))}}}
- fun newDocument(type:String,projectId:String?=null,projectMode:Boolean=false){if(_state.value.saving)return;val o=_state.value.options;if(type !in o.types)return;val required=projectMode||!projectId.isNullOrBlank();if(required&&o.projects.isEmpty()){_state.value=_state.value.copy(error="Projects are unavailable for this account.");return};val initial=o.defaultSalesDraft(type,o.branches.firstOrNull()?.id.orEmpty(),required);val selected=if(projectId.isNullOrBlank())initial else selectProjectForInvoice(initial,o,projectId);if(selected==null){_state.value=_state.value.copy(error="This Project or its customer is unavailable.");return};creationIdentity.reset();_state.value=_state.value.copy(editor=selected,detail=null,error=null,message=null)}
+ fun newDocument(type:String,projectId:String?=null,projectMode:Boolean=false,requestedBranchId:String?=null,requestedSourceDocumentId:String?=null){
+  if(_state.value.saving)return
+  val options=_state.value.options
+  if(type !in options.types){_state.value=_state.value.copy(error="This document type is unavailable for your account.");return}
+  val required=projectMode||!projectId.isNullOrBlank()
+  if(required&&options.projects.isEmpty()){_state.value=_state.value.copy(error="Projects are unavailable for this account.");return}
+  if(!requestedSourceDocumentId.isNullOrBlank()&&!projectId.isNullOrBlank()){_state.value=_state.value.copy(error="A source invoice cannot be combined with a Project shortcut.");return}
+  if(requestedSourceDocumentId.isNullOrBlank()){
+   val context=salesShortcutContext(options,requestedBranchId,null)
+   if(context==null){_state.value=_state.value.copy(error="The requested branch is unavailable.");return}
+   installSalesShortcut(type,projectId,required,options,context)
+   return
+  }
+  _state.value=_state.value.copy(loading=true,error=null)
+  viewModelScope.launch{try{
+   val source=api.accountSalesDocument(requestedSourceDocumentId)
+   val context=salesShortcutContext(options,requestedBranchId,requestedSourceDocumentId,source)
+    ?:throw IllegalArgumentException("The requested source invoice is unavailable in this branch.")
+   val sourceRow=buildJsonObject{source.forEach{(key,value)->put(key,value)};put("customerId",context.customerId)}
+   val updatedOptions=options.copy(sourceDocuments=options.sourceDocuments.filterNot{it.str("id")==context.sourceDocumentId}+sourceRow)
+   _state.value=_state.value.copy(loading=false,options=updatedOptions)
+   installSalesShortcut(type,projectId,required,updatedOptions,context)
+  }catch(e:Exception){_state.value=_state.value.copy(loading=false,error=errorText(e))}}
+ }
+ private fun installSalesShortcut(type:String,projectId:String?,required:Boolean,options:SalesOptions,context:SalesShortcutContext){
+  val initial=options.defaultSalesDraft(type,context.branchId,required).copy(customerId=context.customerId,sourceDocumentId=context.sourceDocumentId)
+  val selected=if(projectId.isNullOrBlank())initial else selectProjectForInvoice(initial,options,projectId)
+  if(selected==null){_state.value=_state.value.copy(loading=false,error="This Project or its customer is unavailable.");return}
+  creationIdentity.reset();_state.value=_state.value.copy(loading=false,editor=selected,detail=null,error=null,message=null)
+ }
  fun updateInvoicePrefix(prefix:String){val draft=_state.value.editor?:return;viewModelScope.launch{_state.value=_state.value.copy(saving=true,error=null);runCatching{api.saveSalesInvoicePrefix(draft.branchId,prefix)}.onSuccess{row->val preview=NumberingPreview(row.str("branchId"),row.str("prefix"),row.str("suffix"),row.str("padding").toIntOrNull()?:2,row.str("nextSequence").toLongOrNull()?:1);_state.value=_state.value.copy(saving=false,options=_state.value.options.copy(numberingSeries=_state.value.options.numberingSeries.filterNot{it.branchId==draft.branchId}+preview),message="Invoice prefix saved.")}.onFailure{_state.value=_state.value.copy(saving=false,error=errorText(it as Exception))}}}
  fun createSaleCustomer(fields:JsonObject,done:(String)->Unit){val draft=_state.value.editor?:return;viewModelScope.launch{_state.value=_state.value.copy(saving=true,error=null);runCatching{api.saveAccountMaster("customers",null,buildJsonObject{put("branchId",draft.branchId);fields.forEach{(key,value)->put(key,value)}})}.onSuccess{customer->_state.value=applyCreatedSaleCustomer(_state.value,SalesOption(customer.id,customer.name,customer.branchId,phone=customer.phone));done(customer.id);refresh()}.onFailure{_state.value=_state.value.copy(saving=false,error=errorText(it as Exception))}}}
  fun editDraft(value:SalesEditorDraft){if(_state.value.saving)return;_state.value=_state.value.copy(editor=value)};fun closeEditor(){if(_state.value.saving)return;_state.value=_state.value.copy(editor=null)}
