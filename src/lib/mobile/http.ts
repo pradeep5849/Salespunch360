@@ -9,6 +9,7 @@ import { randomUUID } from "node:crypto";
 import { logEvent } from "@/lib/logging";
 import { OperationalBranchError } from "@/lib/branches/operational-scope";
 import { AuthorizationError } from "@/lib/auth/authorization";
+import { isReportResultLimitError, REPORT_RESULT_LIMIT_EXCEEDED, REPORT_RESULT_LIMIT_MESSAGE } from "@/lib/account/reports/errors";
 export const mobileJson = (body: unknown, status = 200) =>
   NextResponse.json(body, { status, headers: { "Cache-Control": "no-store" } });
 export const mobileError = (status = 401) =>
@@ -46,6 +47,8 @@ export const mobileAuthorizationFailure = (error: unknown) =>
     ? mobileJson({ error: "FORBIDDEN" }, 403)
     : null;
 export function mobileUnexpected(category: string, error: unknown) {
+  if (isReportResultLimitError(error) && category.startsWith("MOBILE_ACCOUNT_REPORT"))
+    return mobileJson({ error: REPORT_RESULT_LIMIT_EXCEEDED, message: REPORT_RESULT_LIMIT_MESSAGE }, 422);
   if (error instanceof Error && error.message === "NOT_FOUND" &&
       ["MOBILE_ACCOUNT_SALES_DETAIL", "MOBILE_PURCHASE_DETAIL"].includes(category))
     return mobileJson({ error: "NOT_FOUND" }, 404);

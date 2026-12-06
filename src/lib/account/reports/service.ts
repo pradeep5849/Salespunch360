@@ -56,6 +56,7 @@ import {
 } from "../projects";
 import { loadProjectCostingForActor } from "../project-costing";
 import { documentOutstandingsBatch } from "../commercial";
+import { REPORT_RESULT_LIMIT_EXCEEDED } from "./errors";
 
 const blankFilter = (value: unknown) =>
   typeof value === "string" && !value.trim() ? undefined : value;
@@ -89,6 +90,8 @@ const D = Prisma.Decimal.clone({precision:48}),
     .strict();
 
 export type ReportFilter = z.infer<typeof filterSchema>;
+export const MAX_PROFITABILITY_REPORT_DOCUMENTS = 5_000;
+export const MAX_PROFITABILITY_REPORT_LINES = 100_000;
 export type ReportResult = {
   breakdown?:LedgerBreakdown[];
   title: string;
@@ -849,8 +852,7 @@ export async function runFinancialReportForActor(
   }
 
   if (["items", "invoices", "customers"].includes(name)) {
-    const docs = await db.commercialDocument.findMany({
-      where: {
+    const where: Prisma.CommercialDocumentWhereInput = {
         companyId: c.actor.companyId,
         ...economicDocumentsAt(c.to),
         type: { in: ["SALES_INVOICE", "CREDIT_NOTE"] },
@@ -859,19 +861,44 @@ export async function runFinancialReportForActor(
         ...(c.f.customerId ? { customerId: c.f.customerId } : {}),
         ...(c.f.projectId ? { projectId: c.f.projectId } : {}),
         ...(c.f.productId ? { lines: { some: { productId: c.f.productId } } } : {}),
-      },
-      include: { lines: c.f.productId ? { where: { productId: c.f.productId } } : true },
-    });
+      };
+    const orderBy: Prisma.CommercialDocumentOrderByWithRelationInput[] = [{ issueDate: "asc" }, { id: "asc" }];
+    const { docs, movementGrouped } = await db.$transaction(async tx => {
+      const selected = await tx.commercialDocument.findMany({
+        where,
+        orderBy,
+        take: MAX_PROFITABILITY_REPORT_DOCUMENTS + 1,
+        select: {
+          id: true,
+          _count: {
+            select: {
+              lines: c.f.productId ? { where: { productId: c.f.productId } } : true,
+            },
+          },
+        },
+      });
+      if (selected.length > MAX_PROFITABILITY_REPORT_DOCUMENTS)
+        throw new Error(REPORT_RESULT_LIMIT_EXCEEDED);
+      const selectedLineCount = selected.reduce((sum, doc) => sum + doc._count.lines, 0);
+      if (selectedLineCount > MAX_PROFITABILITY_REPORT_LINES)
+        throw new Error(REPORT_RESULT_LIMIT_EXCEEDED);
+      const docs = selected.length ? await tx.commercialDocument.findMany({
+        where: { ...where, id: { in: selected.map(doc => doc.id) } },
+        orderBy,
+        include: { lines: c.f.productId ? { where: { productId: c.f.productId } } : true },
+      }) : [];
+      const movementGrouped = docs.length ? await tx.stockMovement.groupBy({
+        by: ["sourceLineId"],
+        where: {
+          companyId: c.actor.companyId,
+          sourceId: { in: docs.map((x) => x.id) },
+          sourceLineId: { not: null },
+        },
+        _sum: { totalCost: true },
+      }) : [];
+      return { docs, movementGrouped };
+    }, { isolationLevel: Prisma.TransactionIsolationLevel.RepeatableRead, timeout: 30_000 });
     const docsById=new Map(docs.map(doc=>[doc.id,doc]));
-    const movementGrouped = await db.stockMovement.groupBy({
-      by: ["sourceLineId"],
-      where: {
-        companyId: c.actor.companyId,
-        sourceId: { in: docs.map((x) => x.id) },
-        sourceLineId: { not: null },
-      },
-      _sum: { totalCost: true },
-    });
     const costByLine = new Map(
       movementGrouped.flatMap((x) =>
         x.sourceLineId
@@ -915,6 +942,20 @@ export async function runFinancialReportForActor(
         old.cogs = old.cogs.add(cost.mul(sign));
         group.set(key, old);
       }
+    if (name !== "items" && !c.f.productId)
+      for (const doc of docs) {
+        const key = name === "invoices" ? doc.id : doc.partyId,
+          old = group.get(key) ?? {
+            label: name === "invoices" ? doc.documentNumber : doc.partyName,
+            revenue: Z,
+            cogs: Z,
+            quantities: new Map<string, Prisma.Decimal>(),
+          },
+          sign = doc.type === "CREDIT_NOTE" ? new D(-1) : new D(1),
+          documentCharges = doc.freightAmount.add(doc.otherChargesAmount).add(doc.roundOffAmount).mul(sign);
+        old.revenue = old.revenue.add(documentCharges);
+        group.set(key, old);
+      }
     return {
       title: name==="items"?"Item Wise Profit & Loss":name==="invoices"?"Bill Wise Profit":"Party Wise Profit & Loss",
       columns: [
@@ -940,7 +981,9 @@ export async function runFinancialReportForActor(
       }),
       summary:[{label:"Revenue (excluding tax)",value:[...group.values()].reduce((sum,row)=>sum.add(row.revenue),new D(0)).toString(),money:true},{label:"Total Profit / Loss",value:[...group.values()].reduce((sum,row)=>sum.add(row.revenue).sub(row.cogs),new D(0)).toString(),money:true}],
       ...(name==="invoices"?{rowLinks:[...group.keys()].map(id=>{const doc=docsById.get(id)!;return doc.type==="SALES_INVOICE"?`/workspace/account/sales/${id}`:`/workspace/account/transactions/${id}`}),nativeRowLinks:[...group.keys()].map(id=>`/workspace/account/sales/${id}`)}:{}),
-      note: "Tax-exclusive posted sales revenue,net of credit notes,less linked inventory movement cost; service cost is not fabricated. Summaries use exactly the displayed row scope. Quantities retain saved units; mixed units are not added or converted.",
+      note: name === "items" || c.f.productId
+        ? "Tax-exclusive line revenue, net of credit notes, less linked inventory movement cost. Document-level freight, other charges and round-off are not allocated to item rows or product-filtered reports because no saved line allocation exists. Service cost is not fabricated. Summaries use exactly the displayed row scope. Quantities retain saved units; mixed units are not added or converted."
+        : "Tax-exclusive line revenue plus posted freight, other charges and round-off, net of credit notes, less linked inventory movement cost; service cost is not fabricated. Summaries use exactly the displayed row scope. Quantities retain saved units; mixed units are not added or converted.",
     };
   }
 
