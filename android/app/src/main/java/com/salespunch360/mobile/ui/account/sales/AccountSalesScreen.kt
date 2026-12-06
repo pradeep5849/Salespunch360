@@ -25,16 +25,16 @@ import com.salespunch360.mobile.AccountSalesViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun AccountSalesScreen(initialType: String?, padding: PaddingValues, navigate:(String)->Unit={}, initialProjectId:String?=null, projectMode:Boolean=false, initialDocumentId:String?=null, initialDuplicateId:String?=null, initialQuotationId:String?=null,initialQuotationRevisionId:String?=null,initialOrderId:String?=null, vm: AccountSalesViewModel = viewModel()) {
+fun AccountSalesScreen(initialType: String?, padding: PaddingValues, navigate:(String)->Unit={}, initialProjectId:String?=null, projectMode:Boolean=false, initialDocumentId:String?=null, initialDuplicateId:String?=null, initialQuotationId:String?=null,initialQuotationRevisionId:String?=null,initialOrderId:String?=null,initialBranchId:String?=null,initialSourceDocumentId:String?=null, vm: AccountSalesViewModel = viewModel()) {
     val state = vm.state.collectAsStateWithLifecycle().value
     var printTarget by remember { mutableStateOf<com.salespunch360.mobile.account.SalesDocumentRow?>(null) }
     LaunchedEffect(initialDocumentId) { initialDocumentId?.let(vm::open) }
     LaunchedEffect(initialType,state.options.types) { if (initialType != null && initialType!="SALES_INVOICE" && state.options.types.isNotEmpty()) vm.filter(initialType) }
-    var initialEditorOpened by remember(initialType, initialProjectId, projectMode,initialOrderId,initialDuplicateId,initialQuotationId,initialQuotationRevisionId) { mutableStateOf(false) }
-    LaunchedEffect(initialType, initialProjectId, projectMode,initialOrderId,initialDuplicateId,initialQuotationId,initialQuotationRevisionId, state.loading) {
-        if (!initialEditorOpened && (initialType == "SALES_INVOICE"||initialQuotationId!=null) && !state.loading && state.options.types.isNotEmpty()) {
+    var initialEditorOpened by remember(initialType, initialProjectId, projectMode,initialOrderId,initialDuplicateId,initialQuotationId,initialQuotationRevisionId,initialBranchId,initialSourceDocumentId) { mutableStateOf(false) }
+    LaunchedEffect(initialType, initialProjectId, projectMode,initialOrderId,initialDuplicateId,initialQuotationId,initialQuotationRevisionId,initialBranchId,initialSourceDocumentId, state.loading) {
+        if (!initialEditorOpened && (initialType == "SALES_INVOICE"||initialQuotationId!=null||initialBranchId!=null||initialSourceDocumentId!=null) && !state.loading && state.options.types.isNotEmpty()) {
             initialEditorOpened = true
-            if(initialOrderId!=null)vm.prepareOrder(initialOrderId) else if(initialQuotationId!=null&&initialQuotationRevisionId!=null&&initialType!=null)vm.convertQuotation(initialQuotationId,initialQuotationRevisionId,initialType) else if(initialDuplicateId!=null)vm.duplicateSale(initialDuplicateId) else if(initialType!=null)vm.newDocument(initialType, initialProjectId, projectMode)
+            if(initialOrderId!=null)vm.prepareOrder(initialOrderId) else if(initialQuotationId!=null&&initialQuotationRevisionId!=null&&initialType!=null)vm.convertQuotation(initialQuotationId,initialQuotationRevisionId,initialType) else if(initialDuplicateId!=null)vm.duplicateSale(initialDuplicateId) else if(initialType!=null)vm.newDocument(initialType, initialProjectId, projectMode,initialBranchId,initialSourceDocumentId)
         }
     }
     DisposableEffect(initialOrderId,initialQuotationId,initialQuotationRevisionId){onDispose{vm.cancelQuotationConversion()}}
