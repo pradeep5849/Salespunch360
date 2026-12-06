@@ -1,3 +1,4 @@
+import { commercialReadProjectScope } from "./commercial-read-scope";
 import { createHash, randomUUID } from "node:crypto";
 import { Prisma } from "@prisma/client";
 import { z } from "zod";
@@ -123,13 +124,13 @@ export async function appendSaleAttachmentsForActor(actor:ProjectActor,documentI
 export async function listSaleAttachmentsForActor(actor: ProjectActor, documentId: string) {
   await authorize(actor); z.string().guid().parse(documentId);
   return db.$transaction(async tx => {
-    if (!await tx.commercialDocument.findFirst({ where: { id: documentId, companyId: actor.companyId, type: "SALES_INVOICE", ...scope(actor) }, select: { id: true } })) throw new AuthorizationError();
+    if (!await tx.commercialDocument.findFirst({ where: { id: documentId, companyId: actor.companyId, type: "SALES_INVOICE", ...scope(actor), ...commercialReadProjectScope(actor) }, select: { id: true } })) throw new AuthorizationError();
     return tx.commercialAttachment.findMany({ where: { companyId: actor.companyId, documentId }, orderBy: { position: "asc" }, take: 50, select: metadataSelect });
   }, { isolationLevel: Prisma.TransactionIsolationLevel.RepeatableRead });
 }
 export async function downloadSaleAttachmentForActor(actor: ProjectActor, id: string) {
   await authorize(actor); z.string().guid().parse(id);
-  const row = await db.commercialAttachment.findFirst({ where: { id, companyId: actor.companyId, document: { type: "SALES_INVOICE", ...scope(actor) } } });
+  const row = await db.commercialAttachment.findFirst({ where: { id, companyId: actor.companyId, document: { type: "SALES_INVOICE", ...scope(actor), ...commercialReadProjectScope(actor) } } });
   if (!row) throw new AuthorizationError();
   const data = await privateStorage().get(row.storageKey);
   if (data.length !== row.sizeBytes || createHash("sha256").update(data).digest("hex") !== row.contentHash) throw new SaleAttachmentError("SALE_ATTACHMENT_CORRUPT");
