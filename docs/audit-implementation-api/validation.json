@@ -1,0 +1,616 @@
+{
+  "unchanged_main": {
+    "passed": 55,
+    "failed": 13,
+    "skipped": 0,
+    "cases": [
+      {
+        "name": "GET maps MOBILE_UNAUTHORIZED without consent reads/writes",
+        "status": "failed"
+      },
+      {
+        "name": "POST maps MOBILE_UNAUTHORIZED without consent reads/writes",
+        "status": "failed"
+      },
+      {
+        "name": "GET maps MOBILE_FORBIDDEN without consent reads/writes",
+        "status": "failed"
+      },
+      {
+        "name": "POST maps MOBILE_FORBIDDEN without consent reads/writes",
+        "status": "failed"
+      },
+      {
+        "name": "GET maps MOBILE_PHONE_VERIFICATION_REQUIRED without consent reads/writes",
+        "status": "failed"
+      },
+      {
+        "name": "POST maps MOBILE_PHONE_VERIFICATION_REQUIRED without consent reads/writes",
+        "status": "failed"
+      },
+      {
+        "name": "returns400 for malformed authenticated JSON without updating consent",
+        "status": "failed"
+      },
+      {
+        "name": "preserves strict consent validation and privacy-signal rejection",
+        "status": "passed"
+      },
+      {
+        "name": "keeps web origin rejection before any identity lookup",
+        "status": "passed"
+      },
+      {
+        "name": "retains consent reads and successful verified updates",
+        "status": "passed"
+      },
+      {
+        "name": "keeps auth infrastructure errors as sanitized503",
+        "status": "passed"
+      },
+      {
+        "name": "keeps find infrastructure errors as sanitized503",
+        "status": "passed"
+      },
+      {
+        "name": "failed consent storage stays503 and never reports successful consent",
+        "status": "passed"
+      },
+      {
+        "name": "purchase: unauthorized token returns401 before domain call",
+        "status": "passed"
+      },
+      {
+        "name": "purchase: forwards verified actor and ID with no-store response",
+        "status": "passed"
+      },
+      {
+        "name": "purchase: forbidden domain response stays403",
+        "status": "passed"
+      },
+      {
+        "name": "purchase: disabled module stays403",
+        "status": "passed"
+      },
+      {
+        "name": "purchase: unexpected error uses reference without private content",
+        "status": "passed"
+      },
+      {
+        "name": "sale: unauthorized token returns401 before domain call",
+        "status": "passed"
+      },
+      {
+        "name": "sale: forwards verified actor and ID with no-store response",
+        "status": "passed"
+      },
+      {
+        "name": "sale: forbidden domain response stays403",
+        "status": "passed"
+      },
+      {
+        "name": "sale: disabled module stays403",
+        "status": "passed"
+      },
+      {
+        "name": "sale: unexpected error uses reference without private content",
+        "status": "passed"
+      },
+      {
+        "name": "project: unauthorized token returns401 before domain call",
+        "status": "passed"
+      },
+      {
+        "name": "project: forwards verified actor and ID with no-store response",
+        "status": "passed"
+      },
+      {
+        "name": "project: forbidden domain response stays403",
+        "status": "passed"
+      },
+      {
+        "name": "project: disabled module stays403",
+        "status": "passed"
+      },
+      {
+        "name": "project: unexpected error uses reference without private content",
+        "status": "passed"
+      },
+      {
+        "name": "expense: unauthorized token returns401 before domain call",
+        "status": "passed"
+      },
+      {
+        "name": "expense: forwards verified actor and ID with no-store response",
+        "status": "passed"
+      },
+      {
+        "name": "expense: forbidden domain response stays403",
+        "status": "passed"
+      },
+      {
+        "name": "expense: disabled module stays403",
+        "status": "passed"
+      },
+      {
+        "name": "expense: unexpected error uses reference without private content",
+        "status": "passed"
+      },
+      {
+        "name": "import: unauthorized token returns401 before domain call",
+        "status": "passed"
+      },
+      {
+        "name": "import: forwards verified actor and ID with no-store response",
+        "status": "passed"
+      },
+      {
+        "name": "import: forbidden domain response stays403",
+        "status": "passed"
+      },
+      {
+        "name": "import: disabled module stays403",
+        "status": "passed"
+      },
+      {
+        "name": "import: unexpected error uses reference without private content",
+        "status": "passed"
+      },
+      {
+        "name": "purchase missing scoped document returns opaque404",
+        "status": "failed"
+      },
+      {
+        "name": "sale missing scoped document returns opaque404",
+        "status": "failed"
+      },
+      {
+        "name": "expense PATCH malformed JSON returns400 without mutation call",
+        "status": "passed"
+      },
+      {
+        "name": "replace: unauthorized token blocks mutation adapter",
+        "status": "passed"
+      },
+      {
+        "name": "replace: verified actor and route ID reach adapter",
+        "status": "passed"
+      },
+      {
+        "name": "replace: module denial from mutation adapter returns403",
+        "status": "passed"
+      },
+      {
+        "name": "replace: malformed JSON returns400 before adapter",
+        "status": "passed"
+      },
+      {
+        "name": "delete: unauthorized token blocks mutation adapter",
+        "status": "passed"
+      },
+      {
+        "name": "delete: verified actor and route ID reach adapter",
+        "status": "passed"
+      },
+      {
+        "name": "delete: module denial from mutation adapter returns403",
+        "status": "passed"
+      },
+      {
+        "name": "expense: unauthorized token blocks mutation adapter",
+        "status": "passed"
+      },
+      {
+        "name": "expense: verified actor and route ID reach adapter",
+        "status": "passed"
+      },
+      {
+        "name": "expense: module denial from mutation adapter returns403",
+        "status": "passed"
+      },
+      {
+        "name": "expense: malformed JSON returns400 before adapter",
+        "status": "passed"
+      },
+      {
+        "name": "expense action: unauthorized token blocks mutation adapter",
+        "status": "passed"
+      },
+      {
+        "name": "expense action: verified actor and route ID reach adapter",
+        "status": "passed"
+      },
+      {
+        "name": "expense action: module denial from mutation adapter returns403",
+        "status": "passed"
+      },
+      {
+        "name": "expense action: malformed JSON returns400 before adapter",
+        "status": "passed"
+      },
+      {
+        "name": "project action: unauthorized token blocks mutation adapter",
+        "status": "passed"
+      },
+      {
+        "name": "project action: verified actor and route ID reach adapter",
+        "status": "passed"
+      },
+      {
+        "name": "project action: module denial from mutation adapter returns403",
+        "status": "passed"
+      },
+      {
+        "name": "project action: malformed JSON returns400 before adapter",
+        "status": "passed"
+      },
+      {
+        "name": "execute import: unauthorized token blocks mutation adapter",
+        "status": "passed"
+      },
+      {
+        "name": "execute import: verified actor and route ID reach adapter",
+        "status": "passed"
+      },
+      {
+        "name": "execute import: module denial from mutation adapter returns403",
+        "status": "passed"
+      },
+      {
+        "name": "multipart import without file authenticates first and returns400",
+        "status": "failed"
+      },
+      {
+        "name": "valid multipart passes authenticated actor, file, type and strict update flag",
+        "status": "passed"
+      },
+      {
+        "name": "invalid import token returns401 even when the file is missing",
+        "status": "failed"
+      },
+      {
+        "name": "malformed authenticated multipart returns400 without calling import preview",
+        "status": "failed"
+      },
+      {
+        "name": "empty authenticated import file returns400 without preview",
+        "status": "failed"
+      }
+    ]
+  },
+  "patched_with_existing_contracts": {
+    "passed": 82,
+    "failed": 0,
+    "skipped": 0,
+    "cases": [
+      {
+        "name": "GET maps MOBILE_UNAUTHORIZED without consent reads/writes",
+        "status": "passed"
+      },
+      {
+        "name": "POST maps MOBILE_UNAUTHORIZED without consent reads/writes",
+        "status": "passed"
+      },
+      {
+        "name": "GET maps MOBILE_FORBIDDEN without consent reads/writes",
+        "status": "passed"
+      },
+      {
+        "name": "POST maps MOBILE_FORBIDDEN without consent reads/writes",
+        "status": "passed"
+      },
+      {
+        "name": "GET maps MOBILE_PHONE_VERIFICATION_REQUIRED without consent reads/writes",
+        "status": "passed"
+      },
+      {
+        "name": "POST maps MOBILE_PHONE_VERIFICATION_REQUIRED without consent reads/writes",
+        "status": "passed"
+      },
+      {
+        "name": "returns400 for malformed authenticated JSON without updating consent",
+        "status": "passed"
+      },
+      {
+        "name": "preserves strict consent validation and privacy-signal rejection",
+        "status": "passed"
+      },
+      {
+        "name": "keeps web origin rejection before any identity lookup",
+        "status": "passed"
+      },
+      {
+        "name": "retains consent reads and successful verified updates",
+        "status": "passed"
+      },
+      {
+        "name": "keeps auth infrastructure errors as sanitized503",
+        "status": "passed"
+      },
+      {
+        "name": "keeps find infrastructure errors as sanitized503",
+        "status": "passed"
+      },
+      {
+        "name": "failed consent storage stays503 and never reports successful consent",
+        "status": "passed"
+      },
+      {
+        "name": "final mobile route error contract separates Manager Only bootstrap access from the personal attendance endpoint",
+        "status": "passed"
+      },
+      {
+        "name": "final mobile route error contract allows canonical field-capable Sales and Field Manager attendance reads",
+        "status": "passed"
+      },
+      {
+        "name": "final mobile route error contract A001-F02 accepts supported long credentials and rejects invalid bounds without creating sessions",
+        "status": "passed"
+      },
+      {
+        "name": "final mobile route error contract keeps expected login credential failure opaque but classifies infrastructure failure as 500",
+        "status": "passed"
+      },
+      {
+        "name": "final mobile route error contract keeps logout idempotent but does not report success when revocation storage fails",
+        "status": "passed"
+      },
+      {
+        "name": "final mobile route error contract returns safe 500 responses for unexpected attendance, location, and bootstrap failures",
+        "status": "passed"
+      },
+      {
+        "name": "final mobile route error contract returns safe 500 responses for unexpected company, employee, and push failures",
+        "status": "passed"
+      },
+      {
+        "name": "final mobile route error contract preserves known company, employee, and push validation failures",
+        "status": "passed"
+      },
+      {
+        "name": "final mobile route error contract normalizes every expected employee business and branch failure",
+        "status": "passed"
+      },
+      {
+        "name": "final mobile route error contract returns a private EMAIL_IN_USE conflict for same-company duplicates",
+        "status": "passed"
+      },
+      {
+        "name": "final mobile route error contract returns a private EMAIL_IN_USE conflict for cross-company duplicates",
+        "status": "passed"
+      },
+      {
+        "name": "final mobile route error contract returns a private PHONE_IN_USE conflict for duplicate mobile numbers",
+        "status": "passed"
+      },
+      {
+        "name": "final mobile route error contract keeps unrelated P2002 failures on the safe unexpected path",
+        "status": "passed"
+      },
+      {
+        "name": "final mobile route error contract preserves password statuses and makes database failures safe",
+        "status": "passed"
+      },
+      {
+        "name": "purchase: unauthorized token returns401 before domain call",
+        "status": "passed"
+      },
+      {
+        "name": "purchase: forwards verified actor and ID with no-store response",
+        "status": "passed"
+      },
+      {
+        "name": "purchase: forbidden domain response stays403",
+        "status": "passed"
+      },
+      {
+        "name": "purchase: disabled module stays403",
+        "status": "passed"
+      },
+      {
+        "name": "purchase: unexpected error uses reference without private content",
+        "status": "passed"
+      },
+      {
+        "name": "sale: unauthorized token returns401 before domain call",
+        "status": "passed"
+      },
+      {
+        "name": "sale: forwards verified actor and ID with no-store response",
+        "status": "passed"
+      },
+      {
+        "name": "sale: forbidden domain response stays403",
+        "status": "passed"
+      },
+      {
+        "name": "sale: disabled module stays403",
+        "status": "passed"
+      },
+      {
+        "name": "sale: unexpected error uses reference without private content",
+        "status": "passed"
+      },
+      {
+        "name": "project: unauthorized token returns401 before domain call",
+        "status": "passed"
+      },
+      {
+        "name": "project: forwards verified actor and ID with no-store response",
+        "status": "passed"
+      },
+      {
+        "name": "project: forbidden domain response stays403",
+        "status": "passed"
+      },
+      {
+        "name": "project: disabled module stays403",
+        "status": "passed"
+      },
+      {
+        "name": "project: unexpected error uses reference without private content",
+        "status": "passed"
+      },
+      {
+        "name": "expense: unauthorized token returns401 before domain call",
+        "status": "passed"
+      },
+      {
+        "name": "expense: forwards verified actor and ID with no-store response",
+        "status": "passed"
+      },
+      {
+        "name": "expense: forbidden domain response stays403",
+        "status": "passed"
+      },
+      {
+        "name": "expense: disabled module stays403",
+        "status": "passed"
+      },
+      {
+        "name": "expense: unexpected error uses reference without private content",
+        "status": "passed"
+      },
+      {
+        "name": "import: unauthorized token returns401 before domain call",
+        "status": "passed"
+      },
+      {
+        "name": "import: forwards verified actor and ID with no-store response",
+        "status": "passed"
+      },
+      {
+        "name": "import: forbidden domain response stays403",
+        "status": "passed"
+      },
+      {
+        "name": "import: disabled module stays403",
+        "status": "passed"
+      },
+      {
+        "name": "import: unexpected error uses reference without private content",
+        "status": "passed"
+      },
+      {
+        "name": "purchase missing scoped document returns opaque404",
+        "status": "passed"
+      },
+      {
+        "name": "sale missing scoped document returns opaque404",
+        "status": "passed"
+      },
+      {
+        "name": "expense PATCH malformed JSON returns400 without mutation call",
+        "status": "passed"
+      },
+      {
+        "name": "replace: unauthorized token blocks mutation adapter",
+        "status": "passed"
+      },
+      {
+        "name": "replace: verified actor and route ID reach adapter",
+        "status": "passed"
+      },
+      {
+        "name": "replace: module denial from mutation adapter returns403",
+        "status": "passed"
+      },
+      {
+        "name": "replace: malformed JSON returns400 before adapter",
+        "status": "passed"
+      },
+      {
+        "name": "delete: unauthorized token blocks mutation adapter",
+        "status": "passed"
+      },
+      {
+        "name": "delete: verified actor and route ID reach adapter",
+        "status": "passed"
+      },
+      {
+        "name": "delete: module denial from mutation adapter returns403",
+        "status": "passed"
+      },
+      {
+        "name": "expense: unauthorized token blocks mutation adapter",
+        "status": "passed"
+      },
+      {
+        "name": "expense: verified actor and route ID reach adapter",
+        "status": "passed"
+      },
+      {
+        "name": "expense: module denial from mutation adapter returns403",
+        "status": "passed"
+      },
+      {
+        "name": "expense: malformed JSON returns400 before adapter",
+        "status": "passed"
+      },
+      {
+        "name": "expense action: unauthorized token blocks mutation adapter",
+        "status": "passed"
+      },
+      {
+        "name": "expense action: verified actor and route ID reach adapter",
+        "status": "passed"
+      },
+      {
+        "name": "expense action: module denial from mutation adapter returns403",
+        "status": "passed"
+      },
+      {
+        "name": "expense action: malformed JSON returns400 before adapter",
+        "status": "passed"
+      },
+      {
+        "name": "project action: unauthorized token blocks mutation adapter",
+        "status": "passed"
+      },
+      {
+        "name": "project action: verified actor and route ID reach adapter",
+        "status": "passed"
+      },
+      {
+        "name": "project action: module denial from mutation adapter returns403",
+        "status": "passed"
+      },
+      {
+        "name": "project action: malformed JSON returns400 before adapter",
+        "status": "passed"
+      },
+      {
+        "name": "execute import: unauthorized token blocks mutation adapter",
+        "status": "passed"
+      },
+      {
+        "name": "execute import: verified actor and route ID reach adapter",
+        "status": "passed"
+      },
+      {
+        "name": "execute import: module denial from mutation adapter returns403",
+        "status": "passed"
+      },
+      {
+        "name": "multipart import without file authenticates first and returns400",
+        "status": "passed"
+      },
+      {
+        "name": "valid multipart passes authenticated actor, file, type and strict update flag",
+        "status": "passed"
+      },
+      {
+        "name": "invalid import token returns401 even when the file is missing",
+        "status": "passed"
+      },
+      {
+        "name": "malformed authenticated multipart returns400 without calling import preview",
+        "status": "passed"
+      },
+      {
+        "name": "empty authenticated import file returns400 without preview",
+        "status": "passed"
+      }
+    ]
+  }
+}

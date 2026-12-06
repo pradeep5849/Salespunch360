@@ -46,6 +46,9 @@ export const mobileAuthorizationFailure = (error: unknown) =>
     ? mobileJson({ error: "FORBIDDEN" }, 403)
     : null;
 export function mobileUnexpected(category: string, error: unknown) {
+  if (error instanceof Error && error.message === "NOT_FOUND" &&
+      ["MOBILE_ACCOUNT_SALES_DETAIL", "MOBILE_PURCHASE_DETAIL"].includes(category))
+    return mobileJson({ error: "NOT_FOUND" }, 404);
   if(error instanceof ZodError && /^MOBILE_(MONEY|LOAN|OWNER|CHEQUE|ASSET_FUNDING)/.test(category))
     return mobileJson(moneyValidationFeedback(error),400);
   if (error instanceof ZodError || error instanceof SyntaxError)
