@@ -17,11 +17,12 @@ import com.salespunch360.mobile.VendorPaymentViewModel
 import com.salespunch360.mobile.ui.account.sales.SelectField
 
 @Composable
-fun VendorPaymentScreen(padding: PaddingValues,duplicateId:String?=null, initialBranchId:String?=null, vm: VendorPaymentViewModel = viewModel()) {
+fun VendorPaymentScreen(padding: PaddingValues,duplicateId:String?=null, initialBranchId:String?=null,requestedType:String?=null, vm: VendorPaymentViewModel = viewModel()) {
     var preview by remember{mutableStateOf<com.salespunch360.mobile.VendorPaymentRow?>(null)}
     val state = vm.state.collectAsStateWithLifecycle().value
-    LaunchedEffect(state.loading,initialBranchId){if(!state.loading)vm.initialBranch(initialBranchId)}
+    LaunchedEffect(state.loading,initialBranchId,requestedType,duplicateId){if(!state.loading)vm.initialRoute(requestedType,initialBranchId,duplicateId)}
     LaunchedEffect(duplicateId,state.loading){vm.duplicate(duplicateId)}
+    DisposableEffect(Unit){onDispose{vm.resetInitialRoute()}}
     val bills = state.bills.filter { it.branchId == state.branchId && it.vendorId == state.vendorId }
     LazyColumn(
         Modifier.fillMaxSize().padding(padding),
