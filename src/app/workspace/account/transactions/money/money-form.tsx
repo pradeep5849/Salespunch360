@@ -643,6 +643,21 @@ export function MoneyForm(props: Parameters<typeof LegacyMoneyForm>[0]) {
     props.allowedTypes,
     props.initialDraft?.type ?? props.initialType,
   );
+  if (!type) {
+    return (
+      <section>
+        <h2>Transaction type unavailable</h2>
+        <p role="alert">
+          This transaction type is not enabled for this Company or your
+          account. No payment or advance was created. Ask an Account Admin to
+          review access.
+        </p>
+        <Link href="/workspace/account/transactions/money">
+          Choose an available transaction type
+        </Link>
+      </section>
+    );
+  }
   return type.startsWith("CUSTOMER_") ? (
     <ReceiptEntry {...props} />
   ) : (

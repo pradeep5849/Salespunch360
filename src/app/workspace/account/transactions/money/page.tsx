@@ -11,6 +11,7 @@ import { enabledModulesForCompany } from "@/lib/account/modules";
 import { db } from "@/lib/db";
 import { MoneyForm } from "./money-form";
 import { resolveInitialMoneyType } from "@/lib/account/payment-discount";
+import Link from "next/link";
 const policies = {
   CUSTOMER_RECEIPT: ["SALES", "CUSTOMER_RECEIPTS"],
   CUSTOMER_ADVANCE: ["SALES", "CUSTOMER_ADVANCES"],
@@ -30,7 +31,8 @@ export default async function Page({
   const a = await requirePermission("ACCOUNT_SETTLEMENT_ENTRY");
   if (a.accountRole !== "ACCOUNT_ADMIN" && a.accountRole !== "ACCOUNTANT")
     throw new Error("Not authorized");
-  const duplicateId = (await searchParams).duplicateId,
+  const params = await searchParams;
+  const duplicateId = params.duplicateId,
     initialDraft = duplicateId
       ? await paymentDuplicateForActor(
           { ...a, companyId: a.companyId! },
@@ -48,9 +50,12 @@ export default async function Page({
     allowedTypes = Object.entries(policies)
       .filter(([, required]) => required.every((x) => enabled.includes(x)))
       .map(([type]) => type),
+    requestedTypeUnavailable = Boolean(
+      params.type && !allowedTypes.includes(params.type),
+    ),
     initialType = resolveInitialMoneyType(
       allowedTypes,
-      (await searchParams).type,
+      params.type,
     ),
     branchIds =
       a.branchAccessScope === "SELECTED_BRANCHES"
@@ -131,7 +136,19 @@ export default async function Page({
       {!initialType?.startsWith("CUSTOMER_") && (
         <h1>Receipts, payments and advances</h1>
       )}
-      {allowedTypes.length ? (
+      {requestedTypeUnavailable ? (
+        <section>
+          <h2>Transaction type unavailable</h2>
+          <p role="alert">
+            This transaction type is not enabled for this Company or your
+            account. No payment or advance was created. Ask an Account Admin to
+            review access.
+          </p>
+          <Link href="/workspace/account/transactions/money">
+            Choose an available transaction type
+          </Link>
+        </section>
+      ) : allowedTypes.length ? (
         <MoneyForm
           key={duplicateId ?? "new"}
           initialDraft={initialDraft}
