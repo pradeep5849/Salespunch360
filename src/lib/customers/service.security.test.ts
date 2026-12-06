@@ -35,10 +35,33 @@ describe("Customer creation boundary",()=>{
   expect(mocks.tx.lead.create).toHaveBeenCalledWith({data:{companyId:"company",branchId:"00000000-0000-0000-0000-000000000001",customerId:"customer",assignedUserId:"sales",createdByUserId:"admin",title:"Acme",contactName:"Acme",phone:"+12025550110",source:"MANUAL",stage:"NEW"}});
   expect(mocks.tx.leadActivity.create).toHaveBeenCalled();
  });
- it.each(["MANAGER","SALES"])("rejects %s Customer creation",async role=>{
+ it("allows a Field Manager to create a lead only for a directly managed Sales employee",async()=>{
+  mocks.role.mockResolvedValue({id:"manager",role:"MANAGER",salesRole:"MANAGER",managerType:"FIELD_MANAGER",companyId:"company"});
+  mocks.tx.user.findFirst.mockResolvedValue({id:"sales"});
+  await createCustomer({name:"Team lead",phone:"+12025550110",assignedUserId:"11111111-1111-4111-8111-111111111111"});
+  expect(mocks.tx.user.findFirst).toHaveBeenCalledWith({where:{id:"11111111-1111-4111-8111-111111111111",companyId:"company",isActive:true,salesAccessActive:true,salesRole:"SALES",managerId:"manager"},select:{id:true}});
+  expect(mocks.tx.lead.create).toHaveBeenCalledWith({data:{companyId:"company",branchId:"00000000-0000-0000-0000-000000000001",customerId:"customer",assignedUserId:"sales",createdByUserId:"manager",title:"Acme",contactName:"Acme",phone:"+12025550110",source:"MANUAL",stage:"NEW"}});
+ });
+ it("requires Field Managers to assign each created lead to Sales",async()=>{
+  mocks.role.mockResolvedValue({id:"manager",role:"MANAGER",salesRole:"MANAGER",managerType:"FIELD_MANAGER",companyId:"company"});
+  await expect(createCustomer({name:"Team lead",phone:"+12025550110"})).rejects.toThrow("ASSIGNMENT_REQUIRED");
+  expect(mocks.transaction).not.toHaveBeenCalled();
+ });
+ it("does not let a Field Manager assign a new lead outside their own team",async()=>{
+  mocks.role.mockResolvedValue({id:"manager",role:"MANAGER",salesRole:"MANAGER",managerType:"FIELD_MANAGER",companyId:"company"});
+  mocks.tx.user.findFirst.mockResolvedValue(null);
+  await expect(createCustomer({name:"Other team lead",phone:"+12025550110",assignedUserId:"11111111-1111-4111-8111-111111111111"})).rejects.toThrow("INVALID_ASSIGNMENT");
+  expect(mocks.tx.customer.create).not.toHaveBeenCalled();
+  expect(mocks.tx.lead.create).not.toHaveBeenCalled();
+ });
+ it("rejects Managers without Field Manager scope",async()=>{
+  mocks.role.mockResolvedValue({id:"manager",role:"MANAGER",salesRole:"MANAGER",managerType:"MANAGER_ONLY",companyId:"company"});
+  await expect(createCustomer({name:"Office lead",phone:"+12025550110"})).rejects.toThrow("NOT_AUTHORIZED");
+  expect(mocks.transaction).not.toHaveBeenCalled();
+ });
+ it("rejects ordinary Sales Customer creation",async()=>{
   mocks.role.mockRejectedValue(new Error("Not authorized"));
   await expect(createCustomer({name:"Acme",phone:"+12025550110"})).rejects.toThrow("Not authorized");
   expect(mocks.transaction).not.toHaveBeenCalled();
-  void role;
  });
 });
