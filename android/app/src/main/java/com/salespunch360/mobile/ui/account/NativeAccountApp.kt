@@ -4,6 +4,7 @@ import kotlinx.serialization.json.*
 import kotlinx.coroutines.launch
 import com.salespunch360.mobile.account.prepareDocumentShare
 import com.salespunch360.mobile.account.launchDocumentShare
+import com.salespunch360.mobile.account.nativePurchaseType
 import android.content.Intent
 import android.net.Uri
 import androidx.activity.compose.BackHandler
@@ -157,7 +158,7 @@ fun NativeAccountAuthenticatedApp(
         snackbarHost={state.error?.let{Snackbar{Row{Text(it,Modifier.weight(1f));TextButton(onClick=vm::retry){Text("Retry")}}}}}
     ){padding->
         val sales=salesType(state.selectedPath)
-        val purchase=purchaseType(state.selectedPath)
+        val purchase=nativePurchaseType(state.selectedPath)
         when{
             state.selectedPath==ACCOUNT_HOME->AccountHomeScreen(navigation,state.home,state.homeQuery,state.homeTypes,padding,vm::select,vm::searchHome,vm::downloadDocumentPdf,launcher=account?.transactionLauncher.orEmpty(),initialPartyMode=state.homePartyMode,onPartyMode=vm::setHomePartyMode,initialQuery=com.salespunch360.mobile.account.accountBranchQuery(state.selectedPath,account?.branch?.branchId,account?.branch?.mode=="COMPANY"))
             state.selectedPath==ACCOUNT_DASHBOARD->AccountDashboardScreen(state.dashboard,account?.branch?.branchName,state.refreshing,{vm.load(true)},padding,vm::select)
@@ -546,7 +547,6 @@ private fun masterKind(path:String)=when{
 
 private fun salesType(path:String)=if(path.startsWith("/workspace/account/transactions/new"))Regex("(?:\\?|&)type=([A-Z_]+)").find(path)?.groupValues?.get(1)?.takeIf{it in setOf("SALES_INVOICE","PROFORMA_INVOICE","SALES_ORDER","DELIVERY_CHALLAN","CREDIT_NOTE")} else null
 @Composable private fun formatMetric(raw:String,kind:String)=if(kind!="MONEY")raw else accountMoney(raw)
-private fun purchaseType(path:String)=if(path.startsWith("/workspace/account/transactions/new"))Regex("(?:\\?|&)type=([A-Z_]+)").find(path)?.groupValues?.get(1)?.takeIf{it in setOf("PURCHASE_BILL","PURCHASE_ORDER","DEBIT_NOTE")} else null
 private fun queryValue(path:String,key:String)=Regex("(?:\\?|&)${Regex.escape(key)}=([^&#]+)").find(path)?.groupValues?.get(1)
 
 private fun inventoryMode(path:String)=when{
