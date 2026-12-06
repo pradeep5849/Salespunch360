@@ -2,7 +2,7 @@ import { expect, it } from "vitest";
 import { z } from "zod";
 import { AuthorizationError } from "@/lib/auth/authorization";
 import { redirect } from "next/navigation";
-import { accountAction } from "./action-feedback";
+import { accountAction, accountErrorMessage } from "./action-feedback";
 it("confirms success only after the mutation resolves", async () => {
   let finish!: (v: string) => void;
   const pending = accountAction(
@@ -66,4 +66,7 @@ it("explains custom-field rejection without exposing implementation details",asy
  expect(required).toEqual({kind:"error",message:"Complete the required custom fields before saving."});
  const invalid=await accountAction(async()=>{throw new Error("INVALID_CUSTOM_FIELD:measurement")});
  expect(invalid.message).toBe("Check the value and format of the custom fields.");
+});
+it("explains a bounded report result without exposing an internal code",()=>{
+ expect(accountErrorMessage(new Error("REPORT_RESULT_LIMIT_EXCEEDED"))).toBe("This report contains too much data to generate at once. Narrow the date range or add filters, then try again.");
 });

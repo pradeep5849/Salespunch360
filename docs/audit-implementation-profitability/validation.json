@@ -1,0 +1,11 @@
+{
+  "findings": [
+    "A202-F01",
+    "A202-F02"
+  ],
+  "validation": {
+    "localFocusedTests": "BLOCKED_DEPENDENCIES_UNAVAILABLE_AFTER_WORKSPACE_DISK_LIMIT",
+    "productionMutation": false,
+    "schemaChange": false
+  }
+}

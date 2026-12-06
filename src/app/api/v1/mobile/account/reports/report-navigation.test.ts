@@ -50,3 +50,15 @@ it("native exports retain business filter validation", async () => {
     { foreignScope: "untrusted" },
   );
 });
+it("returns a clear retryable response when profitability reports exceed the safe materialization bound", async () => {
+  m.report.mockRejectedValue(new Error("REPORT_RESULT_LIMIT_EXCEEDED"));
+  const response = await report(new Request("http://localhost/api/v1/mobile/account/reports/invoices"), { params: Promise.resolve({ report: "invoices" }) });
+  expect(response.status).toBe(422);
+  expect(await response.json()).toMatchObject({ error: "REPORT_RESULT_LIMIT_EXCEEDED", message: expect.stringContaining("Narrow the date range") });
+});
+it("returns the same bounded-result response for native exports", async () => {
+  m.export.mockRejectedValue(new Error("REPORT_RESULT_LIMIT_EXCEEDED"));
+  const response = await exportReport(new Request("http://localhost/api/v1/mobile/account/reports/invoices/csv"), { params: Promise.resolve({ report: "invoices", format: "csv" }) });
+  expect(response.status).toBe(422);
+  expect(await response.json()).toMatchObject({ error: "REPORT_RESULT_LIMIT_EXCEEDED", message: expect.stringContaining("Narrow the date range") });
+});

@@ -56,3 +56,9 @@ it("does not silently discard unknown business filters", async () => {
     foreignScope: "untrusted",
   });
 });
+it("returns a clear bounded-result response for an oversized profitability export", async () => {
+  m.run.mockRejectedValue(new Error("REPORT_RESULT_LIMIT_EXCEEDED"));
+  const response = await GET(new NextRequest("http://localhost/api/account/reports/invoices/csv?generate=1&from=2026-01-01&to=2026-12-31"), { params: Promise.resolve({ report: "invoices", format: "csv" }) });
+  expect(response.status).toBe(422);
+  expect(await response.json()).toMatchObject({ error: "REPORT_RESULT_LIMIT_EXCEEDED", message: expect.stringContaining("Narrow the date range") });
+});
