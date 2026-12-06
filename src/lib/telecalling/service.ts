@@ -8,6 +8,8 @@ import { visibilityWhere } from "@/lib/leads/policy";
 import { assertActiveTelecallerEntitlement } from "@/lib/billing/telecaller";
 import { normalizeDialTiming, type DialTimingSource } from "./dial-timing";
 import { isTelecaller, SALES_HANDOFF_RESULTS, TELECALLING_RESULTS, type TelecallingResult } from "./policy";
+import { applySalesHandoffTransition, type SalesHandoffStatus } from "./handoff-transition";
+import { createSalesNotification } from "@/lib/sales-notifications/service";
 
 export type LeadCallHistoryItem={
  id:string; leadId:string; callerUserId:string; callerName:string; result:TelecallingResult; notes:string|null;
@@ -112,6 +114,7 @@ export async function recordLeadCall(input:{followUpTaskId?:string;leadId:string
   if(SALES_HANDOFF_RESULTS.has(result)&&lead.assignedUserId!==actor.id){
    const actionId=randomUUID();
    await tx.$executeRaw(Prisma.sql`INSERT INTO "lead_sales_actions" (id,"companyId","leadId","leadCallId","assignedUserId","createdByUserId",trigger,status,"createdAt","updatedAt") VALUES (${actionId}::uuid,${actor.companyId}::uuid,${lead.id}::uuid,${id}::uuid,${lead.assignedUserId}::uuid,${actor.id}::uuid,${result},'PENDING',NOW(),NOW())`);
+   await createSalesNotification(tx,{companyId:actor.companyId!,recipientUserId:lead.assignedUserId,actorUserId:actor.id,eventType:"SALES_HANDOFF_ASSIGNED",title:"New telecaller handoff",body:"A lead needs your attention after a telecaller call.",relatedEntityType:"LEAD_SALES_ACTION",relatedEntityId:actionId,navigationTarget:"/workspace/telecalling",dedupeKey:`SALES_HANDOFF_ASSIGNED:${actionId}`});
   }
  });
  return {id,result,handoffCreated:SALES_HANDOFF_RESULTS.has(result)&&lead.assignedUserId!==actor.id};
@@ -152,9 +155,9 @@ export async function listSalesActions():Promise<SalesActionItem[]>{
 export async function updateSalesAction(id:string,status:"ACKNOWLEDGED"|"ACTION_TAKEN"){
  const actor=await requireSalesWorkspaceForMutation();
  if(!actor.salesRole||isTelecaller(actor))throw new Error("NOT_AUTHORIZED");
- const rows=await db.$queryRaw<{id:string;assignedUserId:string;ownerManagerId:string|null}[]>(Prisma.sql`SELECT a.id,a."assignedUserId",owner."managerId" AS "ownerManagerId" FROM "lead_sales_actions" a JOIN "users" owner ON owner.id=a."assignedUserId" WHERE a.id=${id}::uuid AND a."companyId"=${actor.companyId}::uuid LIMIT 1`);
+ const rows=await db.$queryRaw<{id:string;assignedUserId:string;ownerManagerId:string|null;status:SalesHandoffStatus}[]>(Prisma.sql`SELECT a.id,a."assignedUserId",owner."managerId" AS "ownerManagerId",a.status FROM "lead_sales_actions" a JOIN "users" owner ON owner.id=a."assignedUserId" WHERE a.id=${id}::uuid AND a."companyId"=${actor.companyId}::uuid LIMIT 1`);
  const row=rows[0]; if(!row)throw new Error("NOT_FOUND");
  const supervisor=actor.salesRole==="PRIMARY_ADMIN"||actor.salesRole==="ADMIN"||(actor.salesRole==="MANAGER"&&(row.assignedUserId===actor.id||row.ownerManagerId===actor.id));
  if(row.assignedUserId!==actor.id&&!supervisor)throw new Error("NOT_AUTHORIZED");
- await db.$executeRaw(Prisma.sql`UPDATE "lead_sales_actions" SET status=${status},"acknowledgedAt"=CASE WHEN ${status}='ACKNOWLEDGED' AND "acknowledgedAt" IS NULL THEN NOW() ELSE "acknowledgedAt" END,"actionedAt"=CASE WHEN ${status}='ACTION_TAKEN' THEN NOW() ELSE "actionedAt" END,"updatedAt"=NOW() WHERE id=${id}::uuid AND "companyId"=${actor.companyId}::uuid`);
+ await applySalesHandoffTransition(row.status,status,()=>db.$executeRaw(Prisma.sql`UPDATE "lead_sales_actions" SET status=${status},"acknowledgedAt"=CASE WHEN ${status}='ACKNOWLEDGED' THEN COALESCE("acknowledgedAt",NOW()) ELSE "acknowledgedAt" END,"actionedAt"=CASE WHEN ${status}='ACTION_TAKEN' THEN COALESCE("actionedAt",NOW()) ELSE "actionedAt" END,"updatedAt"=NOW() WHERE id=${id}::uuid AND "companyId"=${actor.companyId}::uuid AND "assignedUserId"=${row.assignedUserId}::uuid AND ((${status}='ACKNOWLEDGED' AND status='PENDING') OR (${status}='ACTION_TAKEN' AND status IN ('PENDING','ACKNOWLEDGED')))`),async()=>{const latest=await db.$queryRaw<{status:SalesHandoffStatus}[]>(Prisma.sql`SELECT status FROM "lead_sales_actions" WHERE id=${id}::uuid AND "companyId"=${actor.companyId}::uuid`);return latest[0]?.status??null});
 }
