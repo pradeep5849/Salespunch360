@@ -13,7 +13,9 @@ export const CLEANUP_DATABASE_STAGES = [
   "CLEAR_CUSTOMER_VISIT_REFERENCE",
   "DELETE_ACCOUNT_DATA",
   "DEFER_TENANT_CONSTRAINTS",
+  "ENABLE_ACCOUNT_CLEANUP_GUARD",
   "DELETE_ADDITIONAL_TENANT_DATA",
+  "CLEAR_ACCOUNT_CLEANUP_GUARD",
   "DELETE_PUSH_DEVICES",
   "DELETE_SESSIONS",
   "DELETE_MOBILE_SESSIONS",
@@ -165,15 +167,15 @@ function lockedAdapter(tx: Prisma.TransactionClient, lockedCompanyId: string): L
       // Deferrable cross-module references are checked at transaction commit.
       // Non-deferrable child relationships are ordered explicitly above.
       await runCleanupDatabaseStage("DEFER_TENANT_CONSTRAINTS", () => tx.$executeRawUnsafe("SET CONSTRAINTS ALL DEFERRED"));
+      await runCleanupDatabaseStage("ENABLE_ACCOUNT_CLEANUP_GUARD", () => tx.$queryRaw`SELECT set_config('app.account_cleanup_company_id', ${companyId}, true)`);
       for (const table of additionalTenantTables) {
         await runCleanupDatabaseStage("DELETE_ADDITIONAL_TENANT_DATA", () => tx.$executeRaw(Prisma.sql`DELETE FROM ${Prisma.raw(`"${table}"`)} WHERE "companyId"=${id}`));
       }
-      await runCleanupDatabaseStage("DELETE_ACCOUNT_DATA", () => tx.$queryRaw`SELECT set_config('app.account_cleanup_company_id', ${companyId}, true)`);
       await runCleanupDatabaseStage("DELETE_ACCOUNT_DATA", () => tx.$executeRaw`UPDATE "ledger_accounts" SET "parentId"=NULL WHERE "companyId"=${id}`);
       for (const table of ["commercial_audit_events","payment_reminders","advance_applications","settlement_allocations","account_settlements","commercial_document_lines","commercial_documents","quotation_audit_events","quotation_shares","quotation_payment_schedules","quotation_adjustments","quotation_lines","quotation_revisions","quotation_documents","accounting_audit_events","journal_lines","journal_entries","accounting_period_locks","cost_centres","ledger_accounts","custom_field_definitions","work_packages","work_categories","account_products","account_services","account_categories","account_units","vendors","financial_years","numbering_series","account_settings"]) {
         await runCleanupDatabaseStage("DELETE_ACCOUNT_DATA", () => tx.$executeRaw(Prisma.sql`DELETE FROM ${Prisma.raw(`"${table}"`)} WHERE "companyId"=${id}`));
       }
-      await runCleanupDatabaseStage("DELETE_ACCOUNT_DATA", () => tx.$queryRaw`SELECT set_config('app.account_cleanup_company_id', '', true)`);
+      await runCleanupDatabaseStage("CLEAR_ACCOUNT_CLEANUP_GUARD", () => tx.$queryRaw`SELECT set_config('app.account_cleanup_company_id', '', true)`);
       const ordered = ["push_devices","sessions","mobile_sessions","email_verification_tokens","user_branch_accesses","follow_up_tasks","lead_activities","lead_deletion_audits","geofence_events","sales_targets","daily_travel_approvals","visit_photos","location_points","payment_transactions","company_subscriptions","billing_audit_events","customer_visits","leads","customers","attendances","billing_orders","branches"];
       for (const table of ordered) {
         const predicate = userOwned.has(table) ? Prisma.sql`"userId" IN (SELECT "id" FROM "users" WHERE "companyId"=${id})` : Prisma.sql`"companyId"=${id}`;

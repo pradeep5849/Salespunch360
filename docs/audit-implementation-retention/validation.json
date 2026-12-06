@@ -1,0 +1,12 @@
+{
+  "findings": [
+    "SVC230-F01",
+    "TENANT-PURGE-ACCOUNT-GUARD-F01"
+  ],
+  "validation": {
+    "localFocusedTests": "BLOCKED_DEPENDENCIES_UNAVAILABLE_AFTER_WORKSPACE_DISK_LIMIT",
+    "ci": "PENDING",
+    "productionMutation": false,
+    "schemaChange": false
+  }
+}
