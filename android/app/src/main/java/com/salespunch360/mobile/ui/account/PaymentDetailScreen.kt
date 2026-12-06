@@ -27,7 +27,7 @@ import kotlinx.serialization.json.*
    root.array("attachments").forEach{file->PaymentEvidenceShare(file.str("id"),file.str("displayName"),file.str("mimeType"))}
    Text("Applications",style=MaterialTheme.typography.titleMedium)
    val applications=root.array("applications");if(applications.isEmpty())Text("No applications.")
-   applications.forEach{row->Text("${row.str("number")} · ${row.str("status")} · ${accountMoney(row.str("amount"))}");row.str("href").takeIf{it.isNotBlank()&&it!="null"}?.let{href->TextButton(onClick={navigate(href)}){Text("Open linked document")}}}
+   applications.forEach{row->Text("${row.str("number")} · ${row.str("status")} · ${accountMoney(row.str("amount"))}");row.str("href").takeIf{it.isNotBlank()&&it!="null"}?.let{href->TextButton(onClick={navigate(com.salespunch360.mobile.account.nativeSettlementApplicationHref(href,row.str("type")))}){Text("Open linked document")}}}
    DocumentPrintActions(entry.str("printType"),id,entry.str("documentNumber"),preferredShareAs=root.str("shareAs"))
    if(root.bool("canDuplicate"))TextButton(onClick={navigate("/workspace/account/transactions/money?type=${entry.str("type")}&duplicateId=$id")}){Text("Duplicate payment")}
    Text("Opening, printing or preparing a duplicate does not post money. A duplicate is an unlinked new entry until you save it.")
