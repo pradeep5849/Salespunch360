@@ -1,4 +1,4 @@
-import{describe,expect,it}from"vitest";import{changeCommercialLineType,commercialLinePayload,newCommercialLine,resolveInitialCommercialDocumentType}from"./commercial-editor";import{availableCommercialDocumentTypes}from"@/lib/account/commercial";
+import{describe,expect,it}from"vitest";import{changeCommercialLineType,commercialLinePayload,newCommercialLine,resolveInitialCommercialDocumentType}from"./commercial-editor";import{availableCommercialDocumentTypes}from"@/lib/account/commercial";import{assertCommercialItemLine,resolveItemSettings}from"@/lib/account/item-settings-policy";
 describe("commercial editor module types",()=>{
  it("starts with a purchase type for a purchase-only company",()=>expect(availableCommercialDocumentTypes(["PURCHASES","PURCHASE_BILLS"],()=>true)[0]).toBe("PURCHASE_BILL"));
  it("starts with a sales type for a sales-only company",()=>expect(availableCommercialDocumentTypes(["SALES"],()=>true)[0]).toBe("SALES_INVOICE"));
@@ -8,5 +8,8 @@ describe("commercial editor module types",()=>{
  it("defaults only when no type is requested and preserves unavailable explicit requests",()=>{const available=availableCommercialDocumentTypes(["SALES"],()=>true);expect(resolveInitialCommercialDocumentType(available)).toBe("SALES_INVOICE");expect(resolveInitialCommercialDocumentType(available,"NOT_REAL")).toBe("");expect(resolveInitialCommercialDocumentType(available,"DELIVERY_CHALLAN")).toBe("")});
  it("omits blank master-backed tax but preserves explicit zero",()=>{expect(commercialLinePayload(newCommercialLine("PRODUCT")).taxRate).toBeUndefined();expect(commercialLinePayload({...newCommercialLine("PRODUCT"),taxRate:"0"}).taxRate).toBe("0")});
  it("keeps CUSTOM at a safe explicit zero",()=>expect(commercialLinePayload(newCommercialLine()).taxRate).toBe("0"));
+ it("omits the default untaxed custom value when item-wise tax is off",()=>{const line={...newCommercialLine("CUSTOM"),itemName:"Custom service",rate:"100"},payload=commercialLinePayload(line,false);expect(payload.taxRate).toBeUndefined();expect(()=>assertCommercialItemLine(resolveItemSettings({itemWiseTax:false}),payload)).not.toThrow()});
+ it("does not silently erase a nonzero custom tax override when item-wise tax is off",()=>{const payload=commercialLinePayload({...newCommercialLine("CUSTOM"),itemName:"Custom service",taxRate:"5"},false);expect(payload.taxRate).toBe("5");expect(()=>assertCommercialItemLine(resolveItemSettings({itemWiseTax:false}),payload)).toThrow("ITEM_TAX_DISABLED")});
+ it("preserves tax on source lines when item-wise tax is off",()=>expect(commercialLinePayload({...newCommercialLine("CUSTOM"),sourceCommercialLineId:"source-line",taxRate:"0"},false).taxRate).toBe("0"));
  it("clears stale custom tax and source when changing to a master-backed line",()=>{const changed=changeCommercialLineType({...newCommercialLine(),taxRate:"12",sourceId:"old-product"},"SERVICE");expect(changed.taxRate).toBe("");expect(changed.sourceId).toBe("")});
 });
