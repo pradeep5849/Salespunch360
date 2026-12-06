@@ -5,6 +5,8 @@ const mocks = vi.hoisted(() => ({
   accounts: vi.fn(),
   groups: vi.fn(),
   documents: vi.fn(),
+  expenses: vi.fn(),
+  journals: vi.fn(),
   branch: vi.fn(),
   branches: vi.fn(),
   access: vi.fn(),
@@ -24,6 +26,8 @@ vi.mock("@/lib/db", () => ({
     ledgerAccount: { findMany: mocks.accounts },
     journalLine: { groupBy: mocks.groups },
     commercialDocument: { findMany: mocks.documents },
+    expenseTransaction: { findMany: mocks.expenses },
+    journalEntry: { findMany: mocks.journals },
     branch: { findFirst: mocks.branch, findMany: mocks.branches },
     company: { findUnique: mocks.company },
     userBranchAccess: { findMany: mocks.access },
@@ -56,6 +60,8 @@ beforeEach(() => {
   mocks.accounts.mockResolvedValue([]);
   mocks.groups.mockResolvedValue([]);
   mocks.documents.mockResolvedValue([]);
+  mocks.expenses.mockResolvedValue([]);
+  mocks.journals.mockResolvedValue([]);
   mocks.webAuth.mockRejectedValue(new Error("NO_WEB_SESSION"));
   mocks.company.mockResolvedValue({
     productEdition: "SALESPUNCH360_ACCOUNT",
