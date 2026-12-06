@@ -5,6 +5,7 @@ import {db} from "@/lib/db";
 import {AuthorizationError} from "@/lib/auth/authorization";
 import {ACCOUNT_ROLE_PERMISSIONS} from "@/lib/auth/permissions";
 import {requireAccountModules} from "./modules";
+import {homeSettlementDocumentTarget} from "./home-settlement-target";
 import type {AccountBranchActor} from "./branch-context";
 import type {HomeSourceRow} from "./home-noncommercial";
 type Amount={toString():string};
@@ -23,6 +24,5 @@ export async function homeSettlementForActor(actor:AccountBranchActor,id:string)
  if(!row)return null;
  await requireAccountModules(actor,({CUSTOMER_RECEIPT:"CUSTOMER_RECEIPTS",CUSTOMER_ADVANCE:"CUSTOMER_ADVANCES",VENDOR_PAYMENT:"VENDOR_PAYMENTS",VENDOR_ADVANCE:"VENDOR_ADVANCES"} as const)[row.type]);
  const applications=await db.advanceApplication.findMany({where:{companyId:actor.companyId,advanceId:row.id},select:{id:true,amount:true,documentId:true,document:{select:{documentNumber:true,type:true,status:true}}}});
- const target=(doc:{type:string;documentNumber:string;status:string},id:string)=>({number:doc.documentNumber,status:doc.status,href:doc.type==="SALES_INVOICE"?`/workspace/account/sales/${id}`:`/workspace/account/transactions/${id}`});
- return{shareAs:normalizeTransactionPreferences((row.company?.accountSettings?.transactionDefaults as Record<string,unknown>|null)?.transactionPreferences).shareAs,billingName:row.billingName,billingAddress:row.billingAddress,attachments:row.attachments,entry:homeSettlementRow(row),branch:row.branch.name,paymentMode:row.paymentMode,reference:row.reference,notes:row.notes,discountAmount:row.discountAmount.toString(),applications:[...row.allocations.map(item=>({id:item.id,...target(item.document,item.documentId),amount:item.amount.toString(),discount:item.discountAmount.toString()})),...row.openingAllocations.map(item=>({id:item.id,number:`Opening balance ${item.openingBalance.effectiveDate.toISOString().slice(0,10)}`,status:"POSTED",href:null,amount:item.amount.toString(),discount:"0"})),...applications.map(item=>({id:item.id,...target(item.document,item.documentId),amount:item.amount.toString(),discount:"0"}))]};
+ return{shareAs:normalizeTransactionPreferences((row.company?.accountSettings?.transactionDefaults as Record<string,unknown>|null)?.transactionPreferences).shareAs,billingName:row.billingName,billingAddress:row.billingAddress,attachments:row.attachments,entry:homeSettlementRow(row),branch:row.branch.name,paymentMode:row.paymentMode,reference:row.reference,notes:row.notes,discountAmount:row.discountAmount.toString(),applications:[...row.allocations.map(item=>({id:item.id,...homeSettlementDocumentTarget(item.document,item.documentId),amount:item.amount.toString(),discount:item.discountAmount.toString()})),...row.openingAllocations.map(item=>({id:item.id,number:`Opening balance ${item.openingBalance.effectiveDate.toISOString().slice(0,10)}`,status:"POSTED",href:null,amount:item.amount.toString(),discount:"0"})),...applications.map(item=>({id:item.id,...homeSettlementDocumentTarget(item.document,item.documentId),amount:item.amount.toString(),discount:"0"}))]};
 }
