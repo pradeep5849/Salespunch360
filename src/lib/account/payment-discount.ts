@@ -5,4 +5,4 @@ export function paymentSettlementAmount(cash:string,discount:string){
  return `${total/BigInt(100)}.${String(total%BigInt(100)).padStart(2,"0")}`;
 }
 
-export function resolveInitialMoneyType(allowedTypes:readonly string[],requested?:string|null){return requested&&allowedTypes.includes(requested)?requested:allowedTypes[0]??""}
+export function resolveInitialMoneyType(allowedTypes:readonly string[],requested?:string|null){return requested==null?allowedTypes[0]??"":allowedTypes.includes(requested)?requested:""}
