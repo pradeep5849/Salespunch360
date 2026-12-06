@@ -101,6 +101,19 @@ describe("lead visit reference cleanup", () => {
     expect(harness.wasCommitted()).toBe(false);
   });
 
+  it("enables the company cleanup guard before deleting protected additional account tables", async () => {
+    const harness = cleanupTransaction();
+    await tenantCleanupDatabase.withLockedTenant(companyId, locked => locked.deleteTenant(companyId));
+
+    const statements = harness.statements.map(sqlText);
+    const guardIndex = statements.findIndex(sql => sql.includes("set_config('app.account_cleanup_company_id'"));
+    const attachmentDeleteIndex = statements.findIndex(sql => sql.includes('DELETE FROM "commercial_attachments"'));
+    const clearGuardIndex = statements.findIndex((sql, index) => index > guardIndex && sql.includes("set_config('app.account_cleanup_company_id'"));
+    expect(guardIndex).toBeGreaterThan(-1);
+    expect(attachmentDeleteIndex).toBeGreaterThan(guardIndex);
+    expect(clearGuardIndex).toBeGreaterThan(attachmentDeleteIndex);
+  });
+
   it("continues to attribute the constraint failure to CLEAR_LEAD_VISIT_REFERENCES", async () => {
     const failure = Object.assign(new Error("constraint violation"), { code: "P2010", meta: { code: "23514", constraint: "leads_source_visit_check" } });
     await expect(runCleanupDatabaseStage("CLEAR_LEAD_VISIT_REFERENCES", async () => { throw failure; })).rejects.toMatchObject({
