@@ -40,6 +40,6 @@ const branch=d.branchId?{branchId:d.branchId}:a.branchAccessScope==="SELECTED_BR
  inwardDocuments=normalizedDocuments.filter(row=>["PURCHASE_BILL","DEBIT_NOTE"].includes(row.type)),
  outwardDocuments=normalizedDocuments.filter(row=>["SALES_INVOICE","CREDIT_NOTE"].includes(row.type)),
  normalizedExpenses=eligibleExpenses.map(expense=>({taxableTotal:expense.taxableAmount,cgstTotal:expense.cgstAmount,sgstTotal:expense.sgstAmount,igstTotal:expense.igstAmount,cessTotal:expense.cessAmount,tdsAmount:Z,tcsAmount:Z,reverseCharge:false}));
-normalized.sort((left,right)=>left.date.getTime()-right.date.getTime()||left.number.localeCompare(right.number));
+normalized.sort((left,right)=>left.date.getTime()-right.date.getTime());
 return {rows:normalized,outward:summarizeTaxes(outwardDocuments),inward:summarizeTaxes([...inwardDocuments,...normalizedExpenses])};}
 export async function commercialTaxPayload(documentId:string,kind:"E_INVOICE"|"E_WAY",transport?:{dispatchFrom:string;deliveryTo:string;transporterId?:string;vehicleNumber?:string;distanceKm?:number}){const a=await taxActor(),doc=await db.commercialDocument.findFirst({where:{id:documentId,companyId:a.companyId,status:"POSTED",...(a.branchAccessScope==="SELECTED_BRANCHES"?{branchId:{in:a.branchIds??[]}}:{})},include:{lines:true}});if(!doc)throw new AuthorizationError();return kind==="E_INVOICE"?buildEInvoicePayload(doc):buildEWayBillPayload(doc,transport??{dispatchFrom:"",deliveryTo:""});}
