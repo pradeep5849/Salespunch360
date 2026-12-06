@@ -12,6 +12,8 @@ async function requireCompanyViewer() {
 }
 
 function assertCustomerAdmin(user:{salesRole:string|null}){if(user.salesRole!=="PRIMARY_ADMIN"&&user.salesRole!=="ADMIN")throw new Error("NOT_AUTHORIZED");}
+type CustomerCreator={id:string;companyId:string;salesRole:string|null;managerType?:string|null};
+function assertCustomerCreator(user:CustomerCreator){if(user.salesRole!=="PRIMARY_ADMIN"&&user.salesRole!=="ADMIN"&&!(user.salesRole==="MANAGER"&&user.managerType==="FIELD_MANAGER"))throw new Error("NOT_AUTHORIZED");}
 
 export async function searchCustomers(query = "") {
   const user = await requireCompanyViewer();
@@ -26,15 +28,16 @@ async function createLeadForCustomer(tx:Prisma.TransactionClient,companyId:strin
 export async function assignCustomer(raw:unknown){const admin=await requirePermissionForMutation("SALES_CUSTOMERS");if(!admin.companyId)throw new Error("NOT_AUTHORIZED");assertCustomerAdmin(admin);const companyId=admin.companyId;const d=assignCustomerSchema.parse(raw);const scope=await operationalBranchContext({id:admin.id,companyId:admin.companyId});return db.$transaction(async tx=>{const assignee=await tx.user.findFirst({where:{id:d.assignedUserId,companyId,isActive:true,salesAccessActive:true,OR:[{salesRole:"SALES"},{salesRole:"MANAGER",managerType:"FIELD_MANAGER"}]},select:{id:true}});if(!assignee)throw new Error("INVALID_ASSIGNMENT");const customer=await tx.customer.findFirst({where:{id:d.customerId,companyId,branchId:scope.branchId,assignedUserId:null},select:{id:true,name:true,phone:true,branchId:true}});if(!customer)throw new Error("CUSTOMER_NOT_FOUND");await resolveOperationalWriteBranch({id:assignee.id,companyId},customer.branchId,tx);const claimed=await tx.customer.updateMany({where:{id:customer.id,companyId,branchId:customer.branchId,assignedUserId:null},data:{assignedUserId:assignee.id}});if(claimed.count!==1)throw new Error("CUSTOMER_ALREADY_ASSIGNED");await createLeadForCustomer(tx,companyId,customer.branchId,admin.id,customer,assignee.id);});}
 
 export async function createCustomer(raw:CreateCustomerInput){const admin=await requirePermissionForMutation("SALES_CUSTOMERS");if(!admin.companyId)throw new Error("NOT_AUTHORIZED");return createCustomerForActor({...admin,companyId:admin.companyId},raw)}
-export async function createCustomerForActor(admin:{id:string;companyId:string;salesRole:string|null},raw:unknown){
- assertCustomerAdmin(admin);const companyId=admin.companyId,data=createCustomerSchema.parse(raw),branchId=await resolveOperationalWriteBranch({id:admin.id,companyId},data.branchId);
+export async function createCustomerForActor(admin:CustomerCreator,raw:unknown){
+ assertCustomerCreator(admin);const companyId=admin.companyId,data=createCustomerSchema.parse(raw),branchId=await resolveOperationalWriteBranch({id:admin.id,companyId},data.branchId),manager=admin.salesRole==="MANAGER";
+ if(manager&&!data.assignedUserId)throw new Error("ASSIGNMENT_REQUIRED");
  const hash=creationIntentHash({actorId:admin.id,branchId,name:data.name,phone:data.phone,assignedUserId:data.assignedUserId??null});
  const requestWhere=data.creationRequestKey?{companyId_creationRequestKey:{companyId,creationRequestKey:data.creationRequestKey}}:null;
  const replay=(row:NonNullable<Awaited<ReturnType<typeof db.customer.findUnique>>>)=>{if(row.branchId!==branchId)throw new Error("CREATION_REQUEST_CONFLICT");assertCreationIntent(row.creationRequestHash,hash);return publicCreationResult(row)};
  try{return await db.$transaction(async tx=>{
   const existing=requestWhere?await tx.customer.findUnique({where:requestWhere}):null;if(existing)return replay(existing);
   let assigneeId:string|undefined;
-  if(data.assignedUserId){const assignee=await tx.user.findFirst({where:{id:data.assignedUserId,companyId,isActive:true,salesAccessActive:true,OR:[{salesRole:"SALES"},{salesRole:"MANAGER",managerType:"FIELD_MANAGER"}]},select:{id:true}});if(!assignee)throw new Error("INVALID_ASSIGNMENT");assigneeId=assignee.id;await resolveOperationalWriteBranch({id:assigneeId,companyId},branchId,tx)}
+  if(data.assignedUserId){const assignee=await tx.user.findFirst({where:{id:data.assignedUserId,companyId,isActive:true,salesAccessActive:true,...(manager?{salesRole:"SALES",managerId:admin.id}:{OR:[{salesRole:"SALES"},{salesRole:"MANAGER",managerType:"FIELD_MANAGER"}]})},select:{id:true}});if(!assignee)throw new Error("INVALID_ASSIGNMENT");assigneeId=assignee.id;await resolveOperationalWriteBranch({id:assigneeId,companyId},branchId,tx)}
   const customer=await tx.customer.create({data:{name:data.name,phone:data.phone,companyId,branchId,assignedUserId:assigneeId,...(data.creationRequestKey?{creationRequestKey:data.creationRequestKey,creationRequestHash:hash}:{})}});
   if(assigneeId)await createLeadForCustomer(tx,companyId,branchId,admin.id,customer,assigneeId);
   return publicCreationResult(customer);
