@@ -65,6 +65,7 @@ const moneyColumns = new Set([
   "Value",
   "Revenue Base",
   "Actual Cost",
+  "Budget",
   "Budget Variance",
 ]);
 const dateColumns = new Set(["Date", "Due", "Expiry", "Manufactured"]);

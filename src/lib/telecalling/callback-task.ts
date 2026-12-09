@@ -6,7 +6,9 @@ import { createSalesNotification } from "@/lib/sales-notifications/service";
 /** Serialize Call outcomes per lead, then complete only this caller's source callbacks.
  * Explicit assigned Call tasks are completed by the existing assignee-only handler. */
 export async function lockCallbackLead(tx:Prisma.TransactionClient,companyId:string,leadId:string) {
- await tx.$queryRaw`SELECT id FROM leads WHERE id=${leadId}::uuid AND "companyId"=${companyId}::uuid FOR UPDATE`;
+ const [lead] = await tx.$queryRaw<{ assignedUserId: string }[]>`SELECT "assignedUserId" FROM leads WHERE id=${leadId}::uuid AND "companyId"=${companyId}::uuid FOR UPDATE`;
+ if (!lead) throw new Error("NOT_FOUND");
+ return lead.assignedUserId;
 }
 export async function reconcileCallbackTasksInTx(tx:Prisma.TransactionClient,input:{companyId:string;leadId:string;callerId:string;callId:string;nextCallbackAt:Date|null;notes:string|null}) {
  const lead=await tx.lead.findFirst({where:{id:input.leadId,companyId:input.companyId},select:{branchId:true}});

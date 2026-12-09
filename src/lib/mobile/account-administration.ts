@@ -413,12 +413,26 @@ export async function mobileUtilities(u: MobileAppPrincipal, kind: string,query:
     return verifyCompanyAccountDataForActor(a);
   }
   if(kind==="export-types")return (await import("@/lib/account/transfer-access")).availableTransferTypes(a);
-  if (kind === "imports")
-    return db.accountImportJob.findMany({
-      where: { companyId: a.companyId },
-      orderBy: { createdAt: "desc" },
+  if (kind === "imports") {
+    const importer = actor(u, "ACCOUNT_ACCOUNTS");
+    const { assertImportPreviewScope } = await import("@/lib/account/imports");
+    const jobs = await db.accountImportJob.findMany({
+      where: { companyId: importer.companyId },
+      orderBy: [{ createdAt: "desc" }, { id: "desc" }],
       take: 100,
+      select: { id: true, fileName: true, importType: true, status: true, createdAt: true, metadata: true },
     });
+    return jobs.flatMap(({ metadata, ...job }) => {
+      if (!metadata || typeof metadata !== "object" || !("rows" in metadata) || !Array.isArray(metadata.rows)) return [];
+      try {
+        assertImportPreviewScope(importer, metadata as never);
+        return [job];
+      } catch (error) {
+        if (error instanceof Error && error.message === "IMPORT_BRANCH_OUTSIDE_SCOPE") return [];
+        throw error;
+      }
+    });
+  }
   throw new Error("INVALID_SECTION");
 }
 

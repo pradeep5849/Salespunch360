@@ -4,6 +4,7 @@ const m = vi.hoisted(() => ({
   lead: vi.fn(),
   transaction: vi.fn(),
   notify: vi.fn(),
+  lock: vi.fn(),
   actor: {
     id: "11111111-1111-4111-8111-111111111111",
     companyId: "22222222-2222-4222-8222-222222222222",
@@ -33,7 +34,7 @@ vi.mock("@/lib/follow-up-tasks/telecaller-assignment", () => ({
   listAssignedTelecallerCallsForActor: vi.fn(async () => []),
 }));
 vi.mock("@/lib/telecalling/callback-task", () => ({
-  lockCallbackLead: vi.fn(),
+  lockCallbackLead: m.lock,
   reconcileCallbackTasksInTx: vi.fn(),
 }));
 vi.mock("@/lib/sales-notifications/service", () => ({ createSalesNotification: m.notify }));
@@ -60,6 +61,7 @@ beforeEach(() => {
     assignedUserId: salesOwnerId,
     assignedUser: { id: salesOwnerId, name: "Sales owner", designation: null },
   });
+  m.lock.mockResolvedValue(salesOwnerId);
   m.tx.$queryRaw.mockResolvedValue([]);
   m.tx.$executeRaw.mockResolvedValue(1);
   m.transaction.mockImplementation(async (work: (tx: typeof m.tx) => unknown) => work(m.tx));
@@ -84,4 +86,11 @@ for (const [name, call] of callers) it(`${name} notifies the current Sales owner
 for (const [name, call] of callers) it(`${name} does not create a handoff notification for an ordinary call result`, async () => {
   await call("CONNECTED");
   expect(m.notify).not.toHaveBeenCalled();
+});
+
+for (const [name, call] of callers) it(`${name} uses the owner read under lock after reassignment`, async () => {
+  const newOwner = "55555555-5555-4555-8555-555555555555";
+  m.lock.mockResolvedValue(newOwner);
+  await expect(call("INTERESTED")).resolves.toMatchObject({ handoffCreated: true });
+  expect(m.notify).toHaveBeenCalledWith(m.tx, expect.objectContaining({recipientUserId: newOwner}));
 });

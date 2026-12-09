@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { SaveFeedbackForm } from "./save-feedback";
+import { SaveFeedbackForm, SaveSubmitButton } from "./save-feedback";
 import { useEffect, useMemo, useRef, useState } from "react";
 import styles from "./tax-settings-reference.module.css";
 
@@ -15,8 +15,8 @@ export type CustomTaxGroup = {
 type Props = {
   customRates: CustomTaxRate[];
   customGroups: CustomTaxGroup[];
-  addRate: (fd: FormData) => Promise<void>;
-  addGroup: (fd: FormData) => Promise<void>;
+  addRate: (fd: FormData) => Promise<{ saveError: string } | void>;
+  addGroup: (fd: FormData) => Promise<{ saveError: string } | void>;
 };
 const STANDARD_RATES: CustomTaxRate[] = [
   { name: "CGST@0%", rate: 0 },
@@ -178,7 +178,7 @@ function TaxEntryDialog({
   close,
 }: {
   tab: "RATES" | "GROUPS";
-  action: (fd: FormData) => Promise<void>;
+  action: (fd: FormData) => Promise<{ saveError: string } | void>;
   close: () => void;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
@@ -255,7 +255,7 @@ function TaxEntryDialog({
         <button type="button" onClick={close}>
           Cancel
         </button>
-        <button type="submit">Save</button>
+        <SaveSubmitButton>Save</SaveSubmitButton>
       </SaveFeedbackForm>
     </dialog>
   );

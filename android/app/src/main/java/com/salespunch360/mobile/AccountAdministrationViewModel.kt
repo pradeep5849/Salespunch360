@@ -89,7 +89,7 @@ class AccountAdministrationViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     // Administration settings can use either object or array JSON payloads.
-    fun save(section: String, payload: JsonElement) {
+    fun save(section: String, payload: JsonElement, onResult: ((String?) -> Unit)? = null) {
         if (_state.value.loading) return
         _state.value = _state.value.copy(loading = true, error = null, message = null)
         viewModelScope.launch {
@@ -98,9 +98,13 @@ class AccountAdministrationViewModel(app: Application) : AndroidViewModel(app) {
                 else api.saveAccountAdministration("settings", section, payload)
             }.onSuccess {
                 _state.value = _state.value.copy(message = "Saved on server")
+                onResult?.invoke(null)
                 load(_state.value.mode)
             }.onFailure {
-                _state.value = _state.value.copy(loading = false, error = (it as? ApiException)?.serverMessage ?: "Settings could not be saved. Check the details and try again.")
+                if (it is kotlinx.coroutines.CancellationException) throw it
+                val error = (it as? ApiException)?.serverMessage ?: "Settings could not be saved. Check the details and try again."
+                _state.value = _state.value.copy(loading = false, error = if (onResult == null) error else null)
+                onResult?.invoke(error)
             }
         }
     }

@@ -35,7 +35,7 @@ class AccountUtilityViewModel(app: Application) : AndroidViewModel(app) {
 
     fun setRecycleQuery(value:String){_state.value=_state.value.copy(recycleQuery=value.take(160))}
     fun setRecycleType(value:String){_state.value=_state.value.copy(recycleType=value)}
-    fun load(mode: String, more: Boolean = false) {
+    fun load(mode: String, more: Boolean = false, initialImportId: String? = null) {
         if (_state.value.loading) return
         val recycleQuery=if(more)_state.value.recycleAppliedQuery else _state.value.recycleQuery
         val recycleType=if(more)_state.value.recycleAppliedType else _state.value.recycleType
@@ -57,6 +57,7 @@ class AccountUtilityViewModel(app: Application) : AndroidViewModel(app) {
             }.onSuccess {
                 val rows = if(mode == "recycle") JsonArray(it.filterNot { row -> row.jsonObject["hasMore"]?.jsonPrimitive?.booleanOrNull == true }) else it
                 _state.value = _state.value.copy(rows = if(more) JsonArray(_state.value.rows.toList() + rows.toList()) else rows, loading = false, error = null, verificationCompletedAt = if(mode == "verification") java.time.Instant.now().toString() else _state.value.verificationCompletedAt, recycleAppliedQuery=recycleQuery,recycleAppliedType=recycleType,recyclePage = page, recycleHasMore = mode == "recycle" && it.any { row -> row.jsonObject["hasMore"]?.jsonPrimitive?.booleanOrNull == true })
+                if (mode == "import" && initialImportId != null) openImport(initialImportId)
             }.onFailure {
                 _state.value = _state.value.copy(loading = false, error = it.message)
             }
@@ -70,6 +71,24 @@ class AccountUtilityViewModel(app: Application) : AndroidViewModel(app) {
             runCatching { api.uploadAccountImport(type, name, mime, bytes, update) }
                 .onSuccess { _state.value = _state.value.copy(preview = it, loading=false, message = "Validated on server") }
                 .onFailure { _state.value = _state.value.copy(loading=false,error = it.message) }
+        }
+    }
+
+    fun openImport(id: String) {
+        if (_state.value.loading) return
+        _state.value = _state.value.copy(loading = true, preview = null, error = null, message = null)
+        viewModelScope.launch {
+            runCatching { api.accountImport(id) }.onSuccess { job ->
+                val metadata = job["metadata"] as? JsonObject
+                _state.value = _state.value.copy(
+                    loading = false,
+                    preview = metadata?.let { JsonObject(it + ("job" to job)) },
+                    error = if (metadata == null) "The saved import has no available preview." else null
+                )
+            }.onFailure {
+                if (it is kotlinx.coroutines.CancellationException) throw it
+                _state.value = _state.value.copy(loading = false, error = "Unable to open this saved import.")
+            }
         }
     }
 

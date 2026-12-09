@@ -1,4 +1,10 @@
 export type ReceiptLink = { target: string; amount: string };
+export function allocationForTarget(target: string, amount: string) {
+  const [kind, id] = target.split(":");
+  return kind === "opening"
+    ? { openingBalanceId: id, amount }
+    : { documentId: id, amount };
+}
 export function receiptCents(value: string): bigint | null {
   return /^\d{1,16}(\.\d{1,2})?$/.test(value)
     ? BigInt(value.split(".")[0]) * BigInt(100) +
@@ -30,7 +36,7 @@ export function receiptLinkReview(
     )
       return {
         error:
-          "Each selected invoice needs one positive link amount within its outstanding balance.",
+          "Each selected transaction needs one positive link amount within its outstanding balance.",
         unused: amount - linked,
       };
     seen.add(row.target);
