@@ -1,0 +1,10 @@
+{
+  "reviewed_application_revision": "159a2acc9ed27b7654616511a660a3706f0957ed",
+  "latest_main": "9658bc0c8745a8057bd56ec4cea3bc0a95666be7",
+  "changed_paths": [
+    "package-lock.json",
+    "package.json",
+    "src/lib/reports/exceljs-archive-compatibility.test.ts"
+  ],
+  "application_source_change": "None: dependency manifests and one compatibility test only. Audit findings and source identity hashes remain applicable."
+}

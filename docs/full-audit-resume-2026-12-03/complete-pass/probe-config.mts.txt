@@ -1,0 +1,2 @@
+import {defineConfig} from 'vitest/config';
+export default defineConfig({resolve:{alias:{'@':'/tmp/full-audit-current/src'}},test:{maxWorkers:1,env:{DATABASE_URL:'postgresql://audit:audit@127.0.0.1:55444/audit_ci',DIRECT_URL:'postgresql://audit:audit@127.0.0.1:55444/audit_ci',AUTH_SECRET:'synthetic-audit-secret-not-production-20261203',PHONE_VERIFICATION_ENABLED:'false',FIRST_USE_PHONE_VERIFICATION_ENABLED:'false'}}});

@@ -1,0 +1,9 @@
+import {beforeEach,it,expect,vi} from 'vitest';
+const s=vi.hoisted(()=>({actor:{id:'manager',companyId:'company',role:'MANAGER',salesRole:'MANAGER',managerType:'MANAGER_ONLY',isActive:true,salesAccessActive:true,accountAccessActive:false,accountRole:null},transaction:vi.fn()}));
+vi.mock('@/lib/auth/session',()=>({getAuthenticatedUser:async()=>s.actor}));vi.mock('@/lib/db',()=>({db:{company:{findUnique:async()=>({productEdition:'SALESPUNCH360_PLUS'})},$transaction:s.transaction}}));vi.mock('next/navigation',()=>({redirect:()=>{throw new Error('REDIRECT')}}));
+import {requirePermissionForMutation,requirePermission} from '@/lib/auth/authorization';import {canAssign} from '@/lib/leads/policy';import {createLead} from '@/lib/leads/service';
+const own={id:'sales',salesRole:'SALES',isActive:true,salesAccessActive:true,managerId:'manager',managerType:null} as const;
+beforeEach(()=>{vi.clearAllMocks();s.actor.managerType='MANAGER_ONLY'});
+it('Manager Only can read and domain-assign own team but web create rejects at shared mutation boundary',async()=>{expect(canAssign(s.actor as never,own)).toBe(true);expect(await requirePermission('SALES_LEADS')).toMatchObject({id:'manager'});await expect(createLead({} as never)).rejects.toThrow('Not authorized');expect(s.transaction).not.toHaveBeenCalled()});
+it('Field Manager with same team authority passes the shared lead mutation boundary',async()=>{s.actor.managerType='FIELD_MANAGER';expect(canAssign(s.actor as never,own)).toBe(true);expect(await requirePermissionForMutation('SALES_LEADS')).toMatchObject({id:'manager'})});
+it('Manager Only personal field check-in mutation stays denied',async()=>{await expect(requirePermissionForMutation('SALES_CHECK_INS')).rejects.toThrow('Not authorized')});

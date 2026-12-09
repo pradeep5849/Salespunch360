@@ -1,0 +1,15 @@
+{
+  "page": "A205",
+  "date": "2026-11-27",
+  "mode": "AUDIT_ONLY",
+  "findings": [
+    {
+      "id": "A205-F01",
+      "severity": "Medium",
+      "status": "OPEN_RUNTIME_CONFIRMED_PRESENTATION",
+      "title": "Budget vs Actual omits the budget value",
+      "evidence": "Saved project budget400, actual cost125 and variance275; report shows contract1000, actual125, billed profit-125 and variance275, but no budget column.",
+      "recommendation": "Show budget alongside actual cost and variance; calculations tested here are correct."
+    }
+  ]
+}

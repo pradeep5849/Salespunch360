@@ -1,0 +1,7 @@
+{
+  "original_rows": 4567,
+  "current_source_anchors": 4555,
+  "retired_source_rows_with_replacement_review": 12,
+  "unresolved_source_identity_rows": 0,
+  "warning": "Reconciled source identities and feature retirements are not per-item behavior acceptance. No original item was silently removed."
+}

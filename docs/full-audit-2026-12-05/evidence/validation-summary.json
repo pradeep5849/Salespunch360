@@ -1,0 +1,46 @@
+{
+  "source_revision": "159a2acc9ed27b7654616511a660a3706f0957ed",
+  "source_unchanged_after_security_patch": true,
+  "passing_defect_probes_are_reproductions_not_fixes": true,
+  "batches": [
+    {
+      "file": "audit-dec05-final-probes.json",
+      "passed": 100,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "file": "audit-dec05-sql.json",
+      "passed": 27,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "file": "audit-dec05-travel-original.json",
+      "passed": 2,
+      "failed": 2,
+      "skipped": 0
+    },
+    {
+      "file": "audit-dec05-travel-clock.json",
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0
+    }
+  ],
+  "independent_ci": {
+    "run": 47405817906,
+    "head_sha": "86e99e7a323d61e2b8097065d358577bad3142ad",
+    "merged_tree_sha": "159a2acc9ed27b7654616511a660a3706f0957ed",
+    "unit_passed": 5187,
+    "unit_skipped": 211,
+    "browser_passed": 484,
+    "android": "tests/lint/release compilation passed",
+    "limitations": [
+      "No physical Android device acceptance",
+      "No live payment initiated",
+      "No real SMS/push provider delivery proof",
+      "No production financial-data certification"
+    ]
+  }
+}

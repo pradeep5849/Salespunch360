@@ -1,0 +1,13 @@
+{
+  "source_revision": "7ae78254574f101073e9bd0fb32cf71d53a5c30e",
+  "files": {
+    "src/lib/account/reports/service.ts": "68330c1e98cff6533c47e418b40e57058a7b41636c3cb15c74cad161fd83fc26",
+    "src/lib/account/tax.ts": "90ad7e7e431d8f102faf007b07a036cdf5ac51e1a7326137ebea6c2207077d79",
+    "src/lib/account/tax-preferences.ts": "48ff01a9f1c27c98a308145240a99ca19aef6bccb63fd3795ca6e69bb36ab8a7",
+    "src/lib/mobile/reference-settings.ts": "0a2c81f02a21a9805a255718e2266486e4910131fb74ca2009ec600b6aca9f36",
+    "src/app/api/v1/mobile/account/settings/[section]/route.ts": "fbc3f385e7f5136bdc67e1bc446c15c389ba4f8b9a0a267f379ac02b7f07c927",
+    "src/app/workspace/account/tax/[section]/page.tsx": "ef09b9a061ba1fab7aba09d830c3ec2d6eb5fe15fb5d6b6af36839f7b9355e8b",
+    "android/app/src/main/java/com/salespunch360/mobile/ui/account/admin/ReferenceSettingsViews.kt": "359191465fdaa94d98fde5f3d06b99862794c16879216d83f2f815f784687895",
+    "android/app/src/main/java/com/salespunch360/mobile/AccountAdministrationViewModel.kt": "1eb03b4bee996d6921662186db273dd28b42cab8b89bee8b7fa9a6865c801d2b"
+  }
+}

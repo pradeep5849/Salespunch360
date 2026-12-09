@@ -1,0 +1,49 @@
+{
+  "date": "2026-11-27",
+  "mode": "AUDIT_ONLY",
+  "source_revision": "7ae78254574f101073e9bd0fb32cf71d53a5c30e",
+  "findings": [
+    {
+      "id": "N197-F01",
+      "severity": "Medium",
+      "status": "OPEN_SOURCE_CALL_PATH_CONFIRMED_DEVICE_NOT_TESTED",
+      "title": "Native saved import detail route discards the job ID",
+      "affected_inventory_ids": [
+        "N156",
+        "N197"
+      ],
+      "evidence": [
+        "utilityMode maps both /utilities/import and /utilities/import/{id} to import. Dispatcher passes import type only, not job ID.",
+        "AccountUtilityScreen has no initial import ID; load(import) fetches the job list into rows, but import branch renders only a fresh-upload preview and not history rows.",
+        "ApiClient.accountImport(id) and scoped mobileImportDetail exist, but no screen/ViewModel consumes the detail method. Web detail route resolves saved job and preview.",
+        "Fresh upload preview and confirm path exists. The gap is resume/review of saved jobs, not all importing."
+      ],
+      "recommendation": "Wire scoped saved-job detail/resume and history navigation through job ID, revalidate preview and status before confirming; preserve role/company/branch and idempotency rules."
+    },
+    {
+      "id": "N261-F01",
+      "severity": "Medium",
+      "status": "OPEN_SOURCE_CALL_PATH_CONFIRMED_DEVICE_NOT_TESTED",
+      "title": "Native report route initialization omits supported entity filters",
+      "affected_inventory_ids": [
+        "N156",
+        "N261"
+      ],
+      "evidence": [
+        "AccountReportsScreen calls vm.context(initialQuery) before choosing/running report.",
+        "context reads dates, branch and several specialized fields but omits projectId, ledgerId, customerId, vendorId, ownerId and productId.",
+        "These fields exist in report state and filter/request builder; state starts empty, so a fresh /reports/customer-ledger?customerId=... link does not seed the requested customer.",
+        "No alternate query consumer was found in this initialization path. Existing manually chosen filters may remain in reused state because omitted fields are not reset. Actual rendered result/state reuse was not executed."
+      ],
+      "recommendation": "Initialize or clear every supported entity filter from the query consistently, validating against authorized options; test fresh/reused report screens and ensure displayed/exported request context stays aligned."
+    }
+  ],
+  "validation": {
+    "baseline_passed": 26,
+    "failed": 0,
+    "skipped": 0,
+    "kotlin_runtime_tests": 0,
+    "installed_device_acceptance": false,
+    "production_operations": false
+  }
+}

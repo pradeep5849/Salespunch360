@@ -1,0 +1,20 @@
+import {beforeEach,expect,it,vi} from 'vitest';
+const m=vi.hoisted(()=>({web:vi.fn(),mobile:vi.fn(),auth:vi.fn()}));
+vi.mock('@/lib/auth/authorization',()=>({AuthorizationError:class extends Error{}}));
+vi.mock('@/lib/account/exports',()=>({exportAccountData:m.web}));
+vi.mock('@/lib/mobile/account-administration',()=>({mobileExport:m.mobile}));
+vi.mock('@/lib/mobile/auth',()=>({authenticateMobileToken:m.auth}));
+vi.mock('@/lib/mobile/http',()=>({mobileUnauthorized:()=>null,mobileAuthorizationFailure:()=>null,mobileUnexpected:()=>new Response(null,{status:500})}));
+import {GET as web} from './src/app/api/account/utilities/export/[type]/route';
+import {GET as mobile} from './src/app/api/v1/mobile/account/exports/[type]/[format]/route';
+beforeEach(()=>vi.clearAllMocks());
+for(const [type,format] of [['private-keys','csv'],['items','zip'],['items','CSV'],['vendors','../../secrets']]){
+ it(`A113-F05 Web rejects ${type}/${format} before business data`,async()=>{
+ const r=await web(new Request(`https://example.test/export?format=${encodeURIComponent(format)}`),{params:Promise.resolve({type})});
+ expect(r.status).toBe(400);expect((await r.json()).error).toContain('supported');expect(m.web).not.toHaveBeenCalled();expect(m.auth).not.toHaveBeenCalled();
+ });
+ it(`A113-F05 Android API rejects ${type}/${format} before auth/data service`,async()=>{
+ const r=await mobile(new Request('https://example.test/export'),{params:Promise.resolve({type,format})});
+ expect(r.status).toBe(400);expect((await r.json()).error).toContain('Unsupported');expect(m.mobile).not.toHaveBeenCalled();expect(m.auth).not.toHaveBeenCalled();
+ });
+}

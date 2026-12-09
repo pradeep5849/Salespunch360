@@ -1,0 +1,184 @@
+{
+  "scope": "Current SSR components and current CSS in real Chromium; synthetic auth/company fixtures; not full application navigation or native device acceptance",
+  "css_sha256": "472907a57ff4c9d2ae0dbaeb1a6326230564f9c8691a38c49ff950039ac92117",
+  "passed": 16,
+  "failed": 0,
+  "cases": [
+    {
+      "role": "account-admin",
+      "mode": "single",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fieldset_visible": false,
+      "html_sha256": "c95e3fe34f3d9b70bd53898fb568009fdfccbc4724866669ec78d4e6b3ec9dc4",
+      "result": "PASS"
+    },
+    {
+      "role": "account-admin",
+      "mode": "multiple",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fieldset_visible": true,
+      "html_sha256": "83d63f4f40289fad2f109f136216724b31fda6c96c4131e4258638d135c38c66",
+      "result": "PASS"
+    },
+    {
+      "role": "accountant",
+      "mode": "single",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fieldset_visible": false,
+      "html_sha256": "48955d6812fac1e8a4f7e9d1b3320e6854a425c872184b11e9bed76747b2213a",
+      "result": "PASS"
+    },
+    {
+      "role": "accountant",
+      "mode": "multiple",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fieldset_visible": true,
+      "html_sha256": "cb53f4aaa02afa81b56c2ee74c9d1db6556464e4a2c3d042073ff3b445174614",
+      "result": "PASS"
+    },
+    {
+      "role": "project-manager",
+      "mode": "single",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fieldset_visible": false,
+      "html_sha256": "11f1e9d7357a269ca57bcba52a352e66ebc3543f3a182e01fff19cc231ea6573",
+      "result": "PASS"
+    },
+    {
+      "role": "project-manager",
+      "mode": "multiple",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fieldset_visible": true,
+      "html_sha256": "1927d9c54317e44243d069fe9e7f03c689e63a815432912e5152e05358e035f2",
+      "result": "PASS"
+    },
+    {
+      "role": "data-entry",
+      "mode": "single",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fieldset_visible": false,
+      "html_sha256": "fb54e99f39f17450ca96b70f42321972cfe7e492f32165e9ab31d6ac808bda6c",
+      "result": "PASS"
+    },
+    {
+      "role": "data-entry",
+      "mode": "multiple",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fieldset_visible": true,
+      "html_sha256": "9296dbca2e705d16c62765b13a08d971c5e3c380fdb6f7ce78a200b1aa3d6028",
+      "result": "PASS"
+    },
+    {
+      "role": "account-admin",
+      "mode": "single",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "fieldset_visible": false,
+      "html_sha256": "c95e3fe34f3d9b70bd53898fb568009fdfccbc4724866669ec78d4e6b3ec9dc4",
+      "result": "PASS"
+    },
+    {
+      "role": "account-admin",
+      "mode": "multiple",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "fieldset_visible": true,
+      "html_sha256": "83d63f4f40289fad2f109f136216724b31fda6c96c4131e4258638d135c38c66",
+      "result": "PASS"
+    },
+    {
+      "role": "accountant",
+      "mode": "single",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "fieldset_visible": false,
+      "html_sha256": "48955d6812fac1e8a4f7e9d1b3320e6854a425c872184b11e9bed76747b2213a",
+      "result": "PASS"
+    },
+    {
+      "role": "accountant",
+      "mode": "multiple",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "fieldset_visible": true,
+      "html_sha256": "cb53f4aaa02afa81b56c2ee74c9d1db6556464e4a2c3d042073ff3b445174614",
+      "result": "PASS"
+    },
+    {
+      "role": "project-manager",
+      "mode": "single",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "fieldset_visible": false,
+      "html_sha256": "11f1e9d7357a269ca57bcba52a352e66ebc3543f3a182e01fff19cc231ea6573",
+      "result": "PASS"
+    },
+    {
+      "role": "project-manager",
+      "mode": "multiple",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "fieldset_visible": true,
+      "html_sha256": "1927d9c54317e44243d069fe9e7f03c689e63a815432912e5152e05358e035f2",
+      "result": "PASS"
+    },
+    {
+      "role": "data-entry",
+      "mode": "single",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "fieldset_visible": false,
+      "html_sha256": "fb54e99f39f17450ca96b70f42321972cfe7e492f32165e9ab31d6ac808bda6c",
+      "result": "PASS"
+    },
+    {
+      "role": "data-entry",
+      "mode": "multiple",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "fieldset_visible": true,
+      "html_sha256": "9296dbca2e705d16c62765b13a08d971c5e3c380fdb6f7ce78a200b1aa3d6028",
+      "result": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,228 @@
+{
+  "run_id": 47467672869,
+  "head_sha": "66112421e13d165277d744ac2b20acbaa3115636",
+  "merge_commit": "9658bc0c8745a8057bd56ec4cea3bc0a95666be7",
+  "unit_and_global_coverage": {
+    "passed": 5190,
+    "failed": 0,
+    "skipped": 211
+  },
+  "security_coverage": {
+    "passed": 236,
+    "failed": 0,
+    "skipped": 4
+  },
+  "browser": {
+    "passed": 484,
+    "failed": 0,
+    "minutes": 14.3
+  },
+  "jobs": [
+    {
+      "id": 145508409912,
+      "name": "Android full regression",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install Android SDK packages",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run Android release tests and lint",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Assemble unsigned release for verification",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify release configuration",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 145508410145,
+      "name": "Web full regression",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Initialize containers",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm ci",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npx prisma generate",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npx prisma validate",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Exercise production-safe migration path on isolated database",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Prepare isolated database for real financial and Project regressions",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Rehearse upgrade from previous Account preference schema",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm run typecheck",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm run lint",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm test -- --maxWorkers=1",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm run test:coverage:global -- --maxWorkers=1",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm run test:coverage",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm run format:check",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm run check:dependencies",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Validate production environment contract",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm run build",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install browser dependencies",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Production browser, tenant, accessibility and performance gates",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Preserve failed or cancelled browser diagnostics",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Check isolated database backup and restoration",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Stop containers",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ]
+}

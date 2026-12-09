@@ -1,0 +1,12 @@
+2026-12-02T13:47:40.9865666Z Release gate passed: migration deployment
+2026-12-02T13:47:41.8661757Z Release gate passed: migration history verification
+2026-12-02T13:47:42.0218174Z Release gate passed: runtime schema verification
+2026-12-02T13:48:19.0051873Z ✓ Compiled successfully in 36.4s
+2026-12-02T13:48:19.0171537Z   Running TypeScript ...
+2026-12-02T13:49:34.7464139Z   Finished TypeScript in 76s ...
+2026-12-02T13:49:37.9864935Z   Generating static pages using 1 worker (0/309) ...
+2026-12-02T13:49:38.4105931Z   Generating static pages using 1 worker (77/309) 
+2026-12-02T13:49:38.4418268Z   Generating static pages using 1 worker (154/309) 
+2026-12-02T13:49:38.6980301Z   Generating static pages using 1 worker (231/309) 
+2026-12-02T13:49:39.0134623Z ✓ Generating static pages using 1 worker (309/309) in 1027ms
+2026-12-02T13:49:39.2204379Z Release gate passed: Next.js build

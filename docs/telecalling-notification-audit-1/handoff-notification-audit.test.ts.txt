@@ -1,0 +1,13 @@
+import {beforeEach,it,expect,vi} from 'vitest';
+const m=vi.hoisted(()=>({write:vi.fn(),notify:vi.fn(),actor:{id:'caller',companyId:'company',salesRole:'SALES',designation:'Telecaller'}}));
+vi.mock('@/lib/db',()=>({db:{lead:{findFirst:async()=>({id:'123e4567-e89b-42d3-a456-426614174000',companyId:'company',assignedUserId:'sales',assignedUser:{name:'Owner'}})},$transaction:async(fn:any)=>fn({$queryRaw:vi.fn(),$executeRaw:m.write,lead:{findFirst:async()=>({branchId:'branch'})},followUpTask:{updateMany:vi.fn(),create:async()=>({id:'task'})}})}}));
+vi.mock('@/lib/auth/authorization',()=>({requireSalesWorkspace:async()=>m.actor,requireSalesWorkspaceForMutation:async()=>m.actor}));
+vi.mock('@/lib/billing/telecaller',()=>({assertActiveTelecallerEntitlement:vi.fn()}));
+vi.mock('@/lib/billing/entitlement',()=>({effectiveEntitlement:async()=>({operationalWritesAllowed:true})}));
+vi.mock('@/lib/follow-up-tasks/service',()=>({syncLeadFollowUpAt:vi.fn()}));
+vi.mock('@/lib/sales-notifications/service',()=>({createSalesNotification:m.notify}));
+import {recordLeadCall} from './service';
+import {mobileRecordLeadCall} from '@/lib/mobile/telecalling';
+const paths=[['web',(result:string)=>recordLeadCall({leadId:'123e4567-e89b-42d3-a456-426614174000',result,nextCallbackAt:new Date(Date.now()+86400000)})],['mobile',(result:string)=>mobileRecordLeadCall(m.actor as any,{leadId:'123e4567-e89b-42d3-a456-426614174000',result,nextCallbackAt:new Date(Date.now()+86400000).toISOString()})]] as const;
+beforeEach(()=>vi.clearAllMocks());
+for(const [name,run] of paths){it.each(['INTERESTED','WANTS_VISIT','WANTS_QUOTATION'])(name+' %s creates handoff without Sales notification',async(result)=>{expect((await run(result)).handoffCreated).toBe(true);expect(m.write.mock.calls.some(([sql])=>sql.text.includes('INSERT INTO "lead_sales_actions"'))).toBe(true);expect(m.notify).not.toHaveBeenCalled()});it(name+' callback control notifies its caller',async()=>{await run('CALL_BACK');expect(m.notify).toHaveBeenCalledWith(expect.anything(),expect.objectContaining({recipientUserId:'caller',eventType:'FOLLOW_UP_ASSIGNED',navigationTarget:expect.stringContaining('/workspace/follow-up-tasks?')}))})}

@@ -1,0 +1,29 @@
+{
+  "date": "2026-11-27",
+  "mode": "AUDIT_ONLY",
+  "findings": [
+    {
+      "id": "API045-F01",
+      "severity": "Low",
+      "status": "OPEN_ACTUAL_ROUTE_WITH_MOCKED_AUTH_DOMAIN_CONFIRMED",
+      "title": "Import upload without file returns generic server error",
+      "evidence": [
+        "Actual multipart POST with type but no file returns500 SERVER_ERROR and referenceId.",
+        "Route throws INVALID_IMPORT_FILE before invoking authentication or preview adapter; mobileUnexpected has no recognized mapping for this code.",
+        "Valid multipart forwards authenticated actor, File/type and strict updateExisting flag to mocked preview. No real import occurs.",
+        "The domain also uses INVALID_IMPORT_FILE for invalid size, but size behavior was source-traced rather than separately invoked here."
+      ],
+      "recommendation": "Return controlled400 validation for missing/invalid file and appropriate413 if chosen for oversized uploads; maintain authorization and bounded parsing. Do not expose private exception details."
+    }
+  ],
+  "validation": {
+    "passed": 47,
+    "failed": 0,
+    "skipped": 0,
+    "new_mocked_route_cases": 24,
+    "existing_cases": 23,
+    "real_mutation": false,
+    "real_tokens_or_network": false,
+    "installed_device_acceptance": false
+  }
+}

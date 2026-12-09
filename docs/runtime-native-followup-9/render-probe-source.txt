@@ -1,0 +1,8 @@
+import {it,expect,vi} from 'vitest';
+import {renderToStaticMarkup} from 'react-dom/server';
+vi.mock('next/link',()=>({default:({children,...props}:{children:React.ReactNode;href:string})=><a {...props}>{children}</a>}));
+import {ProfitReportView} from './profit-report-view';
+const columns=['Invoice','Quantity','Revenue','COGS','Profit','Margin %','Date','Party','Type'];
+it('web bill cards preserve the generic credit-note destination and saved metadata',()=>{const html=renderToStaticMarkup(<ProfitReportView billWise data={{title:'Bill Wise Profit',columns,rows:[['CN1','-0.2500 pc','-25','-15','-10','40.00','2026-10-04','Audit party','CREDIT_NOTE']],rowLinks:['/workspace/account/transactions/credit']}}/>);expect(html).toContain('/workspace/account/transactions/credit');expect(html).toContain('credit note');expect(html).toContain('Audit party');expect(html).toContain('Inventory cost')});
+it('web party cards do not supply a distinguishing phone or detail link for identical names',()=>{const html=renderToStaticMarkup(<ProfitReportView billWise={false} data={{title:'Party Wise Profit',columns:columns.slice(0,6),rows:[['Audit party','1.0000','100','0','100','100.00'],['Audit party','1.0000','100','0','100','100.00']]}}/>);expect(html.match(/<h2>Audit party<\/h2>/g)).toHaveLength(2);expect(html).not.toContain('href=');expect(html).not.toContain('9999999901')});
+it('saved labels and document text remain escaped',()=>{const html=renderToStaticMarkup(<ProfitReportView billWise={false} data={{title:'Party Wise Profit',columns:columns.slice(0,6),rows:[['<script>bad()</script>','1','100','0','100','100.00']]}}/>);expect(html).not.toContain('<script>bad()');expect(html).toContain('&lt;script&gt;')});

@@ -1,0 +1,11 @@
+import pathlib,re,os,subprocess
+r=pathlib.Path('/tmp/full-audit-current');env=os.environ.copy();node=pathlib.Path('/workspace/full-audit-node-path.txt').read_text().strip();env['PATH']=str(pathlib.Path(node).parent)+':'+env['PATH']
+for p in r.glob('src/**/*.integration.test.ts'):
+ for key in re.findall(r'process\.env\.([A-Z_]*DATABASE_URL)',p.read_text()):env[key]='postgresql://test:test@127.0.0.1:5432/full_audit_ci'
+env['ACCOUNT_INTEGRATION_DATABASE_URL']='postgresql://test:test@127.0.0.1:5432/full_audit_test'
+env['ANALYTICS_INTEGRATION_DATABASE_URL']='postgresql://test:test@127.0.0.1:5432/analytics_ci'
+env['ACCOUNT_MIGRATION_REHEARSAL_DATABASE_URL']='postgresql://test:test@127.0.0.1:5432/migration_audit_ci'
+files=sorted(str(p.relative_to(r)) for p in r.glob('src/**/*.integration.test.ts'))
+with open('/workspace/full-audit-complete-integration.log','w') as f:
+ p=subprocess.run([node,str(r/'node_modules/vitest/vitest.mjs'),'run',*files,'--maxWorkers=1','--reporter=json','--outputFile=/workspace/full-audit-complete-integration.json'],cwd=r,env=env,stdout=f,stderr=subprocess.STDOUT)
+raise SystemExit(p.returncode)

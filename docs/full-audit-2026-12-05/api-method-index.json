@@ -1,0 +1,3012 @@
+[
+  {
+    "path": "src/app/api/account/backup/google/callback/route.ts",
+    "sha256": "daa69c610cb1cf063102aff7860f35bf1d0fe3e2a29f35df84d376f815c69ea4",
+    "declared_methods": [
+      "GET"
+    ],
+    "auth_and_integrity_hints": [
+      "requirePermissionForMutation"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/account/backup/google/connect/route.ts",
+    "sha256": "012ec3b4b733c7db12d10c1e63c129e1de6aaf367050c5ba74e6e05cd8e55f00",
+    "declared_methods": [
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "mutationGuard",
+      "requirePermissionForMutation"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/account/backup/google/run/route.ts",
+    "sha256": "bda035f1a43ec24d1c9fad05a9b128fa37e7b8bb26641638373c3636ae92c128",
+    "declared_methods": [
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "mutationGuard",
+      "requirePermissionForMutation"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/account/inventory/stock-summary/[format]/route.ts",
+    "sha256": "2e87275487434ce1858518f3eeda03b94636059bad133f0ef9981cda789d2d50",
+    "declared_methods": [
+      "GET"
+    ],
+    "auth_and_integrity_hints": [
+      "requirePermission"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/account/item-photos/[kind]/[id]/route.ts",
+    "sha256": "af1ee115a28897038a9d809c374919296aecc1d9c08b759f71e472e331780b57",
+    "declared_methods": [
+      "GET"
+    ],
+    "auth_and_integrity_hints": [
+      "requirePermission"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/account/money/transfers/[id]/image/route.ts",
+    "sha256": "98bf8e78843cb8b653ce41c44978a206e0f097908128f2b5384eca077d6a45be",
+    "declared_methods": [
+      "GET"
+    ],
+    "auth_and_integrity_hints": [
+      "requirePermission"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/account/numbering-restart/route.ts",
+    "sha256": "0ce492b31ae73ba906191a542bce1ff2a754a94702899dd50d61d55bdbde34e9",
+    "declared_methods": [
+      "GET",
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "requirePermissionForMutation"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/account/party-transfers/[id]/photo/route.ts",
+    "sha256": "602a25f8f4c35bb18deee69a1eadc3ec1f6dcdb02ba563094f7b66ced6d8182e",
+    "declared_methods": [
+      "GET"
+    ],
+    "auth_and_integrity_hints": [
+      "requirePermissionForMutation"
+    ],
+    "direct_test_imports": [
+      "src/lib/account/party-transfer-routes.test.ts"
+    ],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/account/party-transfers/[id]/reverse/route.ts",
+    "sha256": "3cb18c72bcfcc4022ef9420c187c69f8c93c7e93e8ed6b18669cc61163fd1310",
+    "declared_methods": [
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "mutationGuard",
+      "requirePermissionForMutation"
+    ],
+    "direct_test_imports": [
+      "src/lib/account/party-transfer-routes.test.ts"
+    ],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/account/party-transfers/[id]/route.ts",
+    "sha256": "2720b8cb2aad5d6f567e5f512ac5a16e8fc44925f6daa2b7838ccbebcdaf0d44",
+    "declared_methods": [
+      "GET"
+    ],
+    "auth_and_integrity_hints": [
+      "requirePermissionForMutation"
+    ],
+    "direct_test_imports": [
+      "src/lib/account/party-transfer-routes.test.ts"
+    ],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/account/party-transfers/route.ts",
+    "sha256": "b40697d1ba95e3a62fe002576bf16b06edabc477d80cf36029068995a574c3f5",
+    "declared_methods": [
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "mutationGuard",
+      "requirePermissionForMutation"
+    ],
+    "direct_test_imports": [
+      "src/lib/account/party-transfer-routes.test.ts"
+    ],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/account/payment-attachments/[id]/route.ts",
+    "sha256": "eb7b1181028bbc02ba09318f5675bf631a797cbe0719d4e1487b59d2bbdd1bd9",
+    "declared_methods": [
+      "GET"
+    ],
+    "auth_and_integrity_hints": [
+      "requirePermission"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/account/print/[documentType]/[id]/route.ts",
+    "sha256": "42b6f951289744e6b5e874c974d8425da7194fbdedb1c78e30bed1eb4202173b",
+    "declared_methods": [
+      "GET"
+    ],
+    "auth_and_integrity_hints": [],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/account/quotation-attachments/[id]/route.ts",
+    "sha256": "907480e0ebb5740a4c4d6394c5b7ae45bbe2760de92c81e711406a2db276b09f",
+    "declared_methods": [
+      "GET",
+      "DELETE"
+    ],
+    "auth_and_integrity_hints": [
+      "mutationGuard",
+      "requirePermission",
+      "requirePermissionForMutation"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/account/quotations/[id]/attachments/route.ts",
+    "sha256": "9426704e2dee3c4f46b5536a88430a387a875a2cf49a53f2583dc31022e1fcaa",
+    "declared_methods": [
+      "GET",
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "mutationGuard",
+      "requirePermission",
+      "requirePermissionForMutation"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/account/quotations/with-attachments/route.ts",
+    "sha256": "04e78ef66606be646864e80ea08dfaa143f921d51121d10a9d22b1628f8c54c0",
+    "declared_methods": [
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "mutationGuard",
+      "requirePermissionForMutation"
+    ],
+    "direct_test_imports": [
+      "src/lib/quotations/creation-attachments-route.test.ts"
+    ],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/account/reports/[report]/[format]/route.ts",
+    "sha256": "3d74b125b614afd8d6ae2c8e9d4e6819632b24a7b87fe3bbcd9edd4cc442f198",
+    "declared_methods": [
+      "GET"
+    ],
+    "auth_and_integrity_hints": [
+      "requirePermission"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/account/sale-attachments/[id]/route.ts",
+    "sha256": "a6ac98125a497240a961629492c9556e14f9904c098ddd7e2987042dc251053c",
+    "declared_methods": [
+      "GET"
+    ],
+    "auth_and_integrity_hints": [
+      "requirePermission"
+    ],
+    "direct_test_imports": [
+      "src/lib/account/sale-attachment-routes.test.ts"
+    ],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/account/sales/[id]/attachments/route.ts",
+    "sha256": "b50130fa2a6372b8c71b283ab76670903008c95b86348c4152f5c8dfa401ae7f",
+    "declared_methods": [
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "mutationGuard",
+      "requirePermissionForMutation"
+    ],
+    "direct_test_imports": [
+      "src/lib/account/sale-attachment-routes.test.ts"
+    ],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/account/sales/[id]/with-attachments/route.ts",
+    "sha256": "2e5be87c0b0b905fb65c3e26a457b86a139effb60156e8a73433276a8e7044ee",
+    "declared_methods": [
+      "PATCH"
+    ],
+    "auth_and_integrity_hints": [
+      "mutationGuard",
+      "requirePermissionForMutation"
+    ],
+    "direct_test_imports": [
+      "src/lib/account/sale-attachment-routes.test.ts"
+    ],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/account/sales/with-attachments/route.ts",
+    "sha256": "551e1159d40f5d0211f30ebb4c28c78d46919e80ddac7cd65438ab5caf753640",
+    "declared_methods": [
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "mutationGuard",
+      "requirePermissionForMutation"
+    ],
+    "direct_test_imports": [
+      "src/lib/account/sale-attachment-routes.test.ts"
+    ],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/account/signature/[id]/route.ts",
+    "sha256": "b6635299e5da0196f48dee4eb7c7cc7dd2dc19178c71466599ae132944a8ce30",
+    "declared_methods": [
+      "GET"
+    ],
+    "auth_and_integrity_hints": [
+      "requirePermission"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/account/utilities/backup/[id]/route.ts",
+    "sha256": "df02984f6750e984bcd59062173346ee7b34a0ecccfe8b60dc601bcfdb614e67",
+    "declared_methods": [
+      "GET"
+    ],
+    "auth_and_integrity_hints": [
+      "requirePermission"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/account/utilities/backup/confirmed/route.ts",
+    "sha256": "e6a770bd2e1acc45e3354df72dfd68c5312e6571eb8dfbc674614b525f7317e9",
+    "declared_methods": [
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "requirePermissionForMutation"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/account/utilities/backup/route.ts",
+    "sha256": "4fba254edbe73874c51e36cf6aaeb04c2c1f1dfe4f5365a678555e7bb7d48097",
+    "declared_methods": [
+      "GET"
+    ],
+    "auth_and_integrity_hints": [],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/account/utilities/export/[type]/route.ts",
+    "sha256": "f83a973d5261615f62ce59a6008270d0081c612ecec564894eb4e3837ddc53a3",
+    "declared_methods": [
+      "GET"
+    ],
+    "auth_and_integrity_hints": [],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/account/utilities/restore/route.ts",
+    "sha256": "240b30167b62d4c0582781497fb8d732d5bcdba30a3adc203abdfe8fd215b45a",
+    "declared_methods": [
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "mutationGuard",
+      "requirePermissionForMutation"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/account/utilities/templates/[type]/route.ts",
+    "sha256": "1898e5153426560626347864644133fa4f019fb3228c5b0bf0e40db667d52405",
+    "declared_methods": [
+      "GET"
+    ],
+    "auth_and_integrity_hints": [],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/analytics/consent/route.ts",
+    "sha256": "d2f1561931cb890bb28bcef4b98a686624726d60a8d36ceb62c6c1b902bab169",
+    "declared_methods": [
+      "GET",
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken",
+      "getAuthenticatedUser"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/analytics/events/route.ts",
+    "sha256": "cbf59e152bb20f653f225bcbab66d97021e6e82c8b94e69e4c91b6a33424d62c",
+    "declared_methods": [
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "getAuthenticatedUser",
+      "requirePermissionForMutation"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/auth/firebase-web-config/route.ts",
+    "sha256": "fe1386b3d3420a4958b5e2925b8fd7e1a403e9b34e82873dc9a9cf7a2440aac8",
+    "declared_methods": [
+      "GET"
+    ],
+    "auth_and_integrity_hints": [],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/auth/phone-otp/confirm/route.ts",
+    "sha256": "491ad774aef0ed31387154a572ad0ca46e5f67c9aee29d426ebad7e6b285beeb",
+    "declared_methods": [
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticated",
+      "getAuthenticatedUser"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/auth/phone-otp/reserve/route.ts",
+    "sha256": "0b361a3f915b78a267f3bf070bb258d28725a6e416aca5dfba9af979fcee461f",
+    "declared_methods": [
+      "POST"
+    ],
+    "auth_and_integrity_hints": [],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/auth/session-status/route.ts",
+    "sha256": "d0566395f46421cabe0ebed4e64b36c6be5b1de63c7ecd459d9770ae3dde5bb1",
+    "declared_methods": [
+      "GET"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticated",
+      "authenticatedHome",
+      "getAuthenticatedUser"
+    ],
+    "direct_test_imports": [
+      "src/lib/auth/play-review-entry-points.test.ts"
+    ],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/billing/cart/route.ts",
+    "sha256": "b1a235d2b05d224472c2b909925d9cb9ddeb38d47826a4872ec795c94ffee7a9",
+    "declared_methods": [
+      "GET",
+      "PUT"
+    ],
+    "auth_and_integrity_hints": [
+      "requirePermissionForMutation"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/billing/cashfree/receipt/route.ts",
+    "sha256": "cf02c82841490f2500d36174274407ecda3a59957d37239e45667e6970c82805",
+    "declared_methods": [
+      "GET"
+    ],
+    "auth_and_integrity_hints": [
+      "requirePermissionForMutation"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/billing/cashfree/route.ts",
+    "sha256": "3a94bd2b631987f95d889b477d5fbeda8dd590fde7c4a244d8c3524436d0ba5a",
+    "declared_methods": [
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "requirePermissionForMutation"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/billing/cashfree/status/route.ts",
+    "sha256": "d34cd73d7c51ef261a9bcef397b322641fd3eed0e60164be3297e265a1b98834",
+    "declared_methods": [
+      "GET"
+    ],
+    "auth_and_integrity_hints": [],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/billing/cashfree/webhook/route.ts",
+    "sha256": "efc35dc9ae757d364838d3dec0521dffdb009c166c411056bca784ee8d8235ab",
+    "declared_methods": [
+      "POST"
+    ],
+    "auth_and_integrity_hints": [],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/billing/web-push/config/route.ts",
+    "sha256": "b785bc65012b2ff18a4fb035ed381081713359d82c14a3775d66657aaf8359d4",
+    "declared_methods": [
+      "GET"
+    ],
+    "auth_and_integrity_hints": [],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/billing/web-push/route.ts",
+    "sha256": "8c112260c901dd44651dbecaabab6fbed3e4908e49c47bef157501cded79f599",
+    "declared_methods": [
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "requirePermissionForMutation"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/company-logo/route.ts",
+    "sha256": "61f99f487c67e5d9a4a7d44c8f6110e434ce035f067bf2dd1315efab7c98ff52",
+    "declared_methods": [
+      "GET"
+    ],
+    "auth_and_integrity_hints": [
+      "requireUser"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/expense-attachments/[id]/route.ts",
+    "sha256": "a92107d081adf98802b18d8727e905b00ae8c4e9153d1855f0b54f97b5e9ce49",
+    "declared_methods": [
+      "GET"
+    ],
+    "auth_and_integrity_hints": [],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/health/route.ts",
+    "sha256": "d815d3d3c12d294b48e4f8adb18e0bfe85d397e4941106490aba44fe7814f4a5",
+    "declared_methods": [
+      "GET"
+    ],
+    "auth_and_integrity_hints": [],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/internal/account-backups/route.ts",
+    "sha256": "db3444a8d75658b9db2dbca160a6d97deaa0f503f5cc5eba8f5d3757d87f4c02",
+    "declared_methods": [
+      "POST"
+    ],
+    "auth_and_integrity_hints": [],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/internal/account-recycle-cleanup/route.ts",
+    "sha256": "0c467e344cd78a8c895a9e69d7c50f3fb54822ef4500bbeeffa5727e45d984ac",
+    "declared_methods": [
+      "POST"
+    ],
+    "auth_and_integrity_hints": [],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/internal/checkin-retention/route.ts",
+    "sha256": "a6c0541f532bc0a1bdd4ced667b6c9a636ac00a72f14be9e98312f9401060fa4",
+    "declared_methods": [
+      "POST"
+    ],
+    "auth_and_integrity_hints": [],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/internal/field-jobs/route.ts",
+    "sha256": "77d9e9bda6add0a780bfa69be7143a524ba6af28c7b2fe9126482a2634ec659d",
+    "declared_methods": [
+      "POST"
+    ],
+    "auth_and_integrity_hints": [],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/internal/follow-up-reminders/route.ts",
+    "sha256": "b0d4b5e4ef012190e3b0e6433a99a85e0da77addf215ccd1d971909d29049178",
+    "declared_methods": [
+      "POST"
+    ],
+    "auth_and_integrity_hints": [],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/mcp/route.ts",
+    "sha256": "db9caba2f608e4e41bea2f6eb16fedffa42f0b9562379949c8731b750dd94a4f",
+    "declared_methods": [
+      "POST",
+      "GET"
+    ],
+    "auth_and_integrity_hints": [],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/project-documents/[id]/route.ts",
+    "sha256": "51fc567003895d4dd99ac21d8d8c23a961d8d708b680b6aaac0d57522ee20331",
+    "declared_methods": [
+      "GET"
+    ],
+    "auth_and_integrity_hints": [],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/public/testimonials/[id]/image/route.ts",
+    "sha256": "67acc00cffbd3a14658d3d9ff0d97e27b8ea8cd8925ecc5cb2e116ad4f0451ac",
+    "declared_methods": [
+      "GET"
+    ],
+    "auth_and_integrity_hints": [],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/reports/[report]/excel/route.ts",
+    "sha256": "9ff47d6f6c830441fb38a23dba1005bb4219de2e65697c9e423aeb9b83433ba2",
+    "declared_methods": [
+      "GET"
+    ],
+    "auth_and_integrity_hints": [],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/reports/employees/route.ts",
+    "sha256": "7b9c6e68ddfe165837593c89b53ed641b8feaf0f580096a521d4147ffb5b3d6c",
+    "declared_methods": [
+      "GET"
+    ],
+    "auth_and_integrity_hints": [],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/accounting/cost-centres/route.ts",
+    "sha256": "a03cff43ee2e813bb654ca5ace97d07901e37d1c93e579419d1f4666755cbf2c",
+    "declared_methods": [
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/accounting/financial-years/close/route.ts",
+    "sha256": "ef8e9bb3cf1f4de2e28008946c487b4b2e1af7b653cd2010206ad55c47af879b",
+    "declared_methods": [
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/accounting/financial-years/preview-close/route.ts",
+    "sha256": "bc4230526b706783c8cdfb4485efc1d38b667eef6b23be5480bcec133008da37",
+    "declared_methods": [
+      "GET"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/accounting/financial-years/route.ts",
+    "sha256": "172b35d5088881b201830f65585061d5ed5390ea9020119d8bb2c57cd52eee95",
+    "declared_methods": [
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/accounting/journals/[id]/reverse/route.ts",
+    "sha256": "b017d883b625effdcf1006871261564565f713dcf79da78889002bfd0f9a9361",
+    "declared_methods": [
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/accounting/journals/[id]/route.ts",
+    "sha256": "a450e853793a01efd6bf58760d6e5fe5f8f1aab62ba79af4d159379c07b05cb9",
+    "declared_methods": [
+      "GET"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/accounting/journals/route.ts",
+    "sha256": "f9ad474a9fabaa50407a2b81d8b401d1000b4e387af87a5d10fb3ab7cd2c8adc",
+    "declared_methods": [
+      "POST",
+      "GET"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/accounting/ledgers/route.ts",
+    "sha256": "3e448714ff6232a525e46a03fdc4995145c2e876659936db675d779fd34fc7be",
+    "declared_methods": [
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/accounting/opening/route.ts",
+    "sha256": "d76c0b79c4c1fa749f1b2be135af82f8c55b223bee1a907a0c9b1166ea5b6f13",
+    "declared_methods": [
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/accounting/period-locks/route.ts",
+    "sha256": "efb566dbdb9f461736794359fc554fdaeb224979d2c7369a692395a1fe7a594d",
+    "declared_methods": [
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/accounting/route.ts",
+    "sha256": "9706fa021cb4d642f8c7eee84927ef2eb6f2a8da546b21e3eefce4988686e59c",
+    "declared_methods": [
+      "GET"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/assets/[id]/action/route.ts",
+    "sha256": "8a71cf972d509da688c857def27e8225b4de01d3a79eec7af00712f2b080faa9",
+    "declared_methods": [
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/assets/[id]/route.ts",
+    "sha256": "2d75fc141b06826ca9d643fb26b962aa906b727bdbb5d92f7784d0ac241e64e2",
+    "declared_methods": [
+      "GET",
+      "PATCH"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/assets/options/route.ts",
+    "sha256": "36982eb9f77bad614ad9dfce44684dd47ff43f3c4fedb52ccaf3cdfb03ed4b93",
+    "declared_methods": [
+      "GET"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/assets/route.ts",
+    "sha256": "115a48307b3d252269501b955c2e25da376364b478e1ad537d5a1fe760fae6de",
+    "declared_methods": [
+      "GET",
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/backup/route.ts",
+    "sha256": "4e74ed25ec1009e6a723abf615eb67ef6bf99d2f87c55a11af1818f75718da41",
+    "declared_methods": [
+      "GET"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/bootstrap/route.ts",
+    "sha256": "c562f62710fcc2b21309b46c789a3b300906f5ccfd017db5858e4a46bba9ccf2",
+    "declared_methods": [
+      "GET"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/dashboard/route.ts",
+    "sha256": "dd5250c2daad485adccddbd7c9a0de16aa1584ecdf8864ea72f9b19f8fe285d2",
+    "declared_methods": [
+      "GET"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/expense-attachments/[id]/route.ts",
+    "sha256": "b5e2d939d8fba8bec27f779eff7a317a1c6893d06de5f9e5b03c232f62c1a202",
+    "declared_methods": [
+      "GET"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/expense-categories/[id]/route.ts",
+    "sha256": "e30eed83adc19570b02ce57a6edf32c798247751900dd49986ab6845bcfc3ba5",
+    "declared_methods": [
+      "PATCH",
+      "DELETE"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/expense-categories/route.ts",
+    "sha256": "ba5415db2be869ea8eb405f024e9a6877d9f09c57ed41a4b4ffdf9d1d4c464be",
+    "declared_methods": [
+      "GET",
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/expense-items/[id]/photo/route.ts",
+    "sha256": "75a32b5feb70051011ab99120b40873264096c96319215c686234b145fbe6628",
+    "declared_methods": [
+      "GET"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/expense-items/route.ts",
+    "sha256": "91f3411cf7a1c07ba31ecfbc9225a85cfe7719f64da9b633eddff7fdc4b479fb",
+    "declared_methods": [
+      "GET",
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/expenses/[id]/action/route.ts",
+    "sha256": "2ee05cf9a7004a4557cbaf1507e71efe038ce1c3713edfa6a52f83a639add4e5",
+    "declared_methods": [
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/expenses/[id]/attachments/route.ts",
+    "sha256": "8273e092b0fcccf58c728fbdb509190a85bf8095585a02cc5e5a6544a539ea2d",
+    "declared_methods": [
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/expenses/[id]/route.ts",
+    "sha256": "dff7ff02f25b6450ee3a3aa78fefb0de0e501a648b7e320164d4519ac012b594",
+    "declared_methods": [
+      "GET",
+      "PATCH"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/expenses/options/route.ts",
+    "sha256": "1ee2edcd4c775d357b760d07ea1d989ad2d4fbbd62112fbca10bbc09af0fc8ca",
+    "declared_methods": [
+      "GET"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/expenses/recurring/[id]/route.ts",
+    "sha256": "d420b115c8e08987f6e2fae7405e09f707fd378a749e25bbe0e919047f6d2942",
+    "declared_methods": [
+      "PATCH"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/expenses/recurring/route.ts",
+    "sha256": "fdac944a6ee557736d2d67f61c32a264640e92392bd40c90903adc09f098078a",
+    "declared_methods": [
+      "POST",
+      "GET"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/expenses/route.ts",
+    "sha256": "97b989411c30cf941e96c626d29c7493e8f346cf7c21d179c3365d89d5c8753a",
+    "declared_methods": [
+      "GET",
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/exports/[type]/[format]/route.ts",
+    "sha256": "aed673eb0736cc00fc8d28f957a44da86b2acdffb9f29d351575e996b46af0ee",
+    "declared_methods": [
+      "GET"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/home/route.ts",
+    "sha256": "4b3f03b6ca15e14c556619602b6aeb685b9d5d99e175333a2570e44f804774d9",
+    "declared_methods": [
+      "GET"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/imports/[id]/execute/route.ts",
+    "sha256": "a2c7232d5ab9f3d2a1927193293a220affad1718609e50c10af2d39827b5aa77",
+    "declared_methods": [
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/imports/[id]/route.ts",
+    "sha256": "08af2873d3ebd954166b93690e141a2355a0777dec3df107f8e76cf540642ff5",
+    "declared_methods": [
+      "GET"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/imports/route.ts",
+    "sha256": "6a1084ec5747b902726a881948727408cb088beb98dafc7e7a37515907e3daa3",
+    "declared_methods": [
+      "GET",
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/inventory/adjustments/route.ts",
+    "sha256": "14a2cbed14f1e3820bccb622528d79783076995e4d0e01457731b9b7000cea30",
+    "declared_methods": [
+      "GET",
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/inventory/batches/route.ts",
+    "sha256": "37451e67483714539978935242fb8c330f9874b52b50ef8873d1074e5be1e6f5",
+    "declared_methods": [
+      "GET",
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/inventory/low-stock/route.ts",
+    "sha256": "ffb8b1ec80f07c61c82e9351ec7f43fc97e67c9d0da35b1754f317eaec77aa72",
+    "declared_methods": [
+      "GET"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/inventory/opening/route.ts",
+    "sha256": "b78ef9655b7d090eab71d6ca8bc03f768ed1008f59af6d7228a81e8b247aaeea",
+    "declared_methods": [
+      "GET",
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/inventory/options/route.ts",
+    "sha256": "2c97aa3a29c42f9d690144825e94b924e9ba4ebf758ef3e9ee66fedd4daec9c6",
+    "declared_methods": [
+      "GET"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/inventory/prices/route.ts",
+    "sha256": "0de272f3ec64480715db34b20cd86d2e34b79ef7e1b4fdfe7111b10b7764c418",
+    "declared_methods": [
+      "GET",
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/inventory/serials/route.ts",
+    "sha256": "3553d6176ca18075778a7247c0149f210ad60897bb603e34ce5de6ac89a0fae4",
+    "declared_methods": [
+      "GET",
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/inventory/stock/route.ts",
+    "sha256": "926907eccf81bff6937b49d1707a82cfda34155959f4430aaa9c06ee8442a545",
+    "declared_methods": [
+      "GET"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/inventory/stock-summary/[format]/route.ts",
+    "sha256": "6ac1b80345e55d007cc8b918cf0f404e232b882a29d89d159c99d4fa198630c6",
+    "declared_methods": [
+      "GET"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/inventory/stock-summary/route.ts",
+    "sha256": "93e4dfaa767d34a212ef5a88f81a0b0b3b20c46906327508efccbb34754e392f",
+    "declared_methods": [
+      "GET"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/inventory/transfers/route.ts",
+    "sha256": "79aa90ee55fa12176094fe3e2633c1345d8b55d6cf8865fe90e61e13b14fa492",
+    "declared_methods": [
+      "GET",
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/item-management/route.ts",
+    "sha256": "870d6e3073b8d54f821283eb0420ed3f61efc7e0122665b47cbb96e9bd8191b5",
+    "declared_methods": [
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/item-photos/[kind]/[id]/route.ts",
+    "sha256": "3c43449811ba8322d5cdf79cc69c0c7b625f14ed175608bba0234561a27888ea",
+    "declared_methods": [
+      "GET",
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/master-data/[kind]/[id]/route.ts",
+    "sha256": "2487e7bb43262ec3fde6e7db40e0fdd1267b2013e55575f538887c1c57538b75",
+    "declared_methods": [
+      "GET",
+      "PATCH"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/master-data/[kind]/route.ts",
+    "sha256": "b2d613727937b4ef835ba2d69df21346e92d114a88f995d0ebe5bebd5421a1e5",
+    "declared_methods": [
+      "GET",
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/money/accounts/[id]/history/route.ts",
+    "sha256": "e2418b0c99ecf1a6ecd3f812cde262397458fbda7591e8bb36b4c62e52b33f55",
+    "declared_methods": [
+      "GET"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/money/accounts/[id]/route.ts",
+    "sha256": "89df9cf952691191d999d7745502e0f9b13f663d21215ff0bbd15dfe4aa12ba3",
+    "declared_methods": [
+      "PATCH",
+      "DELETE"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/money/accounts/route.ts",
+    "sha256": "2dd5f66224ad6d4348f6f1bb5c2dae705043506b6466857856285af6309f08e4",
+    "declared_methods": [
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/money/adjustments/route.ts",
+    "sha256": "4a3fb0fec8326a0d56e897ed0819cd75081c5fe30a013ee4a1039298700f8b2c",
+    "declared_methods": [
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/money/asset-funding/route.ts",
+    "sha256": "275dacab7b083b76a5c688098fcd74b0af835679968eba279977dc897b41e202",
+    "declared_methods": [
+      "GET",
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/money/cheques/[id]/action/route.ts",
+    "sha256": "bbc5acafebed1b4ee11387aaa9158d52e7787697e96bff6beaa20c23d0fee6d0",
+    "declared_methods": [
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/money/cheques/[id]/source/route.ts",
+    "sha256": "b315b9f67fd677b2339fc894a7e5b0897f14bb88af77a08cebe216e9d0474c8b",
+    "declared_methods": [
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/money/cheques/options/route.ts",
+    "sha256": "e5ca3bc66e92bb947f1654b286f0f31f309f6430b6ec4a66cedaaa4f3a109b8a",
+    "declared_methods": [
+      "GET"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/money/cheques/parties/route.ts",
+    "sha256": "2ca63b0196ab736a123365902404de4c0abb15d80041072704551fae1ecf312c",
+    "declared_methods": [
+      "GET"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/money/cheques/route.ts",
+    "sha256": "e0b66d5c0774820427a4acd1897e3e4e8c74da93c73d9ba5c3f8bfcb5677bbe8",
+    "declared_methods": [
+      "GET",
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/money/loan-payments/route.ts",
+    "sha256": "97f30837239ef18b12f89e8b9bb7537a867cafba36ae9c6de02783976c3713f8",
+    "declared_methods": [
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/money/loans/[id]/history/route.ts",
+    "sha256": "8715dde52c7524918a30132ed833794f007cbd38e7b40e144816d98785a73033",
+    "declared_methods": [
+      "GET"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/money/loans/[id]/lifecycle/route.ts",
+    "sha256": "d1bf418f55c61597050b5b80ac72c11c2d04e5cc7ae062be2164bc38d17c6127",
+    "declared_methods": [
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/money/loans/[id]/route.ts",
+    "sha256": "d06cf43703abb9aac14bda6fa9fbe5e4b66b944973203e62ddfe7b5dfb802afc",
+    "declared_methods": [
+      "PATCH"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/money/loans/[id]/top-up/route.ts",
+    "sha256": "91321ad6efb8f0697aa6986dc5288df144aa82944b496ef860c14788b7683a8b",
+    "declared_methods": [
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/money/loans/overview/route.ts",
+    "sha256": "55fc2599c2de05359e57c0d4ee4cb65ff571a14fbeb2d3201b3fc3cadc3741fa",
+    "declared_methods": [
+      "GET"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/money/loans/route.ts",
+    "sha256": "69abb7955228f5072009e9387759bf790762c28fdb2dc88c2da7211542035265",
+    "declared_methods": [
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/money/owner-setup/[id]/route.ts",
+    "sha256": "9e6c3bbaf0c567c6619c06cf4916950e5c312b8c021a068afdd77257fb002f2f",
+    "declared_methods": [
+      "PATCH"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/money/owner-setup/route.ts",
+    "sha256": "f3c8c64599596bda2e52bfe1155865d1451733a81909f5c09065a45eb42118fe",
+    "declared_methods": [
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/money/owner-summary/route.ts",
+    "sha256": "a315266bcf0ae1d8335b6c3c2709e93cc399b1a815281b2cb507025eb01fae64",
+    "declared_methods": [
+      "GET"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/money/owners/[id]/corrections/route.ts",
+    "sha256": "25296071707b2ac91a01628d6d73f73021954061fc7b983be4957c3ae776b893",
+    "declared_methods": [
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/money/owners/[id]/route.ts",
+    "sha256": "c0fc799e1925ae8a81a6937f955182ce2b60333027eb4decb6d3e91b68651fc1",
+    "declared_methods": [
+      "GET"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/money/owners/route.ts",
+    "sha256": "2b1adf77b4e1d5eeaa9571ac92e5f090ab0ecdd9990f1663c5ae4a99330c2c96",
+    "declared_methods": [
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/money/route.ts",
+    "sha256": "c316e948a2f89eee9a10fda4f4e0a37b93b3e2f2615ab7e933807aaa7f4f46d8",
+    "declared_methods": [
+      "GET"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/money/transfers/[id]/image/route.ts",
+    "sha256": "17fd9881b75101e77f6fa7d6fd34698d47661a894d782ab3628946603502047f",
+    "declared_methods": [
+      "GET"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/money/transfers/route.ts",
+    "sha256": "deee341778a5b608f7d47fedf4c676de4b2a1060796dafa632ceeef88b51c59b",
+    "declared_methods": [
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/notifications/complete-service/route.ts",
+    "sha256": "4202d52354fea738bb0570a1ecd57de5a99a2b7b62ef6e9267a7f63dae81de30",
+    "declared_methods": [
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/notifications/route.ts",
+    "sha256": "99515c8c4893e5501fe6196076d050ba74269e5465d475b517776932e743eb59",
+    "declared_methods": [
+      "GET"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/numbering-restart/route.ts",
+    "sha256": "ddfb93f9a9b56c51b8d0f92ac68a9246fa0f5b43c20b4abe5ecba28853f820f9",
+    "declared_methods": [
+      "GET",
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/orders/[id]/preparation/route.ts",
+    "sha256": "ae10f92a511b36fb9c816585748d12981a947c375747f6592c7048927c1dae68",
+    "declared_methods": [
+      "GET"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/orders/[id]/route.ts",
+    "sha256": "de201d04938d08bee1dc137ae3d8b4d7203df3646d99800f70f157cde4e61137",
+    "declared_methods": [
+      "GET",
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/party-transfers/[id]/photo/route.ts",
+    "sha256": "099742a1d3737538ef3b33a985f631e43c4ec27114ab67f6342f74b1d7f73cec",
+    "declared_methods": [
+      "GET"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [
+      "src/lib/account/party-transfer-routes.test.ts"
+    ],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/party-transfers/[id]/reverse/route.ts",
+    "sha256": "384d912fa1a0a7d84dbe6130b530a162bb9f32f857490f9dc5d4456a4475eeb2",
+    "declared_methods": [
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [
+      "src/lib/account/party-transfer-routes.test.ts"
+    ],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/party-transfers/[id]/route.ts",
+    "sha256": "6d491befee57258056e34b94bd86b4db491628108daeef4f6442c000ae1309bd",
+    "declared_methods": [
+      "GET"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [
+      "src/lib/account/party-transfer-routes.test.ts"
+    ],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/party-transfers/options/route.ts",
+    "sha256": "fb760fd4a6866080c03e052f9a708981a438a7e307c1823617843bdb291e41b9",
+    "declared_methods": [
+      "GET"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [
+      "src/lib/account/party-transfer-routes.test.ts"
+    ],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/party-transfers/route.ts",
+    "sha256": "7f122b386b0dbfcfd60d1fcf66192dda0cc589b613c7194cd47777d7980d96e3",
+    "declared_methods": [
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [
+      "src/lib/account/party-transfer-routes.test.ts"
+    ],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/payment-attachments/[id]/route.ts",
+    "sha256": "2e3561231d4d6ef030d1fad63f7b248d2b9b863a114a507f254e8f5fffd8049e",
+    "declared_methods": [
+      "GET"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/payments/with-attachments/route.ts",
+    "sha256": "930a320675f468abd3fa56453d4ac28269a96b44d64caad0e2a85e19619f1ac7",
+    "declared_methods": [
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/print/[documentType]/[id]/route.ts",
+    "sha256": "3c1c06d299dee68057f68d283c2dc0440b2d3317c29aa940b555933dcc6f3326",
+    "declared_methods": [
+      "GET"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/project-material/route.ts",
+    "sha256": "5d8225050364b7d17298842970a4539ad54b5ee40c3fe3b3d5f5e95e0c539f80",
+    "declared_methods": [
+      "GET",
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/projects/[id]/action/route.ts",
+    "sha256": "8151678c77786caf7512b2b3312a571fdccf8b42bdc3d0968c118b628a59a561",
+    "declared_methods": [
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/projects/[id]/archive/route.ts",
+    "sha256": "5db030071b6edd1b4a6abbbaef3195f0ece55d63f0d15862ef07fbea290420b3",
+    "declared_methods": [
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/projects/[id]/budget/route.ts",
+    "sha256": "617c8019e7515118f1dafe0310ccbad64e4393ff699b1b127ae11db7b86e4dc1",
+    "declared_methods": [
+      "PUT"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/projects/[id]/costing/route.ts",
+    "sha256": "a425e7d69faa898578f3d5cd2b4ca3c2f79a4dec5bdbab73530640efa4445579",
+    "declared_methods": [
+      "GET",
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/projects/[id]/route.ts",
+    "sha256": "5ff9b9b3e357b235dffba00cda938cca286819dd5d52aecc1ff76c6483bb3c2a",
+    "declared_methods": [
+      "GET"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/projects/options/route.ts",
+    "sha256": "775b5efad17b28ca8f38ed4a555c1c18889bac7e66ac9c70964bb2a6dbce81d9",
+    "declared_methods": [
+      "GET"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/projects/route.ts",
+    "sha256": "6a1d67409fddbf72f541b73ce8904d0dbddd6ba7015cffa04faf36a8344da1c8",
+    "declared_methods": [
+      "GET",
+      "POST",
+      "PATCH"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/purchases/[id]/confirm/route.ts",
+    "sha256": "3d8844d2be97c1bd0604b08404402ce4714fce66454beffc357872805a97c797",
+    "declared_methods": [
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/purchases/[id]/post/route.ts",
+    "sha256": "f080d7e154ed3acd97d187d1693bfc2019e8707c36254e829a97da4b7b02c589",
+    "declared_methods": [
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/purchases/[id]/route.ts",
+    "sha256": "4d055e4626727bc08ea71795712558f82fe3f70cc9d8b216b6cca827887def0a",
+    "declared_methods": [
+      "GET"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/purchases/options/route.ts",
+    "sha256": "3096ddd33b83fb97e201dee15d22c1d2feda3889d1245641830eb78b7bd4c3dd",
+    "declared_methods": [
+      "GET"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/purchases/route.ts",
+    "sha256": "f0e213fa9166dcd9fec2d122b1c47132f386f163dad9b1facbb54956d8fa4a67",
+    "declared_methods": [
+      "GET",
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/quotation-attachments/[id]/route.ts",
+    "sha256": "ef1cbaba64a00ad7467dfa07efaf1ca413449d4d47791d8997f0cb25ed2e71e6",
+    "declared_methods": [
+      "GET",
+      "DELETE"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/quotations/[id]/action/route.ts",
+    "sha256": "2116e24313d233f9e30a205891c0b310adeefd6a9fcbe0ca889064f9093efd33",
+    "declared_methods": [
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/quotations/[id]/attachments/route.ts",
+    "sha256": "35cedf37a6cde050dcd679ad7b95763b4479ad05797c71f1536a406af7291045",
+    "declared_methods": [
+      "GET",
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/quotations/[id]/conversion-preview/route.ts",
+    "sha256": "e6913518985a522d9897b91751bd9a1919b493640fc2a973177958ae58520025",
+    "declared_methods": [
+      "GET"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/quotations/[id]/pdf/route.ts",
+    "sha256": "09b87106f9f652123106033e84b547fbaaf0dbb0dde40880bf1bb78e6103f459",
+    "declared_methods": [
+      "GET"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/quotations/[id]/route.ts",
+    "sha256": "81028a86dd1b366787528c6038f7efd13d0473ddf2ecc3a931cd22592011b13d",
+    "declared_methods": [
+      "GET",
+      "PATCH"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/quotations/[id]/theme/route.ts",
+    "sha256": "29d9ed46266cd8b95dbf1548d99c6b681da71356dd3f88fa4bd1ec5911f00278",
+    "declared_methods": [
+      "GET",
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/quotations/options/route.ts",
+    "sha256": "2dab32f497d0fdb26db4b76084d52201d70a5d712a30f872e24174fb2f2af62a",
+    "declared_methods": [
+      "GET"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/quotations/party-balance/route.ts",
+    "sha256": "7b3f672e5c2069f8395826853570efaa0b208f633593284bd6348b6bba692f7b",
+    "declared_methods": [
+      "GET"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/quotations/route.ts",
+    "sha256": "768295cc9761e4eba6782509ecd32916bfaed0c6a7c85d3ee11447eb9dfcc35c",
+    "declared_methods": [
+      "GET",
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/quotations/with-attachments/route.ts",
+    "sha256": "66f5f04119ada1fb4cc6a57c0bef557a699b4ce3784ecbabb75ce584fc6fce7f",
+    "declared_methods": [
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [
+      "src/lib/quotations/creation-attachments-route.test.ts"
+    ],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/receipts/review/route.ts",
+    "sha256": "1e0ea352d1afdde714e847d81ce3d6182fd2c2b3970195435fed06f2111000dc",
+    "declared_methods": [
+      "GET"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/receipts/route.ts",
+    "sha256": "7eedfbb2c0bd2e6d47f6c555b1b994f5dc3c62208dab5d5b5c8fb05b760e7c85",
+    "declared_methods": [
+      "GET",
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/recycle-bin/[id]/restore/route.ts",
+    "sha256": "aa8845048ffefbffdce5bbc105490c646c70fb5cb063353db7e065de04426fed",
+    "declared_methods": [
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/reports/[report]/[format]/route.ts",
+    "sha256": "68558d274326222f1e27f6fcb549414eb983d85a52bf4a680ffa881f397658b2",
+    "declared_methods": [
+      "GET"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/reports/[report]/route.ts",
+    "sha256": "1599a4bf8b40157ad5dd9a385f2302776631b9cca85d833ff9888df4c59f2ae7",
+    "declared_methods": [
+      "GET"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/reports/favourites/route.ts",
+    "sha256": "d7e03a6d5f0adf59b86c9390176d3ca5c341d7ac71b209dc23b778103d9f53b1",
+    "declared_methods": [
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/reports/options/route.ts",
+    "sha256": "9a0e8aaa71d97fa92f86a903f56cff412abedf31863cdda753012b923f3d903f",
+    "declared_methods": [
+      "GET"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/restore/route.ts",
+    "sha256": "cc7bf8d0b11a527c6eda3b4f002137008de611e1402753a89c91cadbef72c2a4",
+    "declared_methods": [
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/sale-attachments/[id]/route.ts",
+    "sha256": "4a097b477059919dd81c60a182d0e2164da9d2dee242e75570618a91070d0009",
+    "declared_methods": [
+      "GET"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [
+      "src/lib/account/sale-attachment-routes.test.ts"
+    ],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/sales/[id]/attachments/route.ts",
+    "sha256": "4a77fcbfbb066814f8542e9650e6202f8007915955cbd37f5e1f5b8d48b6152d",
+    "declared_methods": [
+      "GET",
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [
+      "src/lib/account/sale-attachment-routes.test.ts"
+    ],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/sales/[id]/with-attachments/route.ts",
+    "sha256": "bf23b53726efcac5cfc7b9634d44d0e9b4dc40fdfbd995c0dae6454ecd60e73d",
+    "declared_methods": [
+      "PATCH"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [
+      "src/lib/account/sale-attachment-routes.test.ts"
+    ],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/sales/with-attachments/route.ts",
+    "sha256": "b4cd4e704b246929ed00c1be94827f57a9981c32f3f4edcaf56e5372084438c4",
+    "declared_methods": [
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [
+      "src/lib/account/sale-attachment-routes.test.ts"
+    ],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/settings/[section]/route.ts",
+    "sha256": "fbc3f385e7f5136bdc67e1bc446c15c389ba4f8b9a0a267f379ac02b7f07c927",
+    "declared_methods": [
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/settings/route.ts",
+    "sha256": "358ebf2ceb5e87ea1f9e2b403e12e650aa1da73c16df1b741f225b8195473476",
+    "declared_methods": [
+      "GET"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/settlements/[id]/route.ts",
+    "sha256": "128009f005b88f5053593a10fc09f9c3da1129e9a6be7ca581d8e6f411c75c49",
+    "declared_methods": [
+      "GET"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/signature/route.ts",
+    "sha256": "2a21eda98a6adce4f0c1760d4354013670c2a087d5b6a1a5a40a19e89cc36b09",
+    "declared_methods": [
+      "GET",
+      "POST",
+      "DELETE"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/tax/route.ts",
+    "sha256": "2d5600d21bbe63dbc220d3b67b795ed99c42c84236f2fa05edbfeeaabc16ad54",
+    "declared_methods": [
+      "GET",
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/transactions/[id]/confirm/route.ts",
+    "sha256": "610fa8f931ede04a1dcab83923293132f0be209b85549044011441cdb77eb6bd",
+    "declared_methods": [
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/transactions/[id]/post/route.ts",
+    "sha256": "b17c028da5cdf75684a9a1f3a67867be2c6fdf2ba2ef702b70297516daf174f9",
+    "declared_methods": [
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/transactions/[id]/route.ts",
+    "sha256": "56a303121c12baa7c6b60263853c5133ec1d9bbfb294134ee4a2f238c1a9124f",
+    "declared_methods": [
+      "GET",
+      "PATCH",
+      "DELETE"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/transactions/[id]/sale-price/route.ts",
+    "sha256": "c748714522587c27490eef0b66ae8ab262f20d7af058d900a5f82d25e7f47c2a",
+    "declared_methods": [
+      "GET",
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/transactions/options/route.ts",
+    "sha256": "efeb210d37d4ec1fb6699e3a0a47268e610a9e69d9a792030ed4cb2dd652d532",
+    "declared_methods": [
+      "GET"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/transactions/route.ts",
+    "sha256": "f8288f83c1b38945cf3fce921ff84b0c9a9a2a73b8155450902f0d621afb5e28",
+    "declared_methods": [
+      "GET",
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/unit-assignment/route.ts",
+    "sha256": "fe65a6d07043b9157e6c9d610ed64276abf83fdd28bed241276c0f4b3b9eb01d",
+    "declared_methods": [
+      "GET",
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/users/route.ts",
+    "sha256": "43c508f0b0f94c41bd764ddcc3ae634deedd8b2007db378584de626b4b7bb948",
+    "declared_methods": [
+      "GET",
+      "POST",
+      "PATCH"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/utilities/[kind]/route.ts",
+    "sha256": "4a6846f5d06e7d56bea14a2ebb6e995a0bd026338a1e27904a9c04ee36506769",
+    "declared_methods": [
+      "GET"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/account/vendor-payments/route.ts",
+    "sha256": "1f1dd99ef8758af8a4e72fb4b7a345ac899c9c5e515cb173cd2e67c486761283",
+    "declared_methods": [
+      "GET",
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/analytics/route.ts",
+    "sha256": "149467355f0173cd27eeca53930d038ad9ffcf7d27023d1d500202e5756a7f7f",
+    "declared_methods": [
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileSalesToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/attendance/overview/route.ts",
+    "sha256": "c84acd73f95010153406189f175c2bddded0a3c7a9c9d2e69b12026aa63239a6",
+    "declared_methods": [
+      "GET"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileSalesToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/attendance/route.ts",
+    "sha256": "c31899d0abca9f8a55c2617b8ade247cc863e9f07f600a42e84d9404a9df3b81",
+    "declared_methods": [
+      "GET",
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileSalesToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/auth/email-verification/route.ts",
+    "sha256": "f81f6e9f25c37d2f298a30c317da32c2c99e008b716f07595f517d56df07d6ae",
+    "declared_methods": [
+      "GET",
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/auth/login/route.ts",
+    "sha256": "68632a379da31565c8a7679870824eb6a9075d854591efc3ca412cc316dda55e",
+    "declared_methods": [
+      "POST"
+    ],
+    "auth_and_integrity_hints": [],
+    "direct_test_imports": [
+      "scripts/play-review-provisioning.integration.test.ts"
+    ],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/auth/logout/route.ts",
+    "sha256": "3bcecddd1c30cfa3f089684611aa1f14bd465af89066f7bfe1e4efc8f9619808",
+    "declared_methods": [
+      "POST"
+    ],
+    "auth_and_integrity_hints": [],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/auth/password/route.ts",
+    "sha256": "57480ce778f2a8c2ef409cda8be785ce52db572c327a5b7a8872e65217bc1621",
+    "declared_methods": [
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/auth/phone-config/route.ts",
+    "sha256": "872166fa4e61b530398ada96a460d57004c71131c300a6c62349b07a1b7a2706",
+    "declared_methods": [
+      "GET"
+    ],
+    "auth_and_integrity_hints": [],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/auth/phone-otp/reserve/route.ts",
+    "sha256": "a69c22e12b1ff8fa71e879292dd13e897cd2e4783d2d80714c6b4dd770712dc7",
+    "declared_methods": [
+      "POST"
+    ],
+    "auth_and_integrity_hints": [],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/auth/register/route.ts",
+    "sha256": "77b5587408d461bf4a9a131da3bc53f39280210233562f5ea83a7e3afdc45532",
+    "declared_methods": [
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticated"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/auth/verify-phone/reserve/route.ts",
+    "sha256": "c2a4d082b3a476bba79cf8bb62869a4bc3d75b691646ace1d374684c875174d2",
+    "declared_methods": [
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/auth/verify-phone/route.ts",
+    "sha256": "b10725a418b043bff4ec69fa288ff3afc27acd26e80366294049370fba854345",
+    "declared_methods": [
+      "GET"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [
+      "scripts/play-review-provisioning.integration.test.ts"
+    ],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/billing/cart/route.ts",
+    "sha256": "a74b50cde66ca66b7fd4ec3674421b7ed2a0e447361347964838ecfdc23f3377",
+    "declared_methods": [
+      "GET",
+      "PUT"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileSalesToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/billing/cashfree/receipt/route.ts",
+    "sha256": "35a472bea8ddf6cde77e5d72b74d85406f22052e61c26aa3e1a9bceef74b480c",
+    "declared_methods": [
+      "GET"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileSalesToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/billing/cashfree/route.ts",
+    "sha256": "4ab8a96ea5d91682c23f52cbbaf9f40567c2e2a0a69a0d3f93d0346cf0d2e433",
+    "declared_methods": [
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileSalesToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/billing/route.ts",
+    "sha256": "edfd5d85e36e315d9a5985aa80729b9c36e925566746ea467be8c822122e7137",
+    "declared_methods": [
+      "GET",
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileSalesToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/bootstrap/route.ts",
+    "sha256": "9d95f8221afdb098514d4748f88397357d1663cb02b92b3b53df3be5993ced71",
+    "declared_methods": [
+      "GET"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/branches/route.ts",
+    "sha256": "65181a1b450c6a25331866a6e8f4e0643368b926008c01ac45867474f9812fe6",
+    "declared_methods": [
+      "GET",
+      "POST",
+      "PATCH"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/company/details/route.ts",
+    "sha256": "48b3d83e11aa773a9e556e3d817f3eda08bb345ac98918679cbff90765e81278",
+    "declared_methods": [
+      "GET"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileSalesToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/company/logo/route.ts",
+    "sha256": "782df7aec481a0ad9e5bceb4ed01cbdfcb1c5a2db5615196d20ee06aadd145ad",
+    "declared_methods": [
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileSalesToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/company/route.ts",
+    "sha256": "84db78bee96def7293bf2538edd0c05af624d6ff9039c63475d69a3b5099a00e",
+    "declared_methods": [
+      "GET",
+      "PATCH"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileSalesToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/company-logo/route.ts",
+    "sha256": "a52974386d43cbfd312f75520909a18deb42b8b8af060aceb7a979d54c420bf2",
+    "declared_methods": [
+      "GET"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/customers/route.ts",
+    "sha256": "aa5bd3abd9a53069af5c9b01d4dfa8b4d595a4e3d4a99105effd821cd2c4876c",
+    "declared_methods": [
+      "GET",
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileSalesToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/dashboard/route.ts",
+    "sha256": "28b5115971e8d346ab629ec8670c2d39a0b733c8072e2c3d3385abd5b9416312",
+    "declared_methods": [
+      "GET"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileSalesToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/employees/route.ts",
+    "sha256": "75cf9619e3b07a857b972d83ce5aa1859a7f4cf6ed01bfea2c24106bd72404dc",
+    "declared_methods": [
+      "GET",
+      "POST",
+      "PATCH"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileSalesToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/field/route.ts",
+    "sha256": "f25578d02a331a1b83ff1760ae499f94fe8a76ac6038b18d675ca74190644db1",
+    "declared_methods": [
+      "GET",
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileSalesToken"
+    ],
+    "direct_test_imports": [
+      "src/lib/mobile/field-safe-errors.test.ts"
+    ],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/follow-ups/route.ts",
+    "sha256": "81e1a604d2c99a8f893a5f5807c735afe27cd651909701dbe2a4ec63e118d57e",
+    "declared_methods": [
+      "GET",
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileSalesToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/leads/route.ts",
+    "sha256": "7eb2ca4a94bd91d5ab5fe821b8c3bb4e438869a2d4e09cf388118e9ce55d261e",
+    "declared_methods": [
+      "GET",
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileSalesToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/locations/batch/route.ts",
+    "sha256": "ca56eb5c17efe463dcce9148b416f772154dd7f688c4e47b3fab365df9f26a42",
+    "declared_methods": [
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileSalesToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/locations/route.ts",
+    "sha256": "caf6189e563da0a40ce0751dc8d0df904b8e99a1b2f46820411aff3164d55400",
+    "declared_methods": [
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileSalesToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/notifications/route.ts",
+    "sha256": "6cb14c27315349b0595b541f037fae456a33dc2f23327a1d1df1fd47fe4ab023",
+    "declared_methods": [
+      "GET",
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileSalesToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/phone-otp/confirm/route.ts",
+    "sha256": "4b9001520c437bb83523823e056960f27173331f1c9fe5315318ab61bd4c7d2e",
+    "declared_methods": [
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken",
+      "authenticated"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/push/route.ts",
+    "sha256": "6dfee953ca958b8aaf44c02765cf9f5a45d421c926226e362f9fccf4828fb00f",
+    "declared_methods": [
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/reports/[report]/excel/route.ts",
+    "sha256": "b3ec28dbc3f0bdf19a088bfc4e07ba3ee7227eca1a0839863a1dd8c11ab52660",
+    "declared_methods": [
+      "GET"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileSalesToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/reports/employees/route.ts",
+    "sha256": "1dd8e770875f593e53318747ad8b50c4932794c0527e3df1f22ab1e56007371b",
+    "declared_methods": [
+      "GET"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileSalesToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/reports/route.ts",
+    "sha256": "5996b22776008ad693ff129aeef85a02379b31bd09851ec0769abe4c2b814967",
+    "declared_methods": [
+      "GET"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileSalesToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/targets/route.ts",
+    "sha256": "0582685bc66254b6ee88da0e44da18b6a31e34fb7fec7f9ec30f48cfde3f59ba",
+    "declared_methods": [
+      "GET",
+      "POST",
+      "PATCH"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileSalesToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/telecalling/route.ts",
+    "sha256": "6c6fb69a06aaf7017e4cf74142e1df6c550449bcda8052bf62934150d384d9cd",
+    "declared_methods": [
+      "GET",
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileSalesToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/visit-photos/[visitId]/thumbnail/route.ts",
+    "sha256": "905adad2c7e8e77c7f8178734cb68a500357168bbd476c2de0f531ce98eb82b4",
+    "declared_methods": [
+      "GET"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileSalesToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/v1/mobile/visits/delete/route.ts",
+    "sha256": "75065e046a76f7b620b9f8e0ac7987707572d38f6dd5fd0bffc28d4c46ff6126",
+    "declared_methods": [
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileSalesToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/visit-photos/[visitId]/route.ts",
+    "sha256": "8d1605380bcfeaea5b4eb39f28e36f370bdca7a23607fe0b8e092c37cd8d06eb",
+    "declared_methods": [
+      "GET"
+    ],
+    "auth_and_integrity_hints": [],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/visit-photos/[visitId]/thumbnail/route.ts",
+    "sha256": "b63b5e03ea5fc51cee8cf61a45687af5baa4108570a57ecea8ee83ff068e819e",
+    "declared_methods": [
+      "GET"
+    ],
+    "auth_and_integrity_hints": [
+      "authenticateMobileSalesToken"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/workspace/follow-ups/route.ts",
+    "sha256": "ea9c7b695336ac901f9cdb353f276c6c226cf867ed7d5f10726e7ae183794b49",
+    "declared_methods": [
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "mutationGuard",
+      "requirePermissionForMutation"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/api/workspace/leads/stage/route.ts",
+    "sha256": "cc153cbfe87dc2ab4c8b9dc69477eaa70b1e470bca7366288bc56e5495b971ae",
+    "declared_methods": [
+      "POST"
+    ],
+    "auth_and_integrity_hints": [
+      "mutationGuard"
+    ],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/llms.txt/route.ts",
+    "sha256": "03c45415da482a33d04b3bbe0da8889399922574305bcb733165d72626a7be8d",
+    "declared_methods": [
+      "GET"
+    ],
+    "auth_and_integrity_hints": [],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/robots.txt/route.ts",
+    "sha256": "d6b9338f8a30b3fb6832710bc911fc0c8d05f861c43fb6686d91f86f1ee532d3",
+    "declared_methods": [
+      "GET"
+    ],
+    "auth_and_integrity_hints": [],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/share/quotation/[token]/pdf/route.ts",
+    "sha256": "41fcd0265b6157d82110870d8fe772943ffc368392e88cd2cca4c58d05095bbf",
+    "declared_methods": [
+      "GET"
+    ],
+    "auth_and_integrity_hints": [],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/share/quotation/[token]/route.ts",
+    "sha256": "5eeefc148610fd9263c98895525abb1d0d5bfda0fd68f560682619147ad9563f",
+    "declared_methods": [
+      "GET"
+    ],
+    "auth_and_integrity_hints": [],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/shared/invoice/[token]/route.ts",
+    "sha256": "2847dc76b4ad05740a3f3380c8dd516cedc16457fb298a9f176f4921a45b6da0",
+    "declared_methods": [
+      "GET"
+    ],
+    "auth_and_integrity_hints": [],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/site.md/route.ts",
+    "sha256": "1cc41efbd4d744a55d9be8e889be0d577fc5f85f7d8e09fed201061728f97e32",
+    "declared_methods": [
+      "GET"
+    ],
+    "auth_and_integrity_hints": [],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  },
+  {
+    "path": "src/app/workspace/account/quotations/[id]/pdf/route.ts",
+    "sha256": "1aeff7f0cfef5134b167a5bb4338b9d2c9b5432bac1d32f228aa22ef640a8f58",
+    "declared_methods": [
+      "GET"
+    ],
+    "auth_and_integrity_hints": [],
+    "direct_test_imports": [],
+    "review_boundary": "Hints and imports locate enforcement; no absence/presence heuristic certifies authorization."
+  }
+]

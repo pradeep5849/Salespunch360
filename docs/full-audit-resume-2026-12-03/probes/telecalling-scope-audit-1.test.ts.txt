@@ -1,0 +1,7 @@
+import {it,expect,vi} from 'vitest';
+const state=vi.hoisted(()=>({actor:{id:'manager',companyId:'company',salesRole:'MANAGER',managerType:'FIELD_MANAGER'},queries:[] as any[]}));
+vi.mock('@/lib/db',()=>({db:{lead:{findMany:vi.fn(async(q)=>{state.queries.push(q);return []})}}}));
+vi.mock('@/lib/auth/authorization',()=>({requireSalesWorkspace:async()=>state.actor,requireSalesWorkspaceForMutation:async()=>state.actor}));
+import {listTelecallingLeads} from '@/lib/telecalling/service';
+it('captures replacement of field-manager team OR by search OR',async()=>{await listTelecallingLeads();const base=state.queries.at(-1).where;expect(base.OR).toEqual([{assignedUserId:'manager'},{assignedUser:{salesRole:'SALES',managerId:'manager'}}]);await listTelecallingLeads('outside');const searched=state.queries.at(-1).where;expect(searched.companyId).toBe('company');expect(searched.OR).toHaveLength(3);expect(JSON.stringify(searched)).not.toContain('manager');expect(searched.AND).toBeUndefined()});
+it('manager-only restriction survives search as a separate key',async()=>{state.actor.managerType='MANAGER_ONLY';await listTelecallingLeads('outside');expect(state.queries.at(-1).where.assignedUser).toEqual({salesRole:'SALES',managerId:'manager'})});

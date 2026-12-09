@@ -1,0 +1,12 @@
+{
+  "source_revision": "7ae78254574f101073e9bd0fb32cf71d53a5c30e",
+  "files": {
+    "src/lib/account/reports/service.ts": "68330c1e98cff6533c47e418b40e57058a7b41636c3cb15c74cad161fd83fc26",
+    "src/lib/account/commercial.ts": "2ff129ec38ad9dea3566f6ea65f44afd6d57dd9a25b4bb3034223d9896fa506f",
+    "src/lib/mobile/account-transactions.ts": "534f22c54116c87c28c08291a31599ef2c8f081eeb34d796be776c8fa7ea5385",
+    "src/lib/account/sale-detail.ts": "71c85f891005f0cb80ff8c06c982d550587e2f6c1cba9a9c08ba5efb9e137a01",
+    "src/components/account/profit-report-view.tsx": "f26b856cdaeb1d970d415f28d58ee32ff3c985b1414671814f4b0ccba2e05b4e",
+    "android/app/src/main/java/com/salespunch360/mobile/ui/account/reports/AccountReportsScreen.kt": "37dbaef9155b1f19e33c336ffe20174061bd47eac833e12a6bdaf39468121e3a",
+    "android/app/src/main/java/com/salespunch360/mobile/ui/account/sales/SalesDocumentDetail.kt": "e09f33e50bd2923b849954e8dcf9317e7bbf2fa95bd7126f6abd912535f3243e"
+  }
+}

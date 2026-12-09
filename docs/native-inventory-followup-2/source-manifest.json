@@ -1,0 +1,18 @@
+{
+  "source_revision": "7ae78254574f101073e9bd0fb32cf71d53a5c30e",
+  "files": {
+    "android/app/src/main/java/com/salespunch360/mobile/ui/account/NativeAccountApp.kt": "17535de08f9b651acb60e3f109b8d10d70740a0301afd25672fcb20c8d2d74c6",
+    "android/app/src/main/java/com/salespunch360/mobile/ui/account/admin/AccountUtilityScreen.kt": "d473e4a4fcb2bc172b15fc8fbc0be25aa8249d687683d218a94ee30959aa2a00",
+    "android/app/src/main/java/com/salespunch360/mobile/AccountUtilityViewModel.kt": "526f3aa2531446b2358b5541a6a4acf0a0d62d15e93b25c48e529a4b2412fef5",
+    "android/app/src/main/java/com/salespunch360/mobile/AccountReportViewModel.kt": "8b6c26843d56db00c377ee61347221bc7b67d241b45daccb01865c33482f96d8",
+    "android/app/src/main/java/com/salespunch360/mobile/ui/account/reports/AccountReportsScreen.kt": "37dbaef9155b1f19e33c336ffe20174061bd47eac833e12a6bdaf39468121e3a",
+    "android/app/src/main/java/com/salespunch360/mobile/account/AccountReportData.kt": "abfee0e7cbc4474eeb8b765ff43c39fef17066bbdc1d6b8c7c3b30901e28e7e7",
+    "android/app/src/main/java/com/salespunch360/mobile/ui/account/admin/AccountAdministrationScreen.kt": "5666ce9b70a2d9b796ab6d57807ee6a22f4eabbba926b69fc301b00111796ae0",
+    "android/app/src/main/java/com/salespunch360/mobile/ui/account/admin/ReferenceSettingsViews.kt": "359191465fdaa94d98fde5f3d06b99862794c16879216d83f2f815f784687895",
+    "android/app/src/main/java/com/salespunch360/mobile/data/ApiClient.kt": "2fcf015afe151281db463f7f638e4eaab3e9113fa7ef64aab6960de2993416f3",
+    "src/lib/mobile/account-administration.ts": "dcb83bef63d7821d8e9da7d638b2581bd533e7b2e69a5119bf3a002c238c3b15",
+    "src/app/api/v1/mobile/account/imports/[id]/route.ts": "08af2873d3ebd954166b93690e141a2355a0777dec3df107f8e76cf540642ff5",
+    "src/app/workspace/account/utilities/import/[id]/page.tsx": "d8151fdf8993f3bc9cdd4dca47eaf4bb65c49d14cf0183326706d493308dbd67",
+    "src/lib/account/reports/service.ts": "68330c1e98cff6533c47e418b40e57058a7b41636c3cb15c74cad161fd83fc26"
+  }
+}

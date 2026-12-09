@@ -1,0 +1,2195 @@
+[
+  {
+    "id": "N001",
+    "resolved_symbol": "SalesPunchAppRoot",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/MainActivity.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N002",
+    "resolved_symbol": "ChangePasswordScreen",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/AccountScreens.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N003",
+    "resolved_symbol": "AdminManagerAuthenticatedApp",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/AdminManagerDrawer.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N004",
+    "resolved_symbol": "CompactRoleDrawerItem",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/AdminManagerDrawer.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N005",
+    "resolved_symbol": "RoleVisitDetails",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/AdminManagerDrawer.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N006",
+    "resolved_symbol": "RoleCompanyDetails",
+    "exact_function_sources": [],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE",
+    "replacement": "ReadOnlyCompanyDetailsScreen",
+    "source": "android/app/src/main/java/com/salespunch360/mobile/ui/AdminManagerDrawer.kt",
+    "note": "Company Details route invokes read-only replacement; original helper removed, not proof of missing UI."
+  },
+  {
+    "id": "N007",
+    "resolved_symbol": "AdminOverviewScreen",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/AdminOverviewScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N008",
+    "resolved_symbol": "OverviewMetric",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/AdminOverviewScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N009",
+    "resolved_symbol": "AdminCheckInReportScreen",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/AdminReportScreens.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N010",
+    "resolved_symbol": "AdminAttendanceReportScreen",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/AdminReportScreens.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N011",
+    "resolved_symbol": "AdminDateButton",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/AdminReportScreens.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N012",
+    "resolved_symbol": "AdminEmployeeDropdown",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/AdminReportScreens.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N013",
+    "resolved_symbol": "AdminChoiceRow",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/AdminReportScreens.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N014",
+    "resolved_symbol": "AdminAttendanceSessionCard",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/AdminReportScreens.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N015",
+    "resolved_symbol": "AdminAttendanceDayStats",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/AdminReportScreens.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N016",
+    "resolved_symbol": "AdminStat",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/AdminReportScreens.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N017",
+    "resolved_symbol": "AdminTargetAnalysisScreen",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/AdminTargetAnalysisScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N018",
+    "resolved_symbol": "TargetMetric",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/AdminTargetAnalysisScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N019",
+    "resolved_symbol": "TargetEmployeeDropdown",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/AdminTargetAnalysisScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N020",
+    "resolved_symbol": "AuthenticatedApp",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/AppShell.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N021",
+    "resolved_symbol": "CompanyDetailsScreen",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/AppShell.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N022",
+    "resolved_symbol": "HomeScreen",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/AppShell.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N023",
+    "resolved_symbol": "SalesKpiGrid",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/AppShell.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N024",
+    "resolved_symbol": "DashboardMetric",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/AppShell.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N025",
+    "resolved_symbol": "RecentCheckIns",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/AppShell.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N026",
+    "resolved_symbol": "FollowUpCard",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/AppShell.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N027",
+    "resolved_symbol": "FollowMetric",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/AppShell.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N028",
+    "resolved_symbol": "AttendanceScreen",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/AppShell.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N029",
+    "resolved_symbol": "AttendanceCard",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/AppShell.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N030",
+    "resolved_symbol": "SeatCard",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/AppShell.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N031",
+    "resolved_symbol": "FoundationScreen",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/AppShell.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N032",
+    "resolved_symbol": "MoreScreen",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/AppShell.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N033",
+    "resolved_symbol": "AccountScreen",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/AppShell.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N034",
+    "resolved_symbol": "BranchesScreen",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/BranchesScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N035",
+    "resolved_symbol": "BranchDialog",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/BranchesScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N036",
+    "resolved_symbol": "SettingsScreen",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/CompanyManagementScreens.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N037",
+    "resolved_symbol": "SettingSwitch",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/CompanyManagementScreens.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N038",
+    "resolved_symbol": "GeofenceScreen",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/CompanyManagementScreens.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N039",
+    "resolved_symbol": "CompanySubscriptionInfoScreen",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/CompanyManagementScreens.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N040",
+    "resolved_symbol": "CompanyProfileScreen",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/CompanyProfileScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N041",
+    "resolved_symbol": "LoadingScreen",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/Components.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N042",
+    "resolved_symbol": "RetryScreen",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/Components.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N043",
+    "resolved_symbol": "MessageBanner",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/Components.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N044",
+    "resolved_symbol": "MutationFeedback",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/Components.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N045",
+    "resolved_symbol": "ContentCard",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/Components.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N046",
+    "resolved_symbol": "StatusChip",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/Components.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N047",
+    "resolved_symbol": "CompanyIdentity",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/Components.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N048",
+    "resolved_symbol": "CustomerAdminScreen",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/CustomerAdminScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N049",
+    "resolved_symbol": "CustomerAssignmentCard",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/CustomerAdminScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N050",
+    "resolved_symbol": "AddCustomerDialog",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/CustomerAdminScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N051",
+    "resolved_symbol": "DateField",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/DateField.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N052",
+    "resolved_symbol": "EmployeesScreen",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/EmployeesScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N053",
+    "resolved_symbol": "SeatSummary",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/EmployeesScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N054",
+    "resolved_symbol": "FilterRow",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/EmployeesScreen.kt",
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/inventory/AccountItemsScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N055",
+    "resolved_symbol": "EmployeeCard",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/EmployeesScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N056",
+    "resolved_symbol": "AddEmployeeDialog",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/EmployeesScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N057",
+    "resolved_symbol": "EditEmployeeDialog",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/EmployeesScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N058",
+    "resolved_symbol": "ManagerTypePicker",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/EmployeesScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N059",
+    "resolved_symbol": "ManagerPicker",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/EmployeesScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N060",
+    "resolved_symbol": "BranchAccessEditor",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/EmployeesScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N061",
+    "resolved_symbol": "CustomersScreen",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/FieldScreen.kt",
+      "android/app/src/main/java/com/salespunch360/mobile/ui/R4CompileCompat.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N062",
+    "resolved_symbol": "FieldScreen",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/FieldScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N063",
+    "resolved_symbol": "PendingCheckoutCard",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/FieldScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N064",
+    "resolved_symbol": "FollowUpSelector",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/FieldScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N065",
+    "resolved_symbol": "CustomerSelector",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/FieldScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N066",
+    "resolved_symbol": "FollowUpsScreen",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/FollowUpsScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N067",
+    "resolved_symbol": "FollowUpTaskCard",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/FollowUpsScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N068",
+    "resolved_symbol": "GpsSyncCard",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/GpsSyncCard.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N069",
+    "resolved_symbol": "LeadsScreen",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/LeadsScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N070",
+    "resolved_symbol": "LeadDetails",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/LeadsScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N071",
+    "resolved_symbol": "EditLeadDialog",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/LeadsScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N072",
+    "resolved_symbol": "PendingVisitCard",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/LeadsScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N073",
+    "resolved_symbol": "PendingPhoneDialog",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/LeadsScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N074",
+    "resolved_symbol": "SummaryChip",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/LeadsScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N075",
+    "resolved_symbol": "LeadCard",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/LeadsScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N076",
+    "resolved_symbol": "DeleteLeadDialog",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/LeadsScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N077",
+    "resolved_symbol": "FollowUpDialog",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/LeadsScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N078",
+    "resolved_symbol": "TransitionDialog",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/LeadsScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N079",
+    "resolved_symbol": "LiveTrackingCard",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/LiveTrackingCard.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N080",
+    "resolved_symbol": "LoginScreen",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/LoginScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N081",
+    "resolved_symbol": "NativeRegistrationScreen",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/LoginScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N082",
+    "resolved_symbol": "rememberMobileRouteHistory",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/MobileRouteHistory.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N083",
+    "resolved_symbol": "NativeMap",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/NativeMap.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N084",
+    "resolved_symbol": "PrimaryAdminAuthenticatedApp",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/PrimaryAdminDrawer.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N085",
+    "resolved_symbol": "CompactAdminDrawerItem",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/PrimaryAdminDrawer.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N086",
+    "resolved_symbol": "PrimaryVisitDetails",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/PrimaryAdminDrawer.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N087",
+    "resolved_symbol": "CustomersScreen",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/FieldScreen.kt",
+      "android/app/src/main/java/com/salespunch360/mobile/ui/R4CompileCompat.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N088",
+    "resolved_symbol": "ReportsScreen",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/ReportsScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N089",
+    "resolved_symbol": "ExpenseReportRow",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/ReportsScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N090",
+    "resolved_symbol": "SummaryCards",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/ReportsScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N091",
+    "resolved_symbol": "GpsSummary",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/ReportsScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N092",
+    "resolved_symbol": "GpsRouteMap",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/ReportsScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N093",
+    "resolved_symbol": "GpsOptions",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/ReportsScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N094",
+    "resolved_symbol": "EventCard",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/ReportsScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N095",
+    "resolved_symbol": "RawGpsPointCard",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/ReportsScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N096",
+    "resolved_symbol": "GpsDisclaimer",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/ReportsScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N097",
+    "resolved_symbol": "ReportRow",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/ReportsScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N098",
+    "resolved_symbol": "ReportFilters",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/ReportsScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N099",
+    "resolved_symbol": "EmployeeDropdown",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/ReportsScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N100",
+    "resolved_symbol": "CycleFilter",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/ReportsScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N101",
+    "resolved_symbol": "ChoiceRow",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/ReportsScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N102",
+    "resolved_symbol": "ReportExportControls",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/ReportsScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N103",
+    "resolved_symbol": "SalesCompactNavigationMenu",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/SalesDrawer.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N104",
+    "resolved_symbol": "SalesReportsDrawerSection",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/SalesDrawer.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N105",
+    "resolved_symbol": "SalesNavigationDrawerContent",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/SalesDrawer.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N106",
+    "resolved_symbol": "DrawerRow",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/SalesDrawer.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N107",
+    "resolved_symbol": "DrawerSubRow",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/SalesDrawer.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N108",
+    "resolved_symbol": "SalesVisitDetailsScreen",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/SalesDrawerShell.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N109",
+    "resolved_symbol": "SalesDrawerAuthenticatedApp",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/SalesDrawerShell.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N110",
+    "resolved_symbol": "SalesDrawerHome",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/SalesDrawerShell.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N111",
+    "resolved_symbol": "SalesDrawerMetric",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/SalesDrawerShell.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N112",
+    "resolved_symbol": "SalesDrawerAttendance",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/SalesDrawerShell.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N113",
+    "resolved_symbol": "SalesHandoffCard",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/SalesHandoffCard.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N114",
+    "resolved_symbol": "SalesNotificationsScreen",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/SalesNotificationsScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N115",
+    "resolved_symbol": "SalesReportScreen",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/SalesReportScreens.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N116",
+    "resolved_symbol": "SalesCheckInReport",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/SalesReportScreens.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N117",
+    "resolved_symbol": "SalesAttendanceReport",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/SalesReportScreens.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N118",
+    "resolved_symbol": "SalesAttendanceDayStats",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/SalesReportScreens.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N119",
+    "resolved_symbol": "SalesAttendanceStat",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/SalesReportScreens.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N120",
+    "resolved_symbol": "SalesAttendanceSessionCard",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/SalesReportScreens.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N121",
+    "resolved_symbol": "SubscriptionScreen",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/SubscriptionScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N122",
+    "resolved_symbol": "SubscriptionContent",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/SubscriptionScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N123",
+    "resolved_symbol": "SubscriptionSummaryPage",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/SubscriptionScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N124",
+    "resolved_symbol": "BillingActionsPage",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/SubscriptionScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N125",
+    "resolved_symbol": "SubscriptionActionPage",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/SubscriptionScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N126",
+    "resolved_symbol": "CompactSalesSummary",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/SubscriptionScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N127",
+    "resolved_symbol": "CompactAccountSummary",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/SubscriptionScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N128",
+    "resolved_symbol": "SeatPill",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/SubscriptionScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N129",
+    "resolved_symbol": "AddTeamPurchase",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/SubscriptionScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N130",
+    "resolved_symbol": "AccountIncreasePurchase",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/SubscriptionScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N131",
+    "resolved_symbol": "SalesPurchase",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/SubscriptionScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N132",
+    "resolved_symbol": "AccountPurchase",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/SubscriptionScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N133",
+    "resolved_symbol": "PeriodSelector",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/SubscriptionScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N134",
+    "resolved_symbol": "PackageSelector",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/SubscriptionScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N135",
+    "resolved_symbol": "NumberField",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/SubscriptionScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N136",
+    "resolved_symbol": "CheckoutCard",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/SubscriptionScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N137",
+    "resolved_symbol": "TargetsScreen",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/TargetsScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N138",
+    "resolved_symbol": "MonthlyTargetCard",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/TargetsScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N139",
+    "resolved_symbol": "TargetCompactField",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/TargetsScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N140",
+    "resolved_symbol": "FieldManagerAttendanceScreen",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/TeamAttendanceScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N141",
+    "resolved_symbol": "FieldManagerSelfAttendance",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/TeamAttendanceScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N142",
+    "resolved_symbol": "TeamAttendanceScreen",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/TeamAttendanceScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N143",
+    "resolved_symbol": "TelecallingScreen",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/TelecallingScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N144",
+    "resolved_symbol": "TelecallingLeadCard",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/TelecallingScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N145",
+    "resolved_symbol": "CallbackCard",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/TelecallingScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N146",
+    "resolved_symbol": "TelecallingHistoryScreen",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/TelecallingScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N147",
+    "resolved_symbol": "CallHistoryCard",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/TelecallingScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N148",
+    "resolved_symbol": "CallResultDialog",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/TelecallingScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N149",
+    "resolved_symbol": "AppTheme",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/Theme.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N150",
+    "resolved_symbol": "TrackingSetupPrompt",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/TrackingSetupPrompt.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N151",
+    "resolved_symbol": "AccountMasterScreen",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/AccountMasterScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N152",
+    "resolved_symbol": "ErrorCard",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/AccountMasterScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N153",
+    "resolved_symbol": "PartyDetail",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/AccountMasterScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N154",
+    "resolved_symbol": "MasterEditor",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/AccountMasterScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N155",
+    "resolved_symbol": "SimpleSelect",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/AccountMasterScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N156",
+    "resolved_symbol": "NativeAccountAuthenticatedApp",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/NativeAccountApp.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N157",
+    "resolved_symbol": "AccountBottomBar",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/NativeAccountApp.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N158",
+    "resolved_symbol": "AccountHomeScreen",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/NativeAccountApp.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N159",
+    "resolved_symbol": "AddTransactionLauncher",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/NativeAccountApp.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N160",
+    "resolved_symbol": "AccountSegmentedTabs",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/NativeAccountApp.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N161",
+    "resolved_symbol": "AccountMenuScreen",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/NativeAccountApp.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N162",
+    "resolved_symbol": "AccountDashboardScreen",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/NativeAccountApp.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N163",
+    "resolved_symbol": "DashboardMetricCard",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/NativeAccountApp.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N164",
+    "resolved_symbol": "NativeDestinationNotice",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/NativeAccountApp.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N165",
+    "resolved_symbol": "AssetScreen",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/accounting/AssetScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N166",
+    "resolved_symbol": "AssetEditor",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/accounting/AssetScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N167",
+    "resolved_symbol": "AssetDetail",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/accounting/AssetScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N168",
+    "resolved_symbol": "TextOption",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/accounting/AssetScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N169",
+    "resolved_symbol": "ChartOfAccountsScreen",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/accounting/ChartOfAccountsScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N170",
+    "resolved_symbol": "LedgerDialog",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/accounting/ChartOfAccountsScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N171",
+    "resolved_symbol": "CostCentreDialog",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/accounting/ChartOfAccountsScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N172",
+    "resolved_symbol": "FinancialYearScreen",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/accounting/FinancialYearScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N173",
+    "resolved_symbol": "FinancialDialog",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/accounting/FinancialYearScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N174",
+    "resolved_symbol": "JournalScreen",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/accounting/JournalScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N175",
+    "resolved_symbol": "JournalEditor",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/accounting/JournalScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N176",
+    "resolved_symbol": "JournalDetail",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/accounting/JournalScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N177",
+    "resolved_symbol": "Option",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/accounting/JournalScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N178",
+    "resolved_symbol": "AccountAdministrationScreen",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/admin/AccountAdministrationScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N179",
+    "resolved_symbol": "ItemSettingsView",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/admin/AccountAdministrationScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N180",
+    "resolved_symbol": "SwitchRow",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/admin/AccountAdministrationScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N181",
+    "resolved_symbol": "TransactionSettingsForm",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/admin/AccountAdministrationScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N182",
+    "resolved_symbol": "SettingsForm",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/admin/AccountAdministrationScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N183",
+    "resolved_symbol": "CustomFieldView",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/admin/AccountAdministrationScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N184",
+    "resolved_symbol": "ModuleView",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/admin/AccountAdministrationScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N185",
+    "resolved_symbol": "TemplateView",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/admin/AccountAdministrationScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N186",
+    "resolved_symbol": "JsonRows",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/admin/AccountAdministrationScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N187",
+    "resolved_symbol": "TaxSettingsForm",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/admin/AccountAdministrationScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N188",
+    "resolved_symbol": "UserView",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/admin/AccountAdministrationScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N189",
+    "resolved_symbol": "AccountSettingsMenuScreen",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/admin/AccountAdministrationScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N190",
+    "resolved_symbol": "PartyInfoDialog",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/admin/AccountAdministrationScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N191",
+    "resolved_symbol": "PartySettingRow",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/admin/AccountAdministrationScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N192",
+    "resolved_symbol": "PartySettingsView",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/admin/AccountAdministrationScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N193",
+    "resolved_symbol": "PartyAdditionalFieldsView",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/admin/AccountAdministrationScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N194",
+    "resolved_symbol": "TransactionSmsView",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/admin/AccountAdministrationScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N195",
+    "resolved_symbol": "GeneralSettingsView",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/admin/AccountAdministrationScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N196",
+    "resolved_symbol": "ChoiceSetting",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/admin/AccountAdministrationScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N197",
+    "resolved_symbol": "AccountUtilityScreen",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/admin/AccountUtilityScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N198",
+    "resolved_symbol": "JsonList",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/admin/AccountUtilityScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N199",
+    "resolved_symbol": "PrintSection",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/admin/InvoicePrintSettingsView.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N200",
+    "resolved_symbol": "PrintSwitch",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/admin/InvoicePrintSettingsView.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N201",
+    "resolved_symbol": "PrintValue",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/admin/InvoicePrintSettingsView.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N202",
+    "resolved_symbol": "PrintStepper",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/admin/InvoicePrintSettingsView.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N203",
+    "resolved_symbol": "InvoicePrintSettingsView",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/admin/InvoicePrintSettingsView.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N204",
+    "resolved_symbol": "RefSection",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/admin/ReferenceSettingsViews.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N205",
+    "resolved_symbol": "RefSwitchRow",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/admin/ReferenceSettingsViews.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N206",
+    "resolved_symbol": "RefNavRow",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/admin/ReferenceSettingsViews.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N207",
+    "resolved_symbol": "ReminderLandingView",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/admin/ReferenceSettingsViews.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N208",
+    "resolved_symbol": "PaymentReminderView",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/admin/ReferenceSettingsViews.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N209",
+    "resolved_symbol": "PaymentReminderMessageView",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/admin/ReferenceSettingsViews.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N210",
+    "resolved_symbol": "ServiceReminderView",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/admin/ReferenceSettingsViews.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N211",
+    "resolved_symbol": "TaxPreferencesView",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/admin/ReferenceSettingsViews.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N212",
+    "resolved_symbol": "TaxListView",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/admin/ReferenceSettingsViews.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N213",
+    "resolved_symbol": "ExpenseCategoryScreen",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/expense/ExpenseCategoryScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N214",
+    "resolved_symbol": "CategoryEditor",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/expense/ExpenseCategoryScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N215",
+    "resolved_symbol": "ExpenseScreen",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/expense/ExpenseScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N216",
+    "resolved_symbol": "ExpenseEditor",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/expense/ExpenseScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N217",
+    "resolved_symbol": "ExpenseDetail",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/expense/ExpenseScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N218",
+    "resolved_symbol": "ReasonDialog",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/expense/ExpenseScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N219",
+    "resolved_symbol": "Select",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/expense/ExpenseScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N220",
+    "resolved_symbol": "SelectText",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/expense/ExpenseScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N221",
+    "resolved_symbol": "AccountItemsScreen",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/inventory/AccountItemsScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N222",
+    "resolved_symbol": "FilterRow",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/EmployeesScreen.kt",
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/inventory/AccountItemsScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N223",
+    "resolved_symbol": "Quick",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/inventory/AccountItemsScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N224",
+    "resolved_symbol": "OnlineStoreScreen",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/inventory/AccountItemsScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N225",
+    "resolved_symbol": "AddItemScreen",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/inventory/AddItemScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N226",
+    "resolved_symbol": "PriceWithTaxField",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/inventory/AddItemScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N227",
+    "resolved_symbol": "DiscountField",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/inventory/AddItemScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N228",
+    "resolved_symbol": "TaxRateField",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/inventory/AddItemScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N229",
+    "resolved_symbol": "HelpField",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/inventory/AddItemScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N230",
+    "resolved_symbol": "AddItemUnitScreen",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/inventory/AddItemScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N231",
+    "resolved_symbol": "UnitDropdownField",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/inventory/AddItemScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N232",
+    "resolved_symbol": "CategorySelectorScreen",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/inventory/AddItemScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N233",
+    "resolved_symbol": "InventoryScreen",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/inventory/InventoryScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N234",
+    "resolved_symbol": "InventoryRow",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/inventory/InventoryScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N235",
+    "resolved_symbol": "InventoryEditor",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/inventory/InventoryScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N236",
+    "resolved_symbol": "Picker",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/inventory/InventoryScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N237",
+    "resolved_symbol": "PickerText",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/inventory/InventoryScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N238",
+    "resolved_symbol": "CategoriesManagementScreen",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/inventory/ItemManagementScreens.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N239",
+    "resolved_symbol": "UnitsManagementScreen",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/inventory/ItemManagementScreens.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N240",
+    "resolved_symbol": "ActiveItemsManagementScreen",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/inventory/ItemManagementScreens.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N241",
+    "resolved_symbol": "RadioChoice",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/inventory/ItemManagementScreens.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N242",
+    "resolved_symbol": "UnitPicker",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/inventory/ItemManagementScreens.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N243",
+    "resolved_symbol": "MoneyScreen",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/money/MoneyScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N244",
+    "resolved_symbol": "MoneyEditor",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/money/MoneyScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N245",
+    "resolved_symbol": "Pick",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/money/MoneyScreen.kt",
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/project/ProjectScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N246",
+    "resolved_symbol": "PickText",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/money/MoneyScreen.kt",
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/project/ProjectScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N247",
+    "resolved_symbol": "ProjectActionsScreen",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/project/ProjectActionsScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N248",
+    "resolved_symbol": "ProjectMaterialScreen",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/project/ProjectMaterialScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N249",
+    "resolved_symbol": "ProjectScreen",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/project/ProjectScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N250",
+    "resolved_symbol": "ProjectMetric",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/project/ProjectScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N251",
+    "resolved_symbol": "ProjectEditor",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/project/ProjectScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N252",
+    "resolved_symbol": "ProjectDetail",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/project/ProjectScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N253",
+    "resolved_symbol": "Pick",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/money/MoneyScreen.kt",
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/project/ProjectScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N254",
+    "resolved_symbol": "PickText",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/money/MoneyScreen.kt",
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/project/ProjectScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N255",
+    "resolved_symbol": "BudgetDialog",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/project/ProjectScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N256",
+    "resolved_symbol": "PurchaseDetail",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/purchase/PurchaseDetail.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N257",
+    "resolved_symbol": "PurchaseEditor",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/purchase/PurchaseEditor.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N258",
+    "resolved_symbol": "PurchaseLine",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/purchase/PurchaseEditor.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N259",
+    "resolved_symbol": "PurchaseScreen",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/purchase/PurchaseScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N260",
+    "resolved_symbol": "VendorPaymentScreen",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/purchase/VendorPaymentScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N261",
+    "resolved_symbol": "AccountReportsScreen",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/reports/AccountReportsScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N262",
+    "resolved_symbol": "AccountSalesScreen",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/sales/AccountSalesScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N263",
+    "resolved_symbol": "CustomerReceiptScreen",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/sales/CustomerReceiptScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N264",
+    "resolved_symbol": "QuotationScreen",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/sales/QuotationScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N265",
+    "resolved_symbol": "QuotationEditor",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/sales/QuotationScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N266",
+    "resolved_symbol": "QuotationLine",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/sales/QuotationScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N267",
+    "resolved_symbol": "QuotationDetail",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/sales/QuotationScreen.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N268",
+    "resolved_symbol": "SalesDocumentDetail",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/sales/SalesDocumentDetail.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N269",
+    "resolved_symbol": "Total",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/sales/SalesDocumentDetail.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N270",
+    "resolved_symbol": "SalesDocumentEditor",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/sales/SalesDocumentEditor.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N271",
+    "resolved_symbol": "DirectSaleInvoiceEditor",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/sales/SalesDocumentEditor.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N272",
+    "resolved_symbol": "SalesLineEditor",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/sales/SalesDocumentEditor.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  },
+  {
+    "id": "N273",
+    "resolved_symbol": "SelectField",
+    "exact_function_sources": [
+      "android/app/src/main/java/com/salespunch360/mobile/ui/account/sales/SalesDocumentEditor.kt"
+    ],
+    "scope": "FUNCTION_LOCATOR_ONLY_NOT_DEVICE_ACCEPTANCE"
+  }
+]

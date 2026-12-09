@@ -1,0 +1,32 @@
+{
+  "version": "0.1.0",
+  "name": "salespunch360",
+  "dependencies": {
+    "firebase": {
+      "version": "12.19.0",
+      "resolved": "https://registry.npmjs.org/firebase/-/firebase-12.19.0.tgz",
+      "overridden": false,
+      "dependencies": {
+        "@firebase/database": {
+          "version": "1.1.5",
+          "resolved": "https://registry.npmjs.org/@firebase/database/-/database-1.1.5.tgz",
+          "overridden": false,
+          "dependencies": {
+            "faye-websocket": {
+              "version": "0.11.4",
+              "resolved": "https://registry.npmjs.org/faye-websocket/-/faye-websocket-0.11.4.tgz",
+              "overridden": false,
+              "dependencies": {
+                "websocket-driver": {
+                  "version": "0.8.3",
+                  "resolved": "https://registry.npmjs.org/websocket-driver/-/websocket-driver-0.8.3.tgz",
+                  "overridden": true
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

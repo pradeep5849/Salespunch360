@@ -1,0 +1,11 @@
+{
+  "total_historical_and_current_records": 600,
+  "scope_counts": {
+    "A001\u2013A103": 333,
+    "A104\u2013A117": 74,
+    "A118\u2013A201": 160,
+    "A202\u2013A242 and full-inventory follow-ups": 31,
+    "Explicit withdrawn audit corrections": 2
+  },
+  "warning": "Historical records include implemented, unverified acceptance, superseded and withdrawn findings. This is not a count of unfixed application defects. Current newer queue has 31 records, including one implementation awaiting browser acceptance."
+}

@@ -1,0 +1,66 @@
+from pathlib import Path
+import json,hashlib,shutil,csv,collections,re
+root=Path('/tmp/sp360-audit-dec05');d=root/'docs/full-audit-2026-12-05';e=d/'evidence';p=d/'probes'
+for name,src in {'original-acceptance-unit.json':'/tmp/audit-original-acceptance-tests.json','original-export-boundaries.json':'/tmp/audit-original-export-boundaries.json','original-browser.json':'/tmp/audit-original-browser.json','original-browser-invalid-fixture.json':'/tmp/audit-original-browser-invalid-fixture.json','original-tax-browser-strict.json':'/tmp/audit-original-tax-browser-strict.json','original-tax-rejection-diagnostic.json':'/tmp/audit-original-tax-rejection-diagnostic.json'}.items():shutil.copyfile(src,e/name)
+shutil.copyfile(root/'audit-export-boundaries.test.ts',p/'original-export-boundaries.test.ts.txt')
+shutil.copyfile('/tmp/sp360-security-dec05/e2e/audit-original-tax-review.spec.ts',p/'original-tax-browser-diagnostic.spec.ts.txt')
+strict=(p/'original-tax-browser-diagnostic.spec.ts.txt').read_text().replace('toContainText("Unable to save. Check the details and try again.")','toContainText("CGST and SGST must add up")')
+(p/'original-tax-browser-strict.spec.ts.txt').write_text(strict)
+shutil.copyfile('/tmp/reconcile-original-criteria.py',p/'original-criteria-reconciliation.py.txt')
+master=json.loads((d/'master-finding-index.json').read_text());criteria=json.loads((d/'original-acceptance-criteria.json').read_text());byid={r['id']:r for r in master}
+for r in criteria:
+ orig=byid[r['id']].get('original_record',{})
+ if any(s.get('limit') for s in r['criteria_sources']) and orig.get('evidence_updates'):
+  r['criteria_sources']=[{'path':u['source'],'record':u['record'],'scope':'Historical follow-up wording, not a fresh result'} for u in orig['evidence_updates']]
+  if 'WITHDRAWN' in str(r['historical_disposition']):r['limit']='Withdrawn historically; retaining follow-up wording does not reactivate it.'
+for r in master:r['original_criteria_sources']=next(q['criteria_sources'] for q in criteria if q['id']==r['id'])
+# Recheck narrow backend requirements, not every consumer or platform.
+verdicts={
+'A104-F03':('REQUIREMENT_SUPERSEDED','Owner now requires blank dates and explicit Generate Report. Both desktop/mobile Web legacy routes redirect to canonical gst-party with blank date inputs. Original default-date policy must not be reintroduced.'),
+'A105-F04':('VERIFIED_BACKEND_REQUIREMENT','Current catalogue uses a company lock and transactional read-merge-write; existing real PostgreSQL cases preserve concurrent preference/catalogue/unrelated fields and reject overflow without eviction.'),
+'A105-F05':('PARTIAL_IMPLEMENTATION_REOPENED','Web rejects invalid tax split and preserves values but production server action sanitizes thrown error into generic feedback. Corrected retry saves. Android fire-and-forget save immediately closes dialog before server confirmation. Missing-rate backend rejection passes. Original requirement is not fully implemented.'),
+'A113-F05':('VERIFIED_BACKEND_REQUIREMENT','Eight direct Web/mobile API rejection probes return 400 for invalid type/format before export/auth business services. Shared allowlists are invoked before reads; three CSV/allowlist regressions pass. No native device interaction is required for this backend input boundary.'),
+'A114-F05':('OWNER_DECISION_RECORDED','History-preserving close and collision-safe numbering restart approved; destructive Start Fresh excluded. Existing SQL preview/tamper/reserved-prefix/stale/allocation/concurrent-confirmation/actor-binding checks pass. No real books closed.'),
+'A115-F01':('VERIFIED_BACKEND_REQUIREMENT','Real PostgreSQL concurrent confirmations commit one creation; completed plans cannot be replaced, and runtime retry returns original counts. This verifies job claiming/replay, not all import schemas or native UI.'),
+'A115-F06':('VERIFIED_BACKEND_REQUIREMENT','Runtime missing-target update rejects rather than reporting affected rows; SQL before/after preview rejects a target changed after review. Original affected-count/stale-target boundary verified, not universal import acceptance.')}
+for id,(status,note) in verdicts.items():
+ byid[id]['current_pass_status']=status;byid[id]['current_acceptance_note']=note
+ for r in criteria:
+  if r['id']==id:r['current_acceptance']=status;r['acceptance_note']=note;r['acceptance_upgraded']=status=='VERIFIED_BACKEND_REQUIREMENT'
+byid['A001-F05']['current_pass_status']='WEB_ACCEPTANCE_VERIFIED_NATIVE_OFFLINE_RETRY_PENDING'
+byid['A001-F05']['current_acceptance_note']='Four production-build browser cases verify desktop/mobile-Web abort recovery and lost-response safe session revalidation; original requirement also explicitly names native offline retry, which has not been executed on a device.'
+current=json.loads((d/'finding-register.json').read_text())
+if not any(r['id']=='A105-F05' for r in current):current.append({'id':'A105-F05','severity':'Medium','summary':'Original tax-save acceptance incomplete: Android closes before confirmation; production Web loses specific validation feedback','category':'APPLICATION','historical_status':'IMPLEMENTED_PENDING_FINAL_VALIDATION','status':'REOPENED_ORIGINAL_REQUIREMENT_PENDING_IMPLEMENTATION','evidence':'docs/full-audit-2026-12-05/evidence/original-tax-save-recheck.json','original_id_reused':True,'limits':'Web issue reproduced in actual production-build Chromium on desktop and mobile. Native immediate-close behavior is source-confirmed, not a device interaction result. No financial posting was made.'})
+for r in master:
+ if r['id']=='A105-F05':r['dec05_disposition']='REOPENED_ORIGINAL_REQUIREMENT_PENDING_IMPLEMENTATION';r['severity']='Medium'
+(d/'finding-register.json').write_text(json.dumps(current,indent=2)+'\n');(d/'master-finding-index.json').write_text(json.dumps(master,indent=2)+'\n');(d/'original-acceptance-criteria.json').write_text(json.dumps(criteria,indent=2)+'\n')
+active=[r for r in current if not r['status'].startswith('RESOLVED')];sevs=collections.Counter(r['severity'] for r in active)
+summary={'record_count':len(current),'resolved_records':len(current)-len(active),'active_records':len(active),'active_severities':dict(sevs),'implementation_present_acceptance_pending':sum(r['status'].startswith('IMPLEMENTATION_PRESENT') for r in active),'implementation_candidates':sum(not r['status'].startswith('IMPLEMENTATION_PRESENT') for r in active),'caution':'The current queue includes re-opened original A105-F05, not a new master ID. Historical implementation and acceptance remain separate. Passing defect diagnostics are not fixes.'}
+(d/'finding-summary.json').write_text(json.dumps(summary,indent=2)+'\n')
+sources=['android/app/src/main/java/com/salespunch360/mobile/ui/account/admin/ReferenceSettingsViews.kt','android/app/src/main/java/com/salespunch360/mobile/AccountAdministrationViewModel.kt','src/app/workspace/account/tax/list/page.tsx','src/components/account/save-feedback.tsx','src/components/account/tax-list-reference.tsx']
+(e/'original-tax-save-recheck.json').write_text(json.dumps({'id':'A105-F05','web_strict_acceptance':'Failed in both Web viewports: expected mapped CGST/SGST error, actual generic unable-to-save alert. Evidence original-tax-browser-strict.json. Do not waive these failures.','web_diagnostic':'Both viewports pass retained-input and corrected-confirmed-save checks when asserting the actual generic message. These diagnostic passes do not close the strict failures.','android_source':'TaxListView calls vm.save then immediately add=false; ViewModel.save returns Unit and launches network coroutine. Save is not confirmation-bound. Source confirmed only.','files':[{'path':s,'sha256':hashlib.sha256((root/s).read_bytes()).hexdigest()} for s in sources]},indent=2)+'\n')
+# Every A104-A117 original finding gets an explicit requirement record; associated files do not establish full acceptance.
+unit=json.loads((e/'original-acceptance-unit.json').read_text());sql=json.loads((e/'all-integration-case-ledger.json').read_text())['records']
+keywords={104:['reports','tax'],105:['tax-catalog','tax-settings'],106:['tax-settings','tax.test'],107:['purchase'],108:['payment','receipt'],109:['purchase','launcher'],110:['commercial','transaction'],111:['audit-history','audit-redaction'],112:['backup','restore'],113:['export','tabular'],114:['close-books','numbering-restart'],115:['imports.'],116:['imports.','a15-import'],117:['navigation','utilities']}
+records=[]
+for n in range(104,118):
+ path=root/f'docs/a{n}/audit-register.json';old=json.loads(path.read_text())
+ for f in old['findings']:
+  id=f.get('finding_id',f.get('id'));v=verdicts.get(id)
+  match=lambda name:any(k in name for k in keywords[n])
+  tests=[{'file':s['name'].split('/tmp/sp360-audit-dec05/')[-1],'case':a['fullName'],'status':a['status'],'scope':'Associated current regression; not independent proof of all original criteria'} for s in unit['testResults'] if match(s['name']) for a in s['assertionResults']]
+  tests += [dict(r,evidence_scope='Existing current combined SQL ledger; not a new rerun in this continuation') for r in sql if match(r['file'])]
+  records.append({'id':id,'original_source':str(path.relative_to(root)),'original_requirement':f,'disposition':v[0] if v else 'PARTIAL_EVIDENCE_NO_FULL_ACCEPTANCE_UPGRADE','assessment':v[1] if v else 'Historical implementation retained. Associated current tests and original browser cases support bounded behavior only; no blanket upgrade of all UI/device/provider/role criteria.','associated_cases':tests})
+assert len(records)==74
+(d/'a104-a117-acceptance-review.json').write_text(json.dumps(records,indent=2)+'\n')
+# CSV carries recovered human-readable criterion text rather than replacing old placeholder titles by invented text.
+with (d/'master-findings.csv').open('w',newline='') as f:
+ fields=['id','scope','historical_status','historical_implementation','current_disposition','severity','title_or_summary','source_register'];w=csv.DictWriter(f,fieldnames=fields,lineterminator='\n');w.writeheader()
+ for r in master:
+  orig=r.get('original_record',{});new=next((q for q in current if q['id']==r['id']),{})
+  title=new.get('summary') or orig.get('title') or orig.get('original',{}).get('title','')
+  if not title or 'See original checkpoint' in title:
+   s=r['original_criteria_sources'][0]; title=s.get('exact_excerpt','').split('\n')[0] or s.get('record',{}).get('title') or s.get('record',{}).get('observation','')
+  if title and title[0] in '=+-@\t\r\n':title="'"+title
+  w.writerow(dict(zip(fields,[r['id'],r['scope'],r.get('recorded_status',''),r.get('recorded_implementation',''),r.get('dec05_disposition',r.get('current_pass_status','')),new.get('severity',r.get('severity','')),title,r['source_register']])))
+print(json.dumps(summary));print('Original criteria',len(criteria),'A104-A117 records',len(records))

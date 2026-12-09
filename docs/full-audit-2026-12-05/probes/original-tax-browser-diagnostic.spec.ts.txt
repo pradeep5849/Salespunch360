@@ -1,0 +1,201 @@
+import { randomBytes, randomUUID } from "node:crypto";
+import { PrismaClient } from "@prisma/client";
+import { hash } from "@node-rs/argon2";
+import { expect, test } from "@playwright/test";
+import {
+  createCommercialDocumentForActor,
+  postCommercialDocumentForActor,
+} from "../src/lib/account/commercial";
+import type { ProjectActor } from "../src/lib/account/projects";
+import { DEFAULT_LEDGER_ACCOUNTS } from "../src/lib/accounting/default-accounts";
+const db = new PrismaClient(),
+  password = randomBytes(24).toString("base64url");
+let companyId: string, userId: string, seriesId: string, email: string;
+test.setTimeout(90000);
+test.beforeAll(async () => {
+  const url = new URL(process.env.DATABASE_URL ?? "");
+  if (
+    !["localhost", "127.0.0.1"].includes(url.hostname) ||
+    !url.pathname.endsWith("_ci")
+  )
+    throw new Error("Browser fixtures require an isolated local *_ci database");
+  const company = await db.company.create({
+    data: {
+      name: "Audit review fixture",
+      slug: `review-${randomUUID()}`,
+      productEdition: "SALESPUNCH360_ACCOUNT",
+      subscriptionStatus: "TRIAL",
+      trialStartedAt: new Date(),
+      trialEndsAt: new Date(Date.now() + 7 * 86400000),
+    },
+  });
+  companyId = company.id;
+  const user = await db.user.create({
+    data: {
+      companyId,
+      name: "Review administrator",
+      email: `${randomUUID()}@example.test`,
+      passwordHash: await hash(password, {
+        algorithm: 2,
+        memoryCost: 19456,
+        timeCost: 2,
+        parallelism: 1,
+      }),
+      role: "ACCOUNT_USER",
+      accountRole: "ACCOUNT_ADMIN",
+      accountAccessActive: true,
+      emailVerifiedAt: new Date(),
+      branchAccessScope: "ALL_BRANCHES",
+    },
+  });
+  email = user.email;
+  userId = user.id;
+  const branch = await db.branch.create({
+    data: { companyId, name: "Review branch", code: "MAIN", isPrimary: true },
+  });
+  await db.branch.create({
+    data: { companyId, name: "Second review branch", code: "SECOND" },
+  });
+  await db.accountSettings.create({ data: { companyId, enabledModules: [] } });
+  await db.financialYear.create({
+    data: {
+      companyId,
+      name: "Review FY",
+      startDate: new Date("2026-04-01"),
+      endDate: new Date("2027-03-31"),
+      isCurrent: true,
+    },
+  });
+  for (const row of DEFAULT_LEDGER_ACCOUNTS)
+    await db.ledgerAccount.create({
+      data: {
+        companyId,
+        code: row.code,
+        name: row.name,
+        accountClass: row.accountClass,
+        normalBalance: row.normalBalance,
+        systemKey: row.systemKey,
+        isSystem: row.isSystem,
+      },
+    });
+  const receiptCustomer = await db.customer.create({
+    data: {
+      companyId,
+      branchId: branch.id,
+      name: "Review customer",
+      isAccountCustomer: true,
+    },
+  });
+  seriesId = (
+    await db.numberingSeries.create({
+      data: {
+        companyId,
+        branchId: branch.id,
+        seriesKey: "SALES_INVOICE",
+        prefix: "PRIOR/",
+        padding: 4,
+        nextSequence: BigInt(12),
+      },
+    })
+  ).id;
+  const receiptActor = {
+    ...user,
+    companyId,
+    branchAccessScope: "ALL_BRANCHES",
+    branchIds: [],
+  } as ProjectActor;
+  const invoice = await createCommercialDocumentForActor(receiptActor, {
+    type: "SALES_INVOICE",
+    branchId: branch.id,
+    partyId: receiptCustomer.id,
+    issueDate: "2026-11-05",
+    lines: [
+      {
+        lineType: "CUSTOM",
+        itemName: "Reference service",
+        quantity: "1",
+        rate: "593",
+        taxRate: "0",
+      },
+    ],
+  });
+  await postCommercialDocumentForActor(receiptActor, {
+    documentId: invoice.id,
+  });
+  await db.accountingAuditEvent.create({
+    data: {
+      companyId,
+      actorUserId: userId,
+      eventType: "SETTINGS_CHANGED",
+      entityType: "NUMBERING_SERIES",
+      entityId: seriesId,
+      metadata: { apiKey: "hidden-review-marker", amount: "100" },
+    },
+  });
+});
+test.afterAll(async () => {
+  await db.$disconnect();
+});
+test.beforeEach(async ({ page }) => {
+  await page.goto("/sign-in");
+  await page.getByLabel("Email", { exact: true }).fill(email);
+  await page.getByLabel("Password", { exact: true }).fill(password);
+  await page.getByRole("button", { name: "Sign In", exact: true }).click();
+  await expect(page).toHaveURL(/\/workspace\/account/, { timeout: 45000 });
+});
+
+test("original A105 refresh retains groups, custom tax and dialog keyboard state", async ({page}) => {
+ await page.goto("/workspace/account/tax/list");
+ await page.getByRole("button",{name:"TAX GROUPS",exact:true}).click();
+ await page.getByRole("button",{name:"Refresh",exact:true}).click();
+ await expect(page.getByRole("button",{name:"TAX GROUPS",exact:true})).toHaveAttribute("aria-pressed","true");
+ await expect(page.getByText("Saved tax split").first()).toBeVisible();
+ await expect(page.getByRole("button",{name:"Edit",exact:true})).toHaveCount(0);
+ await page.getByRole("button",{name:"Add tax",exact:true}).click();
+ const dialog=page.getByRole("dialog"); await expect(dialog).toBeVisible();
+ await expect(dialog.getByLabel("Name",{exact:true})).toBeFocused();
+ await page.keyboard.press("Escape"); await expect(dialog).toHaveCount(0);
+ await expect(page.getByRole("button",{name:"Add tax",exact:true})).toBeFocused();
+});
+test("original A106 settings search and all nine information dialogs", async ({page}) => {
+ await page.goto("/workspace/account/tax/settings");
+ const names=["GST","HSN/SAC Code","Additional CESS","Reverse Charge","State of Supply","E-Way Bill No.","Composite Scheme","Enable TCS","Enable TDS"];
+ await page.getByRole("searchbox",{name:"Search settings"}).fill("TDS");
+ await expect(page.getByRole("button",{name:"About Enable TDS",exact:true})).toBeVisible();
+ await expect(page.getByRole("button",{name:"About GST",exact:true})).toBeHidden();
+ await page.getByRole("searchbox",{name:"Search settings"}).fill("");
+ for(const name of names){
+  const opener=page.getByRole("button",{name:`About ${name}`,exact:true}); await opener.click();
+  const dialog=page.getByRole("dialog"); await expect(dialog.getByRole("heading",{name,exact:true})).toBeVisible();
+  await expect(dialog.getByRole("button",{name:"OK",exact:true})).toBeFocused();
+  await dialog.getByRole("button",{name:"OK",exact:true}).click();
+  await expect(dialog).toHaveCount(0); await expect(opener).toBeFocused();
+ }
+});
+test("original A105 server rejection retains group values and allows corrected confirmed save",async({page})=>{
+ await page.goto("/workspace/account/tax/list");
+ await page.getByRole("button",{name:"TAX GROUPS",exact:true}).click();
+ await page.getByRole("button",{name:"Add tax",exact:true}).click();
+ const dialog=page.getByRole("dialog"); const name=`Audit custom ${randomUUID()}`;
+ await dialog.getByLabel("Name",{exact:true}).fill(name);
+ await dialog.getByLabel("Rate %",{exact:true}).fill("18");
+ await dialog.getByLabel("CGST %",{exact:true}).fill("9");
+ await dialog.getByLabel("SGST %",{exact:true}).fill("8");
+ await dialog.getByRole("button",{name:"Save",exact:true}).click();
+ await expect(dialog.getByRole("alert")).toContainText("Unable to save. Check the details and try again.");
+ await expect(dialog.getByLabel("Name",{exact:true})).toHaveValue(name);
+ await expect(dialog.getByLabel("SGST %",{exact:true})).toHaveValue("8");
+ await dialog.getByLabel("SGST %",{exact:true}).fill("9");
+ await dialog.getByRole("button",{name:"Save",exact:true}).click();
+ await expect(dialog).toHaveCount(0); await expect(page.getByText(`${name} : 18%`,{exact:true})).toBeVisible();
+ await page.getByRole("button",{name:"Refresh",exact:true}).click();
+ await expect(page.getByText(`${name} : 18%`,{exact:true})).toBeVisible();
+});
+test("original A104 legacy report route follows filter-first blank dates and retired utilities hub redirects",async({page})=>{
+ await page.goto("/workspace/account/tax/reports");
+ await expect(page).toHaveURL(/\/workspace\/account\/reports\/gst-party$/);
+ for(const input of await page.locator('input[type="date"]').all())await expect(input).toHaveValue("");
+ await expect(page.getByRole("button",{name:"Generate Report",exact:true})).toBeVisible();
+ await page.goto("/workspace/account/utilities");
+ await expect(page).toHaveURL(/\/workspace\/account\/menu$/);
+});

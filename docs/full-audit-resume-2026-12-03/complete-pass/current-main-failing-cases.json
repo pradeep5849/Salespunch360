@@ -1,0 +1,443 @@
+[
+  {
+    "source": "src/lib/tenant-cleanup-database.test.ts",
+    "test": "lead visit reference cleanup uses one tenant-scoped atomic UPDATE compatible with leads_source_visit_check",
+    "status": "FAILED_ON_UNCHANGED_MAIN",
+    "signature_first_line": "CleanupDatabaseError: TENANT_CLEANUP_DATABASE_FAILURE",
+    "finding_status": "TRIAGE_REQUIRED_NOT_AUTOMATICALLY_AN_APPLICATION_DEFECT"
+  },
+  {
+    "source": "src/lib/tenant-cleanup-database.test.ts",
+    "test": "append-only lead activity tenant purge uses the locked Company id for a parameterized transaction-local marker and tenant DELETE",
+    "status": "FAILED_ON_UNCHANGED_MAIN",
+    "signature_first_line": "CleanupDatabaseError: TENANT_CLEANUP_DATABASE_FAILURE",
+    "finding_status": "TRIAGE_REQUIRED_NOT_AUTOMATICALLY_AN_APPLICATION_DEFECT"
+  },
+  {
+    "source": "src/lib/tenant-cleanup-database.test.ts",
+    "test": "append-only lead activity tenant purge does not reach marker clearing when lead activity deletion fails, leaving rollback to discard the local marker",
+    "status": "FAILED_ON_UNCHANGED_MAIN",
+    "signature_first_line": "Error: expected CleanupDatabaseError: TENANT_CLEANUP_DATA\u2026 { \u2026(2) } to match object { stage: 'DELETE_LEAD_ACTIVITIES' }",
+    "finding_status": "TRIAGE_REQUIRED_NOT_AUTOMATICALLY_AN_APPLICATION_DEFECT"
+  },
+  {
+    "source": "src/app/workspace/final-ui-batch.contract.test.ts",
+    "test": "final UI and subscription batch uses a two-button Billing & Subscription hub with separate pages",
+    "status": "FAILED_ON_UNCHANGED_MAIN",
+    "signature_first_line": "AssertionError: expected 'import Link from \\'next/link\\';\\nimpo\u2026' to contain '>Renewal</Link>'",
+    "finding_status": "TRIAGE_REQUIRED_NOT_AUTOMATICALLY_AN_APPLICATION_DEFECT"
+  },
+  {
+    "source": "src/app/workspace/final-ui-batch.contract.test.ts",
+    "test": "final UI and subscription batch matches the two-step Billing and Subscription flow on Android",
+    "status": "FAILED_ON_UNCHANGED_MAIN",
+    "signature_first_line": "AssertionError: expected '@file:OptIn(androidx.compose.foundati\u2026' to contain 'Text(\"Renewal\")'",
+    "finding_status": "TRIAGE_REQUIRED_NOT_AUTOMATICALLY_AN_APPLICATION_DEFECT"
+  },
+  {
+    "source": "src/lib/attendance/overview.security.test.ts",
+    "test": "team attendance scope scopes a Manager to assigned Sales in the same tenant",
+    "status": "FAILED_ON_UNCHANGED_MAIN",
+    "signature_first_line": "AssertionError: expected \"vi.fn()\" to be called with arguments: [ ObjectContaining{\u2026} ]",
+    "finding_status": "TRIAGE_REQUIRED_NOT_AUTOMATICALLY_AN_APPLICATION_DEFECT"
+  },
+  {
+    "source": "src/lib/attendance/overview.security.test.ts",
+    "test": "team attendance scope keeps Company Admin visibility company-wide for employee roles",
+    "status": "FAILED_ON_UNCHANGED_MAIN",
+    "signature_first_line": "AssertionError: expected \"vi.fn()\" to be called with arguments: [ ObjectContaining{\u2026} ]",
+    "finding_status": "TRIAGE_REQUIRED_NOT_AUTOMATICALLY_AN_APPLICATION_DEFECT"
+  },
+  {
+    "source": "src/lib/attendance/start.security.test.ts",
+    "test": "web attendance start authority rejects missing location when authoritative company GPS is enabled",
+    "status": "FAILED_ON_UNCHANGED_MAIN",
+    "signature_first_line": "Error: expected [Function] to throw error including 'GPS_REQUIRED' but got 'DISABLED'",
+    "finding_status": "TRIAGE_REQUIRED_NOT_AUTOMATICALLY_AN_APPLICATION_DEFECT"
+  },
+  {
+    "source": "src/lib/attendance/start.security.test.ts",
+    "test": "web attendance start authority accepts fresh valid zero coordinates",
+    "status": "FAILED_ON_UNCHANGED_MAIN",
+    "signature_first_line": "Error: promise rejected \"Error: DISABLED { code: 'DISABLED' }\" instead of resolving",
+    "finding_status": "TRIAGE_REQUIRED_NOT_AUTOMATICALLY_AN_APPLICATION_DEFECT"
+  },
+  {
+    "source": "src/lib/attendance/start.security.test.ts",
+    "test": "web attendance start authority allows no location when GPS and geofence are disabled",
+    "status": "FAILED_ON_UNCHANGED_MAIN",
+    "signature_first_line": "Error: promise rejected \"Error: DISABLED { code: 'DISABLED' }\" instead of resolving",
+    "finding_status": "TRIAGE_REQUIRED_NOT_AUTOMATICALLY_AN_APPLICATION_DEFECT"
+  },
+  {
+    "source": "src/lib/auth/office-manager.test.ts",
+    "test": "Office Manager field-work closure rejects direct web/API and mobile SALES_ATTENDANCE",
+    "status": "FAILED_ON_UNCHANGED_MAIN",
+    "signature_first_line": "AssertionError: expected true to be false // Object.is equality",
+    "finding_status": "TRIAGE_REQUIRED_NOT_AUTOMATICALLY_AN_APPLICATION_DEFECT"
+  },
+  {
+    "source": "src/lib/auth/s1-access-matrix.test.ts",
+    "test": "S1 final workspace authorization matrix enforces role distinctions and the Manager Only mutation boundary",
+    "status": "FAILED_ON_UNCHANGED_MAIN",
+    "signature_first_line": "AssertionError: expected true to be false // Object.is equality",
+    "finding_status": "TRIAGE_REQUIRED_NOT_AUTOMATICALLY_AN_APPLICATION_DEFECT"
+  },
+  {
+    "source": "src/lib/mobile/attendance.security.test.ts",
+    "test": "mobile attendance start policy rejects geofenced start without location",
+    "status": "FAILED_ON_UNCHANGED_MAIN",
+    "signature_first_line": "Error: promise resolved \"{ id: 'attendance', \u2026(2) }\" instead of rejecting",
+    "finding_status": "TRIAGE_REQUIRED_NOT_AUTOMATICALLY_AN_APPLICATION_DEFECT"
+  },
+  {
+    "source": "src/lib/mobile/employees.test.ts",
+    "test": "mobile employee administration lists only through the authenticated company boundary without sensitive fields",
+    "status": "FAILED_ON_UNCHANGED_MAIN",
+    "signature_first_line": "TypeError: __vite_ssr_import_4__.db.$queryRaw is not a function",
+    "finding_status": "TRIAGE_REQUIRED_NOT_AUTOMATICALLY_AN_APPLICATION_DEFECT"
+  },
+  {
+    "source": "src/lib/mobile/employees.test.ts",
+    "test": "mobile employee administration passes Manager and Sales creation to authoritative services with server companyId",
+    "status": "FAILED_ON_UNCHANGED_MAIN",
+    "signature_first_line": "TypeError: __vite_ssr_import_4__.db.$queryRaw is not a function",
+    "finding_status": "TRIAGE_REQUIRED_NOT_AUTOMATICALLY_AN_APPLICATION_DEFECT"
+  },
+  {
+    "source": "src/lib/mobile/employees.test.ts",
+    "test": "mobile employee administration never accepts a client companyId as tenant scope",
+    "status": "FAILED_ON_UNCHANGED_MAIN",
+    "signature_first_line": "TypeError: __vite_ssr_import_4__.db.$queryRaw is not a function",
+    "finding_status": "TRIAGE_REQUIRED_NOT_AUTOMATICALLY_AN_APPLICATION_DEFECT"
+  },
+  {
+    "source": "src/lib/mobile/employees.test.ts",
+    "test": "dispatches paid Telecaller creation separately from field Sales and rejects other admins",
+    "status": "FAILED_ON_UNCHANGED_MAIN",
+    "signature_first_line": "TypeError: __vite_ssr_import_4__.db.$queryRaw is not a function",
+    "finding_status": "TRIAGE_REQUIRED_NOT_AUTOMATICALLY_AN_APPLICATION_DEFECT"
+  },
+  {
+    "source": "src/lib/mobile/mobile.test.ts",
+    "test": "mobile boundary exposes geofence policy independently from tracking",
+    "status": "FAILED_ON_UNCHANGED_MAIN",
+    "signature_first_line": "AssertionError: expected false to be true // Object.is equality",
+    "finding_status": "TRIAGE_REQUIRED_NOT_AUTOMATICALLY_AN_APPLICATION_DEFECT"
+  },
+  {
+    "source": "src/lib/push/integration-boundaries.test.ts",
+    "test": "attendance push integration boundaries web start sends only after the transaction resolves",
+    "status": "FAILED_ON_UNCHANGED_MAIN",
+    "signature_first_line": "Error: DISABLED",
+    "finding_status": "TRIAGE_REQUIRED_NOT_AUTOMATICALLY_AN_APPLICATION_DEFECT"
+  },
+  {
+    "source": "src/lib/push/integration-boundaries.test.ts",
+    "test": "attendance push integration boundaries web end sends and push rejection cannot fail committed attendance",
+    "status": "FAILED_ON_UNCHANGED_MAIN",
+    "signature_first_line": "Error: promise rejected \"Error: DISABLED { code: 'DISABLED' }\" instead of resolving",
+    "finding_status": "TRIAGE_REQUIRED_NOT_AUTOMATICALLY_AN_APPLICATION_DEFECT"
+  },
+  {
+    "source": "src/lib/push/integration-boundaries.test.ts",
+    "test": "attendance push integration boundaries mobile blocked/failed attendance sends nothing",
+    "status": "FAILED_ON_UNCHANGED_MAIN",
+    "signature_first_line": "Error: promise resolved \"{ id: 'attendance', \u2026(2) }\" instead of rejecting",
+    "finding_status": "TRIAGE_REQUIRED_NOT_AUTOMATICALLY_AN_APPLICATION_DEFECT"
+  },
+  {
+    "source": "src/lib/reports/attendance-history.test.ts",
+    "test": "returns all 501 sessions of a selected day instead of a page-partial total and reaches older days",
+    "status": "FAILED_ON_UNCHANGED_MAIN",
+    "signature_first_line": "Error: [vitest] No \"resolveAttendanceEmployeeScope\" export is defined on the \"./scope\" mock. Did you forget to return it from \"vi.mock\"?",
+    "finding_status": "TRIAGE_REQUIRED_NOT_AUTOMATICALLY_AN_APPLICATION_DEFECT"
+  },
+  {
+    "source": "src/lib/reports/attendance-history.test.ts",
+    "test": "retains record paging for Excel and the unselected team overview",
+    "status": "FAILED_ON_UNCHANGED_MAIN",
+    "signature_first_line": "Error: [vitest] No \"resolveAttendanceEmployeeScope\" export is defined on the \"./scope\" mock. Did you forget to return it from \"vi.mock\"?",
+    "finding_status": "TRIAGE_REQUIRED_NOT_AUTOMATICALLY_AN_APPLICATION_DEFECT"
+  },
+  {
+    "source": "src/lib/reports/attendance-history.test.ts",
+    "test": "uses complete-day history for an Admin selected employee while retaining employee scope",
+    "status": "FAILED_ON_UNCHANGED_MAIN",
+    "signature_first_line": "Error: [vitest] No \"resolveAttendanceEmployeeScope\" export is defined on the \"./scope\" mock. Did you forget to return it from \"vi.mock\"?",
+    "finding_status": "TRIAGE_REQUIRED_NOT_AUTOMATICALLY_AN_APPLICATION_DEFECT"
+  },
+  {
+    "source": "src/lib/reports/attendance-history.test.ts",
+    "test": "rejects oversized history instead of returning a silent partial day",
+    "status": "FAILED_ON_UNCHANGED_MAIN",
+    "signature_first_line": "Error: expected [Function] to throw error including 'Attendance history exceeds the intera\u2026' but got '[vitest] No \"resolveAttendanceEmploye\u2026'",
+    "finding_status": "TRIAGE_REQUIRED_NOT_AUTOMATICALLY_AN_APPLICATION_DEFECT"
+  },
+  {
+    "source": "src/lib/reports/attendance-history.test.ts",
+    "test": "does not replace the Excel ceiling with the Sales default 500-row cap",
+    "status": "FAILED_ON_UNCHANGED_MAIN",
+    "signature_first_line": "Error: [vitest] No \"resolveAttendanceEmployeeScope\" export is defined on the \"./scope\" mock. Did you forget to return it from \"vi.mock\"?",
+    "finding_status": "TRIAGE_REQUIRED_NOT_AUTOMATICALLY_AN_APPLICATION_DEFECT"
+  },
+  {
+    "source": "src/lib/reports/expenses-read-only.test.ts",
+    "test": "uses saved daily distance/rate/amount without reading a truncated GPS source or writing",
+    "status": "FAILED_ON_UNCHANGED_MAIN",
+    "signature_first_line": "Error: GPS source must not be read by expense report",
+    "finding_status": "TRIAGE_REQUIRED_NOT_AUTOMATICALLY_AN_APPLICATION_DEFECT"
+  },
+  {
+    "source": "src/lib/reports/expenses-read-only.test.ts",
+    "test": "keeps company/branch/employee/date scope on saved approvals",
+    "status": "FAILED_ON_UNCHANGED_MAIN",
+    "signature_first_line": "Error: GPS source must not be read by expense report",
+    "finding_status": "TRIAGE_REQUIRED_NOT_AUTOMATICALLY_AN_APPLICATION_DEFECT"
+  },
+  {
+    "source": "src/lib/reports/expenses-read-only.test.ts",
+    "test": "repeated reads retain the original saved rate rather than current company rate",
+    "status": "FAILED_ON_UNCHANGED_MAIN",
+    "signature_first_line": "Error: GPS source must not be read by expense report",
+    "finding_status": "TRIAGE_REQUIRED_NOT_AUTOMATICALLY_AN_APPLICATION_DEFECT"
+  },
+  {
+    "source": "src/lib/reports/expenses-read-only.test.ts",
+    "test": "does not calculate or create an expense when no saved snapshot exists",
+    "status": "FAILED_ON_UNCHANGED_MAIN",
+    "signature_first_line": "Error: GPS source must not be read by expense report",
+    "finding_status": "TRIAGE_REQUIRED_NOT_AUTOMATICALLY_AN_APPLICATION_DEFECT"
+  },
+  {
+    "source": "src/lib/telecalling/telecaller-permissions.test.ts",
+    "test": "locked Telecaller permissions cannot use field, GPS, team, settings, target, or billing functions",
+    "status": "FAILED_ON_UNCHANGED_MAIN",
+    "signature_first_line": "AssertionError: expected true to be false // Object.is equality",
+    "finding_status": "TRIAGE_REQUIRED_NOT_AUTOMATICALLY_AN_APPLICATION_DEFECT"
+  },
+  {
+    "source": "src/lib/travel/authorization.test.ts",
+    "test": "travel canonical authorization uses SALES_SETTINGS for company reads and mutations",
+    "status": "FAILED_ON_UNCHANGED_MAIN",
+    "signature_first_line": "TypeError: tx.user.findMany is not a function",
+    "finding_status": "TRIAGE_REQUIRED_NOT_AUTOMATICALLY_AN_APPLICATION_DEFECT"
+  },
+  {
+    "source": "src/lib/travel/authorization.test.ts",
+    "test": "travel canonical authorization allows a canonically authorized Primary Admin and fails closed when canonical authorization denies",
+    "status": "FAILED_ON_UNCHANGED_MAIN",
+    "signature_first_line": "Error: promise rejected \"TypeError: tx.user.findMany is not a func\u2026\" instead of resolving",
+    "finding_status": "TRIAGE_REQUIRED_NOT_AUTOMATICALLY_AN_APPLICATION_DEFECT"
+  },
+  {
+    "source": "src/lib/travel/authorization.test.ts",
+    "test": "travel canonical authorization configures only active, Sales-active same-company Manager or Sales targets",
+    "status": "FAILED_ON_UNCHANGED_MAIN",
+    "signature_first_line": "TypeError: tx.user.updateMany is not a function",
+    "finding_status": "TRIAGE_REQUIRED_NOT_AUTOMATICALLY_AN_APPLICATION_DEFECT"
+  },
+  {
+    "source": "src/lib/travel/authorization.test.ts",
+    "test": "travel canonical authorization rejects an ineligible current target: cross-company",
+    "status": "FAILED_ON_UNCHANGED_MAIN",
+    "signature_first_line": "Error: expected [Function] to throw error including 'NOT_FOUND' but got 'tx.user.updateMany is not a function'",
+    "finding_status": "TRIAGE_REQUIRED_NOT_AUTOMATICALLY_AN_APPLICATION_DEFECT"
+  },
+  {
+    "source": "src/lib/travel/authorization.test.ts",
+    "test": "travel canonical authorization rejects an ineligible current target: suspended",
+    "status": "FAILED_ON_UNCHANGED_MAIN",
+    "signature_first_line": "Error: expected [Function] to throw error including 'NOT_FOUND' but got 'tx.user.updateMany is not a function'",
+    "finding_status": "TRIAGE_REQUIRED_NOT_AUTOMATICALLY_AN_APPLICATION_DEFECT"
+  },
+  {
+    "source": "src/lib/travel/authorization.test.ts",
+    "test": "travel canonical authorization rejects an ineligible current target: inactive",
+    "status": "FAILED_ON_UNCHANGED_MAIN",
+    "signature_first_line": "Error: expected [Function] to throw error including 'NOT_FOUND' but got 'tx.user.updateMany is not a function'",
+    "finding_status": "TRIAGE_REQUIRED_NOT_AUTOMATICALLY_AN_APPLICATION_DEFECT"
+  },
+  {
+    "source": "src/lib/travel/authorization.test.ts",
+    "test": "travel canonical authorization rejects an ineligible current target: null sales role",
+    "status": "FAILED_ON_UNCHANGED_MAIN",
+    "signature_first_line": "Error: expected [Function] to throw error including 'NOT_FOUND' but got 'tx.user.updateMany is not a function'",
+    "finding_status": "TRIAGE_REQUIRED_NOT_AUTOMATICALLY_AN_APPLICATION_DEFECT"
+  },
+  {
+    "source": "src/lib/travel/authorization.test.ts",
+    "test": "travel canonical authorization rejects an ineligible current target: legacy role alone",
+    "status": "FAILED_ON_UNCHANGED_MAIN",
+    "signature_first_line": "Error: expected [Function] to throw error including 'NOT_FOUND' but got 'tx.user.updateMany is not a function'",
+    "finding_status": "TRIAGE_REQUIRED_NOT_AUTOMATICALLY_AN_APPLICATION_DEFECT"
+  },
+  {
+    "source": "src/lib/travel/authorization.test.ts",
+    "test": "travel canonical authorization reviews historical travel through SALES_TRAVEL without current lifecycle filters",
+    "status": "FAILED_ON_UNCHANGED_MAIN",
+    "signature_first_line": "AssertionError: expected \"vi.fn()\" to be called with arguments: [ 'SALES_TRAVEL' ]",
+    "finding_status": "TRIAGE_REQUIRED_NOT_AUTOMATICALLY_AN_APPLICATION_DEFECT"
+  },
+  {
+    "source": "src/lib/users/product-user-management.test.ts",
+    "test": "product-aware Company users accepts Account-only ACCOUNTANT creation",
+    "status": "FAILED_ON_UNCHANGED_MAIN",
+    "signature_first_line": "AssertionError: expected false to be true // Object.is equality",
+    "finding_status": "TRIAGE_REQUIRED_NOT_AUTOMATICALLY_AN_APPLICATION_DEFECT"
+  },
+  {
+    "source": "src/lib/users/product-user-management.test.ts",
+    "test": "product-aware Company users accepts Account-only PROJECT_MANAGER creation",
+    "status": "FAILED_ON_UNCHANGED_MAIN",
+    "signature_first_line": "AssertionError: expected false to be true // Object.is equality",
+    "finding_status": "TRIAGE_REQUIRED_NOT_AUTOMATICALLY_AN_APPLICATION_DEFECT"
+  },
+  {
+    "source": "src/app/admin/billing/f3kl-ui.regression.test.ts",
+    "test": "F3KL platform billing UI keeps dynamic ADMIN/MANAGER/SALES price versioning",
+    "status": "FAILED_ON_UNCHANGED_MAIN",
+    "signature_first_line": "AssertionError: expected 'import {platformBilling} from \\'@/lib\u2026' to contain 'r.prices.filter'",
+    "finding_status": "TRIAGE_REQUIRED_NOT_AUTOMATICALLY_AN_APPLICATION_DEFECT"
+  },
+  {
+    "source": "src/app/workspace/employees/page.authorization.test.tsx",
+    "test": "Employee page authorization allows Primary Admin Sales management",
+    "status": "FAILED_ON_UNCHANGED_MAIN",
+    "signature_first_line": "Error: promise rejected \"TypeError: Cannot read properties of unde\u2026\" instead of resolving",
+    "finding_status": "TRIAGE_REQUIRED_NOT_AUTOMATICALLY_AN_APPLICATION_DEFECT"
+  },
+  {
+    "source": "src/app/workspace/employees/page.authorization.test.tsx",
+    "test": "Employee page authorization loads Sales management but not Account controls for a Sales-only Primary Admin",
+    "status": "FAILED_ON_UNCHANGED_MAIN",
+    "signature_first_line": "Error: promise rejected \"TypeError: Cannot read properties of unde\u2026\" instead of resolving",
+    "finding_status": "TRIAGE_REQUIRED_NOT_AUTOMATICALLY_AN_APPLICATION_DEFECT"
+  },
+  {
+    "source": "src/app/workspace/employees/page.authorization.test.tsx",
+    "test": "renders bounded page controls retaining server search and role filter",
+    "status": "FAILED_ON_UNCHANGED_MAIN",
+    "signature_first_line": "TypeError: Cannot read properties of undefined (reading 'findFirst')",
+    "finding_status": "TRIAGE_REQUIRED_NOT_AUTOMATICALLY_AN_APPLICATION_DEFECT"
+  },
+  {
+    "source": "src/app/api/auth/phone-otp/confirm/route.test.ts",
+    "test": "authenticated Firebase phone confirmation rate limits repeated phone confirmation attempts",
+    "status": "FAILED_ON_UNCHANGED_MAIN",
+    "signature_first_line": "AssertionError: expected 403 to be 429 // Object.is equality",
+    "finding_status": "TRIAGE_REQUIRED_NOT_AUTOMATICALLY_AN_APPLICATION_DEFECT"
+  },
+  {
+    "source": "src/app/api/auth/phone-otp/confirm/route.test.ts",
+    "test": "authenticated Firebase phone confirmation rejects platform administrators from the employee confirmation endpoint",
+    "status": "FAILED_ON_UNCHANGED_MAIN",
+    "signature_first_line": "AssertionError: expected 403 to be 401 // Object.is equality",
+    "finding_status": "TRIAGE_REQUIRED_NOT_AUTOMATICALLY_AN_APPLICATION_DEFECT"
+  },
+  {
+    "source": "src/app/api/auth/phone-otp/confirm/route.test.ts",
+    "test": "authenticated Firebase phone confirmation rejects malformed phone proofs",
+    "status": "FAILED_ON_UNCHANGED_MAIN",
+    "signature_first_line": "AssertionError: expected 403 to be 400 // Object.is equality",
+    "finding_status": "TRIAGE_REQUIRED_NOT_AUTOMATICALLY_AN_APPLICATION_DEFECT"
+  },
+  {
+    "source": "src/app/api/auth/phone-otp/confirm/route.test.ts",
+    "test": "authenticated Firebase phone confirmation rejects Firebase verification failures",
+    "status": "FAILED_ON_UNCHANGED_MAIN",
+    "signature_first_line": "AssertionError: expected 403 to be 400 // Object.is equality",
+    "finding_status": "TRIAGE_REQUIRED_NOT_AUTOMATICALLY_AN_APPLICATION_DEFECT"
+  },
+  {
+    "source": "src/app/api/auth/phone-otp/confirm/route.test.ts",
+    "test": "authenticated Firebase phone confirmation binds a valid verified identity",
+    "status": "FAILED_ON_UNCHANGED_MAIN",
+    "signature_first_line": "AssertionError: expected 403 to be 200 // Object.is equality",
+    "finding_status": "TRIAGE_REQUIRED_NOT_AUTOMATICALLY_AN_APPLICATION_DEFECT"
+  },
+  {
+    "source": "src/app/api/auth/phone-otp/confirm/route.test.ts",
+    "test": "authenticated Firebase phone confirmation rejects an identity already owned by another user",
+    "status": "FAILED_ON_UNCHANGED_MAIN",
+    "signature_first_line": "AssertionError: expected 403 to be 409 // Object.is equality",
+    "finding_status": "TRIAGE_REQUIRED_NOT_AUTOMATICALLY_AN_APPLICATION_DEFECT"
+  },
+  {
+    "source": "src/app/api/auth/phone-otp/confirm/route.test.ts",
+    "test": "authenticated Firebase phone confirmation rejects a phone verified by another user even with a different Firebase UID",
+    "status": "FAILED_ON_UNCHANGED_MAIN",
+    "signature_first_line": "AssertionError: expected 403 to be 409 // Object.is equality",
+    "finding_status": "TRIAGE_REQUIRED_NOT_AUTOMATICALLY_AN_APPLICATION_DEFECT"
+  },
+  {
+    "source": "src/app/api/auth/phone-otp/confirm/route.test.ts",
+    "test": "authenticated Firebase phone confirmation blocks a changed phone even if Firebase returns the same UID",
+    "status": "FAILED_ON_UNCHANGED_MAIN",
+    "signature_first_line": "AssertionError: expected 403 to be 409 // Object.is equality",
+    "finding_status": "TRIAGE_REQUIRED_NOT_AUTOMATICALLY_AN_APPLICATION_DEFECT"
+  },
+  {
+    "source": "src/app/api/auth/phone-otp/confirm/route.test.ts",
+    "test": "authenticated Firebase phone confirmation allows reverification of the same UID and number",
+    "status": "FAILED_ON_UNCHANGED_MAIN",
+    "signature_first_line": "AssertionError: expected 403 to be 200 // Object.is equality",
+    "finding_status": "TRIAGE_REQUIRED_NOT_AUTOMATICALLY_AN_APPLICATION_DEFECT"
+  },
+  {
+    "source": "src/app/api/auth/phone-otp/confirm/route.test.ts",
+    "test": "authenticated Firebase phone confirmation blocks phone identity changes without recovery",
+    "status": "FAILED_ON_UNCHANGED_MAIN",
+    "signature_first_line": "AssertionError: expected 403 to be 409 // Object.is equality",
+    "finding_status": "TRIAGE_REQUIRED_NOT_AUTOMATICALLY_AN_APPLICATION_DEFECT"
+  },
+  {
+    "source": "src/app/api/auth/phone-otp/reserve/route.test.ts",
+    "test": "Firebase SMS reservation API rejects invalid numbers without consuming a reservation",
+    "status": "FAILED_ON_UNCHANGED_MAIN",
+    "signature_first_line": "AssertionError: expected 403 to be 400 // Object.is equality",
+    "finding_status": "TRIAGE_REQUIRED_NOT_AUTOMATICALLY_AN_APPLICATION_DEFECT"
+  },
+  {
+    "source": "src/app/api/auth/phone-otp/reserve/route.test.ts",
+    "test": "Firebase SMS reservation API enforces IP-level rate limiting",
+    "status": "FAILED_ON_UNCHANGED_MAIN",
+    "signature_first_line": "AssertionError: expected 403 to be 429 // Object.is equality",
+    "finding_status": "TRIAGE_REQUIRED_NOT_AUTOMATICALLY_AN_APPLICATION_DEFECT"
+  },
+  {
+    "source": "src/app/api/auth/phone-otp/reserve/route.test.ts",
+    "test": "Firebase SMS reservation API reserves a valid send",
+    "status": "FAILED_ON_UNCHANGED_MAIN",
+    "signature_first_line": "AssertionError: expected 403 to be 200 // Object.is equality",
+    "finding_status": "TRIAGE_REQUIRED_NOT_AUTOMATICALLY_AN_APPLICATION_DEFECT"
+  },
+  {
+    "source": "src/app/api/auth/phone-otp/reserve/route.test.ts",
+    "test": "Firebase SMS reservation API returns retry-after when the phone budget is exhausted",
+    "status": "FAILED_ON_UNCHANGED_MAIN",
+    "signature_first_line": "AssertionError: expected 403 to be 429 // Object.is equality",
+    "finding_status": "TRIAGE_REQUIRED_NOT_AUTOMATICALLY_AN_APPLICATION_DEFECT"
+  },
+  {
+    "source": "src/app/api/v1/mobile/auth/register/route.test.ts",
+    "test": "uses the shared validated logo pipeline in the atomic registration operation",
+    "status": "FAILED_ON_UNCHANGED_MAIN",
+    "signature_first_line": "AssertionError: expected 400 to be 201 // Object.is equality",
+    "finding_status": "TRIAGE_REQUIRED_NOT_AUTOMATICALLY_AN_APPLICATION_DEFECT"
+  },
+  {
+    "source": "src/app/api/v1/mobile/auth/register/route.test.ts",
+    "test": "invalid images never create a company or session",
+    "status": "FAILED_ON_UNCHANGED_MAIN",
+    "signature_first_line": "AssertionError: expected { error: 'INVALID_INPUT' } to match object { error: 'LOGO_INVALID' }",
+    "finding_status": "TRIAGE_REQUIRED_NOT_AUTOMATICALLY_AN_APPLICATION_DEFECT"
+  },
+  {
+    "source": "src/app/api/v1/mobile/auth/register/route.test.ts",
+    "test": "retains JSON compatibility when no optional image is selected",
+    "status": "FAILED_ON_UNCHANGED_MAIN",
+    "signature_first_line": "AssertionError: expected 400 to be 201 // Object.is equality",
+    "finding_status": "TRIAGE_REQUIRED_NOT_AUTOMATICALLY_AN_APPLICATION_DEFECT"
+  }
+]

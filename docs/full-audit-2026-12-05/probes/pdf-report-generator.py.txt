@@ -1,0 +1,47 @@
+from pathlib import Path
+import json,csv
+from xml.sax.saxutils import escape
+from reportlab.platypus import SimpleDocTemplate,Paragraph,Spacer,LongTable,TableStyle,PageBreak
+from reportlab.lib import colors
+from reportlab.lib.styles import getSampleStyleSheet,ParagraphStyle
+from reportlab.lib.enums import TA_LEFT
+from reportlab.pdfbase import pdfmetrics
+from reportlab.pdfbase.ttfonts import TTFont
+from reportlab.lib.pagesizes import A4
+root=Path('/tmp/sp360-audit-dec05/docs/full-audit-2026-12-05')
+rows=json.loads((root/'finding-register.json').read_text())
+fonts=Path('/usr/share/fonts/truetype/dejavu')
+pdfmetrics.registerFont(TTFont('AuditSans',str(fonts/'DejaVuSans.ttf')))
+pdfmetrics.registerFont(TTFont('AuditSansBold',str(fonts/'DejaVuSans-Bold.ttf')))
+styles=getSampleStyleSheet()
+for name in ['Normal','BodyText','Title','Heading1','Heading2']:styles[name].fontName='AuditSans'
+styles['Normal'].fontSize=9;styles['Normal'].leading=13
+styles['Title'].fontName='AuditSansBold';styles['Title'].fontSize=21;styles['Title'].leading=27
+styles['Heading1'].fontName='AuditSansBold';styles['Heading1'].fontSize=13;styles['Heading1'].leading=18
+styles.add(ParagraphStyle(name='SmallAudit',fontName='AuditSans',fontSize=7.5,leading=11))
+styles.add(ParagraphStyle(name='CellAudit',fontName='AuditSans',fontSize=7.3,leading=10))
+styles.add(ParagraphStyle(name='IdAudit',fontName='AuditSans',fontSize=5.4,leading=9))
+def p(s,style='Normal'):return Paragraph(escape(s).replace('\n','<br/>'),styles[style])
+story=[p('SalesPunch360 audit findings','Title'),p('5 December 2026 | Source and automated continuation','Heading2'),p('Implementation is deferred. Original-finding acceptance review is continuing; universal device, provider and historical per-item acceptance is not certified.'),Spacer(1,12)]
+for title,text in [
+('Scope and baseline','Audited application baseline: 159a2acc9ed27b7654616511a660a3706f0957ed. All 4,567 original PDF inventory IDs are accounted for: 4,555 current source anchors and 12 explicitly retired Cashfree-transition rows. Current source has 195 physical Web page files, 238 API files, 245 total route handlers and 178 migrations. Inventory entries overlap and are not independent workflows.'),
+('Current finding queue','33 current records: five resolved and 28 active (two High, 21 Medium, five Low). Original A105-F05 is reopened for incomplete Web/native tax-save feedback. One active record has implementation present with native acceptance pending; 27 are later implementation candidates, including test reliability. The master ledger retains 601 historical/current finding and withdrawal records; that is not 601 unfixed defects.'),
+('Fresh execution evidence','100 service/route/SSR audit probes and 27 real isolated PostgreSQL probes passed. All 60 current integration files were exercised: the combined unchanged-case ledger has 567 passed, two known travel-clock failures and zero unexecuted across 569 cases. Nine analytics cases required the exact fixture database name and passed on recheck. This combines runs, not one all-green integration run. Separate controlled travel diagnostics passed four cases. Sixteen Chromium branch-presentation cases passed; eight role/mode markup fixtures were rendered from current components.'),
+('Original-finding continuation','All 601 master records now link original criteria or explicitly labelled preserved wording. All 74 A104-A117 original requirements are individually recorded. Four backend requirements have bounded acceptance. Fresh focused runs passed 137 checks; the first browser batch passed 24. An extra browser batch passed six and failed two genuine tax-error-message acceptance checks. Two diagnostic passes confirm retained values and corrected save, not a repair. Native tax save closes before server confirmation by source inspection.'),
+('Independent main-release CI','PR301 passed 5,187 configured unit/integration cases, all 484 mobile/desktop browser cases, coverage, lint, typecheck, production build, Android tests/lint/release compilation and isolated recovery. Its 211 skips are not hidden and do not supersede the opt-in travel failures. Security PR307 passed 5,190 configured tests and all 484 browser cases. It is merged and deployed; Hostinger reports no dependency vulnerabilities and application/database health passed.'),
+('Priority High findings','TELECALLING-SCOPE-F01: Manager search overwrites the team predicate in affected readers; company boundaries still apply. ACCOUNT-PROJECT-DOCUMENT-SCOPE-F01: Project Manager commercial detail/attachment readers omit the assigned-project restriction enforced elsewhere. Both were reproduced with local SQL. No cross-tenant escape is claimed.'),
+]:story.extend([p(title,'Heading1'),p(text),Spacer(1,8)])
+story.append(PageBreak());story.append(p('Newer finding register','Title'));story.append(p('Status is bounded by its evidence. A passing defect probe reproduces a problem; it does not fix it. Historical and carried-forward evidence is distinguished from fresh execution.'));story.append(Spacer(1,10))
+header=[p(x,'SmallAudit') for x in ['ID','Severity','Disposition','Finding']];data=[header]
+for r in rows:
+ status=r['status'];short='Resolved' if status.startswith('RESOLVED') else 'Code present; acceptance pending' if status.startswith('IMPLEMENTATION_PRESENT') else 'Carried source evidence' if status.startswith('CARRIED') else 'Revalidation' if status.startswith('PENDING_') else 'Open / reproduced'
+ data.append([p(r['id'],'IdAudit'),p(r['severity'],'CellAudit'),p(short,'CellAudit'),p(r['summary'],'CellAudit')])
+t=LongTable(data,colWidths=[126,44,92,261],repeatRows=1,hAlign='LEFT')
+t.setStyle(TableStyle([('BACKGROUND',(0,0),(-1,0),colors.HexColor('#e6eff4')),('VALIGN',(0,0),(-1,-1),'TOP'),('GRID',(0,0),(-1,-1),0.3,colors.HexColor('#d1d8dc')),('TOPPADDING',(0,0),(-1,-1),6),('BOTTOMPADDING',(0,0),(-1,-1),6)]));story.append(t);story.append(Spacer(1,14))
+story.extend([p('Remaining verification boundaries','Heading1'),p('No connected Android test device or emulator was used for OS permissions, camera, GPS/background operation or installed navigation. No real Cashfree payment, live SMS/push round trip, production financial-data certification, complete provider/storage recovery or every historical role/setting branch is claimed. Real payments remain prohibited without separate owner approval. These are recorded gaps, not hidden passes.'),Spacer(1,9),p('Implementation handoff','Heading1'),p('Address the two High scope findings first. Then review financial report omissions, retention/purge, telecalling lifecycle and notifications, Manager lead creation, opening-balance receipt targets and Web cheque-mode preservation. Keep native/context acceptance, controlled API errors and test reliability distinct. No finding was implemented by this audit branch.'),Spacer(1,9),p('Evidence and review links','Heading1'),p('Audit PR: https://github.com/pradeep5849/Salespunch360/pull/308\nSecurity PR: https://github.com/pradeep5849/Salespunch360/pull/307\nMachine-readable findings, exact cases and historical evidence: docs/full-audit-2026-12-05/ on branch audit/complete-dec05.','SmallAudit')])
+def footer(canvas,doc):
+ canvas.saveState();canvas.setFont('AuditSans',7);canvas.setFillColor(colors.HexColor('#52616b'));canvas.drawString(36,22,'SalesPunch360 | Audit only | 5 December 2026');canvas.drawRightString(A4[0]-36,22,str(doc.page));canvas.restoreState()
+file=root/'findings-report.pdf';doc=SimpleDocTemplate(str(file),pagesize=A4,rightMargin=36,leftMargin=36,topMargin=35,bottomMargin=36,title='SalesPunch360 audit findings — 5 December 2026',author='SalesPunch360 technical audit');doc.build(story,onFirstPage=footer,onLaterPages=footer)
+with (root/'findings.csv').open('w',newline='') as f:
+ writer=csv.DictWriter(f,fieldnames=['id','severity','status','summary'],lineterminator='\n');writer.writeheader();writer.writerows({k:r.get(k,'') for k in writer.fieldnames} for r in rows)
+print(file)

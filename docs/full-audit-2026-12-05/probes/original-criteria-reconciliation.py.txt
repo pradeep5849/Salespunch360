@@ -1,0 +1,34 @@
+from pathlib import Path
+import json,re,hashlib,collections
+root=Path('/tmp/sp360-audit-dec05');out=root/'docs/full-audit-2026-12-05';master=json.loads((out/'master-finding-index.json').read_text());criteria=[]
+for row in master:
+ id=row['id']; orig=row.get('original_record',{});record={'id':id,'scope':row['scope'],'historical_disposition':row.get('recorded_status'),'acceptance_upgraded':False,'criteria_sources':[]}
+ if orig.get('required_tests') or orig.get('required_correction'):
+  record['criteria_sources'].append({'path':row['source_register'],'required_tests':orig.get('required_tests',[]),'required_correction':orig.get('required_correction'),'title':orig.get('title')})
+ if re.match(r'A\d{3}-F\d+',id):
+  page=id.split('-')[0].lower(); p=root/'docs'/page/'audit-register.json'
+  if p.exists():
+   x=json.loads(p.read_text());xs=x.get('findings',[])
+   if isinstance(xs,dict):xs=list(xs.values())
+   for f in xs:
+    if isinstance(f,dict) and f.get('finding_id',f.get('id'))==id:
+     record['criteria_sources'].append({'path':str(p.relative_to(root)),'record':f})
+  p=root/'docs'/page/'audit-checkpoint.md'
+  if p.exists():
+   text=p.read_text();lines=text.splitlines()
+   for i,line in enumerate(lines):
+    if not re.search(r'(?<![\w-])'+re.escape(id)+r'(?!\d)',line):continue
+    if not (line.lstrip().startswith('#') or '**'+id in line or line.lstrip().startswith('|')):continue
+    end=i+1
+    if line.lstrip().startswith('#'):
+     while end<len(lines) and not re.match(r'^#{1,3} ',lines[end]):end+=1
+    else:
+     while end<len(lines) and lines[end].strip() and not re.search(r'A\d{3}-F\d+',lines[end]):end+=1
+    record['criteria_sources'].append({'path':str(p.relative_to(root)),'line':i+1,'exact_excerpt':'\n'.join(lines[i:end]),'sha256':hashlib.sha256(p.read_bytes()).hexdigest()});break
+ if not record['criteria_sources']:
+  record['criteria_sources'].append({'path':row['source_register'],'record':orig or row,'limit':'No independent original acceptance wording recovered in this pass; preserved record only, not invented criteria'})
+ record['current_acceptance']='NOT_GLOBALLY_RECERTIFIED'
+ criteria.append(record)
+assert len(criteria)==601 and len({r['id'] for r in criteria})==601
+(out/'original-acceptance-criteria.json').write_text(json.dumps(criteria,indent=2)+'\n')
+print('Records',len(criteria),'independent original criteria',sum(not any(s.get('limit') for s in r['criteria_sources']) for r in criteria),'preserved-only',sum(any(s.get('limit') for s in r['criteria_sources']) for r in criteria))

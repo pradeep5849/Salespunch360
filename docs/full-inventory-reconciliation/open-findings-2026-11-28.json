@@ -1,0 +1,240 @@
+[
+  {
+    "id": "A202-F01",
+    "severity": "Medium",
+    "summary": "Document charges omitted from profit revenue",
+    "evidence": "docs/runtime-native-followup-9",
+    "status": "OPEN_NOT_IMPLEMENTED_BY_AUDIT",
+    "category": "APPLICATION"
+  },
+  {
+    "id": "A202-F02",
+    "severity": "Medium",
+    "summary": "Uncapped/unordered profit materialization",
+    "evidence": "docs/runtime-native-followup-9",
+    "status": "OPEN_NOT_IMPLEMENTED_BY_AUDIT",
+    "category": "APPLICATION"
+  },
+  {
+    "id": "A203-F01",
+    "severity": "Medium",
+    "summary": "Same-named parties indistinguishable",
+    "evidence": "docs/runtime-native-followup-9",
+    "status": "OPEN_NOT_IMPLEMENTED_BY_AUDIT",
+    "category": "APPLICATION"
+  },
+  {
+    "id": "A204-F01",
+    "severity": "Medium",
+    "summary": "Expense input tax omitted from GST report",
+    "evidence": "docs/runtime-native-followup-10",
+    "status": "OPEN_NOT_IMPLEMENTED_BY_AUDIT",
+    "category": "APPLICATION"
+  },
+  {
+    "id": "A205-F01",
+    "severity": "Medium",
+    "summary": "Budget value missing from Budget vs Actual display",
+    "evidence": "docs/runtime-native-followup-10",
+    "status": "OPEN_NOT_IMPLEMENTED_BY_AUDIT",
+    "category": "APPLICATION"
+  },
+  {
+    "id": "A208-F01",
+    "severity": "Low",
+    "summary": "Single-location editor leaves Branch fieldset legend",
+    "evidence": "docs/runtime-native-followup-11",
+    "status": "OPEN_NOT_IMPLEMENTED_BY_AUDIT",
+    "category": "APPLICATION"
+  },
+  {
+    "id": "A236-F01",
+    "severity": "Medium",
+    "summary": "Native Subcontract Purchase route missing",
+    "evidence": "docs/runtime-native-followup-12",
+    "status": "OPEN_NOT_IMPLEMENTED_BY_AUDIT",
+    "category": "APPLICATION"
+  },
+  {
+    "id": "A237-F01",
+    "severity": "Low",
+    "summary": "Unavailable transaction choice silently falls back",
+    "evidence": "docs/runtime-native-followup-12",
+    "status": "OPEN_NOT_IMPLEMENTED_BY_AUDIT",
+    "category": "APPLICATION"
+  },
+  {
+    "id": "N156-F01",
+    "severity": "Medium",
+    "summary": "Native shortcut loses source/branch context",
+    "evidence": "docs/native-inventory-followup-1",
+    "status": "OPEN_NOT_IMPLEMENTED_BY_AUDIT",
+    "category": "APPLICATION"
+  },
+  {
+    "id": "N263-F01",
+    "severity": "Medium",
+    "summary": "Native advance links ignore requested type",
+    "evidence": "docs/native-inventory-followup-1",
+    "status": "OPEN_NOT_IMPLEMENTED_BY_AUDIT",
+    "category": "APPLICATION"
+  },
+  {
+    "id": "N197-F01",
+    "severity": "Medium",
+    "summary": "Native saved import identity/list inaccessible",
+    "evidence": "docs/native-inventory-followup-2",
+    "status": "OPEN_NOT_IMPLEMENTED_BY_AUDIT",
+    "category": "APPLICATION"
+  },
+  {
+    "id": "N261-F01",
+    "severity": "Medium",
+    "summary": "Native report route drops context filters",
+    "evidence": "docs/native-inventory-followup-2",
+    "status": "OPEN_NOT_IMPLEMENTED_BY_AUDIT",
+    "category": "APPLICATION"
+  },
+  {
+    "id": "N156-F02",
+    "severity": "Medium",
+    "summary": "Native vendor bill link lacks handler",
+    "evidence": "docs/native-inventory-followup-3",
+    "status": "OPEN_NOT_IMPLEMENTED_BY_AUDIT",
+    "category": "APPLICATION"
+  },
+  {
+    "id": "API075-F01",
+    "severity": "Low",
+    "summary": "Missing detail mapped to500",
+    "evidence": "docs/mobile-api-followup-2",
+    "status": "OPEN_NOT_IMPLEMENTED_BY_AUDIT",
+    "category": "APPLICATION"
+  },
+  {
+    "id": "API045-F01",
+    "severity": "Low",
+    "summary": "Missing import file mapped to500",
+    "evidence": "docs/mobile-api-followup-2",
+    "status": "OPEN_NOT_IMPLEMENTED_BY_AUDIT",
+    "category": "APPLICATION"
+  },
+  {
+    "id": "SET0236-F01",
+    "severity": "Medium",
+    "summary": "Custom item zero tax conflicts with disabled item-wise tax",
+    "evidence": "docs/settings-enforcement-followup-2",
+    "status": "OPEN_NOT_IMPLEMENTED_BY_AUDIT",
+    "category": "APPLICATION"
+  },
+  {
+    "id": "TST326-F01",
+    "severity": "Low",
+    "summary": "Cleanup test mock lacks raw executor",
+    "evidence": "docs/comprehensive-audit-verification",
+    "status": "OPEN_NOT_IMPLEMENTED_BY_AUDIT",
+    "category": "TEST_RELIABILITY"
+  },
+  {
+    "id": "SVC230-F01",
+    "severity": "Medium",
+    "summary": "Source-visit retention violates lead constraint",
+    "evidence": "docs/retention-enforcement-followup-1",
+    "status": "OPEN_NOT_IMPLEMENTED_BY_AUDIT",
+    "category": "APPLICATION"
+  },
+  {
+    "id": "TELECALLING-SCOPE-F01",
+    "severity": "High",
+    "summary": "Manager search overwrites team scope in telecalling and main Web/mobile lead lists",
+    "evidence": "docs/telecalling-scope-audit-1",
+    "status": "OPEN_NOT_IMPLEMENTED_BY_AUDIT",
+    "category": "APPLICATION",
+    "additional_evidence": [
+      "docs/lead-search-boundary-followup"
+    ]
+  },
+  {
+    "id": "TELECALLING-STATE-F01",
+    "severity": "Medium",
+    "summary": "Stale handoff status can reopen completion",
+    "evidence": "docs/telecalling-transition-audit-1",
+    "status": "OPEN_NOT_IMPLEMENTED_BY_AUDIT",
+    "category": "APPLICATION"
+  },
+  {
+    "id": "TELECALLING-ASSIGN-F01",
+    "severity": "Medium",
+    "summary": "Lead reassignment leaves former handoff owner",
+    "evidence": "docs/telecalling-reassignment-audit-1",
+    "status": "OPEN_NOT_IMPLEMENTED_BY_AUDIT",
+    "category": "APPLICATION"
+  },
+  {
+    "id": "TELECALLING-NOTIFY-F01",
+    "severity": "Medium",
+    "summary": "New handoff does not notify Sales owner",
+    "evidence": "docs/telecalling-notification-audit-1",
+    "status": "OPEN_NOT_IMPLEMENTED_BY_AUDIT",
+    "category": "APPLICATION"
+  },
+  {
+    "id": "TST-TRAVEL-CLOCK-F01",
+    "severity": "Low",
+    "summary": "Travel test clock drifts from fixed fixture dates",
+    "evidence": "docs/full-inventory-sql-followup",
+    "status": "OPEN_NOT_IMPLEMENTED_BY_AUDIT",
+    "category": "TEST_RELIABILITY"
+  },
+  {
+    "id": "TST-BROWSER-CONTRACT-F01",
+    "severity": "Low",
+    "summary": "Browser assertions lag approved UI/backup/report contracts",
+    "evidence": "docs/browser-contract-audit",
+    "status": "OPEN_NOT_IMPLEMENTED_BY_AUDIT",
+    "category": "TEST_RELIABILITY"
+  },
+  {
+    "id": "UI-RECEIPT-DISCOUNT-F01",
+    "severity": "Medium",
+    "summary": "New receipt ignores enabled payment discount",
+    "evidence": "docs/receipt-discount-consumer-audit",
+    "status": "OPEN_NOT_IMPLEMENTED_BY_AUDIT",
+    "category": "APPLICATION"
+  },
+  {
+    "id": "ACT077-F02",
+    "severity": "Medium",
+    "summary": "Manager own-team lead creation blocked at legacy mutation and normal Field Manager Create Lead entry points",
+    "evidence": "docs/manager-lead-permission-boundary-audit",
+    "status": "OPEN_NOT_IMPLEMENTED_BY_AUDIT",
+    "category": "APPLICATION",
+    "additional_evidence": [
+      "docs/lead-search-boundary-followup"
+    ]
+  },
+  {
+    "id": "UI-RECEIPT-OPENING-F01",
+    "severity": "Medium",
+    "summary": "Payment-In link picker omits customer opening-balance targets despite supplied scoped outstandings",
+    "evidence": "docs/receipt-opening-consumer-audit",
+    "status": "OPEN_NOT_IMPLEMENTED_BY_AUDIT",
+    "category": "APPLICATION"
+  },
+  {
+    "id": "ACCOUNT-PROJECT-DOCUMENT-SCOPE-F01",
+    "severity": "High",
+    "summary": "Project Manager commercial detail and Sale attachment reads omit project assignment scope despite print restriction",
+    "evidence": "docs/project-document-boundary-followup",
+    "status": "OPEN_NOT_IMPLEMENTED_BY_AUDIT",
+    "category": "APPLICATION"
+  },
+  {
+    "id": "TENANT-PURGE-ACCOUNT-GUARD-F01",
+    "severity": "Medium",
+    "summary": "Tenant purge deletes protected additional-table attachments before setting their account cleanup marker",
+    "evidence": "docs/tenant-purge-account-guard-followup",
+    "status": "OPEN_NOT_IMPLEMENTED_BY_AUDIT",
+    "category": "APPLICATION"
+  }
+]

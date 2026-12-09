@@ -1,0 +1,19 @@
+{
+  "source_revision": "7ae78254574f101073e9bd0fb32cf71d53a5c30e",
+  "files": {
+    "src/lib/tenant-cleanup-database.test.ts": "5967abab38146738c40d914df7a70f366a107d35d2c1c107bb7a4fd2417527f2",
+    "src/lib/tenant-cleanup-database.ts": "eae52402f9eae6bf7c380c44361cc0970c1b5221b26ab5e86f6da8dc3fa226da",
+    "prisma/schema.prisma": "8750ac65b7c5c5b1cd2730b5b68ed58a1b7feaffe2d90b4fdc951cb36dea0677",
+    "android/app/build.gradle.kts": "8554cc630a157bad13b13158b5a947109bea67283e77a8ddb6a867d873b52199",
+    "android/app/src/main/AndroidManifest.xml": "ad82394f97a213c8bf1f570704704529dabe820707e53ccfb1c416162fc6f76e",
+    "android/app/src/main/res/xml/network_security_config.xml": "750c0d147ef4305268c6825da1eb6093fa9d3696dc86bad4f3e048f7b0734b93",
+    ".github/workflows/full-validation.yml": "8901939d96f4d1dd0e884cb1558af7822a4b699b6f742e03822988ea6c9bda76",
+    ".github/workflows/deploy-prisma-migrations.yml": "af4cf7c4da3e2a2921104873c04bddddce8e94f1fca65692ef630ea7dedab27c",
+    "next.config.ts": "bca237a88689bf404a722eea34331c78a22d0c6306af46e84794465910d2a6ba",
+    "package.json": "3136f5bd13ccab06283c0f18f8c8680fe111a49c82dea540f76fe9b9706589b6",
+    "package-lock.json": "871cbe30e9f56d791740c50821c046fef2a454e0a283fe99241321dbf5eaf4e6",
+    "playwright.config.ts": "121af10feeb865b2d3c77078d5dabb2dd02285ac30b1556ca4af46b0c9229191",
+    "vitest.config.ts": "cfabd29949407c9cb6e2edc1e123851158bc299b44a721a5dbdef5b71e357baa",
+    "vitest.global-coverage.config.mts": "57cc8ca9af5cdaead1e8d20548bc3c47ac3b27b2416cb6022de1697ce1f9acf2"
+  }
+}

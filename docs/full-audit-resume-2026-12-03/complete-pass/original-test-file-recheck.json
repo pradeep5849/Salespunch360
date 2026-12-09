@@ -1,0 +1,2854 @@
+[
+  {
+    "id": "TST001",
+    "source": "android/app/src/test/java/com/salespunch360/mobile/AccountSaleCustomerFlowTest.kt",
+    "current_source_exists": true,
+    "status": "EXACT_COMMIT_CI_ANDROID_JOB_SUCCESS_NO_PER_FILE_JUNIT_RETRIEVED",
+    "evidence": "complete-pass/main-targeted-ci.json"
+  },
+  {
+    "id": "TST002",
+    "source": "android/app/src/test/java/com/salespunch360/mobile/F3MCorrectionTest.kt",
+    "current_source_exists": true,
+    "status": "EXACT_COMMIT_CI_ANDROID_JOB_SUCCESS_NO_PER_FILE_JUNIT_RETRIEVED",
+    "evidence": "complete-pass/main-targeted-ci.json"
+  },
+  {
+    "id": "TST003",
+    "source": "android/app/src/test/java/com/salespunch360/mobile/FoundationTest.kt",
+    "current_source_exists": true,
+    "status": "EXACT_COMMIT_CI_ANDROID_JOB_SUCCESS_NO_PER_FILE_JUNIT_RETRIEVED",
+    "evidence": "complete-pass/main-targeted-ci.json"
+  },
+  {
+    "id": "TST004",
+    "source": "android/app/src/test/java/com/salespunch360/mobile/data/AttendanceRequestTimestampTest.kt",
+    "current_source_exists": true,
+    "status": "EXACT_COMMIT_CI_ANDROID_JOB_SUCCESS_NO_PER_FILE_JUNIT_RETRIEVED",
+    "evidence": "complete-pass/main-targeted-ci.json"
+  },
+  {
+    "id": "TST005",
+    "source": "android/app/src/test/java/com/salespunch360/mobile/data/SecureSessionRaceTest.kt",
+    "current_source_exists": true,
+    "status": "EXACT_COMMIT_CI_ANDROID_JOB_SUCCESS_NO_PER_FILE_JUNIT_RETRIEVED",
+    "evidence": "complete-pass/main-targeted-ci.json"
+  },
+  {
+    "id": "TST006",
+    "source": "android/app/src/test/java/com/salespunch360/mobile/data/WorkspaceStateTest.kt",
+    "current_source_exists": true,
+    "status": "EXACT_COMMIT_CI_ANDROID_JOB_SUCCESS_NO_PER_FILE_JUNIT_RETRIEVED",
+    "evidence": "complete-pass/main-targeted-ci.json"
+  },
+  {
+    "id": "TST007",
+    "source": "android/app/src/test/java/com/salespunch360/mobile/location/DeviceLocationTimestampTest.kt",
+    "current_source_exists": true,
+    "status": "EXACT_COMMIT_CI_ANDROID_JOB_SUCCESS_NO_PER_FILE_JUNIT_RETRIEVED",
+    "evidence": "complete-pass/main-targeted-ci.json"
+  },
+  {
+    "id": "TST008",
+    "source": "android/app/src/test/java/com/salespunch360/mobile/location/LocationSyncEngineTest.kt",
+    "current_source_exists": true,
+    "status": "EXACT_COMMIT_CI_ANDROID_JOB_SUCCESS_NO_PER_FILE_JUNIT_RETRIEVED",
+    "evidence": "complete-pass/main-targeted-ci.json"
+  },
+  {
+    "id": "TST009",
+    "source": "e2e/accessibility-performance.spec.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_BROWSER_EXECUTION_PENDING",
+    "evidence": "complete-pass/browser-results.json"
+  },
+  {
+    "id": "TST010",
+    "source": "e2e/account-release.spec.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_BROWSER_EXECUTION_PENDING",
+    "evidence": "complete-pass/browser-results.json"
+  },
+  {
+    "id": "TST011",
+    "source": "e2e/sale-invoice-save.spec.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_BROWSER_EXECUTION_PENDING",
+    "evidence": "complete-pass/browser-results.json"
+  },
+  {
+    "id": "TST012",
+    "source": "e2e/stage10.spec.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_BROWSER_EXECUTION_PENDING",
+    "evidence": "complete-pass/browser-results.json"
+  },
+  {
+    "id": "TST013",
+    "source": "prisma/migrations/20260911250000_a11_a14_final_accounting_corrections/migration.contract.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST014",
+    "source": "prisma/migrations/a1-account-core.contract.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST015",
+    "source": "prisma/migrations/a11-a14-expansion.contract.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST016",
+    "source": "prisma/migrations/a15-a17-finalization.contract.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST017",
+    "source": "prisma/migrations/a2-accounting-engine.contract.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST018",
+    "source": "prisma/migrations/a2-journal-line-immutability.contract.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST019",
+    "source": "prisma/migrations/a4-a5-hardening.contract.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST020",
+    "source": "prisma/migrations/a4-a5-modules.contract.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST021",
+    "source": "prisma/migrations/f0-f6-final-closure.contract.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST022",
+    "source": "prisma/migrations/f0-f6-tenant-invariants.contract.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST023",
+    "source": "prisma/migrations/f3kl-canonical-sales-billing.contract.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST024",
+    "source": "prisma/migrations/f4-registration-company-setup.contract.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST025",
+    "source": "prisma/migrations/minimal-employee-profile.contract.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST026",
+    "source": "prisma/migrations/roles-permission-foundation.contract.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST027",
+    "source": "prisma/migrations/workspace-lifecycle.contract.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST028",
+    "source": "prisma/migrations/y02-y03-corrections.contract.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST029",
+    "source": "scripts/check-production-health.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST030",
+    "source": "scripts/migrate-deploy-safe.contract.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST031",
+    "source": "scripts/recovery-drill.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST032",
+    "source": "src/app/actions/auth.sign-in.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST033",
+    "source": "src/app/actions/change-password.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST034",
+    "source": "src/app/actions/commercial.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST035",
+    "source": "src/app/actions/customers.r2.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST036",
+    "source": "src/app/actions/email-verification.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST037",
+    "source": "src/app/actions/permanent-company-delete.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST038",
+    "source": "src/app/actions/visits.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST039",
+    "source": "src/app/admin/billing/f3kl-ui.regression.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "failed",
+    "evidence": "complete-pass/complete-failure-recheck.json"
+  },
+  {
+    "id": "TST040",
+    "source": "src/app/admin/companies/page.test.tsx",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST041",
+    "source": "src/app/api/account/inventory/stock-summary/stock-summary-export.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST042",
+    "source": "src/app/api/account/print/[documentType]/[id]/route.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST043",
+    "source": "src/app/api/company-logo/route.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST044",
+    "source": "src/app/api/reports/[report]/excel/route.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST045",
+    "source": "src/app/api/v1/mobile/leads-input.routes.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST046",
+    "source": "src/app/api/v1/mobile/mobile-domain-error.routes.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST047",
+    "source": "src/app/api/v1/mobile/mobile-error-contract.routes.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST048",
+    "source": "src/app/api/v1/mobile/mobile-unauthorized.routes.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST049",
+    "source": "src/app/register/registration-form.contract.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST050",
+    "source": "src/app/workspace/account/transactions/money/money-form.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST051",
+    "source": "src/app/workspace/account/transactions/new/commercial-editor.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST052",
+    "source": "src/app/workspace/account/transactions/new/commercial-projects.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST053",
+    "source": "src/app/workspace/account/transactions/new/sale-invoice-editor.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST054",
+    "source": "src/app/workspace/account/transactions/new/sale-invoice-vyapar.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST055",
+    "source": "src/app/workspace/attendance/page.test.tsx",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST056",
+    "source": "src/app/workspace/check-ins/ui.regression.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST057",
+    "source": "src/app/workspace/checkin-address-ui.regression.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST058",
+    "source": "src/app/workspace/employees/directory-policy.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST059",
+    "source": "src/app/workspace/employees/employee-controls.contract.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST060",
+    "source": "src/app/workspace/employees/f3kl-ui.regression.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST061",
+    "source": "src/app/workspace/employees/page.authorization.test.tsx",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "failed",
+    "evidence": "complete-pass/complete-failure-recheck.json"
+  },
+  {
+    "id": "TST062",
+    "source": "src/app/workspace/employees/presentation.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST063",
+    "source": "src/app/workspace/final-ui-batch.contract.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "failed",
+    "evidence": "complete-pass/complete-failure-recheck.json"
+  },
+  {
+    "id": "TST064",
+    "source": "src/app/workspace/leads/pending-phone-form.test.tsx",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST065",
+    "source": "src/app/workspace/live-tracking-navigation.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST066",
+    "source": "src/app/workspace/reports/expenses/authorization-ui.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST067",
+    "source": "src/app/workspace/ui-cleanup.regression.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST068",
+    "source": "src/app/workspace/ui-sizing.regression.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST069",
+    "source": "src/app/workspace/w5b-ui.regression.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST070",
+    "source": "src/components/account/__tests__/account-mobile-home.contract.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST071",
+    "source": "src/components/account/__tests__/account-settings.contract.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST072",
+    "source": "src/components/account/__tests__/party-items-ui.contract.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST073",
+    "source": "src/components/account/__tests__/sale-settings-corrections.contract.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST074",
+    "source": "src/components/account/account-navigation-regression.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST075",
+    "source": "src/components/account/account-ui.test.tsx",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST076",
+    "source": "src/components/account/d-final-ui.contract.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST077",
+    "source": "src/components/account/save-feedback.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST078",
+    "source": "src/components/brand-logo.test.tsx",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST079",
+    "source": "src/components/public/inquiry-accessibility.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST080",
+    "source": "src/components/workspace/company-identity-logo.test.tsx",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST081",
+    "source": "src/components/workspace/download-excel.test.tsx",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST082",
+    "source": "src/components/workspace/profile-menu.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST083",
+    "source": "src/components/workspace/workspace-header.regression.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST084",
+    "source": "src/components/workspace/workspace-page-header.test.tsx",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST085",
+    "source": "src/lib/account/a1.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST086",
+    "source": "src/lib/account/a11-a14-runtime-closure.contract.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST087",
+    "source": "src/lib/account/a15-imports.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST088",
+    "source": "src/lib/account/a16-print-settings.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST089",
+    "source": "src/lib/account/a17-navigation.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST090",
+    "source": "src/lib/account/a6-closure.contract.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST091",
+    "source": "src/lib/account/a6-migration.contract.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST092",
+    "source": "src/lib/account/a8-a10-closure-migration.contract.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST093",
+    "source": "src/lib/account/a8-a10-correction.contract.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST094",
+    "source": "src/lib/account/account-home.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST095",
+    "source": "src/lib/account/account-items-navigation.contract.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST096",
+    "source": "src/lib/account/android-project-parity.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST097",
+    "source": "src/lib/account/android-purchase-project-parity.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST098",
+    "source": "src/lib/account/assets.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST099",
+    "source": "src/lib/account/b1-b4-platform-parity.contract.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST100",
+    "source": "src/lib/account/b12-unified-project.contract.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST101",
+    "source": "src/lib/account/branch-dashboard.expenses.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST102",
+    "source": "src/lib/account/commercial-action-errors.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST103",
+    "source": "src/lib/account/commercial-policy.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST104",
+    "source": "src/lib/account/commercial-project-input.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST105",
+    "source": "src/lib/account/commercial-reminders.runtime.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST106",
+    "source": "src/lib/account/commercial.contract.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST107",
+    "source": "src/lib/account/commercial.runtime.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST108",
+    "source": "src/lib/account/customer-branch-isolation.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST109",
+    "source": "src/lib/account/d-final-branch-context.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST110",
+    "source": "src/lib/account/dashboard-policy.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST111",
+    "source": "src/lib/account/document-outstandings-batch.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST112",
+    "source": "src/lib/account/expenses.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST113",
+    "source": "src/lib/account/final-corrections.contract.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST114",
+    "source": "src/lib/account/final-corrections.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST115",
+    "source": "src/lib/account/financial-reports.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST116",
+    "source": "src/lib/account/general-settings.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST117",
+    "source": "src/lib/account/inventory-policy.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST118",
+    "source": "src/lib/account/inventory.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST119",
+    "source": "src/lib/account/item-settings-policy.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST120",
+    "source": "src/lib/account/mobile-home.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST121",
+    "source": "src/lib/account/mobile-phase-completion.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST122",
+    "source": "src/lib/account/module-setup.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST123",
+    "source": "src/lib/account/modules.runtime.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST124",
+    "source": "src/lib/account/modules.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST125",
+    "source": "src/lib/account/money-routes.contract.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST126",
+    "source": "src/lib/account/money.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST127",
+    "source": "src/lib/account/numbering-sales-invoice.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST128",
+    "source": "src/lib/account/numbering.runtime.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST129",
+    "source": "src/lib/account/opening-balances.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST130",
+    "source": "src/lib/account/p1-project-workflow.contract.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST131",
+    "source": "src/lib/account/p2-branch-context.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST132",
+    "source": "src/lib/account/party-settings.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST133",
+    "source": "src/lib/account/project-advance-acceptance.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST134",
+    "source": "src/lib/account/project-advance.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST135",
+    "source": "src/lib/account/project-costing-material.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST136",
+    "source": "src/lib/account/project-costing.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST137",
+    "source": "src/lib/account/project-dashboard-metrics.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST138",
+    "source": "src/lib/account/project-material-acceptance.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST139",
+    "source": "src/lib/account/project-material-behavior.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST140",
+    "source": "src/lib/account/project-material-consumption.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST141",
+    "source": "src/lib/account/project-material-issue.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST142",
+    "source": "src/lib/account/project-material-ledger.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST143",
+    "source": "src/lib/account/project-material-reports.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST144",
+    "source": "src/lib/account/project-material-return.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST145",
+    "source": "src/lib/account/project-material-reversal.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST146",
+    "source": "src/lib/account/project-material-security.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST147",
+    "source": "src/lib/account/project-material-transfer.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST148",
+    "source": "src/lib/account/project-material-workflows.contract.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST149",
+    "source": "src/lib/account/project-payment-in.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST150",
+    "source": "src/lib/account/project-purchase-inventory.runtime.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST151",
+    "source": "src/lib/account/projects.authorization.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST152",
+    "source": "src/lib/account/projects.closure.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST153",
+    "source": "src/lib/account/projects.security.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST154",
+    "source": "src/lib/account/projects.validation.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST155",
+    "source": "src/lib/account/purchase-allocations.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST156",
+    "source": "src/lib/account/purchase-classification.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST157",
+    "source": "src/lib/account/purchase-detail-history.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST158",
+    "source": "src/lib/account/purchase-document-details.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST159",
+    "source": "src/lib/account/purchase-document-phase3.contract.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST160",
+    "source": "src/lib/account/purchase-posting-classification.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST161",
+    "source": "src/lib/account/purchase-project-independence.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST162",
+    "source": "src/lib/account/r2-performance.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST163",
+    "source": "src/lib/account/r2-project-history.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST164",
+    "source": "src/lib/account/sale-invoice-save.runtime.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST165",
+    "source": "src/lib/account/sale-warehouse.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST166",
+    "source": "src/lib/account/service.runtime.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST167",
+    "source": "src/lib/account/signatures.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST168",
+    "source": "src/lib/account/tax.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST169",
+    "source": "src/lib/account/three-blockers.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST170",
+    "source": "src/lib/account/transaction-settings.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST171",
+    "source": "src/lib/account/won-project-handoff.contract.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST172",
+    "source": "src/lib/account/y01-document-policy.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST173",
+    "source": "src/lib/account/y04-print-coverage.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST174",
+    "source": "src/lib/account/y05-branch-pages.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST175",
+    "source": "src/lib/account/y06-prebuild-audit.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST176",
+    "source": "src/lib/accounting/accounting.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST177",
+    "source": "src/lib/accounting/service.contract.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST178",
+    "source": "src/lib/accounting/service.runtime.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST179",
+    "source": "src/lib/admin/dashboard.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST180",
+    "source": "src/lib/admin/permanent-company-delete.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST181",
+    "source": "src/lib/attendance/overview.security.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "failed",
+    "evidence": "complete-pass/complete-failure-recheck.json"
+  },
+  {
+    "id": "TST182",
+    "source": "src/lib/attendance/policy.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST183",
+    "source": "src/lib/attendance/start.security.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "failed",
+    "evidence": "complete-pass/complete-failure-recheck.json"
+  },
+  {
+    "id": "TST184",
+    "source": "src/lib/attendance/validation.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST185",
+    "source": "src/lib/auth/account-capabilities.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST186",
+    "source": "src/lib/auth/authorization.global-admin.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST187",
+    "source": "src/lib/auth/authorization.mutation.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST188",
+    "source": "src/lib/auth/authorization.workspace.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST189",
+    "source": "src/lib/auth/customer-admin-mutation.regression.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST190",
+    "source": "src/lib/auth/eligibility.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST191",
+    "source": "src/lib/auth/email-verification.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST192",
+    "source": "src/lib/auth/initial-super-admin.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST193",
+    "source": "src/lib/auth/lifecycle.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST194",
+    "source": "src/lib/auth/office-manager.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "failed",
+    "evidence": "complete-pass/complete-failure-recheck.json"
+  },
+  {
+    "id": "TST195",
+    "source": "src/lib/auth/p1-workspace.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST196",
+    "source": "src/lib/auth/permissions.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST197",
+    "source": "src/lib/auth/registration.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST198",
+    "source": "src/lib/auth/routing.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST199",
+    "source": "src/lib/auth/s1-access-matrix.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "failed",
+    "evidence": "complete-pass/complete-failure-recheck.json"
+  },
+  {
+    "id": "TST200",
+    "source": "src/lib/auth/sales-header-policy.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST201",
+    "source": "src/lib/auth/sales-user-admin-permission.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST202",
+    "source": "src/lib/auth/single-active-login.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST203",
+    "source": "src/lib/auth/validation.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST204",
+    "source": "src/lib/auth/workspace-policy.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST205",
+    "source": "src/lib/billing/billing.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST206",
+    "source": "src/lib/billing/combined-order.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST207",
+    "source": "src/lib/billing/current-term.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST208",
+    "source": "src/lib/billing/entitlement.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST209",
+    "source": "src/lib/billing/global-admin-authorization.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST210",
+    "source": "src/lib/billing/manual-payment-flow.contract.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST211",
+    "source": "src/lib/billing/order-serialization.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST212",
+    "source": "src/lib/billing/price-versioning.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST213",
+    "source": "src/lib/billing/retention.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST214",
+    "source": "src/lib/billing/sales-entitlement-isolation.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST215",
+    "source": "src/lib/billing/seat-reduction.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST216",
+    "source": "src/lib/billing/service-concurrency.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST217",
+    "source": "src/lib/billing/telecaller-surface.contract.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST218",
+    "source": "src/lib/branches/assignment.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST219",
+    "source": "src/lib/branches/boundaries.regression.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST220",
+    "source": "src/lib/branches/management.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST221",
+    "source": "src/lib/branches/operational-scope.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST222",
+    "source": "src/lib/branches/runtime-integration.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST223",
+    "source": "src/lib/branches/validation.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST224",
+    "source": "src/lib/company/logo-contract.regression.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST225",
+    "source": "src/lib/company/logo.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST226",
+    "source": "src/lib/company/profile.security.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST227",
+    "source": "src/lib/customers/r2-corrections.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST228",
+    "source": "src/lib/customers/service.security.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST229",
+    "source": "src/lib/customers/validation.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST230",
+    "source": "src/lib/employees/authorization-boundary.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST231",
+    "source": "src/lib/employees/email-unique.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST232",
+    "source": "src/lib/employees/financial-foundation.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST233",
+    "source": "src/lib/employees/manager-type-transition.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST234",
+    "source": "src/lib/employees/manager-type.regression.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST235",
+    "source": "src/lib/employees/policy.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST236",
+    "source": "src/lib/employees/profile-preservation.regression.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST237",
+    "source": "src/lib/employees/readiness.security.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST238",
+    "source": "src/lib/employees/role-sync.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST239",
+    "source": "src/lib/employees/role-transition-policy.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST240",
+    "source": "src/lib/employees/service.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST241",
+    "source": "src/lib/employees/validation.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST242",
+    "source": "src/lib/final-foundation-closure.contract.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST243",
+    "source": "src/lib/follow-up-tasks/date.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST244",
+    "source": "src/lib/follow-up-tasks/filter-scope.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST245",
+    "source": "src/lib/follow-up-tasks/follow-up-create.regression.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST246",
+    "source": "src/lib/follow-up-tasks/follow-up-workflow.regression.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST247",
+    "source": "src/lib/follow-up-tasks/schema.regression.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST248",
+    "source": "src/lib/follow-up-tasks/type.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST249",
+    "source": "src/lib/geofence/authorization.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST250",
+    "source": "src/lib/geofence/geofence.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST251",
+    "source": "src/lib/leads/deletion.service.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST252",
+    "source": "src/lib/leads/deletion.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST253",
+    "source": "src/lib/leads/follow-up-filter.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST254",
+    "source": "src/lib/leads/follow-up-reassignment.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST255",
+    "source": "src/lib/leads/pipeline-fixes.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST256",
+    "source": "src/lib/leads/policy.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST257",
+    "source": "src/lib/leads/production-fixes.regression.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST258",
+    "source": "src/lib/leads/service.restrictions.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST259",
+    "source": "src/lib/leads/validation.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST260",
+    "source": "src/lib/location/geo.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST261",
+    "source": "src/lib/location/travel-route.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST262",
+    "source": "src/lib/logging.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST263",
+    "source": "src/lib/maps/reverse-geocode.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST264",
+    "source": "src/lib/maps/server-key.regression.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST265",
+    "source": "src/lib/mobile/account-accounting-reports.contract.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST266",
+    "source": "src/lib/mobile/account-administration.contract.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST267",
+    "source": "src/lib/mobile/account-expenses-inventory.contract.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST268",
+    "source": "src/lib/mobile/account-final-parity.contract.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST269",
+    "source": "src/lib/mobile/account-master-references.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST270",
+    "source": "src/lib/mobile/account-projects-money.contract.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST271",
+    "source": "src/lib/mobile/account-purchases.contract.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST272",
+    "source": "src/lib/mobile/account-quotations.contract.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST273",
+    "source": "src/lib/mobile/account-route.contract.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST274",
+    "source": "src/lib/mobile/account-transactions.contract.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST275",
+    "source": "src/lib/mobile/android-f3m-correction.contract.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST276",
+    "source": "src/lib/mobile/attendance.security.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "failed",
+    "evidence": "complete-pass/complete-failure-recheck.json"
+  },
+  {
+    "id": "TST277",
+    "source": "src/lib/mobile/auth.eligibility.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST278",
+    "source": "src/lib/mobile/bootstrap-workspaces.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST279",
+    "source": "src/lib/mobile/company.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST280",
+    "source": "src/lib/mobile/employee-travel-settings.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST281",
+    "source": "src/lib/mobile/employees.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "failed",
+    "evidence": "complete-pass/complete-failure-recheck.json"
+  },
+  {
+    "id": "TST282",
+    "source": "src/lib/mobile/field-errors.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST283",
+    "source": "src/lib/mobile/field-safe-errors.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST284",
+    "source": "src/lib/mobile/field.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST285",
+    "source": "src/lib/mobile/final-parity.contract.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST286",
+    "source": "src/lib/mobile/freeze-contract.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST287",
+    "source": "src/lib/mobile/leads-reports.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST288",
+    "source": "src/lib/mobile/logout.push.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST289",
+    "source": "src/lib/mobile/mobile.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "failed",
+    "evidence": "complete-pass/complete-failure-recheck.json"
+  },
+  {
+    "id": "TST290",
+    "source": "src/lib/mobile/r2-errors.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST291",
+    "source": "src/lib/mobile/report-actor.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST292",
+    "source": "src/lib/mobile/web-session-schema.contract.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST293",
+    "source": "src/lib/product/branch-foundation.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST294",
+    "source": "src/lib/product/edition.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST295",
+    "source": "src/lib/product/entitlements.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST296",
+    "source": "src/lib/public-site/android-url.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST297",
+    "source": "src/lib/public-site/navigation.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST298",
+    "source": "src/lib/push/android-contract.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST299",
+    "source": "src/lib/push/checkout-integration.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST300",
+    "source": "src/lib/push/firebase.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST301",
+    "source": "src/lib/push/integration-boundaries.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "failed",
+    "evidence": "complete-pass/complete-failure-recheck.json"
+  },
+  {
+    "id": "TST302",
+    "source": "src/lib/push/registration.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST303",
+    "source": "src/lib/push/service.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST304",
+    "source": "src/lib/quotations/a3.contract.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST305",
+    "source": "src/lib/quotations/a7-conversion.contract.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST306",
+    "source": "src/lib/quotations/calculation.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST307",
+    "source": "src/lib/quotations/pdf.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST308",
+    "source": "src/lib/quotations/service.runtime.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST309",
+    "source": "src/lib/reports/excel.regression.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST310",
+    "source": "src/lib/reports/export-authorization.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST311",
+    "source": "src/lib/reports/permission-authorization.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST312",
+    "source": "src/lib/reports/reports.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST313",
+    "source": "src/lib/sales-notifications/service.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST314",
+    "source": "src/lib/security/headers.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST315",
+    "source": "src/lib/security/security.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST316",
+    "source": "src/lib/storage/deletion-queue.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST317",
+    "source": "src/lib/storage/storage.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST318",
+    "source": "src/lib/targets/authorization.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST319",
+    "source": "src/lib/targets/export.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST320",
+    "source": "src/lib/targets/mobile-target-layout.regression.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST321",
+    "source": "src/lib/targets/monthly-targets.regression.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST322",
+    "source": "src/lib/targets/r2-performance.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST323",
+    "source": "src/lib/targets/targets.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST324",
+    "source": "src/lib/telecalling/lead-telecalling-ui.contract.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST325",
+    "source": "src/lib/telecalling/telecaller-permissions.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "failed",
+    "evidence": "complete-pass/complete-failure-recheck.json"
+  },
+  {
+    "id": "TST326",
+    "source": "src/lib/tenant-cleanup-database.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "failed",
+    "evidence": "complete-pass/complete-failure-recheck.json"
+  },
+  {
+    "id": "TST327",
+    "source": "src/lib/tenant-cleanup.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST328",
+    "source": "src/lib/time/india.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST329",
+    "source": "src/lib/travel/authorization.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "failed",
+    "evidence": "complete-pass/complete-failure-recheck.json"
+  },
+  {
+    "id": "TST330",
+    "source": "src/lib/trial/status.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST331",
+    "source": "src/lib/users/additional-admin.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST332",
+    "source": "src/lib/users/employee-profile-validation.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST333",
+    "source": "src/lib/users/employee-profile.service.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST334",
+    "source": "src/lib/users/primary-admin-policy.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST335",
+    "source": "src/lib/users/primary-admin-validation.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST336",
+    "source": "src/lib/users/primary-admin.service.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST337",
+    "source": "src/lib/users/product-role-policy.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST338",
+    "source": "src/lib/users/product-user-management.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "failed",
+    "evidence": "complete-pass/complete-failure-recheck.json"
+  },
+  {
+    "id": "TST339",
+    "source": "src/lib/users/role-projection.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST340",
+    "source": "src/lib/users/validation.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST341",
+    "source": "src/lib/visits/add-phone-concurrency.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST342",
+    "source": "src/lib/visits/checkin-address.regression.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST343",
+    "source": "src/lib/visits/field-checkin-stage.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST344",
+    "source": "src/lib/visits/immutable-reference.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST345",
+    "source": "src/lib/visits/lead-linked-new-checkin.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST346",
+    "source": "src/lib/visits/locking.regression.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST347",
+    "source": "src/lib/visits/nullable-customer-trigger.regression.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST348",
+    "source": "src/lib/visits/photo-compensation.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST349",
+    "source": "src/lib/visits/photo.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST350",
+    "source": "src/lib/visits/policy.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST351",
+    "source": "src/lib/visits/retention.service.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST352",
+    "source": "src/lib/visits/retention.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST353",
+    "source": "src/lib/visits/validation.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST354",
+    "source": "src/lib/workspace/dashboard-presentation.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST355",
+    "source": "src/lib/workspace/dashboard.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST356",
+    "source": "src/lib/workspace/final-ui.contract.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST357",
+    "source": "src/proxy.csp.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  },
+  {
+    "id": "TST358",
+    "source": "src/proxy.test.ts",
+    "current_source_exists": true,
+    "status": "CURRENT_TEST_EXECUTION_BOUNDED",
+    "latest_file_status": "passed",
+    "evidence": "complete-pass/complete-vitest.json"
+  }
+]

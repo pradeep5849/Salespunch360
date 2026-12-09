@@ -1,0 +1,11 @@
+{
+  "application_source_revision": "159a2acc9ed27b7654616511a660a3706f0957ed",
+  "expanded_integration_checkout_revision": "66112421e13d165277d744ac2b20acbaa3115636",
+  "application_source_change_between_revisions": "None; security branch changes dependency manifests and the archive compatibility test only.",
+  "package_json_sha256": "3808256c0b570242879ebbcfd021029b8eee434d605e44e532ff9cdae65ae3ae",
+  "package_lock_sha256": "15b45c29ee340ab76223ee13cd9c4f3bb26bed6086a047c2efcb2aacc7ca85d8",
+  "node": "22.23.5",
+  "database": "Task-owned loopback PostgreSQL 16, disposable *_ci / *_test fixtures; no production data",
+  "browser": "System Chromium, fresh headless context; external requests aborted for component checks",
+  "provider_calls": "SMTP loopback fixture and mocked Cashfree/Firebase dependencies; no real payment, SMS or push delivery"
+}

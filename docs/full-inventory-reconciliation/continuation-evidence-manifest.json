@@ -1,0 +1,1076 @@
+{
+  "docs/admin-lifecycle-boundary-followup/README.md": {
+    "sha256": "be57bfd4698160b2ab055e893afaf5367937d2055444e593160f0a7d12bb9461",
+    "bytes": 1663
+  },
+  "docs/admin-lifecycle-boundary-followup/output.txt": {
+    "sha256": "710a315a04fa81cba37bcbeb5ff9c1d814dc5053d1683cbf2bc9b7f0a246a097",
+    "bytes": 479
+  },
+  "docs/admin-lifecycle-boundary-followup/results.json": {
+    "sha256": "c3f062c5036b85bd9989aa3d5c7a6994ac2d90ae58c9bb53e2787ade89f8ce00",
+    "bytes": 22840
+  },
+  "docs/admin-lifecycle-boundary-followup/source-sha256.json": {
+    "sha256": "28365c5e68ca482cc50046b71ff7b1d3f577b76ec8f6dae4fe72357847212773",
+    "bytes": 567
+  },
+  "docs/admin-lifecycle-boundary-followup/probe.txt": {
+    "sha256": "e9b511f06d401fb1b134e58ba8d6c4636ef2d2326a6fb88e2465b27171390358",
+    "bytes": 2808
+  },
+  "docs/android-local-execution-2026-11-28/summary.json": {
+    "sha256": "1975e075ffe0b624131dab141b3053945763ea2c6f5b4a89f143c2888653150e",
+    "bytes": 927
+  },
+  "docs/android-local-execution-2026-11-28/README.md": {
+    "sha256": "ccd187421e6262d0974d8408822389f885d5ed0e1bfe1b282cac9b4152ccab96",
+    "bytes": 2720
+  },
+  "docs/android-local-execution-2026-11-28/run-audit-android.py.txt": {
+    "sha256": "f702226e601f2c73a496e926662fa1d42ebfde61103902ccf8812ec85a9db5bb",
+    "bytes": 2304
+  },
+  "docs/android-local-execution-2026-11-28/sdk-setup-status.json": {
+    "sha256": "8b206cfd566ea8ef8f2f3075141ab6386ddcf5b90ef038d3b628cec28680997c",
+    "bytes": 294
+  },
+  "docs/android-local-execution-2026-11-28/lint-results-release.xml": {
+    "sha256": "42103b919243ba0f5239d416274b9660dc790c61ccd55609bb83d73d6f91ef31",
+    "bytes": 22005
+  },
+  "docs/android-local-execution-2026-11-28/setup-audit-jdk.py.txt": {
+    "sha256": "aac2ee988935023f12396249ecf3407892a14bcea3e08e7678e0179d9fc24722",
+    "bytes": 1462
+  },
+  "docs/android-local-execution-2026-11-28/original-native-mapping.json": {
+    "sha256": "43d3adda1214e54acf6674d43481f7e783568bc7e6d7e8ddccbba46265e9a048",
+    "bytes": 5720
+  },
+  "docs/android-local-execution-2026-11-28/attempt-2-dependency-resolution.txt": {
+    "sha256": "349c0291b99e50293293b00a2417725a28d842c8653006a9b032a630db92166f",
+    "bytes": 33398,
+    "original_sha256": "cd64c68d20cfc729115dce4dea05690eba3b7e1188bfb3d86d6ecd828464f36e",
+    "normalization": "Trailing terminal whitespace only; original byte hash retained"
+  },
+  "docs/android-local-execution-2026-11-28/jdk-setup-status.json": {
+    "sha256": "4dd42dcdb1a07e2e7840f09e74f7241efd439fa9b5763e4336db7bc688b7070e",
+    "bytes": 229
+  },
+  "docs/android-local-execution-2026-11-28/gradle-status.json": {
+    "sha256": "0043e8c19a094e6a396af138fa766f37c81d2f38f907df6673d64fc0ebcaf17d",
+    "bytes": 255
+  },
+  "docs/android-local-execution-2026-11-28/lint-results-release.txt": {
+    "sha256": "f4df6af25d9b1fd84f093881343cfbf464ebb3385b13eab6a3bd78bcbf1d61fc",
+    "bytes": 10763
+  },
+  "docs/android-local-execution-2026-11-28/jdk-setup-output.txt": {
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  "docs/android-local-execution-2026-11-28/attempt-1-missing-compiler.txt": {
+    "sha256": "00e6bf323d3013ac986c0a0ad7a81ecea1c40e976ab822a83b70c2643ee9fce9",
+    "bytes": 2207,
+    "original_sha256": "f3ab464207a5bcb242e61e3efab2d064380b751b8bf6ed07857f91f4c32135b0",
+    "normalization": "Trailing terminal whitespace only; original byte hash retained"
+  },
+  "docs/android-local-execution-2026-11-28/gradle-output.txt": {
+    "sha256": "4f3ddad40bb3a1d11afbd0482ceb758d715ddb7acf18df15c42c7e3cf68986db",
+    "bytes": 21967,
+    "original_sha256": "878c2b52b6c37c5860014078fabf905eab058941ce943cdf34025192380c6896",
+    "normalization": "Trailing terminal whitespace only; original byte hash retained"
+  },
+  "docs/android-local-execution-2026-11-28/source-sha256.json": {
+    "sha256": "8ba3d1d2353db0bc02bcd05b2d66525c13ec9641f1660f386446e38946c2df35",
+    "bytes": 54461
+  },
+  "docs/android-local-execution-2026-11-28/sdk-setup-output.txt": {
+    "sha256": "289dc6299f53409c31ccb8d66b3570e9047e2da9961805ef014ceee16d91c88a",
+    "bytes": 1907
+  },
+  "docs/android-local-execution-2026-11-28/original-native-debug-mapping.json": {
+    "sha256": "d32c4fd941818851d3d1ba48ca39bab186b9359bfaf1fa2627f308642438f7fe",
+    "bytes": 3206
+  },
+  "docs/android-local-execution-2026-11-28/setup-audit-android.py.txt": {
+    "sha256": "f5c2dc53553d248a6d30b767847853e6f3a83d8b670fd6f4d5f605daa24bccae",
+    "bytes": 2481
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testReleaseUnitTest/TEST-com.salespunch360.mobile.data.TelecallerEmployeePolicyTest.xml": {
+    "sha256": "d74e41aa96203ad1fd818bda8b0d8a0a75881674a7d851bf9946d583683a1829",
+    "bytes": 784
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testReleaseUnitTest/TEST-com.salespunch360.mobile.account.BankMetadataInputTest.xml": {
+    "sha256": "6eec5f6a9e2488b985f5ff00b8f8a000b513b43f80b24c844d5b3af963305d0a",
+    "bytes": 881
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testReleaseUnitTest/TEST-com.salespunch360.mobile.account.AddItemValidationTest.xml": {
+    "sha256": "1befdae289f308d4eedc775e48c0430e48a978bcda5b24804dc7e20c8637529f",
+    "bytes": 1308
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testReleaseUnitTest/TEST-com.salespunch360.mobile.data.BackupIntegrityTest.xml": {
+    "sha256": "cdac8e3601a4118ffd6884c37115a0b6ebdb062448dfb583f26f6279b4963f5e",
+    "bytes": 600
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testReleaseUnitTest/TEST-com.salespunch360.mobile.account.OrderSaleDraftTest.xml": {
+    "sha256": "ab4e24154f1a4249cf8012b6c5a533582a952965fb49c7815263ab069a8793db",
+    "bytes": 889
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testReleaseUnitTest/TEST-com.salespunch360.mobile.account.ChequeFeedbackTest.xml": {
+    "sha256": "e9fc7c20235c9b7f06086ee8a08b12d0f71674da8e4e5cca648ace7186fdbd21",
+    "bytes": 628
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testReleaseUnitTest/TEST-com.salespunch360.mobile.account.AssetFundingReturnsTest.xml": {
+    "sha256": "28dffbe9fd80c19a2181589c8ea32e939fcbd9145730ab94b307fb50acf8b787",
+    "bytes": 889
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testReleaseUnitTest/TEST-com.salespunch360.mobile.account.QuotationPdfSizingTest.xml": {
+    "sha256": "df6684f3799cc1595ea57afb001b35f03e96b14692a62f53b0044847c6170a68",
+    "bytes": 609
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testReleaseUnitTest/TEST-com.salespunch360.mobile.account.LoanOpeningFeeTest.xml": {
+    "sha256": "1cae735ce5b0da6c1d4450be2225db20f264ac36404f332b994886b5f9219749",
+    "bytes": 733
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testReleaseUnitTest/TEST-com.salespunch360.mobile.account.UnitConversionRateTest.xml": {
+    "sha256": "e102a26b82d6785f5a38106758562ef06d6cbce12b5109ea628406ccc76bc599",
+    "bytes": 480
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testReleaseUnitTest/TEST-com.salespunch360.mobile.account.ExpensePreviewTest.xml": {
+    "sha256": "b523195dd6623a7929e65321b2edc9599b56f0b27820f186f64f0e9843878f91",
+    "bytes": 975
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testReleaseUnitTest/TEST-com.salespunch360.mobile.ProjectChangeRequestTest.xml": {
+    "sha256": "6c2ce33e2cf376567a29824f37fc0382cdaf16bbbf8713615c08234031597fce",
+    "bytes": 751
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testReleaseUnitTest/TEST-com.salespunch360.mobile.account.QuotationConversionDraftTest.xml": {
+    "sha256": "e529265845dafd3cf1156f6b82251c087cfc0178c82fd02c7c168d3334654203",
+    "bytes": 1288
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testReleaseUnitTest/TEST-com.salespunch360.mobile.account.InventoryNegativeBalanceTest.xml": {
+    "sha256": "6cb868c6d40dc4f1e8b90298d87d2b3375bc774883c0850a3dc630d19ce340f3",
+    "bytes": 500
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testReleaseUnitTest/TEST-com.salespunch360.mobile.account.BranchQueryTest.xml": {
+    "sha256": "18db6e8b8594c6248b212c6c2ecbe838d8b62ddd0312446c3bd9c5fbd2da4a04",
+    "bytes": 892
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testReleaseUnitTest/TEST-com.salespunch360.mobile.account.PurchaseRequestTest.xml": {
+    "sha256": "3c0f5314d77c6eed5e11fdca5cc92fcceaf2d91640adee6ba1fd2f206153d267",
+    "bytes": 1883
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testReleaseUnitTest/TEST-com.salespunch360.mobile.data.BillingPaymentDetailsTest.xml": {
+    "sha256": "e02f7b97c200d642823f2dcbea5a3a1fbd57b712c05bd551cce1233993dfb3e6",
+    "bytes": 497
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testReleaseUnitTest/TEST-com.salespunch360.mobile.account.AccountNotificationCategoryTest.xml": {
+    "sha256": "b4aef7c31f9942819d0aa90d893563037dbc6ac421f615270dbd357d6619b530",
+    "bytes": 635
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testReleaseUnitTest/TEST-com.salespunch360.mobile.data.AttendanceRequestTimestampTest.xml": {
+    "sha256": "a5625ecd558aa549bce91c2058e5d87ace1ca4bd7a4e72f55286694019a03f6c",
+    "bytes": 1111
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testReleaseUnitTest/TEST-com.salespunch360.mobile.account.DashboardParityTest.xml": {
+    "sha256": "3da5dc445909b67e6574838cdfcd7dc62781b850ccafd8d82f8bddb0aacc3795",
+    "bytes": 634
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testReleaseUnitTest/TEST-com.salespunch360.mobile.QuotationPartySelectionTest.xml": {
+    "sha256": "ec56ca100aa8f67957a4fa73431f6d691406ce341c34b38da709d6bd7b99733c",
+    "bytes": 1865
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testReleaseUnitTest/TEST-com.salespunch360.mobile.account.ProjectReportFieldTest.xml": {
+    "sha256": "6d162da9419e26b5410807d1be15ced763285229c949884da0db78e169e93e12",
+    "bytes": 756
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testReleaseUnitTest/TEST-com.salespunch360.mobile.account.StockQuantityDisplayTest.xml": {
+    "sha256": "9866eae79a4266e2bdce46d7dbf8c3696cceb9f9e8c0173292694c24abba6a54",
+    "bytes": 924
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testReleaseUnitTest/TEST-com.salespunch360.mobile.AccountDirectoryPageTest.xml": {
+    "sha256": "f726c17b781cb7064cd2c250ccd4d5c79ccd91328c72eb802c7d2331ddd231c0",
+    "bytes": 745
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testReleaseUnitTest/TEST-com.salespunch360.mobile.data.TargetScopeTest.xml": {
+    "sha256": "dab7ee77214ab10190f58d49fc5e8172e46aeb24973f2c17f7c67627cc2883f7",
+    "bytes": 594
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testReleaseUnitTest/TEST-com.salespunch360.mobile.account.AccountDisplayPreferencesTest.xml": {
+    "sha256": "36fb155889b3a6bf12918f2282f798474d3c0ecc63ef81f1ea952416398187d2",
+    "bytes": 1110
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testReleaseUnitTest/TEST-com.salespunch360.mobile.data.AttendanceTimeTest.xml": {
+    "sha256": "2d4516c127f606168abcd342efc4875b91d260dd780e73f3657fa0d009b5405d",
+    "bytes": 473
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testReleaseUnitTest/TEST-com.salespunch360.mobile.location.DeviceLocationTimestampTest.xml": {
+    "sha256": "2049f025729e18111dd657a2d4d3467e07e09776b3f5e3f6b0067d203d681717",
+    "bytes": 1669
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testReleaseUnitTest/TEST-com.salespunch360.mobile.account.DocumentSharingTest.xml": {
+    "sha256": "fc0492ab236fcd87f2cb84fed89a721210006a259af7c5f976b0c19eaabe279d",
+    "bytes": 727
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testReleaseUnitTest/TEST-com.salespunch360.mobile.account.MoneyAccountRequestTest.xml": {
+    "sha256": "95944b01c53c593b5b930e8b5b0af142b6fbb3a051fafd9cf56b7fb2b5e77d67",
+    "bytes": 753
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testReleaseUnitTest/TEST-com.salespunch360.mobile.account.OwnerCorrectionTest.xml": {
+    "sha256": "e66f0d26882d9e32a7ccf74143b1d75aa29d0771714cb0810fc75316e2440606",
+    "bytes": 852
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testReleaseUnitTest/TEST-com.salespunch360.mobile.QuotationPreviewTest.xml": {
+    "sha256": "928aa9631246b08251f6b0949f182d20f500a713da7bd13fd4ee7c7cfcc0ea31",
+    "bytes": 1422
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testReleaseUnitTest/TEST-com.salespunch360.mobile.account.ItemMasterPricingTest.xml": {
+    "sha256": "86b63a1e6739ee156953d882dddfcae4d82268ecbe748666003c3011640713a4",
+    "bytes": 2404
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testReleaseUnitTest/TEST-com.salespunch360.mobile.data.AttachmentFilesTest.xml": {
+    "sha256": "368f3b82399c242a524aa2b76e4f27ffcf624e0788e1941e5a794e958eebfbd5",
+    "bytes": 588
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testReleaseUnitTest/TEST-com.salespunch360.mobile.account.PurchaseOrderDraftTest.xml": {
+    "sha256": "d9370e5f0b528eee1a323454e6fdebd0487a1fd42f57c5abde9cfb7f0f3d2d63",
+    "bytes": 933
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testReleaseUnitTest/TEST-com.salespunch360.mobile.account.AccountBranchSelectionTest.xml": {
+    "sha256": "034e902c5d2eedd1832e72a192064715de069bed5f1be048859cecce55d601b5",
+    "bytes": 898
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testReleaseUnitTest/TEST-com.salespunch360.mobile.data.GeofenceReportFiltersTest.xml": {
+    "sha256": "44b5512b847bd5a31124ab2c41214bfa8447cbe437f6cccf8084c4f7c87f4b23",
+    "bytes": 612
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testReleaseUnitTest/TEST-com.salespunch360.mobile.account.JournalDraftTest.xml": {
+    "sha256": "34db45b22daf92cfc3b7a92590102d15f4482a0d649024f9c5d2b9ce2e8a0593",
+    "bytes": 470
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testReleaseUnitTest/TEST-com.salespunch360.mobile.data.CallbackPageTest.xml": {
+    "sha256": "3830243aabfda00305227566a92984c013165130457ef10cfb2742ce472a5f64",
+    "bytes": 620
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testReleaseUnitTest/TEST-com.salespunch360.mobile.ui.PublicPagesTest.xml": {
+    "sha256": "afc35f9f721bbd100eec309df573ece3fb81bf05158869975b454382de4b0fbf",
+    "bytes": 573
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testReleaseUnitTest/TEST-com.salespunch360.mobile.account.UtilitiesMenuSerializationTest.xml": {
+    "sha256": "a8be218d2401462ed38c2654b504f6a5f8af9b921ddd133b8cd56b1acebfed9e",
+    "bytes": 635
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testReleaseUnitTest/TEST-com.salespunch360.mobile.account.InvoiceCustomFieldsTest.xml": {
+    "sha256": "87673d2d361244148de506ef3785307b586e87f541938072484f548401881c6c",
+    "bytes": 829
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testReleaseUnitTest/TEST-com.salespunch360.mobile.data.FollowUpNotificationTargetTest.xml": {
+    "sha256": "a8a8b85a383043f92ab2c3f33d7f3f7e2d24341a029273b377a80bdbd8db90e1",
+    "bytes": 780
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testReleaseUnitTest/TEST-com.salespunch360.mobile.AttendanceDeviceRecoveryTest.xml": {
+    "sha256": "f7994c141ab9aa638f836c7ad0ab829634fea79aff79619d81f1820eeb026760",
+    "bytes": 1717
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testReleaseUnitTest/TEST-com.salespunch360.mobile.account.MasterCustomFieldsTest.xml": {
+    "sha256": "71b30c6e28d247078a860f7910f70cd97fdaecdb84539226612d8ec9f68d3787",
+    "bytes": 626
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testReleaseUnitTest/TEST-com.salespunch360.mobile.ui.BranchPresentationTest.xml": {
+    "sha256": "af6744e1b8d859fe7b31a3e8940790dd7efba3b389c189135c39fd326006aebf",
+    "bytes": 633
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testReleaseUnitTest/TEST-com.salespunch360.mobile.account.QuotationThemeSelectionTest.xml": {
+    "sha256": "57ba6a6415ea620e910351f581343f29520b1ce601ae4968b64d1c3d55ebfa78",
+    "bytes": 802
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testReleaseUnitTest/TEST-com.salespunch360.mobile.QuotationDraftCodecTest.xml": {
+    "sha256": "9993f473f0dca286f5618f4f7b90eb09dd36874f474245428c813022becb5a23",
+    "bytes": 1975
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testReleaseUnitTest/TEST-com.salespunch360.mobile.account.CommercialCreationIdentityTest.xml": {
+    "sha256": "da1c7320920c0f0ca38d2087be0270afb4abafd4c054474b4352c7bd3d2d438a",
+    "bytes": 669
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testReleaseUnitTest/TEST-com.salespunch360.mobile.data.WorkspaceStateTest.xml": {
+    "sha256": "7a23c6eb8f08246cae1094f61c314d6c3e4b0078d5f9aed12e66448ca64326cd",
+    "bytes": 1450
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testReleaseUnitTest/TEST-com.salespunch360.mobile.account.SalesPreviewTest.xml": {
+    "sha256": "1d961eb97aa73fbf2c1fe212935f0023819f68ec5d7aa20e255122233c1447f9",
+    "bytes": 1845
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testReleaseUnitTest/TEST-com.salespunch360.mobile.account.FreeSaleLinesTest.xml": {
+    "sha256": "053b8635cb0f648cd2b1423bb78fe15d8705c4100abcc5d4a085ac6b6016b1a7",
+    "bytes": 782
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testReleaseUnitTest/TEST-com.salespunch360.mobile.F3MCorrectionTest.xml": {
+    "sha256": "2f980170343dfecf137dd18c603dcdcac7be1fa6a4fc907a3f7314492817d8f8",
+    "bytes": 1045
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testReleaseUnitTest/TEST-com.salespunch360.mobile.account.ChequeActionsTest.xml": {
+    "sha256": "c058b2d2cce5a07bcbded5224e4481a3b44255f6e364a990ce1f91eccab8316a",
+    "bytes": 639
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testReleaseUnitTest/TEST-com.salespunch360.mobile.account.CustomFieldPrintTest.xml": {
+    "sha256": "42a69694ad7ed8585dfcd6098f3a5f52dbd77d6757317a6546c928d6dc20f250",
+    "bytes": 631
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testReleaseUnitTest/TEST-com.salespunch360.mobile.data.BillingPurchaseIntentTest.xml": {
+    "sha256": "a3c852bb5dd2aa9a755d5d21c81f2f1a9f9c20adebae775c42d0ba3d04be1464",
+    "bytes": 743
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testReleaseUnitTest/TEST-com.salespunch360.mobile.ProjectBudgetRequestTest.xml": {
+    "sha256": "2ac18f0d93c155b39a05dcd5cc0ce45242983ac3f6cef67909fbae8cfe3d7e32",
+    "bytes": 776
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testReleaseUnitTest/TEST-com.salespunch360.mobile.data.AccountMasterRequestTest.xml": {
+    "sha256": "f14f67e807f696930b0b7840916ae12412c53e549cb6772c454e93cd058d0066",
+    "bytes": 762
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testReleaseUnitTest/TEST-com.salespunch360.mobile.account.HomeSourceModelTest.xml": {
+    "sha256": "a9eca729fbecfca842002da8c6b2d6b58a1883d1a8d032aa61c9e5075d38ace0",
+    "bytes": 610
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testReleaseUnitTest/TEST-com.salespunch360.mobile.data.SecureSessionRaceTest.xml": {
+    "sha256": "50457fbda6cb1017eb10ec9118977d68cfd80cddb7fe2a710b2872a1b42f8477",
+    "bytes": 465
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testReleaseUnitTest/TEST-com.salespunch360.mobile.data.BillingQuoteFailureTest.xml": {
+    "sha256": "09de5fe7fae7767eccb45c26d60b5b065e0bf2f06322fa0549873e1b7a379c08",
+    "bytes": 482
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testReleaseUnitTest/TEST-com.salespunch360.mobile.account.MoneyTransferModeTest.xml": {
+    "sha256": "d2474f531a7dbae675f40db426f935c3e66923b6f6fd3808fd2a49a7ab8700c3",
+    "bytes": 594
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testReleaseUnitTest/TEST-com.salespunch360.mobile.account.SalesEditSnapshotTest.xml": {
+    "sha256": "14c896c649983dd3efba0ab02d8653cab4a2cad4d338ea52cb39d1f878fd055d",
+    "bytes": 1625
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testReleaseUnitTest/TEST-com.salespunch360.mobile.account.MoneyMutationFeedbackTest.xml": {
+    "sha256": "c484717b2ef6917f7deaf59fec93e4b45e7e0c14b793954c16ba659ebe356b1f",
+    "bytes": 920
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testReleaseUnitTest/TEST-com.salespunch360.mobile.account.MoneyAccountNavigationTest.xml": {
+    "sha256": "cb7c62dcdec08ed3c7eaa465208017eb704850acbb4bc69491b15013c6a3927d",
+    "bytes": 947
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testReleaseUnitTest/TEST-com.salespunch360.mobile.account.PartyTransferDraftTest.xml": {
+    "sha256": "98b18e2636c6217f263e1b587caae73081bcec1da1a7ddaa37eb784afc71263b",
+    "bytes": 758
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testReleaseUnitTest/TEST-com.salespunch360.mobile.account.LoanPaymentTotalTest.xml": {
+    "sha256": "49a79bd5cd9e9238d858cd3862f8a0ad14287319b5601b217359e44a0439b605",
+    "bytes": 586
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testReleaseUnitTest/TEST-com.salespunch360.mobile.account.PurchaseMasterPricingTest.xml": {
+    "sha256": "4878e2a015321f15284896afc4911e35b2b8c53616e0a4185048c99185add1e7",
+    "bytes": 1523
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testReleaseUnitTest/TEST-com.salespunch360.mobile.QuotationAttachmentTest.xml": {
+    "sha256": "2ec17260e1371091640918c5e6dded54c18e8e2438304f370d79113ef590a9c9",
+    "bytes": 765
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testReleaseUnitTest/TEST-com.salespunch360.mobile.data.LeadReportFiltersTest.xml": {
+    "sha256": "134536814796234bc6445ad10b1a612d552c05ca87035a5edb0f9d7531656fa3",
+    "bytes": 630
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testReleaseUnitTest/TEST-com.salespunch360.mobile.FoundationTest.xml": {
+    "sha256": "e01c2fe35bda04d45a28f840a480dbb88dd33f41fec00049db8617cdfbf0fa1b",
+    "bytes": 2239
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testReleaseUnitTest/TEST-com.salespunch360.mobile.AccountSaleCustomerFlowTest.xml": {
+    "sha256": "5fefb6e65eec1c86ecc70fabe964729992d94c6bbfd7d1eeefe2e430ecbf5757",
+    "bytes": 473
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testReleaseUnitTest/TEST-com.salespunch360.mobile.location.LocationSyncEngineTest.xml": {
+    "sha256": "b1d46edd2249fb04d24e5a3f59d33bd34524ac00a652819ae08fa1f6837f28fd",
+    "bytes": 1053
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testReleaseUnitTest/TEST-com.salespunch360.mobile.data.AttendanceBranchTest.xml": {
+    "sha256": "0695455e7abc57628955bdf22f0b680e2af2502806ef0ee71d316a10ab1b21f5",
+    "bytes": 1036
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testReleaseUnitTest/TEST-com.salespunch360.mobile.ProjectCreationRequestTest.xml": {
+    "sha256": "42714ba4042d8a6ee34111f486f50a4ad0da776299601c9cad416a0f392761a2",
+    "bytes": 930
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testReleaseUnitTest/TEST-com.salespunch360.mobile.ProjectAdvanceRequestTest.xml": {
+    "sha256": "282652c24707075af651bfb883b9bc195dd751d57dd0affcc5350276a7dcd452",
+    "bytes": 1716
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testReleaseUnitTest/TEST-com.salespunch360.mobile.account.ChequeSalePayloadTest.xml": {
+    "sha256": "94f1fd9af86570291e3489e2fd8c7d968e6350f1a34f2b5f75a490bcf5fc25e5",
+    "bytes": 641
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testReleaseUnitTest/TEST-com.salespunch360.mobile.account.SavedSalePaymentsTest.xml": {
+    "sha256": "b61e7915393a021f1eacfb2613c0d38281fc989b51f2148fb9af5c2ebe6b76fc",
+    "bytes": 926
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testReleaseUnitTest/TEST-com.salespunch360.mobile.account.StockSummaryMetricsTest.xml": {
+    "sha256": "cc25d2d0d8b268f2670d275354d4049715e4dd7e838ec461082bffb3d451a901",
+    "bytes": 791
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testReleaseUnitTest/TEST-com.salespunch360.mobile.ProjectMaterialRequestTest.xml": {
+    "sha256": "50aa928cb3477a3fa75f910af4f25db73a6ba7c4d460b008408819bb2ec227ef",
+    "bytes": 1467
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testReleaseUnitTest/TEST-com.salespunch360.mobile.account.StockTotalsTest.xml": {
+    "sha256": "31f7605d1b2c5fc90e32305178d433ee318ea842cce3749fa8621c7e4b3688a3",
+    "bytes": 728
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testReleaseUnitTest/TEST-com.salespunch360.mobile.account.SalesSettingsDefaultsTest.xml": {
+    "sha256": "6b1b2888a2b6ee138b6485deb0965eb525dd9ae6c11a5379ef64731d2d9ec50e",
+    "bytes": 486
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testReleaseUnitTest/TEST-com.salespunch360.mobile.account.MasterPaginationTest.xml": {
+    "sha256": "68b30bde8295ca2b22396fa8ef6121c88c5e149c62091fccd23bf6072b0bad13",
+    "bytes": 763
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testReleaseUnitTest/TEST-com.salespunch360.mobile.account.SaleDetailTotalsTest.xml": {
+    "sha256": "dbed3bc6db79d0785e6046ac8c3887e1ed59063dc51fbef35120de2aafc6fb72",
+    "bytes": 947
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testReleaseUnitTest/TEST-com.salespunch360.mobile.account.ReferenceReportCatalogueTest.xml": {
+    "sha256": "c53a6ae278929d8f1aaa8a819fb8371d2dd68cc16ed0313fb3892f6694fcd92a",
+    "bytes": 2314
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testReleaseUnitTest/TEST-com.salespunch360.mobile.account.SaleDuplicateTest.xml": {
+    "sha256": "479e036db1bd4928a1e301640f91661979d18119603deb55f569f53321fc834a",
+    "bytes": 723
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testReleaseUnitTest/TEST-com.salespunch360.mobile.ui.ReportVisitDetailsTest.xml": {
+    "sha256": "e379c386ab224c1cb215c45c0455234582750525e8962961b6735b042664c642",
+    "bytes": 750
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testReleaseUnitTest/TEST-com.salespunch360.mobile.account.ProjectInvoiceSelectionTest.xml": {
+    "sha256": "a5c9a587c12ec90b15550f05e417ff5ff4f71a44a0784f6f969a3dd691589a8b",
+    "bytes": 1015
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testReleaseUnitTest/TEST-com.salespunch360.mobile.data.VerificationReviewPathTest.xml": {
+    "sha256": "ae090583c41bd92428f2c683f337bc02f51fe41023e143864fa7c141549cde0a",
+    "bytes": 611
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testReleaseUnitTest/TEST-com.salespunch360.mobile.account.AccountReportDataTest.xml": {
+    "sha256": "6340c1a057580d0487c7ee4e15cf39f64b8021f2d3f956edce0765ce97e1e0dd",
+    "bytes": 4569
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testReleaseUnitTest/TEST-com.salespunch360.mobile.account.TransferImageInputTest.xml": {
+    "sha256": "1ed7da0e03282ca2d296fcf692c269c052e73aeaa17398f35158d3c6a31875be",
+    "bytes": 619
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testReleaseUnitTest/TEST-com.salespunch360.mobile.account.AccountReportDatesTest.xml": {
+    "sha256": "6448ddd87de6417d59d7ab5c9bb088aefbd34a5d9ce29016dbfd3ada4fd7d4a9",
+    "bytes": 752
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testReleaseUnitTest/TEST-com.salespunch360.mobile.VendorPaymentRequestTest.xml": {
+    "sha256": "d4c635eb0cb613b25ea9cde490119d980c828a0c4c4fd52379ea6e0a41112c0d",
+    "bytes": 735
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testReleaseUnitTest/TEST-com.salespunch360.mobile.account.QuotationPdfPrintTest.xml": {
+    "sha256": "e480ee4c3d5ff3f4dd674ec8ac3deb7aaacb1d7546d934601b8c02eee096d2c8",
+    "bytes": 1060
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testReleaseUnitTest/TEST-com.salespunch360.mobile.account.SaleCreationAttachmentTest.xml": {
+    "sha256": "c88c0db560a92a2c25a20c2ea25bd5a98531df0d6626cd96f570ab824887eb20",
+    "bytes": 1199
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testReleaseUnitTest/TEST-com.salespunch360.mobile.AccountUserSearchTest.xml": {
+    "sha256": "c0aa8c52f3225c05c6c47ef4e6957388b1828a58a48bd0c354c9d84efc05b66f",
+    "bytes": 566
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testReleaseUnitTest/TEST-com.salespunch360.mobile.account.BarcodeDecoderTest.xml": {
+    "sha256": "f009c04e9d492a824bf44373d037d5e938337b411519c265fe0e69ce05d97951",
+    "bytes": 868
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testReleaseUnitTest/TEST-com.salespunch360.mobile.account.ExpenseLegacyJsonTest.xml": {
+    "sha256": "bdc8aa750f264550440a56ffa7e1afa8f8c35939a3766d81d8ee9f4d882f78e3",
+    "bytes": 603
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testReleaseUnitTest/TEST-com.salespunch360.mobile.data.AttendanceLocationPolicyTest.xml": {
+    "sha256": "b986fd912393462f9a8a550c873bfd3b67f7d975b9233bdc187ff975d922acde",
+    "bytes": 1427
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testReleaseUnitTest/TEST-com.salespunch360.mobile.data.ReadOnlyCompanyProfileTest.xml": {
+    "sha256": "4d4d29afd243bee46a2ef8d265acf122b6a9cfb2920e54f1955654ba2d52e010",
+    "bytes": 493
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testDebugUnitTest/TEST-com.salespunch360.mobile.data.TelecallerEmployeePolicyTest.xml": {
+    "sha256": "9098323c3c82d8b76a0f7d3cb9224ed042120eb7690fcaf8fe7adf3cac438b1d",
+    "bytes": 782
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testDebugUnitTest/TEST-com.salespunch360.mobile.account.BankMetadataInputTest.xml": {
+    "sha256": "17fcd6648c0497b73419c20e01afc3014fc65a506cc28eca8432262af50ceae1",
+    "bytes": 880
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testDebugUnitTest/TEST-com.salespunch360.mobile.account.AddItemValidationTest.xml": {
+    "sha256": "fcab763c2505db0424d1386d91402b3caf4bc253f3e371a77212fd91cd8b2278",
+    "bytes": 1316
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testDebugUnitTest/TEST-com.salespunch360.mobile.data.BackupIntegrityTest.xml": {
+    "sha256": "25ac7c7174361d18e044679b8bd7757bc1c31fc222e7c29c9555dbfe01abbd78",
+    "bytes": 600
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testDebugUnitTest/TEST-com.salespunch360.mobile.account.OrderSaleDraftTest.xml": {
+    "sha256": "3b1fed0e69b5e60a29caf08b5297ca4708cbefc0d29b572fcc1c76e021cac0a1",
+    "bytes": 893
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testDebugUnitTest/TEST-com.salespunch360.mobile.account.ChequeFeedbackTest.xml": {
+    "sha256": "4001b436ef73885c9c788f65b4f36903807cdcb6a072fdd210562031be33b9de",
+    "bytes": 632
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testDebugUnitTest/TEST-com.salespunch360.mobile.account.AssetFundingReturnsTest.xml": {
+    "sha256": "514be7598004108fdad75bd059c1049f6763ea2cd2d25c46804205ee252824fd",
+    "bytes": 889
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testDebugUnitTest/TEST-com.salespunch360.mobile.account.QuotationPdfSizingTest.xml": {
+    "sha256": "b5cb4a6f5f2457554381a485209b83bfcd4f32174bb0833e0121091b21e7938d",
+    "bytes": 609
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testDebugUnitTest/TEST-com.salespunch360.mobile.account.LoanOpeningFeeTest.xml": {
+    "sha256": "c029799b3b4d094e0939b873071cbf7d25049ff5bcfc0bfb4cda9f6f9ea27990",
+    "bytes": 733
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testDebugUnitTest/TEST-com.salespunch360.mobile.account.UnitConversionRateTest.xml": {
+    "sha256": "a839b5627a1e104404d901dad9b232bebf3f689ccc5b7929dcd980f90bc84379",
+    "bytes": 480
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testDebugUnitTest/TEST-com.salespunch360.mobile.account.ExpensePreviewTest.xml": {
+    "sha256": "26f31d9d48265f0451f850bce500bfdc6c956e28bf4d541077698407ca9ee129",
+    "bytes": 975
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testDebugUnitTest/TEST-com.salespunch360.mobile.ProjectChangeRequestTest.xml": {
+    "sha256": "aea99de873dfd465aa834ce4beab8ba8f3836689f7ed46036d0aa7b318198101",
+    "bytes": 753
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testDebugUnitTest/TEST-com.salespunch360.mobile.account.QuotationConversionDraftTest.xml": {
+    "sha256": "3a851140c7c71f23af8fa956b92ce2b9c6972308da644a0ab289e9ca5aba6d48",
+    "bytes": 1288
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testDebugUnitTest/TEST-com.salespunch360.mobile.account.InventoryNegativeBalanceTest.xml": {
+    "sha256": "54b30e4997933c7e195a6ed52bdcf44f04affe453f0e8790d85e78b326dcc691",
+    "bytes": 496
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testDebugUnitTest/TEST-com.salespunch360.mobile.account.BranchQueryTest.xml": {
+    "sha256": "86e3376b2f350c7e553a1b56e37d2b2b30b79a1322ba0268e6698d6e78841b02",
+    "bytes": 894
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testDebugUnitTest/TEST-com.salespunch360.mobile.account.PurchaseRequestTest.xml": {
+    "sha256": "8a10baedf1d447a8939f900ba0188d4b2f52175ff89fa9ab5372008cc8ed1495",
+    "bytes": 1879
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testDebugUnitTest/TEST-com.salespunch360.mobile.data.BillingPaymentDetailsTest.xml": {
+    "sha256": "f00a10ac2f8f610b0a809fced64a9b9aa9ace973a327a1dd23ff6450874b9c11",
+    "bytes": 497
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testDebugUnitTest/TEST-com.salespunch360.mobile.account.AccountNotificationCategoryTest.xml": {
+    "sha256": "3aa4a784b014ef15f14925af7da99fbeca488bba1a0d70fbbf5bd081c544c21c",
+    "bytes": 635
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testDebugUnitTest/TEST-com.salespunch360.mobile.data.AttendanceRequestTimestampTest.xml": {
+    "sha256": "d82209b7ca25b899f7e82ed68895b0c5673aa9b7eaaf4b938aa3dbafd531991a",
+    "bytes": 1111
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testDebugUnitTest/TEST-com.salespunch360.mobile.account.DashboardParityTest.xml": {
+    "sha256": "93896699b83ab8bbedd57be6ccf0614a35965e6ae3bb548f898c5dc78323b613",
+    "bytes": 632
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testDebugUnitTest/TEST-com.salespunch360.mobile.QuotationPartySelectionTest.xml": {
+    "sha256": "e53dc4a43819bc704977951343419c38bd9a8bd16fe85d226f5d8d06793ae6b1",
+    "bytes": 1863
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testDebugUnitTest/TEST-com.salespunch360.mobile.account.ProjectReportFieldTest.xml": {
+    "sha256": "8c886a9d894281acd2acb53579ba88b585fdc0289ecfd7138107169721bd3129",
+    "bytes": 752
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testDebugUnitTest/TEST-com.salespunch360.mobile.account.StockQuantityDisplayTest.xml": {
+    "sha256": "ff21d64a12f732186b37dc3f990654f7bed50b84df6e620eeee069c56e5cbf54",
+    "bytes": 920
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testDebugUnitTest/TEST-com.salespunch360.mobile.AccountDirectoryPageTest.xml": {
+    "sha256": "56082ff2d275cf0e2d881aa3ca41d1ee9039f4dbe6bc46637daaac19f880004f",
+    "bytes": 745
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testDebugUnitTest/TEST-com.salespunch360.mobile.data.TargetScopeTest.xml": {
+    "sha256": "fd1770f460d34d5515280c3a50c29ce1b3789d59f64afcdb67d76440f3019018",
+    "bytes": 594
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testDebugUnitTest/TEST-com.salespunch360.mobile.account.AccountDisplayPreferencesTest.xml": {
+    "sha256": "7aae1007a70d913d951c2839026be264f39b14dcd701967cd7993eae80065a5e",
+    "bytes": 1112
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testDebugUnitTest/TEST-com.salespunch360.mobile.data.AttendanceTimeTest.xml": {
+    "sha256": "9e386ed9ce26b10ee9d72ccae3a9b3d1aed71b01f606b164d65ce61e7aa76a9e",
+    "bytes": 473
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testDebugUnitTest/TEST-com.salespunch360.mobile.location.DeviceLocationTimestampTest.xml": {
+    "sha256": "4e674c383a1fd25101d93069f8b9cc198ffb91da21d00d30bfbad9f6763582e6",
+    "bytes": 1667
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testDebugUnitTest/TEST-com.salespunch360.mobile.account.DocumentSharingTest.xml": {
+    "sha256": "cfe65e9e3c2bbe48c67097f9b5ef91b80a4acdaf87fa91a12f76a11be2ab1ac7",
+    "bytes": 727
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testDebugUnitTest/TEST-com.salespunch360.mobile.account.MoneyAccountRequestTest.xml": {
+    "sha256": "b8607e26f5268600175d1fd778c63991102d088b71ed922119790d4ba4017590",
+    "bytes": 753
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testDebugUnitTest/TEST-com.salespunch360.mobile.account.OwnerCorrectionTest.xml": {
+    "sha256": "14f9d0e82b0f0586fc09431fb61b8f3c9e1c0ac8fb754048fbaec58bd8554ac8",
+    "bytes": 856
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testDebugUnitTest/TEST-com.salespunch360.mobile.QuotationPreviewTest.xml": {
+    "sha256": "8a667556ec1642dc8a31424f4681f332b606d703193125bc033af0d15fd3d34e",
+    "bytes": 1422
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testDebugUnitTest/TEST-com.salespunch360.mobile.account.ItemMasterPricingTest.xml": {
+    "sha256": "397c3dea9472ee8063c9e0ff4347ec94829830cc9875de58a4ef983c4381a8d8",
+    "bytes": 2402
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testDebugUnitTest/TEST-com.salespunch360.mobile.data.AttachmentFilesTest.xml": {
+    "sha256": "ee1731ab88ab843c6a51297a04f436fa6afdffc9f008ee74dbda96c4c1a5dc1a",
+    "bytes": 588
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testDebugUnitTest/TEST-com.salespunch360.mobile.account.PurchaseOrderDraftTest.xml": {
+    "sha256": "3dfef0dc204dbcc138cb101e775daababe2ee6e001f7e2703fc083f9614e6fdd",
+    "bytes": 935
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testDebugUnitTest/TEST-com.salespunch360.mobile.account.AccountBranchSelectionTest.xml": {
+    "sha256": "9ba118b8575e7ae25e8f1240214038249d45e5ac83deff388d719f6698261b6a",
+    "bytes": 898
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testDebugUnitTest/TEST-com.salespunch360.mobile.data.GeofenceReportFiltersTest.xml": {
+    "sha256": "7d4847d0b2ca97df02c32f57d6499737141545ef96a084c6a2a0a617a9c21f18",
+    "bytes": 616
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testDebugUnitTest/TEST-com.salespunch360.mobile.account.JournalDraftTest.xml": {
+    "sha256": "2eead7aee52df392eb9ed477d6f06d209f609b6bde8bab5cd90d059b4984b316",
+    "bytes": 470
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testDebugUnitTest/TEST-com.salespunch360.mobile.data.CallbackPageTest.xml": {
+    "sha256": "e69c36d39d37b380fad5a57dd5d09b962daa71ce026db1c9827c13a44b98c342",
+    "bytes": 620
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testDebugUnitTest/TEST-com.salespunch360.mobile.ui.PublicPagesTest.xml": {
+    "sha256": "eec0bf0a6a9cd17d4986dd04b0fccad8128d33b179c7090a2b91827e2a4f0ef6",
+    "bytes": 571
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testDebugUnitTest/TEST-com.salespunch360.mobile.account.UtilitiesMenuSerializationTest.xml": {
+    "sha256": "3f67607398403ab34ed8bbe69fe8c91f0ff3425ae604d234b54568964349f34a",
+    "bytes": 631
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testDebugUnitTest/TEST-com.salespunch360.mobile.account.InvoiceCustomFieldsTest.xml": {
+    "sha256": "255f506ef0834b33e027aacee85306be740837f63511a03faa3c100e582b52cc",
+    "bytes": 831
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testDebugUnitTest/TEST-com.salespunch360.mobile.data.FollowUpNotificationTargetTest.xml": {
+    "sha256": "bf8934784314c13d319bcde64fde735decd652d47ccbfa7b6f077d80a3d86a16",
+    "bytes": 784
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testDebugUnitTest/TEST-com.salespunch360.mobile.AttendanceDeviceRecoveryTest.xml": {
+    "sha256": "4b789c31f106d3ae55f1a557b80e37e095e297fbfc37746964e3fed9ae56cb50",
+    "bytes": 1719
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testDebugUnitTest/TEST-com.salespunch360.mobile.account.MasterCustomFieldsTest.xml": {
+    "sha256": "9bd555ab640ef54c72a575fa26822c68e931a9a5bf475d563bb0a1afdd11dbd7",
+    "bytes": 628
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testDebugUnitTest/TEST-com.salespunch360.mobile.ui.BranchPresentationTest.xml": {
+    "sha256": "1c97511b8008c95e5a387139d4c2d6ec364509a5976f7d4f507a2b46e98c4861",
+    "bytes": 633
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testDebugUnitTest/TEST-com.salespunch360.mobile.account.QuotationThemeSelectionTest.xml": {
+    "sha256": "c9b895d1573dc6158ffd4a01ae700a97b1b291d84a0c136d028b3f9bcf43a9e9",
+    "bytes": 802
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testDebugUnitTest/TEST-com.salespunch360.mobile.QuotationDraftCodecTest.xml": {
+    "sha256": "44247fcd85c2ce9e49a678c6d7a4ed54a9a3b876783931be313f4371ac2db06c",
+    "bytes": 1974
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testDebugUnitTest/TEST-com.salespunch360.mobile.account.CommercialCreationIdentityTest.xml": {
+    "sha256": "971cd40ded56379d8066194d7e40f3e284621fe1faa8bf26072461ad5636534c",
+    "bytes": 671
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testDebugUnitTest/TEST-com.salespunch360.mobile.data.WorkspaceStateTest.xml": {
+    "sha256": "cf28a91ec762b757dce40561e2247bd491e35580d443401d827e559392730aa7",
+    "bytes": 1450
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testDebugUnitTest/TEST-com.salespunch360.mobile.account.SalesPreviewTest.xml": {
+    "sha256": "26144a1ddce2df1198f9730b3a72f33d1dc708f37f817bc75b2213c040a822f8",
+    "bytes": 1845
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testDebugUnitTest/TEST-com.salespunch360.mobile.account.FreeSaleLinesTest.xml": {
+    "sha256": "2457b892d18656d7b1d0a5d5bf2f7a7c19cc27a7a71d79834fb46cc4e36a5f2d",
+    "bytes": 780
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testDebugUnitTest/TEST-com.salespunch360.mobile.F3MCorrectionTest.xml": {
+    "sha256": "75702225580dbf8ae7e4d2396919c132583a4b38e1710396dd5e7fa9eeeedbed",
+    "bytes": 1043
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testDebugUnitTest/TEST-com.salespunch360.mobile.account.ChequeActionsTest.xml": {
+    "sha256": "0a4f049ea970b5619145cd12d0e24543779f7d1d5914b12e8906cc0806b67ef4",
+    "bytes": 643
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testDebugUnitTest/TEST-com.salespunch360.mobile.account.CustomFieldPrintTest.xml": {
+    "sha256": "7fa098b45321cbb335d84deb3dc8a29ed8d4f9992bc13d86a8149711a081bcfb",
+    "bytes": 625
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testDebugUnitTest/TEST-com.salespunch360.mobile.data.BillingPurchaseIntentTest.xml": {
+    "sha256": "42e7e5dc2bc60b5514a826e25e4f5ea503123a48a6d927b91641db22dd67b30a",
+    "bytes": 743
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testDebugUnitTest/TEST-com.salespunch360.mobile.ProjectBudgetRequestTest.xml": {
+    "sha256": "bca176e8a860a656f669cc106c31c88ee9d16e1775f89a8d40ca8bcf2a5dbaa4",
+    "bytes": 774
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testDebugUnitTest/TEST-com.salespunch360.mobile.data.AccountMasterRequestTest.xml": {
+    "sha256": "5c2fc19740b8a76361606be1126e2b72e87c89f88b4e9b0022b565efce4adc8f",
+    "bytes": 762
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testDebugUnitTest/TEST-com.salespunch360.mobile.account.HomeSourceModelTest.xml": {
+    "sha256": "3128e408281d8a8dc3c30f4e17e13211d09e865aaac5668b3f1a00d9de30cc6d",
+    "bytes": 610
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testDebugUnitTest/TEST-com.salespunch360.mobile.data.SecureSessionRaceTest.xml": {
+    "sha256": "a1ac3d6620bd957728ce59dc5db1859aeb85fe2307996472d9b758d718b831c9",
+    "bytes": 465
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testDebugUnitTest/TEST-com.salespunch360.mobile.data.BillingQuoteFailureTest.xml": {
+    "sha256": "57ad38cb83cb86b37d5aa4286a775c73455af23aa112bc7e359fe04ebcd358ad",
+    "bytes": 478
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testDebugUnitTest/TEST-com.salespunch360.mobile.account.MoneyTransferModeTest.xml": {
+    "sha256": "3b49ff57feda791d2d1f9f8ee1bf2578d7b6b0211dac6ea8690dfb22d146a748",
+    "bytes": 590
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testDebugUnitTest/TEST-com.salespunch360.mobile.account.SalesEditSnapshotTest.xml": {
+    "sha256": "1aeadbcdb814de362c7c000d7e5f694aa4d0897682c2245ae980baff960ae350",
+    "bytes": 1627
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testDebugUnitTest/TEST-com.salespunch360.mobile.account.MoneyMutationFeedbackTest.xml": {
+    "sha256": "3f03925fc0e6209522134d37e715a35d5b827b8943e1063c1b2acbd1ee611d4a",
+    "bytes": 916
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testDebugUnitTest/TEST-com.salespunch360.mobile.account.MoneyAccountNavigationTest.xml": {
+    "sha256": "0c25930ac25b248f02aa66182f31cd67abe23aa52fe966149d9c2e3b5c6d6afb",
+    "bytes": 947
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testDebugUnitTest/TEST-com.salespunch360.mobile.account.PartyTransferDraftTest.xml": {
+    "sha256": "d0b18a7e48b492e8f09a822fc6924756ee70d747926b56b3eeb673173fbf92bc",
+    "bytes": 754
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testDebugUnitTest/TEST-com.salespunch360.mobile.account.LoanPaymentTotalTest.xml": {
+    "sha256": "b7e3c1f4a007ee1decec4aa44b5d54d54bee89b05465e561d3ec62c095373dde",
+    "bytes": 586
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testDebugUnitTest/TEST-com.salespunch360.mobile.account.PurchaseMasterPricingTest.xml": {
+    "sha256": "8b8c41199b045c555cea0449a48004368e7e43359319f46648729228a31de9ad",
+    "bytes": 1525
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testDebugUnitTest/TEST-com.salespunch360.mobile.QuotationAttachmentTest.xml": {
+    "sha256": "317f9d90dc0463fb05b0c07bcbe2c5c704a4490d17bb0940ba30b55e8a621af1",
+    "bytes": 763
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testDebugUnitTest/TEST-com.salespunch360.mobile.data.LeadReportFiltersTest.xml": {
+    "sha256": "a7c51fe2d941356536270ebf16181dd53cc94ab6e12eb38180b0486535240379",
+    "bytes": 630
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testDebugUnitTest/TEST-com.salespunch360.mobile.FoundationTest.xml": {
+    "sha256": "ba86f891a383e46508baaec130a7370c1e229cc1464db55a9105f6110291db49",
+    "bytes": 2238
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testDebugUnitTest/TEST-com.salespunch360.mobile.AccountSaleCustomerFlowTest.xml": {
+    "sha256": "d69ef93ce42936b656d191657c9381da0b06173bcb8063d9ae91106f208d84ec",
+    "bytes": 473
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testDebugUnitTest/TEST-com.salespunch360.mobile.location.LocationSyncEngineTest.xml": {
+    "sha256": "14ed690e600d1942f33ab9b8bb456bc4e72f89d6bf854463b68f0294e66cc836",
+    "bytes": 1053
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testDebugUnitTest/TEST-com.salespunch360.mobile.data.AttendanceBranchTest.xml": {
+    "sha256": "49e201fcfa04717b68d3f5b2fbd9331ed51c3d13100ca667265870f2ad32870f",
+    "bytes": 1036
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testDebugUnitTest/TEST-com.salespunch360.mobile.ProjectCreationRequestTest.xml": {
+    "sha256": "aed5b5f355f27c6be161e72af9dcb877f16dfa94768d683f605e1faa016772d2",
+    "bytes": 932
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testDebugUnitTest/TEST-com.salespunch360.mobile.ProjectAdvanceRequestTest.xml": {
+    "sha256": "9125ece86c62cc43e38efe1eaa08ac08ffde7cece4fcd8e38ec86a7139e30aab",
+    "bytes": 1721
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testDebugUnitTest/TEST-com.salespunch360.mobile.account.ChequeSalePayloadTest.xml": {
+    "sha256": "e665959ebb2fb813754410adf727e637ca306457eebaf9b4ebdbd3a5b2b10fe9",
+    "bytes": 641
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testDebugUnitTest/TEST-com.salespunch360.mobile.account.SavedSalePaymentsTest.xml": {
+    "sha256": "a41759134b73ac3b97308808ca64ea731dd896c364621ac472d7b7283ca75c62",
+    "bytes": 926
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testDebugUnitTest/TEST-com.salespunch360.mobile.account.StockSummaryMetricsTest.xml": {
+    "sha256": "feea04658c8f627048003aaf3004c37197c8f6adbd197f68800f3b03b2efcf71",
+    "bytes": 787
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testDebugUnitTest/TEST-com.salespunch360.mobile.ProjectMaterialRequestTest.xml": {
+    "sha256": "8e9bef9b2234660cdfffecc1ee7290a4731a50f6eb067553df81966bd3b47bf3",
+    "bytes": 1465
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testDebugUnitTest/TEST-com.salespunch360.mobile.account.StockTotalsTest.xml": {
+    "sha256": "515b354a0cd07288b3cb00f727413df76bf691e588cc639054faff0f2d631b2a",
+    "bytes": 724
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testDebugUnitTest/TEST-com.salespunch360.mobile.account.SalesSettingsDefaultsTest.xml": {
+    "sha256": "3402023c100e3c9eeaa4974365ddcd3ef63ee993f07678001107f923edeff458",
+    "bytes": 486
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testDebugUnitTest/TEST-com.salespunch360.mobile.account.MasterPaginationTest.xml": {
+    "sha256": "d2f622658c6efb123dd7999a26d7a37a8fcc97390875a6a78b92d1ec45b31a2b",
+    "bytes": 765
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testDebugUnitTest/TEST-com.salespunch360.mobile.account.SaleDetailTotalsTest.xml": {
+    "sha256": "7aa5b6a05695e1f1e0621ab1196c9ed5fa6b83089140e60a4536d5a53f80a0d6",
+    "bytes": 943
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testDebugUnitTest/TEST-com.salespunch360.mobile.account.ReferenceReportCatalogueTest.xml": {
+    "sha256": "9b71a402779ca25a962f968e03f6ae7d9af789e4bab43e68d837aecfb7c9fd94",
+    "bytes": 2312
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testDebugUnitTest/TEST-com.salespunch360.mobile.account.SaleDuplicateTest.xml": {
+    "sha256": "4d22ece990db93cffeddb2d12b3a436cb08c166d7a871ce5b29af0ef7b706d8d",
+    "bytes": 723
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testDebugUnitTest/TEST-com.salespunch360.mobile.ui.ReportVisitDetailsTest.xml": {
+    "sha256": "fc77a5bc79c3c543215a699de23d8e19bdb4c1ed272baa9c65e191bfa087de61",
+    "bytes": 750
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testDebugUnitTest/TEST-com.salespunch360.mobile.account.ProjectInvoiceSelectionTest.xml": {
+    "sha256": "1d1b128d509de6a4fceef1218fb629cb12ab56d41c14c0af7b283feeebc57105",
+    "bytes": 1017
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testDebugUnitTest/TEST-com.salespunch360.mobile.data.VerificationReviewPathTest.xml": {
+    "sha256": "a2a96e4119bbc5eafadb2487c10afaaf87ad0ded07d9bc88ddd745936b998552",
+    "bytes": 613
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testDebugUnitTest/TEST-com.salespunch360.mobile.account.AccountReportDataTest.xml": {
+    "sha256": "f764a24f751229a9566c669c3d983a030d6853781318229beb821582c67eb50d",
+    "bytes": 4574
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testDebugUnitTest/TEST-com.salespunch360.mobile.account.TransferImageInputTest.xml": {
+    "sha256": "7aa28e55cd022739f8885975295a00eaae1b578ab36876d7edb4cdcc77662b64",
+    "bytes": 619
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testDebugUnitTest/TEST-com.salespunch360.mobile.account.AccountReportDatesTest.xml": {
+    "sha256": "f8e4759165d1c44fc4a22bfc087797781fe8413c312f8bcfba70795bf83888c1",
+    "bytes": 754
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testDebugUnitTest/TEST-com.salespunch360.mobile.VendorPaymentRequestTest.xml": {
+    "sha256": "81a49b8d55fd3f0b1571ed39a80e8914d54faa0cbbdc5e9f9de394b2f503684e",
+    "bytes": 737
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testDebugUnitTest/TEST-com.salespunch360.mobile.account.QuotationPdfPrintTest.xml": {
+    "sha256": "d68902a4f66bd70bdb47b8789e4e19cf2432448da0ff205d8fcdb61580278fff",
+    "bytes": 1060
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testDebugUnitTest/TEST-com.salespunch360.mobile.account.SaleCreationAttachmentTest.xml": {
+    "sha256": "0448e8227f7cf1097602aab19c61aa1166fe1225791b51ec4db417909cf23998",
+    "bytes": 1198
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testDebugUnitTest/TEST-com.salespunch360.mobile.AccountUserSearchTest.xml": {
+    "sha256": "f3e0314cb705ef7e59ac3e0b448da7e58718fed13f52830505ad0a1d3db629b9",
+    "bytes": 568
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testDebugUnitTest/TEST-com.salespunch360.mobile.account.BarcodeDecoderTest.xml": {
+    "sha256": "5b721f399efef7d38e8aa65da7f0d8413ed3cc9f1c9805bd83c27255e8766245",
+    "bytes": 869
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testDebugUnitTest/TEST-com.salespunch360.mobile.account.ExpenseLegacyJsonTest.xml": {
+    "sha256": "4576221a170ec7f10f4c8983cc27a93a829bdd640970d8d3eea909b287d8705b",
+    "bytes": 603
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testDebugUnitTest/TEST-com.salespunch360.mobile.data.AttendanceLocationPolicyTest.xml": {
+    "sha256": "ef2ed96fb6c12ff30e2e1a07ffe5f464294b02658192e561d8e1b779528a5014",
+    "bytes": 1427
+  },
+  "docs/android-local-execution-2026-11-28/test-results/testDebugUnitTest/TEST-com.salespunch360.mobile.data.ReadOnlyCompanyProfileTest.xml": {
+    "sha256": "71ba817c18e30fde58a3b350b4f9704e51e7e59fa9329f7e0156b51941e599c4",
+    "bytes": 493
+  },
+  "docs/invoice-public-lifecycle-followup/README.md": {
+    "sha256": "b6e1adbf6c35be3f297ac8c173b3f2b23c282d01da3e460d34b5f3db6f77bc60",
+    "bytes": 1006
+  },
+  "docs/invoice-public-lifecycle-followup/output.txt": {
+    "sha256": "ae7197be3bd00fb885965bf849b2e111f78cd2827c8097d9bb5701d641fc4a11",
+    "bytes": 104
+  },
+  "docs/invoice-public-lifecycle-followup/results.json": {
+    "sha256": "d3f16d6e1b34b7297b6fc651dbd5ae9aa91a1035824c0116dcf106183e93de31",
+    "bytes": 1030
+  },
+  "docs/invoice-public-lifecycle-followup/state.json": {
+    "sha256": "e612c57386612cda4b3c701c85aaa4ba2476fdbdafa470318948ddddced64889",
+    "bytes": 305
+  },
+  "docs/invoice-public-lifecycle-followup/probe.txt": {
+    "sha256": "16470c2611945a5b2397af921dfb480c1da0cc2465b11b8cba9ff231201ea8b9",
+    "bytes": 3191
+  },
+  "docs/lead-search-boundary-followup/README.md": {
+    "sha256": "3eb55b07bb2e4c61073bd93c9a665b8e4b0268b3264380e323f70dbd3f3fb62c",
+    "bytes": 1405
+  },
+  "docs/lead-search-boundary-followup/source-hashes.json": {
+    "sha256": "42be19ab3e371f6494693d8e9e16de4be66947350cc67729163c633659bbb591",
+    "bytes": 717
+  },
+  "docs/lead-search-boundary-followup/fixture.json": {
+    "sha256": "960a1aea21ce2520017f39960d231ae6b99658c7f32eeaa8651188d89e718d57",
+    "bytes": 373
+  },
+  "docs/lead-search-boundary-followup/output.txt": {
+    "sha256": "8b172fbf9e222d15ec535325eef89982caff8ac8a89691cb681629a90bdba4bb",
+    "bytes": 100
+  },
+  "docs/lead-search-boundary-followup/results.json": {
+    "sha256": "8acf0ac06b83b26fd14527e897cce76455e8ebeb12a68f8154d362852f16417f",
+    "bytes": 2573
+  },
+  "docs/lead-search-boundary-followup/probe.txt": {
+    "sha256": "cfeafc6f3db9354c561e4e0e0c7cc8ae3dd7d22021a939b4f74d6550cc41d367",
+    "bytes": 4966
+  },
+  "docs/project-document-boundary-followup/README.md": {
+    "sha256": "61af2677685b41e7d05acd418745502530b405884fffef8bd98c4d6bb5ad68be",
+    "bytes": 3653
+  },
+  "docs/project-document-boundary-followup/output.txt": {
+    "sha256": "e0660739df1ce1a4d784a807d924da5b004977cb7d67dd414a32dc8df277fb08",
+    "bytes": 480
+  },
+  "docs/project-document-boundary-followup/results.json": {
+    "sha256": "dd770dcb77a478cf6151ace4b63c7970fce109cda9fa8ba64eba57536ebee103",
+    "bytes": 19796
+  },
+  "docs/project-document-boundary-followup/sql-migration-output.txt": {
+    "sha256": "afe711cc8fb3c853c44045a9d7422a85279b7624d26e9b6330ba74ef5346b9da",
+    "bytes": 20759
+  },
+  "docs/project-document-boundary-followup/source-sha256.json": {
+    "sha256": "4bf89e8abb39ab741b3e61da8e8303182b0ba5de2031f3c345ef22a72dd28020",
+    "bytes": 699
+  },
+  "docs/project-document-boundary-followup/probe.txt": {
+    "sha256": "85f7796f0a461cff8cec82a4d1f90ffda3c5d7a30a7419a9d9be82d50e774a02",
+    "bytes": 5261
+  },
+  "docs/project-document-boundary-followup/sql/README.md": {
+    "sha256": "da0c3df5f59f773d3d58d3e9de1ab110ea040483b95e42c9a854f5e5bb3bf5f3",
+    "bytes": 1069
+  },
+  "docs/project-document-boundary-followup/sql/cleanup-diagnostic.txt": {
+    "sha256": "80376c577da1de197c09229d689736f1f3f11bcfc9ae0abfcb6b6d0c6b6fb529",
+    "bytes": 1327
+  },
+  "docs/project-document-boundary-followup/sql/cleanup-diagnostic-output.txt": {
+    "sha256": "16b95eb1f0b4daaa0f71bc72ff4c8b9056d04a8bc8f9369be6601f8fda441e70",
+    "bytes": 128
+  },
+  "docs/project-document-boundary-followup/sql/attempt-1-access-pass-cleanup-hook-failed.json": {
+    "sha256": "3c736b8cbc027dc4ea06a96ebcbbf7c4d51436b193c5e44ee8645189ec74451e",
+    "bytes": 1896
+  },
+  "docs/project-document-boundary-followup/sql/config.txt": {
+    "sha256": "9068217c1bb3472f32341e9551f3211b0b292c6d7e8d4c9a8db28702ff2b24be",
+    "bytes": 553
+  },
+  "docs/project-document-boundary-followup/sql/output.txt": {
+    "sha256": "f645e6e5c2282471a4e2ab146ad790fba1f2977ee5f9c889bc5fbae91105d324",
+    "bytes": 109
+  },
+  "docs/project-document-boundary-followup/sql/results.json": {
+    "sha256": "3c736b8cbc027dc4ea06a96ebcbbf7c4d51436b193c5e44ee8645189ec74451e",
+    "bytes": 1896
+  },
+  "docs/project-document-boundary-followup/sql/cleanup-diagnostic-results.json": {
+    "sha256": "a2d8db3d96667a5dffea15a84446362c4bc55b3392b5c0ca7c318920243dde67",
+    "bytes": 1037
+  },
+  "docs/project-document-boundary-followup/sql/attempt-1-output.txt": {
+    "sha256": "f645e6e5c2282471a4e2ab146ad790fba1f2977ee5f9c889bc5fbae91105d324",
+    "bytes": 109
+  },
+  "docs/project-document-boundary-followup/sql/cleanup-diagnostic.json": {
+    "sha256": "7e893ae8c6b2e5ca78df79a0416b14031aad0bee637374cc220a31357c52f71a",
+    "bytes": 347
+  },
+  "docs/project-document-boundary-followup/sql/probe.txt": {
+    "sha256": "7d93af58ebacdeb92975652b40b91fda4ee0c06336c02f3fe190366eb9924b76",
+    "bytes": 5856
+  },
+  "docs/query-composition-source-followup/README.md": {
+    "sha256": "6d779e010a6dd7f52563fd618efb04011459e4659cb659c7834b277c043aa5ea",
+    "bytes": 1281
+  },
+  "docs/query-composition-source-followup/direct-candidates.json": {
+    "sha256": "9c7e011bb23cdc6e46355d43fce87ea1eb1fbfd3238461da6096745b7d215d1a",
+    "bytes": 5168
+  },
+  "docs/query-composition-source-followup/direct-scanner.txt": {
+    "sha256": "ef0d63248d4755ee61ebdbd906bbd7f4e6b175ef059643730d5fe12a21799d76",
+    "bytes": 898
+  },
+  "docs/query-composition-source-followup/conditional-candidates.json": {
+    "sha256": "54c75a0a900918fcfb3b616edd5ce28115b2e6a5e1d204d0f9040be379548969",
+    "bytes": 34128
+  },
+  "docs/query-composition-source-followup/conditional-scanner.txt": {
+    "sha256": "88a2a4d648054055eed84b08951797054c59f4e65aaa0d87339a32d38c3a7977",
+    "bytes": 924
+  },
+  "docs/reminder-consumer-boundary-followup/README.md": {
+    "sha256": "2509948ce743e500e17a2a7daec7465d43d8d2499c7208a11d0906c3a14c425d",
+    "bytes": 2445
+  },
+  "docs/reminder-consumer-boundary-followup/output.txt": {
+    "sha256": "d50f4039369e2a744e1a2431a2aa6b23b384d2723277e4226734c130dc81db6b",
+    "bytes": 481
+  },
+  "docs/reminder-consumer-boundary-followup/results.json": {
+    "sha256": "1cdcba7f73094da0f56d71ffbc38eeb137b8ec0ab8441bbb6773af1ce11dbf3a",
+    "bytes": 15211
+  },
+  "docs/reminder-consumer-boundary-followup/source-sha256.json": {
+    "sha256": "34730bb61d1dc58708bbc84ab38fc0ae87f0266014c2a5d91ace5f2dcd2bbd33",
+    "bytes": 897
+  },
+  "docs/reminder-consumer-boundary-followup/probe.txt": {
+    "sha256": "bd7f50d4554d9666078d5d4ab1876f0ddd73a08cb9c4067942db9826080ed7e9",
+    "bytes": 3521
+  },
+  "docs/tenant-purge-account-guard-followup/guard-state.json": {
+    "sha256": "23acb130f49975ac656f5785d5921effcbcaa030f8ca675e50654b3799b267c5",
+    "bytes": 244
+  },
+  "docs/tenant-purge-account-guard-followup/README.md": {
+    "sha256": "764ceac88b06c426326797c04b670565558939a5f40629c92be500c337076bf0",
+    "bytes": 2277
+  },
+  "docs/tenant-purge-account-guard-followup/output.txt": {
+    "sha256": "0f886eb33997630afbc8dd15c7c6296e4c4a43178f56e418d0b60262a970ae97",
+    "bytes": 106
+  },
+  "docs/tenant-purge-account-guard-followup/results.json": {
+    "sha256": "0028f36ba11dc53768303cddb27e01e7360fe785b9ca6c3ef5dbf74085b0a108",
+    "bytes": 1064
+  },
+  "docs/tenant-purge-account-guard-followup/source-sha256.json": {
+    "sha256": "77aefb23dc646b164dc8d3b6f1140c2940a51ed983024326b55f96825aac0880",
+    "bytes": 262
+  },
+  "docs/tenant-purge-account-guard-followup/probe.txt": {
+    "sha256": "df7b63f86816e8e92931dde80cc75c048c1325d18c43ba1fec9923aa0672e4a7",
+    "bytes": 1695
+  }
+}

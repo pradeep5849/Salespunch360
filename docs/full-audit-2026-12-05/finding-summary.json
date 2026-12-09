@@ -1,0 +1,13 @@
+{
+  "record_count": 33,
+  "resolved_records": 5,
+  "active_records": 28,
+  "active_severities": {
+    "Medium": 21,
+    "Low": 5,
+    "High": 2
+  },
+  "implementation_present_acceptance_pending": 1,
+  "implementation_candidates": 27,
+  "caution": "The current queue includes re-opened original A105-F05, not a new master ID. Historical implementation and acceptance remain separate. Passing defect diagnostics are not fixes."
+}

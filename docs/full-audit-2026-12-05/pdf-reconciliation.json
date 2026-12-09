@@ -1,0 +1,29 @@
+{
+  "baseline": "159a2acc9ed27b7654616511a660a3706f0957ed",
+  "pdf_sha256": "9c209c200a8c8bd4cfaf30a06249308516c4e473cfb15a39873ddf0e051a2613",
+  "original_inventory_ids": 4567,
+  "unique_ids": 4567,
+  "missing_pdf_ids": [],
+  "categories": {
+    "A": 242,
+    "N": 273,
+    "PERM": 53,
+    "MOD": 35,
+    "SET": 496,
+    "API": 130,
+    "ACT": 141,
+    "INLINE": 13,
+    "SVC": 234,
+    "BG": 8,
+    "DB": 106,
+    "ENUM": 83,
+    "MIG": 89,
+    "CFG": 23,
+    "TST": 358,
+    "UI": 284,
+    "ST": 921,
+    "NAV": 770,
+    "CMP": 308
+  },
+  "source_boundary": "Path resolution is not behavioral or device acceptance."
+}

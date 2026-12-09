@@ -1,0 +1,39 @@
+{
+  "date": "2026-11-27",
+  "mode": "AUDIT_ONLY",
+  "source_revision": "7ae78254574f101073e9bd0fb32cf71d53a5c30e",
+  "findings": [
+    {
+      "id": "A236-F01",
+      "severity": "Medium",
+      "status": "OPEN_SOURCE_ROUTING_CONFIRMED_DEVICE_NOT_TESTED",
+      "title": "Android has no Job-work Purchase entry route",
+      "route": "/workspace/account/transactions/new?type=SUBCONTRACT_PURCHASE",
+      "evidence": "Web dispatch SSR chooses SUBCONTRACT_PURCHASE. NativeAccountApp salesType excludes it; purchaseType permits PURCHASE_BILL/PURCHASE_ORDER/DEBIT_NOTE only; remaining dispatcher has no matching handler and falls through NativeDestinationNotice. openAccountPath does not open this route externally. No installed-device execution.",
+      "recommendation": "Add an authorized native Job-work Purchase editor route and type-aware adapter, or explicitly communicate unavailable support before exposing its action. Validate project/cost posting separately."
+    },
+    {
+      "id": "A237-F01",
+      "severity": "Low",
+      "status": "OPEN_CARRIED_FORWARD_RENDER_AND_HELPER_CONFIRMED",
+      "title": "Unavailable explicit transaction type silently changes entry purpose",
+      "affected": [
+        "A228",
+        "A229",
+        "A230",
+        "A231",
+        "A232",
+        "A233",
+        "A234",
+        "A235",
+        "A236",
+        "A237",
+        "A238",
+        "A239",
+        "A240"
+      ],
+      "evidence": "Web entry SSR with only SALES_INVOICE permitted and PURCHASE_BILL requested renders SALES_INVOICE. Existing money-form test confirms VENDOR_PAYMENT can become CUSTOMER_RECEIPT. Shared fallback, not one finding per type. No unauthorized write or actual misposting established.",
+      "recommendation": "Distinguish missing type (default allowed) from explicitly unavailable type and explain the latter without silently changing purpose."
+    }
+  ]
+}

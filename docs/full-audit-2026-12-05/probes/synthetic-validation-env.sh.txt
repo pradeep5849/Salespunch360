@@ -1,0 +1,9 @@
+export PATH=/home/agent/.npm/_npx/52027bd8fc0022aa/node_modules/node/bin:$PATH
+export NODE_OPTIONS=--max-old-space-size=4096
+export DATABASE_URL=postgresql://reports_ci:reports_ci@127.0.0.1:55439/project_boundary_ci
+export DIRECT_URL="$DATABASE_URL"
+export AUTH_SECRET=security-isolated-validation-fixture-not-production-long-secret-20261205
+export APP_URL=https://www.salespunch360.com
+export HOSTINGER_STORAGE_PATH=/tmp/security-fixture-storage
+export SMTP_HOST=smtp.hostinger.com SMTP_PORT=465 SMTP_SECURE=true SMTP_USER=fixture@example.invalid SMTP_PASSWORD=synthetic-fixture MAIL_FROM=fixture@example.invalid
+export ANALYTICS_ENABLED=true NEXT_PUBLIC_ANALYTICS_ENABLED=true

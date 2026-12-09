@@ -1,0 +1,11 @@
+{
+  "case_counts": {
+    "passed": 4869,
+    "failed": 5
+  },
+  "distinct_cases": 4874,
+  "single_green_full_run": false,
+  "travel_diagnostic_cases_passed": 4,
+  "fixture_removed": true,
+  "newer_scope_open_findings": 23
+}

@@ -1,0 +1,15 @@
+{
+  "source_revision": "7ae78254574f101073e9bd0fb32cf71d53a5c30e",
+  "files": {
+    "src/app/workspace/employees/account/new/[role]/page.tsx": "47115886e47166de0fe525041a1fa2b86a92f21335b918bad5bd8050b7dd2495",
+    "src/app/globals.css": "472907a57ff4c9d2ae0dbaeb1a6326230564f9c8691a38c49ff950039ac92117",
+    "src/lib/users/product-user-management.ts": "f528d497353a855630a19e01e33be8e85d8510fd268bb2938d64e0585fd195a9",
+    "src/lib/users/additional-admin.ts": "50a96e877f681e5d116d339689bf741ad87776161ddfeaea7d51693864b8232d",
+    "src/app/workspace/employees/sales/new/[kind]/page.tsx": "6bebae91c61aa7272b3eed68cf35793c9de1db364d03f6912629b2bf5063906f",
+    "src/app/workspace/employees/sales/new/[kind]/manager-create-form.tsx": "8ba727fb32fb606eef3b806cba90c6ccec5627629ba1cd7c28839960bd626974",
+    "src/app/workspace/employees/sales/new/[kind]/sales-create-form.tsx": "4a4d7111eaf851ce4d5bdd66b0f05c0767aad2f360f95ad17ba34312009e68e6",
+    "src/lib/employees/service.ts": "3e7bc6a30c436cbbbcd0ada2d571ea38db542259d1f2e7bc6a3543acb328adde",
+    "src/lib/mobile/employees.ts": "373b5c7b23d292c82425e7b28d27668c9b853c14e9a13d509d6a8dbeee8cc309",
+    "android/app/src/main/java/com/salespunch360/mobile/ui/EmployeesScreen.kt": "61ad5d7f37767e74ea7e692d0a30b5baf37e05ae2b430df50fe79b7779f5d50b"
+  }
+}

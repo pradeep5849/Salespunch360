@@ -1,0 +1,162 @@
+[
+  {
+    "file": "src/lib/tenant-cleanup-database.test.ts",
+    "failures": 3,
+    "classification": "INCOMPLETE_MOCK",
+    "reason": "Existing TST326-F01: raw-executor/transaction fixture drift; retain failures.",
+    "implementation_status": "NOT_FIXED_AUDIT_ONLY",
+    "limits": "Failure remains in permanent suite. Classification does not approve disabling assertions or universally certify the associated feature."
+  },
+  {
+    "file": "src/app/workspace/final-ui-batch.contract.test.ts",
+    "failures": 2,
+    "classification": "STALE_UI_CONTRACT",
+    "reason": "Asserts old Renewal labels/source strings; current unified cart/billing surfaces differ.",
+    "implementation_status": "NOT_FIXED_AUDIT_ONLY",
+    "limits": "Failure remains in permanent suite. Classification does not approve disabling assertions or universally certify the associated feature."
+  },
+  {
+    "file": "src/lib/attendance/overview.security.test.ts",
+    "failures": 2,
+    "classification": "QUERY_CONTRACT_DRIFT",
+    "reason": "Expected simple salesAccessActive predicate differs from scoped OR allowing Telecallers. Company and Manager team scope remain in actual query.",
+    "implementation_status": "NOT_FIXED_AUDIT_ONLY",
+    "limits": "Failure remains in permanent suite. Classification does not approve disabling assertions or universally certify the associated feature."
+  },
+  {
+    "file": "src/lib/attendance/start.security.test.ts",
+    "failures": 3,
+    "classification": "INCOMPLETE_MOCK",
+    "reason": "New authoritative employee role checks encounter fixtures without selected role fields; no GPS bypass inferred from DISABLED failures.",
+    "implementation_status": "NOT_FIXED_AUDIT_ONLY",
+    "limits": "Failure remains in permanent suite. Classification does not approve disabling assertions or universally certify the associated feature."
+  },
+  {
+    "file": "src/lib/auth/office-manager.test.ts",
+    "failures": 1,
+    "classification": "POLICY_CONTRACT_CONFLICT",
+    "reason": "Old Office Manager attendance-denied assertion conflicts with current explicit office-attendance role-policy tests.",
+    "implementation_status": "NOT_FIXED_AUDIT_ONLY",
+    "limits": "Failure remains in permanent suite. Classification does not approve disabling assertions or universally certify the associated feature."
+  },
+  {
+    "file": "src/lib/auth/s1-access-matrix.test.ts",
+    "failures": 1,
+    "classification": "POLICY_CONTRACT_CONFLICT",
+    "reason": "Old attendance-role expectation conflicts with current office attendance policy.",
+    "implementation_status": "NOT_FIXED_AUDIT_ONLY",
+    "limits": "Failure remains in permanent suite. Classification does not approve disabling assertions or universally certify the associated feature."
+  },
+  {
+    "file": "src/lib/mobile/attendance.security.test.ts",
+    "failures": 1,
+    "classification": "POLICY_CONTRACT_CONFLICT",
+    "reason": "Old field-staff office-geofence expectation differs from current role-specific attendanceLocationPolicy.",
+    "implementation_status": "NOT_FIXED_AUDIT_ONLY",
+    "limits": "Failure remains in permanent suite. Classification does not approve disabling assertions or universally certify the associated feature."
+  },
+  {
+    "file": "src/lib/mobile/employees.test.ts",
+    "failures": 4,
+    "classification": "INCOMPLETE_MOCK",
+    "reason": "db.$queryRaw missing from employee-service fixture.",
+    "implementation_status": "NOT_FIXED_AUDIT_ONLY",
+    "limits": "Failure remains in permanent suite. Classification does not approve disabling assertions or universally certify the associated feature."
+  },
+  {
+    "file": "src/lib/mobile/mobile.test.ts",
+    "failures": 1,
+    "classification": "POLICY_CONTRACT_CONFLICT",
+    "reason": "Bootstrap/role expectation differs from current Telecaller attendance policy; keep failing assertion pending repair.",
+    "implementation_status": "NOT_FIXED_AUDIT_ONLY",
+    "limits": "Failure remains in permanent suite. Classification does not approve disabling assertions or universally certify the associated feature."
+  },
+  {
+    "file": "src/lib/push/integration-boundaries.test.ts",
+    "failures": 3,
+    "classification": "INCOMPLETE_MOCK",
+    "reason": "Attendance push fixtures lack authoritative employee role data; DISABLED occurs before intended event assertions.",
+    "implementation_status": "NOT_FIXED_AUDIT_ONLY",
+    "limits": "Failure remains in permanent suite. Classification does not approve disabling assertions or universally certify the associated feature."
+  },
+  {
+    "file": "src/lib/reports/attendance-history.test.ts",
+    "failures": 5,
+    "classification": "INCOMPLETE_MOCK",
+    "reason": "Scope mock omits resolveAttendanceEmployeeScope.",
+    "implementation_status": "NOT_FIXED_AUDIT_ONLY",
+    "limits": "Failure remains in permanent suite. Classification does not approve disabling assertions or universally certify the associated feature."
+  },
+  {
+    "file": "src/lib/reports/expenses-read-only.test.ts",
+    "failures": 4,
+    "classification": "CONSUMER_CONTRACT_DRIFT",
+    "reason": "Permanent fixtures reject every GPS read; current report adds read-only fallback rows for stopped sessions lacking saved approvals.",
+    "implementation_status": "NOT_FIXED_AUDIT_ONLY",
+    "limits": "Failure remains in permanent suite. Classification does not approve disabling assertions or universally certify the associated feature."
+  },
+  {
+    "file": "src/lib/telecalling/telecaller-permissions.test.ts",
+    "failures": 1,
+    "classification": "POLICY_CONTRACT_CONFLICT",
+    "reason": "Old no-attendance Telecaller expectation conflicts with current office attendance policy.",
+    "implementation_status": "NOT_FIXED_AUDIT_ONLY",
+    "limits": "Failure remains in permanent suite. Classification does not approve disabling assertions or universally certify the associated feature."
+  },
+  {
+    "file": "src/lib/travel/authorization.test.ts",
+    "failures": 9,
+    "classification": "INCOMPLETE_MOCK",
+    "reason": "Travel transaction fixture omits tx.user.findMany used by current eligibility checks.",
+    "implementation_status": "NOT_FIXED_AUDIT_ONLY",
+    "limits": "Failure remains in permanent suite. Classification does not approve disabling assertions or universally certify the associated feature."
+  },
+  {
+    "file": "src/lib/users/product-user-management.test.ts",
+    "failures": 2,
+    "classification": "VALIDATION_FIXTURE_DRIFT",
+    "reason": "Successful Account-user fixtures omit newly required account-user contact data; schema validation fails.",
+    "implementation_status": "NOT_FIXED_AUDIT_ONLY",
+    "limits": "Failure remains in permanent suite. Classification does not approve disabling assertions or universally certify the associated feature."
+  },
+  {
+    "file": "src/app/admin/billing/f3kl-ui.regression.test.ts",
+    "failures": 1,
+    "classification": "STALE_SOURCE_STRING_ASSERTION",
+    "reason": "Exact r.prices.filter source string changed; failure does not establish a pricing-calculation defect.",
+    "implementation_status": "NOT_FIXED_AUDIT_ONLY",
+    "limits": "Failure remains in permanent suite. Classification does not approve disabling assertions or universally certify the associated feature."
+  },
+  {
+    "file": "src/app/workspace/employees/page.authorization.test.tsx",
+    "failures": 3,
+    "classification": "INCOMPLETE_MOCK",
+    "reason": "Employee page now reads Telecaller billing price; fixture lacks its findFirst dependency.",
+    "implementation_status": "NOT_FIXED_AUDIT_ONLY",
+    "limits": "Failure remains in permanent suite. Classification does not approve disabling assertions or universally certify the associated feature."
+  },
+  {
+    "file": "src/app/api/auth/phone-otp/confirm/route.test.ts",
+    "failures": 10,
+    "classification": "CONFIRMED_TEST_ISOLATION_AND_FIXTURE_DRIFT",
+    "reason": "TST-OTP-ISOLATION-F01: rejected origin mock persists after clearAllMocks; reset-only diagnostic 19/21, current assigned-phone fixture diagnostic 21/21.",
+    "implementation_status": "NOT_FIXED_AUDIT_ONLY",
+    "limits": "Failure remains in permanent suite. Classification does not approve disabling assertions or universally certify the associated feature."
+  },
+  {
+    "file": "src/app/api/auth/phone-otp/reserve/route.test.ts",
+    "failures": 4,
+    "classification": "CONFIRMED_TEST_ISOLATION_AND_FIXTURE_DRIFT",
+    "reason": "TST-OTP-ISOLATION-F01: rejected origin mock persists after clearAllMocks; reset-only diagnostic 19/21, current assigned-phone fixture diagnostic 21/21.",
+    "implementation_status": "NOT_FIXED_AUDIT_ONLY",
+    "limits": "Failure remains in permanent suite. Classification does not approve disabling assertions or universally certify the associated feature."
+  },
+  {
+    "file": "src/app/api/v1/mobile/auth/register/route.test.ts",
+    "failures": 3,
+    "classification": "REGISTRATION_CONTRACT_DRIFT",
+    "reason": "Old registration success fixtures fail current input/edition/phone schema before image/authentication assertions; broader real registration-logo integration passed.",
+    "implementation_status": "NOT_FIXED_AUDIT_ONLY",
+    "limits": "Failure remains in permanent suite. Classification does not approve disabling assertions or universally certify the associated feature."
+  }
+]
