@@ -965,7 +965,8 @@ export async function runFinancialReportForActor(
         "COGS",
         "Profit",
         "Margin %",
-        ...(name==="invoices"?["Date","Party","Type"]:[]),
+        ...(name === "invoices" ? ["Date", "Party", "Type"] : []),
+        ...(name === "customers" ? ["Party ID"] : []),
       ],
       rows: [...group.entries()].map(([key,x]) => {
         const p = itemProfitability(x.revenue, x.cogs);
@@ -977,6 +978,7 @@ export async function runFinancialReportForActor(
           n(p.profit),
           p.marginPercent.toFixed(2),
           ...(name==="invoices"?[docsById.get(key)!.issueDate.toISOString().slice(0,10),docsById.get(key)!.partyName,docsById.get(key)!.type]:[]),
+          ...(name === "customers" ? [key] : []),
         ];
       }),
       summary:[{label:"Revenue (excluding tax)",value:[...group.values()].reduce((sum,row)=>sum.add(row.revenue),new D(0)).toString(),money:true},{label:"Total Profit / Loss",value:[...group.values()].reduce((sum,row)=>sum.add(row.revenue).sub(row.cogs),new D(0)).toString(),money:true}],
@@ -1084,6 +1086,7 @@ async function projectReport(name: string, raw: unknown, actor: ProjectActor) {
       "Project",
       "Name",
       "Contract Revenue",
+      ...(name === "budget-vs-actual" ? ["Budget"] : []),
       "Actual Cost",
       "Billed Profit",
       "Budget Variance",
@@ -1094,6 +1097,7 @@ async function projectReport(name: string, raw: unknown, actor: ProjectActor) {
         p.projectNumber,
         p.name,
         n(x.metrics.contractRevenueBase),
+        ...(name === "budget-vs-actual" ? [n(x.budget)] : []),
         n(x.metrics.actualCost),
         n(x.metrics.profit),
         n(x.metrics.budgetVariance),

@@ -5,6 +5,7 @@ import type { ProjectActor } from "./projects";
 export async function paymentDuplicateForActor(
   actor: ProjectActor,
   id: string,
+  { preserveChequeMode = false } = {},
 ) {
   if (!["ACCOUNT_ADMIN", "ACCOUNTANT"].includes(actor.accountRole ?? ""))
     throw new AuthorizationError();
@@ -29,7 +30,9 @@ export async function paymentDuplicateForActor(
     type: row.type,
     branchId: row.branchId,
     partyId: row.partyId,
-    paymentMode: row.paymentMode === "CHEQUE" ? "BANK" : row.paymentMode,
+    paymentMode: row.paymentMode === "CHEQUE" && !(preserveChequeMode && row.type.startsWith("CUSTOMER_"))
+      ? "BANK"
+      : row.paymentMode,
     moneyAccountId: row.moneyAccountId ?? "",
     amount: row.amount.toString(),
     notes: row.notes ?? "",

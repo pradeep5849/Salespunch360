@@ -37,6 +37,7 @@ export default async function Page({
       ? await paymentDuplicateForActor(
           { ...a, companyId: a.companyId! },
           duplicateId,
+          { preserveChequeMode: true },
         )
       : undefined;
   const [o, enabled, company] = await Promise.all([

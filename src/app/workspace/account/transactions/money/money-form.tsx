@@ -8,6 +8,8 @@ import {
   paymentSettlementAmount,
   resolveInitialMoneyType,
 } from "@/lib/account/payment-discount";
+import { allocationForTarget } from "@/lib/account/receipt-link-review";
+export { allocationForTarget } from "@/lib/account/receipt-link-review";
 import { reportCalendarDate } from "@/lib/account/reports/dates";
 import Link from "next/link";
 import { ReceiptEntry } from "./receipt-entry";
@@ -48,12 +50,7 @@ type Opening = {
   outstanding: string;
 };
 export { resolveInitialMoneyType } from "@/lib/account/payment-discount";
-export function allocationForTarget(target: string, amount: string) {
-  const [kind, id] = target.split(":");
-  return kind === "opening"
-    ? { openingBalanceId: id, amount }
-    : { documentId: id, amount };
-}
+
 const cents = (value: string) =>
   /^\d{1,16}(\.\d{1,2})?$/.test(value)
     ? BigInt(

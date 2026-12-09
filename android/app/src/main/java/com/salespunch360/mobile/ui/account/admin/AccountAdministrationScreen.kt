@@ -113,7 +113,7 @@ fun AccountAdministrationScreen(
             "payment-reminder-message" -> PaymentReminderMessageView(state.data,vm)
             "service-reminders" -> ServiceReminderView({ navigate("/workspace/account/settings/reminders") })
             "tax-settings" -> TaxPreferencesView(state.data,vm,navigate)
-            "tax-list" -> TaxListView(state.data,vm)
+            "tax-list" -> TaxListView(state.data, vm, state.loading)
             else -> JsonRows(state.data)
         }
     }

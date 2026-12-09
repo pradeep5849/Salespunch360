@@ -129,7 +129,8 @@ class ServiceReminderViewModel(app:Application):AndroidViewModel(app){
 
 private val standardGroups=listOf("GST@0%" to "SGST@0%     CGST@0%","GST@0.25%" to "SGST@0.125%     CGST@0.125%","GST@3%" to "SGST@1.5%     CGST@1.5%","GST@5%" to "SGST@2.5%     CGST@2.5%","GST@12%" to "SGST@6%     CGST@6%","GST@18%" to "SGST@9%     CGST@9%","GST@28%" to "SGST@14%     CGST@14%","GST@40%" to "SGST@20%     CGST@20%")
 private val standardRates=listOf("CGST@0%" to "0%","Exempt" to "0%","IGST@0%" to "0%","SGST@0%" to "0%","CGST@0.125%" to "0.125%","SGST@0.125%" to "0.125%","IGST@0.25%" to "0.25%","CGST@1.5%" to "1.5%","SGST@1.5%" to "1.5%","CGST@2.5%" to "2.5%","SGST@2.5%" to "2.5%","IGST@3%" to "3%","IGST@5%" to "5%","CGST@6%" to "6%","SGST@6%" to "6%","CGST@9%" to "9%","SGST@9%" to "9%","IGST@12%" to "12%","CGST@14%" to "14%","SGST@14%" to "14%","IGST@18%" to "18%","CGST@20%" to "20%","SGST@20%" to "20%","IGST@28%" to "28%","IGST@40%" to "40%")
-@Composable fun TaxListView(data:JsonElement,vm:AccountAdministrationViewModel){
+@Composable fun TaxListView(data: JsonElement, vm: AccountAdministrationViewModel, saving: Boolean) {
+ var saveError by remember { mutableStateOf<String?>(null) }
  var groups by remember{mutableStateOf(false)};var query by remember{mutableStateOf("")};var add by remember{mutableStateOf(false)}
  var name by remember{mutableStateOf("")};var rate by remember{mutableStateOf("")};var cgst by remember{mutableStateOf("")};var sgst by remember{mutableStateOf("")}
  val settings=(data as? JsonObject)?.get("settings")?.jsonObject
@@ -137,10 +138,55 @@ private val standardRates=listOf("CGST@0%" to "0%","Exempt" to "0%","IGST@0%" to
  val custom=(catalog?.get(if(groups)"customGroups" else "customRates") as? JsonArray)?.map{row->val x=row.jsonObject;(x["name"]?.jsonPrimitive?.content?:"") to if(groups)"SGST ${x["sgst"]?.jsonPrimitive?.content}% · CGST ${x["cgst"]?.jsonPrimitive?.content}%" else "${x["rate"]?.jsonPrimitive?.content}%"}.orEmpty()
  val rows=((if(groups)standardGroups else standardRates)+custom).filter{it.first.contains(query,true)}
  Column(Modifier.fillMaxSize()){
-  Row{TextButton(onClick={vm.load("tax-list")}){Text("Refresh")};TextButton(onClick={add=true}){Text("Add or update custom tax")}}
+  Row{TextButton(onClick={vm.load("tax-list")}){Text("Refresh")};TextButton(enabled = !saving, onClick = { saveError = null; add = true }) { Text("Add or update custom tax") }}
   OutlinedTextField(query,{query=it},label={Text("Search taxes")})
   TabRow(if(groups)1 else 0){Tab(!groups,{groups=false}){Text("TAX RATES",Modifier.padding(18.dp))};Tab(groups,{groups=true}){Text("TAX GROUPS",Modifier.padding(18.dp))}}
   LazyColumn{items(rows){x->Column(Modifier.fillMaxWidth().padding(18.dp)){Text(x.first,fontWeight=FontWeight.SemiBold);Text(x.second)};HorizontalDivider()}}
  }
- if(add)AlertDialog(onDismissRequest={add=false},title={Text("Custom tax ${if(groups)"group" else "rate"}")},text={Column{Text("An existing custom name replaces that entry. Built-in taxes stay unchanged.");OutlinedTextField(name,{name=it},label={Text("Name")});OutlinedTextField(rate,{rate=it},label={Text("Rate %")});if(groups){OutlinedTextField(cgst,{cgst=it},label={Text("CGST %")});OutlinedTextField(sgst,{sgst=it},label={Text("SGST %")})}}},confirmButton={TextButton(enabled=name.isNotBlank()&&rate.isNotBlank(),onClick={vm.save("tax-catalog",buildJsonObject{put("kind",if(groups)"GROUP" else "RATE");put("name",name);put("rate",rate);if(groups){put("cgst",cgst);put("sgst",sgst)}});add=false}){Text("Save")}},dismissButton={TextButton(onClick={add=false}){Text("Cancel")}})
+ if (add) AlertDialog(
+     onDismissRequest = { if (!saving) add = false },
+     title = { Text("Custom tax ${if (groups) "group" else "rate"}") },
+     text = {
+         Column {
+             Text("An existing custom name replaces that entry. Built-in taxes stay unchanged.")
+             saveError?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+             OutlinedTextField(name, { name = it }, enabled = !saving, label = { Text("Name") })
+             OutlinedTextField(rate, { rate = it }, enabled = !saving, label = { Text("Rate %") })
+             if (groups) {
+                 OutlinedTextField(cgst, { cgst = it }, enabled = !saving, label = { Text("CGST %") })
+                 OutlinedTextField(sgst, { sgst = it }, enabled = !saving, label = { Text("SGST %") })
+             }
+         }
+     },
+     confirmButton = {
+         TextButton(
+             enabled = !saving && name.isNotBlank() && rate.isNotBlank() &&
+                 (!groups || (cgst.isNotBlank() && sgst.isNotBlank())),
+             onClick = {
+                 saveError = null
+                 vm.save("tax-catalog", buildJsonObject {
+                     put("kind", if (groups) "GROUP" else "RATE")
+                     put("name", name)
+                     put("rate", rate)
+                     if (groups) {
+                         put("cgst", cgst)
+                         put("sgst", sgst)
+                     }
+                 }) { error ->
+                     saveError = error
+                     if (error == null) {
+                         add = false
+                         name = ""
+                         rate = ""
+                         cgst = ""
+                         sgst = ""
+                     }
+                 }
+             }
+         ) { Text(if (saving) "Saving…" else "Save") }
+     },
+     dismissButton = {
+         TextButton(enabled = !saving, onClick = { add = false }) { Text("Cancel") }
+     }
+ )
 }

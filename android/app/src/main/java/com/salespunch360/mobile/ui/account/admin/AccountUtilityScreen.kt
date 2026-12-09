@@ -57,6 +57,7 @@ fun AccountUtilityScreen(
     padding: PaddingValues,
     vm: AccountUtilityViewModel = viewModel(),
     initialImportType: String = "CUSTOMERS",
+    initialImportId: String? = null,
     initialExportType: String? = null,
     backupMode: String? = null,
     onNavigate: (String) -> Unit = {}
@@ -129,7 +130,7 @@ fun AccountUtilityScreen(
         }}
     }
 
-    LaunchedEffect(mode) { vm.load(mode) }
+    LaunchedEffect(mode, initialImportId) { vm.load(mode, initialImportId = initialImportId) }
 
     LaunchedEffect(state.file) {
         state.file?.let { downloadable ->
@@ -183,7 +184,23 @@ fun AccountUtilityScreen(
                 ) { Text(if (fileBusy) "Reading file…" else "Choose CSV, XLSX or XLS") }
                 Text("Maximum import size: 10 MB", style = MaterialTheme.typography.bodySmall)
                 if (fileBusy) LinearProgressIndicator(Modifier.fillMaxWidth())
+                Text("Saved imports", style = MaterialTheme.typography.titleSmall)
+                if (state.rows.isEmpty() && !state.loading) Text("No saved imports.")
+                LazyColumn(Modifier.heightIn(max = 168.dp)) {
+                    items(state.rows.toList()) { entry ->
+                        val job = entry.jsonObject
+                        val id = job["id"]?.jsonPrimitive?.contentOrNull
+                        if (id != null) {
+                            TextButton(enabled = !state.loading && !fileBusy, onClick = { vm.openImport(id) }) {
+                                Text("${job["fileName"]?.jsonPrimitive?.contentOrNull.orEmpty()} · ${job["status"]?.jsonPrimitive?.contentOrNull.orEmpty()}")
+                            }
+                        }
+                    }
+                }
                 state.preview?.let { preview ->
+                    val job = preview["job"] as? JsonObject
+                    job?.get("fileName")?.jsonPrimitive?.contentOrNull?.let { Text(it) }
+                    job?.get("id")?.jsonPrimitive?.contentOrNull?.let { Text("Import ID: $it") }
                     Text("Valid ${preview["validCount"]} · Invalid ${preview["invalidCount"]}")
                     ImportRows(preview["rows"] as? JsonArray ?: JsonArray(emptyList()))
                     val id = preview["job"]?.jsonObject?.get("id")?.jsonPrimitive?.content

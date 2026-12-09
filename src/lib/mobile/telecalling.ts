@@ -152,21 +152,22 @@ export async function mobileRecordLeadCall(actor: MobilePrincipal, raw: unknown)
   if (nextCallbackAt && nextCallbackAt.getTime() <= Date.now()) throw new Error("CALLBACK_DATE_MUST_BE_FUTURE");
   const timing = normalizeDialTiming(input);
   const id = randomUUID();
-  const handoffCreated = SALES_HANDOFF_RESULTS.has(result) && lead.assignedUserId !== actor.id;
-  await db.$transaction(async tx => {
-    await lockCallbackLead(tx,actor.companyId,lead.id);
+  const handoffCreated = await db.$transaction(async tx => {
+    const ownerId = await lockCallbackLead(tx,actor.companyId,lead.id);
     if(typeof input.followUpTaskId==="string"&&input.followUpTaskId)await completeAssignedTelecallerCallInTx(tx,actor,input.followUpTaskId,lead.id);
     await tx.$executeRaw(Prisma.sql`
       INSERT INTO "lead_calls" (id,"companyId","leadId","callerUserId",result,notes,"calledAt","nextCallbackAt","callbackAssigneeUserId","dialStartedAt","dialEndedAt","dialDurationSeconds","timingSource","createdAt","updatedAt")
       VALUES (${id}::uuid,${actor.companyId}::uuid,${lead.id}::uuid,${actor.id}::uuid,${result},${notes},NOW(),${nextCallbackAt},${nextCallbackAt ? actor.id : null}::uuid,${timing.dialStartedAt},${timing.dialEndedAt},${timing.dialDurationSeconds},${timing.timingSource},NOW(),NOW())`);
     await reconcileCallbackTasksInTx(tx,{companyId:actor.companyId,leadId:lead.id,callerId:actor.id,callId:id,nextCallbackAt,notes});
-    if (handoffCreated) {
+    if (SALES_HANDOFF_RESULTS.has(result) && ownerId !== actor.id) {
       const actionId = randomUUID();
       await tx.$executeRaw(Prisma.sql`
         INSERT INTO "lead_sales_actions" (id,"companyId","leadId","leadCallId","assignedUserId","createdByUserId",trigger,status,"createdAt","updatedAt")
-        VALUES (${actionId}::uuid,${actor.companyId}::uuid,${lead.id}::uuid,${id}::uuid,${lead.assignedUserId}::uuid,${actor.id}::uuid,${result},'PENDING',NOW(),NOW())`);
-      await createSalesNotification(tx,{companyId:actor.companyId,recipientUserId:lead.assignedUserId,actorUserId:actor.id,eventType:"SALES_HANDOFF_ASSIGNED",title:"New telecaller handoff",body:"A lead needs your attention after a telecaller call.",relatedEntityType:"LEAD_SALES_ACTION",relatedEntityId:actionId,navigationTarget:"/workspace/telecalling",dedupeKey:`SALES_HANDOFF_ASSIGNED:${actionId}`});
+        VALUES (${actionId}::uuid,${actor.companyId}::uuid,${lead.id}::uuid,${id}::uuid,${ownerId}::uuid,${actor.id}::uuid,${result},'PENDING',NOW(),NOW())`);
+      await createSalesNotification(tx,{companyId:actor.companyId,recipientUserId:ownerId,actorUserId:actor.id,eventType:"SALES_HANDOFF_ASSIGNED",title:"New telecaller handoff",body:"A lead needs your attention after a telecaller call.",relatedEntityType:"LEAD_SALES_ACTION",relatedEntityId:actionId,navigationTarget:"/workspace/telecalling",dedupeKey:`SALES_HANDOFF_ASSIGNED:${actionId}`});
+      return true;
     }
+    return false;
   });
   return { id, result, handoffCreated };
 }

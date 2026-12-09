@@ -18,7 +18,7 @@ it("uses net row scope for party summaries and keeps mixed quantities separate",
  const docs=[document("sale"),document("return","CREDIT_NOTE","25","0.5")];docs[1].lines[0].unitSymbol="kg";setDocuments(docs);const r=await runFinancialReportForActor(actor,"customers",{});expect(r.rows[0].slice(0,5)).toEqual(["Customer","Mixed units","75","45","30"]);expect(r.summary?.map(x=>x.value)).toEqual(["75","30"]);expect(r.rowLinks).toBeUndefined();
 });
 it("keeps identically named parties separate by saved party identity",async()=>{
- setDocuments([document("one","SALES_INVOICE","100","1","one"),document("two","SALES_INVOICE","200","1","two")]);const r=await runFinancialReportForActor(actor,"customers",{});expect(r.rows).toHaveLength(2);expect(r.summary?.[0].value).toBe("300");
+ setDocuments([document("one","SALES_INVOICE","100","1","one"),document("two","SALES_INVOICE","200","1","two")]);const r=await runFinancialReportForActor(actor,"customers",{});expect(r.rows).toHaveLength(2);expect(r.columns.at(-1)).toBe("Party ID");expect(r.rows.map(row => row.at(-1))).toEqual(["one", "two"]);expect(r.summary?.[0].value).toBe("300");
 });
 it("never invents a service cost and shows zero totals for no matching documents",async()=>{
  m.costs.mockResolvedValue([]);expect((await runFinancialReportForActor(actor,"invoices",{})).summary?.map(x=>x.value)).toEqual(["75","75"]);setDocuments([]);const r=await runFinancialReportForActor(actor,"invoices",{});expect(r.rows).toEqual([]);expect(r.summary?.map(x=>x.value)).toEqual(["0","0"]);

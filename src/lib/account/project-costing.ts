@@ -670,6 +670,7 @@ export async function loadProjectCostingForActor(
   return {
     project,
     changes,
+    budget,
     metrics,
     details,
     packages: packageProfitability(

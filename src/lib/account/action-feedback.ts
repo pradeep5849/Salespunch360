@@ -345,6 +345,8 @@ const messages: Record<string, string> = {
   MANAGED_LOAN_REVERSAL_NOT_SUPPORTED:
     "Loan receipts and repayments cannot be reversed through the journal screen. Their loan balance must remain linked to the posted transaction.",
   PERIOD_LOCKED: "This date is in a locked accounting period.",
+  TAX_CATALOG_FULL: "The tax catalogue has reached its 100-entry limit. Edit an existing name to replace that entry.",
+  TAX_GROUP_SPLIT_MUST_MATCH_RATE: "CGST and SGST must add up to the total rate.",
   INVALID_FINANCIAL_YEAR: "Choose a date within an active financial year.",
 };
 export const isAccountDomainError = (error: unknown): error is Error =>

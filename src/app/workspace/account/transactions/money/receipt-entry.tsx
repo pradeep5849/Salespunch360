@@ -9,6 +9,7 @@ import {
 import { createSaleCustomerAction } from "@/app/actions/account-masters";
 import { saveSettlementWithFeedback } from "@/app/actions/commercial";
 import {
+  allocationForTarget,
   receiptCents,
   receiptLinkReview,
   receiptDiscountReview,
@@ -87,6 +88,9 @@ export function ReceiptEntry(p: Props) {
     [notes, setNotes] = useState(draft?.notes ?? "");
   const [accountId, setAccount] = useState(draft?.moneyAccountId ?? ""),
     [key, setKey] = useState(() => crypto.randomUUID());
+  const [isCheque, setIsCheque] = useState(draft?.paymentMode === "CHEQUE"),
+    [chequeNumber, setChequeNumber] = useState(""),
+    [chequeDate, setChequeDate] = useState(reportCalendarDate);
   const [discountMode, setDiscountMode] = useState(false),
     [discount, setDiscount] = useState(""),
     [discountInvoice, setDiscountInvoice] = useState("");
@@ -140,9 +144,29 @@ export function ReceiptEntry(p: Props) {
       row.type === "SALES_INVOICE" &&
       (!projectId || row.projectId === projectId),
   );
-  const limits = new Map(
-    docs.map((row) => [`document:${row.id}`, row.outstanding]),
-  );
+  const openingTargets = projectId
+    ? []
+    : p.openings.filter(
+        (row) =>
+          row.partyType === "CUSTOMER" &&
+          row.partyId === partyId &&
+          row.branchId === branchId,
+      );
+  const targets = [
+    ...docs.map((row) => ({
+      ...row,
+      target: `document:${row.id}`,
+      label: `Invoice ${row.documentNumber}`,
+    })),
+    ...openingTargets.map((row) => ({
+      target: `opening:${row.id}`,
+      label: "Customer opening balance",
+      issueDate: row.effectiveDate,
+      outstanding: row.outstanding,
+      grandTotal: undefined,
+    })),
+  ];
+  const limits = new Map(targets.map((row) => [row.target, row.outstanding]));
   const discountReview = receiptDiscountReview(
     amount,
     discount,
@@ -161,7 +185,9 @@ export function ReceiptEntry(p: Props) {
     editing = receiptLinkReview(editAmount, editLinks, limits);
   const selectedAccount = accounts.find(
     (row) =>
-      row.id === accountId && (!row.branchId || row.branchId === branchId),
+      row.id === accountId &&
+      (!row.branchId || row.branchId === branchId) &&
+      (!isCheque || row.type === "BANK"),
   );
   const linked = links.reduce(
     (sum, row) => sum + (receiptCents(row.amount) ?? BigInt(0)),
@@ -173,8 +199,9 @@ export function ReceiptEntry(p: Props) {
   const type = p.allowedTypes.includes("CUSTOMER_RECEIPT")
     ? "CUSTOMER_RECEIPT"
     : "CUSTOMER_ADVANCE";
-  const mode =
-    selectedAccount?.type === "CASH" || selectedAccount?.type === "PETTY_CASH"
+  const mode = isCheque
+    ? "CHEQUE"
+    : selectedAccount?.type === "CASH" || selectedAccount?.type === "PETTY_CASH"
       ? "CASH"
       : "BANK";
   const number =
@@ -187,6 +214,7 @@ export function ReceiptEntry(p: Props) {
     partyId,
     projectId: projectId || undefined,
     paymentMode: mode,
+    ...(isCheque ? { chequeNumber: chequeNumber.trim(), chequeDate } : {}),
     moneyAccountId: accountId,
     amount,
     transactionDate: date,
@@ -200,10 +228,7 @@ export function ReceiptEntry(p: Props) {
             discountAmount: discountReview.discountAmount,
           },
         ]
-      : links.map((row) => ({
-          documentId: row.target.slice(9),
-          amount: row.amount,
-        })),
+      : links.map((row) => allocationForTarget(row.target, row.amount)),
   };
   const availableCustomers = customers.filter(
     (row) =>
@@ -228,6 +253,10 @@ export function ReceiptEntry(p: Props) {
     setError("");
     if (!selectedAccount) {
       setError("Select a saved payment account.");
+      return;
+    }
+    if (isCheque && (!chequeNumber.trim() || !chequeDate)) {
+      setError("Enter the new cheque number and date.");
       return;
     }
     if (allocation.error) {
@@ -260,6 +289,9 @@ export function ReceiptEntry(p: Props) {
         setBillingName("");
         setLinks([]);
         setNotes("");
+        setIsCheque(false);
+        setChequeNumber("");
+        setChequeDate(reportCalendarDate());
         setSearch("");
         setKey(crypto.randomUUID());
         setFileReset((value) => value + 1);
@@ -500,6 +532,41 @@ export function ReceiptEntry(p: Props) {
             </p>
           )}
           <label>
+            <input
+              type="checkbox"
+              checked={isCheque}
+              onChange={(event) => {
+                setIsCheque(event.target.checked);
+                if (event.target.checked && selectedAccount?.type !== "BANK")
+                  setAccount("");
+              }}
+            />
+            Receive by cheque
+          </label>
+          {isCheque && (
+            <>
+              <label>
+                Cheque number
+                <input
+                  required
+                  maxLength={80}
+                  value={chequeNumber}
+                  onChange={(event) => setChequeNumber(event.target.value)}
+                />
+              </label>
+              <label>
+                Cheque date
+                <input
+                  type="date"
+                  required
+                  value={chequeDate}
+                  onChange={(event) => setChequeDate(event.target.value)}
+                />
+              </label>
+              <p>The payment stays pending until the cheque is cleared.</p>
+            </>
+          )}
+          <label>
             Payment Type
             <select
               aria-label="Payment Type"
@@ -509,7 +576,11 @@ export function ReceiptEntry(p: Props) {
             >
               <option value="">Select account</option>
               {accounts
-                .filter((row) => !row.branchId || row.branchId === branchId)
+                .filter(
+                  (row) =>
+                    (!row.branchId || row.branchId === branchId) &&
+                    (!isCheque || row.type === "BANK"),
+                )
                 .map((row) => (
                   <option key={row.id} value={row.id}>
                     {row.name}
@@ -645,14 +716,14 @@ export function ReceiptEntry(p: Props) {
               onChange={(e) => setEditAmount(e.target.value)}
             />
           </label>
-          {docs.length === 0 && (
-            <p>No eligible invoices for this customer and branch.</p>
+          {targets.length === 0 && (
+            <p>No eligible transactions for this customer and branch.</p>
           )}
-          {docs.map((doc) => {
-            const target = `document:${doc.id}`,
+          {targets.map((doc) => {
+            const target = doc.target,
               selected = editLinks.find((row) => row.target === target);
             return (
-              <article key={doc.id}>
+              <article key={target}>
                 <label>
                   <input
                     type="checkbox"
@@ -665,16 +736,21 @@ export function ReceiptEntry(p: Props) {
                       )
                     }
                   />
-                  Invoice {doc.documentNumber}
+                  {doc.label}
                 </label>
                 <p>
                   Date:{" "}
                   {doc.issueDate
                     ? formatCalendarDate(doc.issueDate, display)
                     : "—"}{" "}
-                  · Original amount:{" "}
-                  {formatMoney(doc.grandTotal ?? doc.outstanding, display)} ·
-                  Outstanding: {formatMoney(doc.outstanding, display)}
+                  {doc.grandTotal && (
+                    <>
+                      {" "}
+                      · Original amount: {formatMoney(doc.grandTotal, display)}
+                    </>
+                  )}
+                  {" · Outstanding: "}
+                  {formatMoney(doc.outstanding, display)}
                 </p>
                 {selected && (
                   <label>
@@ -792,7 +868,7 @@ export function ReceiptEntry(p: Props) {
               <label>
                 Account type
                 <select name="type" disabled={creating}>
-                  <option value="CASH">Cash</option>
+                  {!isCheque && <option value="CASH">Cash</option>}
                   <option value="BANK">Bank</option>
                 </select>
               </label>
