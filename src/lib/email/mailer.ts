@@ -13,6 +13,8 @@ function transport() { const value=config(); return nodemailer.createTransport({
   port: value.port,
   secure: value.secure,
   auth: value.auth,
+  disableFileAccess: true,
+  disableUrlAccess: true,
 }); }
 
 export async function sendTransactionalEmail(to:string|string[],subject:string,text:string,attachment?:{filename:string;content:Buffer;contentType:string}){const smtp=config();await transport().sendMail({from:smtp.from,to,subject,text,...(attachment?{attachments:[attachment]}:{})});}

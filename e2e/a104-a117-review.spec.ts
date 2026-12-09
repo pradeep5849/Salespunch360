@@ -239,11 +239,9 @@ test("A114 early-close validation retains the review and allows correction", asy
     .check();
   await confirm.click();
   await expect(
-    page
-      .getByRole("alert")
-      .filter({
-        hasText: "Enter a reason to close before the financial year ends.",
-      }),
+    page.getByRole("alert").filter({
+      hasText: "Enter a reason to close before the financial year ends.",
+    }),
   ).toBeVisible();
   await expect(reason).toHaveValue("   ");
   expect(

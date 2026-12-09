@@ -16,6 +16,33 @@ const eventSchema = z.object({
     payment: z.unknown().optional(),
   }),
 });
+const MAX_WEBHOOK_BYTES = 64 * 1024;
+
+async function readWebhookBody(request: Request): Promise<string | null> {
+  if (Number(request.headers.get("content-length")) > MAX_WEBHOOK_BYTES)
+    return null;
+  const reader = request.body?.getReader();
+  if (!reader) return "";
+
+  const decoder = new TextDecoder();
+  let bytes = 0;
+  let raw = "";
+  try {
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) return raw + decoder.decode();
+      bytes += value.byteLength;
+      if (bytes > MAX_WEBHOOK_BYTES) {
+        void reader.cancel().catch(() => {});
+        return null;
+      }
+      raw += decoder.decode(value, { stream: true });
+    }
+  } finally {
+    reader.releaseLock();
+  }
+}
+
 export async function POST(request: Request) {
   const correlationId = randomUUID();
   const started = Date.now();
@@ -36,10 +63,8 @@ export async function POST(request: Request) {
   }
   if (!cashfreeAvailable()) return reply(503, "CONFIGURATION_UNAVAILABLE");
   try {
-    if (Number(request.headers.get("content-length") ?? 0) > 65536)
-      return reply(413, "PAYLOAD_TOO_LARGE");
-    const raw = await request.text();
-    if (Buffer.byteLength(raw) > 65536) return reply(413, "PAYLOAD_TOO_LARGE");
+    const raw = await readWebhookBody(request);
+    if (raw === null) return reply(413, "PAYLOAD_TOO_LARGE");
     const timestamp = request.headers.get("x-webhook-timestamp") ?? "";
     const signature = request.headers.get("x-webhook-signature") ?? "";
     // Dashboard probes and unknown orders never bypass HMAC or replay checks.

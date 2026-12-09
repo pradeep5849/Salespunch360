@@ -115,6 +115,18 @@ describe("real Nodemailer SMTP transport against loopback-only fixture", () => {
     expect(messages[0].data).toContain("/verify-email?token=");
     expect(messages[0].data).toContain("24 hours");
   });
+  it("delivers buffered attachments with file and URL access disabled", async () => {
+    const content = Buffer.from("synthetic attachment");
+    await sendTransactionalEmail(
+      "attachment@example.invalid",
+      "Fixture subject",
+      "Fixture body",
+      { filename: "receipt.txt", content, contentType: "text/plain" },
+    );
+    expect(messages[0].recipients).toEqual(["attachment@example.invalid"]);
+    expect(messages[0].data).toContain("filename=receipt.txt");
+    expect(messages[0].data).toContain(content.toString("base64"));
+  });
   it("keeps inquiry delivery addressed to the company and places the sender in Reply-To", async () => {
     await sendPublicInquiry(
       "Fixture inquiry",
