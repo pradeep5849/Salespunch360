@@ -1,4 +1,6 @@
 import { authenticateMobileToken } from "@/lib/mobile/auth";
+import { MAX_SIGNATURE_BYTES } from "@/lib/account/signatures";
+import { readBoundedMultipart, RequestBodyTooLarge } from "@/lib/security/request-body";
 import {
   mobileSignatureImage,
   mobileSignatureRemove,
@@ -35,15 +37,18 @@ export async function GET(r: Request) {
 }
 export async function POST(r: Request) {
   try {
-    const f = (await r.formData()).get("signature");
+    const actor = await authenticateMobileToken(r.headers.get("authorization"));
+    const f = (await readBoundedMultipart(r, MAX_SIGNATURE_BYTES + 65536)).get("signature");
     if (!(f instanceof File)) throw new Error("SIGNATURE_INVALID");
     return mobileJson(
       await mobileSignatureUpload(
-        await authenticateMobileToken(r.headers.get("authorization")),
+        actor,
         f,
       ),
     );
   } catch (e) {
+    if (e instanceof RequestBodyTooLarge)
+      return mobileJson({ error: "SIGNATURE_INVALID" }, 413);
     return fail(e);
   }
 }

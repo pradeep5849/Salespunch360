@@ -22,6 +22,8 @@ const securityHeaders = [
     : []),
 ];
 const nextConfig: NextConfig = {
+  // ExcelJS is server-side. Let Node resolve unzipper's optional readers at runtime.
+  serverExternalPackages: ["exceljs"],
   images: {
     formats: ["image/avif", "image/webp"],
   },

@@ -5,6 +5,7 @@ import { issueEmailVerification } from "@/lib/auth/email-verification";
 import { createMobileSession, mobileBootstrap } from "@/lib/mobile/auth";
 import { mobileJson, mobileUnexpected } from "@/lib/mobile/http";
 import { consumeRateLimit, requestFingerprint } from "@/lib/security/request";
+import { readBoundedBody, readBoundedMultipart, RequestBodyTooLarge } from "@/lib/security/request-body";
 
 type RegistrationBody = {
   productEdition?: unknown;
@@ -19,20 +20,14 @@ type RegistrationBody = {
 };
 
 export async function POST(request: Request) {
+  const multipart = request.headers
+    .get("content-type")
+    ?.startsWith("multipart/form-data");
   try {
-    const multipart = request.headers
-      .get("content-type")
-      ?.startsWith("multipart/form-data");
-    if (
-      multipart &&
-      Number(request.headers.get("content-length")) >
-        MAX_COMPANY_LOGO_BYTES + 65536
-    )
-      return mobileJson({ error: "LOGO_INVALID" }, 413);
     let logoFile: File | undefined;
     const json = multipart
       ? await (async () => {
-          const form = await request.formData();
+          const form = await readBoundedMultipart(request, MAX_COMPANY_LOGO_BYTES + 65536);
           const file = form.get("companyLogo");
           if (file instanceof File && file.size) logoFile = file;
           return {
@@ -40,7 +35,7 @@ export async function POST(request: Request) {
             legalConsent: form.get("legalConsent") === "true",
           };
         })()
-      : await request.json();
+      : JSON.parse(new TextDecoder().decode(await readBoundedBody(request, 65536)));
     if (!json || typeof json !== "object" || Array.isArray(json)) {
       return mobileJson({ error: "INVALID_INPUT" }, 400);
     }
@@ -106,6 +101,8 @@ export async function POST(request: Request) {
       201,
     );
   } catch (error) {
+    if (error instanceof RequestBodyTooLarge)
+      return mobileJson({ error: multipart ? "LOGO_INVALID" : "INVALID_INPUT" }, 413);
     if (error instanceof Error && error.message === "LOGO_INVALID")
       return mobileJson(
         {

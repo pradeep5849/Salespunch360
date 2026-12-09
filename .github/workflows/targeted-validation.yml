@@ -22,6 +22,16 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx prisma generate
+      - name: Dependency security policy
+        run: npm run check:dependencies
+      - name: Upload, payment webhook, archive and email security regressions
+        run: >-
+          npx vitest run
+          src/lib/security/request-body.test.ts
+          src/app/api/v1/mobile/multipart-limits.routes.test.ts
+          src/app/api/billing/cashfree/webhook
+          src/lib/reports/exceljs-archive-compatibility.test.ts
+          src/lib/email/mailer.integration.test.ts
       - name: Scoped Play review identity and authentication regression
         run: npx vitest run scripts/play-review-demo-config.test.ts src/lib/auth/play-review-policy.test.ts src/lib/auth/play-review-entry-points.test.ts
       - name: Firebase private check-in photo storage regression

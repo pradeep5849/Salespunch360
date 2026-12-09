@@ -1,4 +1,5 @@
 import { authenticateMobileToken } from "@/lib/mobile/auth";
+import { readBoundedMultipart, RequestBodyTooLarge } from "@/lib/security/request-body";
 import {
   mobileImportPreview,
   mobileUtilities,
@@ -30,9 +31,9 @@ export async function POST(r: Request) {
     const actor = await authenticateMobileToken(r.headers.get("authorization"));
     let d: FormData;
     try {
-      d = await r.formData();
-    } catch {
-      return mobileJson({ error: "INVALID_IMPORT_FILE" }, 400);
+      d = await readBoundedMultipart(r, 11 * 1024 * 1024);
+    } catch (error) {
+      return mobileJson({ error: "INVALID_IMPORT_FILE" }, error instanceof RequestBodyTooLarge ? 413 : 400);
     }
     const file = d.get("file");
     if (
