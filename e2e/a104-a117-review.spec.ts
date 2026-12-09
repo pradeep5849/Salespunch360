@@ -214,6 +214,59 @@ test("close-books review shows company, check scope and blockers without closing
   ).toBe("OPEN");
   expect(await db.accountingPeriodLock.count({ where: { companyId } })).toBe(0);
 });
+test("A114 early-close validation retains the review and allows correction", async ({
+  page,
+}) => {
+  const closingYear = await db.financialYear.create({
+    data: {
+      companyId,
+      name: "Isolated close feedback FY",
+      startDate: new Date("2030-04-01"),
+      endDate: new Date("2031-03-31"),
+    },
+  });
+  await page.goto("/workspace/account/utilities/financial-year");
+  await page
+    .getByRole("button", { name: "Review closing Isolated close feedback FY" })
+    .click();
+  const reason = page.getByLabel("Early-close reason, if applicable");
+  const confirm = page.getByRole("button", {
+    name: "Confirm & close financial year",
+  });
+  await reason.fill("   ");
+  await page
+    .getByRole("checkbox", { name: /I confirm that this financial year/ })
+    .check();
+  await confirm.click();
+  await expect(
+    page
+      .getByRole("alert")
+      .filter({
+        hasText: "Enter a reason to close before the financial year ends.",
+      }),
+  ).toBeVisible();
+  await expect(reason).toHaveValue("   ");
+  expect(
+    (
+      await db.financialYear.findUniqueOrThrow({
+        where: { id: closingYear.id },
+      })
+    ).status,
+  ).toBe("OPEN");
+  await reason.fill("Reviewed for the isolated audit");
+  await confirm.click();
+  await expect
+    .poll(
+      async () =>
+        (
+          await db.financialYear.findUniqueOrThrow({
+            where: { id: closingYear.id },
+          })
+        ).status,
+    )
+    .toBe("CLOSED");
+});
+
 test("reference links show 593 cap and 507 unused with cancel preserving the receipt", async ({
   page,
 }, info) => {
