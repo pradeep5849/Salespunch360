@@ -63,6 +63,7 @@ export function TaxListReference({
   addGroup,
 }: Props) {
   const router = useRouter();
+  const addButton = useRef<HTMLButtonElement>(null);
   const [tab, setTab] = useState<"RATES" | "GROUPS">("RATES"),
     [query, setQuery] = useState(""),
     [dialog, setDialog] = useState(false);
@@ -156,6 +157,7 @@ export function TaxListReference({
       <button
         type="button"
         className={styles.fab}
+        ref={addButton}
         onClick={() => setDialog(true)}
         aria-label="Add tax"
       >
@@ -166,6 +168,7 @@ export function TaxListReference({
           tab={tab}
           action={tab === "RATES" ? addRate : addGroup}
           close={() => setDialog(false)}
+          trigger={addButton}
         />
       )}
     </main>
@@ -176,20 +179,23 @@ function TaxEntryDialog({
   tab,
   action,
   close,
+  trigger,
 }: {
   tab: "RATES" | "GROUPS";
   action: (fd: FormData) => Promise<{ saveError: string } | void>;
   close: () => void;
+  trigger: React.RefObject<HTMLButtonElement | null>;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
-    const previous = document.activeElement;
-    ref.current?.showModal();
+    const dialog = ref.current;
+    const origin = trigger.current;
+    dialog?.showModal();
     return () => {
-      if (previous instanceof HTMLElement && previous.isConnected)
-        previous.focus();
+      dialog?.close();
+      if (origin?.isConnected) origin.focus();
     };
-  }, []);
+  }, [trigger]);
   return (
     <dialog ref={ref} onCancel={close} aria-labelledby="tax-entry-title">
       <SaveFeedbackForm
