@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { reservePhoneOtpSend, PhoneOtpSendLimitError } from "@/lib/auth/phone-otp-send-budget";
 import { assertTrustedOrigin, consumeRateLimit, requestFingerprint } from "@/lib/security/request";
+import { readBoundedJson, RequestBodyTooLarge } from "@/lib/security/request-body";
 
 export const runtime = "nodejs";
 const requestSchema = z.object({ phone: z.string().regex(/^\+[1-9]\d{1,14}$/) }).strict();
@@ -25,7 +26,15 @@ export async function POST(request: Request) {
   } catch {
     return NextResponse.json({ error: "UNTRUSTED_ORIGIN" }, { status: 403 });
   }
-  const body = await request.json().catch(() => null);
+  let body: unknown;
+  try {
+    body = await readBoundedJson(request);
+  } catch (error) {
+    return NextResponse.json(
+      { error: "INVALID_PHONE_NUMBER" },
+      { status: error instanceof RequestBodyTooLarge ? 413 : 400 },
+    );
+  }
   const parsed = requestSchema.safeParse(body);
   if (!parsed.success) {
     return NextResponse.json({ error: "INVALID_PHONE_NUMBER" }, { status: 400 });

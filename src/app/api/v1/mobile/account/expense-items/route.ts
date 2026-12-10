@@ -1,4 +1,5 @@
 import { authenticateMobileToken } from "@/lib/mobile/auth";
+import { readBoundedMultipart, RequestBodyTooLarge } from "@/lib/security/request-body";
 import { permit } from "@/lib/mobile/account-transactions";
 import { assertOperationalWrite } from "@/lib/billing/entitlement";
 import {
@@ -34,9 +35,7 @@ export async function POST(request: Request) {
       "ACCOUNT_EXPENSE_ENTRY",
     );
     await assertOperationalWrite(actor.companyId);
-    if (Number(request.headers.get("content-length")) > 5 * 1024 * 1024 + 65536)
-      return mobileJson({ error: "INVALID_EXPENSE_ITEM_PHOTO" }, 413);
-    const form = await request.formData();
+    const form = await readBoundedMultipart(request, 5 * 1024 * 1024 + 65536);
     const photo = form.get("photo");
     return mobileJson(
       await createExpenseItemForActor(
@@ -47,6 +46,8 @@ export async function POST(request: Request) {
       201,
     );
   } catch (error) {
+    if (error instanceof RequestBodyTooLarge)
+      return mobileJson({ error: "INVALID_EXPENSE_ITEM_PHOTO" }, 413);
     return (
       mobileUnauthorized(error) ??
       mobileAuthorizationFailure(error) ??

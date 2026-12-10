@@ -1,3 +1,7 @@
+import {
+  readBoundedJson,
+  RequestBodyTooLarge,
+} from "@/lib/security/request-body";
 import { z } from "zod";
 import { cookies } from "next/headers";
 import { getAuthenticatedUser } from "@/lib/auth/session";
@@ -34,7 +38,7 @@ export async function POST(request: Request) {
       hasPrivacySignal(request.headers)
     )
       return new Response(null, { status: 204, headers });
-    const parsed = schema.safeParse(await request.json());
+    const parsed = schema.safeParse(await readBoundedJson(request));
     if (!parsed.success)
       return Response.json(
         { error: "INVALID_REQUEST" },
@@ -79,7 +83,12 @@ export async function POST(request: Request) {
       },
       { headers },
     );
-  } catch {
+  } catch (error) {
+    if (error instanceof RequestBodyTooLarge)
+      return Response.json(
+        { error: "INVALID_REQUEST" },
+        { status: 413, headers },
+      );
     // Telemetry is independent of payment/registration and never discloses provider diagnostics.
     return Response.json(
       { error: "ANALYTICS_UNAVAILABLE" },

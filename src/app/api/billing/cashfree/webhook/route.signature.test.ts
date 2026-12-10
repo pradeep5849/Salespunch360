@@ -200,12 +200,40 @@ it("enforces both declared and actual payload limits", async () => {
   expect((await POST(signed("x".repeat(65537)))).status).toBe(413);
   expect(m.order).not.toHaveBeenCalled();
 });
+
+it("verifies a signed UTF-8 body split across chunks at the byte limit", async () => {
+  const prefix = '{"message":"';
+  const suffix = 'é"}';
+  const raw =
+    prefix + "a".repeat(65536 - Buffer.byteLength(prefix + suffix)) + suffix;
+  const original = signed(raw);
+  const bytes = Buffer.from(raw);
+  const split = bytes.length - 3;
+  const body = new ReadableStream({
+    start(controller) {
+      controller.enqueue(bytes.subarray(0, split));
+      controller.enqueue(bytes.subarray(split));
+      controller.close();
+    },
+  });
+  const request = new Request(original.url, {
+    method: "POST",
+    headers: original.headers,
+    body,
+    duplex: "half",
+  } as RequestInit & { duplex: "half" });
+
+  expect((await POST(request)).status).toBe(200);
+  expect(m.order).not.toHaveBeenCalled();
+});
 it.each([{}, { data: { test_object: true } }, { type: "TEST" }])(
   "acknowledges authenticated dashboard probes without payment mutation",
   async (payload) => {
     const response = await POST(signed(payload));
     expect(response.status).toBe(200);
-    expect(await response.json()).toMatchObject({ code: "WEBHOOK_ENDPOINT_VERIFIED" });
+    expect(await response.json()).toMatchObject({
+      code: "WEBHOOK_ENDPOINT_VERIFIED",
+    });
     expect(m.order).not.toHaveBeenCalled();
     expect(m.verify).not.toHaveBeenCalled();
     expect(m.activate).not.toHaveBeenCalled();
@@ -252,13 +280,16 @@ it("accepts a fresh seconds timestamp signed with the original raw body", async 
   expect(response.status).toBe(200);
   expect(m.activate).not.toHaveBeenCalled();
 });
-it.each([-600, 600])("rejects seconds timestamp outside replay window: %s", async (offset) => {
-  const timestamp = String(Math.floor(Date.now() / 1000) + offset);
-  const response = await POST(signed(sample, { timestamp }));
-  expect(response.status).toBe(401);
-  expect(await response.json()).toMatchObject({ code: "TIMESTAMP_EXPIRED" });
-  expect(m.activate).not.toHaveBeenCalled();
-});
+it.each([-600, 600])(
+  "rejects seconds timestamp outside replay window: %s",
+  async (offset) => {
+    const timestamp = String(Math.floor(Date.now() / 1000) + offset);
+    const response = await POST(signed(sample, { timestamp }));
+    expect(response.status).toBe(401);
+    expect(await response.json()).toMatchObject({ code: "TIMESTAMP_EXPIRED" });
+    expect(m.activate).not.toHaveBeenCalled();
+  },
+);
 it("rejects a tampered body signed with a seconds timestamp", async () => {
   const timestamp = String(Math.floor(Date.now() / 1000));
   const response = await POST(signed(sample, { timestamp, tamper: true }));

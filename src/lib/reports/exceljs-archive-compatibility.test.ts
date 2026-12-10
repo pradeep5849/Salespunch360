@@ -6,6 +6,17 @@ import { join } from "node:path";
 import ExcelJS from "exceljs";
 import { expect, it } from "vitest";
 
+it("resolves a patched unzipper version from ExcelJS", () => {
+  const excelRequire = createRequire(
+    createRequire(import.meta.url).resolve("exceljs"),
+  );
+  const { version } = excelRequire("unzipper/package.json") as {
+    version: string;
+  };
+  const [major, minor, patch] = version.split(".").map(Number);
+  expect(major > 0 || minor > 12 || (minor === 12 && patch >= 4)).toBe(true);
+});
+
 it("preserves archiver-utils synchronous glob exclusions in a brace-containing root", async () => {
   const directory = await mkdtemp(join(tmpdir(), "sp360-{archive}-"));
   try {

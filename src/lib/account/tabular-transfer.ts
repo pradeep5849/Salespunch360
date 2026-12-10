@@ -3,7 +3,10 @@
  */
 export const CSV_ENCODING_COLUMN = "__salespunch_csv_encoding";
 export const CSV_ENCODING = "apostrophe-v1";
-const unsafe = /^[=+\-@\t\r\n']/;
+const unsafe = /^(?:[\t\r\n']|[\s\uFEFF]*[=+\-@＝＋－＠])/u;
+export function neutralizeSpreadsheetText(value: string) {
+  return unsafe.test(value) ? `'${value}` : value;
+}
 export function encodeCsv(rows: Record<string, unknown>[], keys: string[]) {
   const quote = (value: unknown) =>
     `"${String(value ?? "").replaceAll('"', '""')}"`;
@@ -11,10 +14,7 @@ export function encodeCsv(rows: Record<string, unknown>[], keys: string[]) {
     [...keys, CSV_ENCODING_COLUMN].map(quote).join(","),
     ...rows.map((row) =>
       [
-        ...keys.map((key) => {
-          const value = String(row[key] ?? "");
-          return unsafe.test(value) ? `'${value}` : value;
-        }),
+        ...keys.map((key) => neutralizeSpreadsheetText(String(row[key] ?? ""))),
         CSV_ENCODING,
       ]
         .map(quote)

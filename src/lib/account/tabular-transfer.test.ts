@@ -14,6 +14,8 @@ it("neutralizes formula and control prefixes without losing literal apostrophes"
     "@SUM(A1)",
     "\t=1",
     "\r=1",
+    "  =Budget",
+    "＠Budget",
     "'literal",
   ]) {
     const csv = encodeCsv([{ name: value }], ["name"]);

@@ -6,6 +6,10 @@ import { verifyCashfreePayment } from "@/lib/billing/cashfree-verification";
 import { activateVerifiedPayment } from "@/lib/billing/service";
 import { logEvent } from "@/lib/logging";
 import { z } from "zod";
+import {
+  readBoundedBody,
+  RequestBodyTooLarge,
+} from "@/lib/security/request-body";
 
 const eventSchema = z.object({
   type: z.string().min(1).max(100),
@@ -16,6 +20,8 @@ const eventSchema = z.object({
     payment: z.unknown().optional(),
   }),
 });
+const MAX_WEBHOOK_BYTES = 64 * 1024;
+
 export async function POST(request: Request) {
   const correlationId = randomUUID();
   const started = Date.now();
@@ -36,10 +42,9 @@ export async function POST(request: Request) {
   }
   if (!cashfreeAvailable()) return reply(503, "CONFIGURATION_UNAVAILABLE");
   try {
-    if (Number(request.headers.get("content-length") ?? 0) > 65536)
-      return reply(413, "PAYLOAD_TOO_LARGE");
-    const raw = await request.text();
-    if (Buffer.byteLength(raw) > 65536) return reply(413, "PAYLOAD_TOO_LARGE");
+    const raw = new TextDecoder().decode(
+      await readBoundedBody(request, MAX_WEBHOOK_BYTES),
+    );
     const timestamp = request.headers.get("x-webhook-timestamp") ?? "";
     const signature = request.headers.get("x-webhook-signature") ?? "";
     // Dashboard probes and unknown orders never bypass HMAC or replay checks.
@@ -98,6 +103,8 @@ export async function POST(request: Request) {
     await activateVerifiedPayment(verified);
     return reply(200, "PAYMENT_PROCESSED");
   } catch (error) {
+    if (error instanceof RequestBodyTooLarge)
+      return reply(413, "PAYLOAD_TOO_LARGE");
     if (
       error instanceof Error &&
       error.message === "PAYMENT_ENVIRONMENT_MISMATCH"
