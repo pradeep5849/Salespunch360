@@ -1131,6 +1131,27 @@ export async function payRecurringExpenseForActor(
   );
 }
 
+const expenseCursorParts = z.tuple([z.iso.date(), z.iso.datetime(), z.string().guid()]);
+
+function expensePageCursor(row: { transactionDate: Date; createdAt: Date; id: string }) {
+  return [row.transactionDate.toISOString().slice(0, 10), row.createdAt.toISOString(), row.id].join("~");
+}
+
+function expensePageBoundary(
+  cursor: z.infer<typeof expenseCursorParts>,
+  comparison: "lt" | "gt",
+): Prisma.ExpenseTransactionWhereInput {
+  const [day, timestamp, id] = cursor;
+  const transactionDate = new Date(day), createdAt = new Date(timestamp);
+  return {
+    OR: [
+      { transactionDate: { [comparison]: transactionDate } },
+      { transactionDate, createdAt: { [comparison]: createdAt } },
+      { transactionDate, createdAt, id: { [comparison]: id } },
+    ],
+  };
+}
+
 export const expenseListQuerySchema = z
   .object({
     q: z.string().trim().max(160).optional(),
@@ -1139,6 +1160,8 @@ export const expenseListQuerySchema = z
     categoryId: z.string().guid().optional(),
     templateId: z.string().guid().optional(),
     branchId: z.string().guid().optional(),
+    cursor: z.string().max(80).refine(value => expenseCursorParts.safeParse(value.split("~")).success).optional(),
+    direction: z.enum(["next", "previous"]).optional(),
     offset: z.coerce.number().int().min(0).max(10000000).prefault(0),
     limit: z.coerce.number().int().min(1).max(200).prefault(50),
   })
@@ -1205,33 +1228,49 @@ export async function expensePageForActor(a: Actor, raw: unknown = {}) {
       },
     ],
   };
-  const [rows, total, summaryRows] = await db.$transaction(
+  const anchor = query.cursor ? expenseCursorParts.parse(query.cursor.split("~")) : null;
+  const backwards = anchor !== null && query.direction === "previous";
+  const sort = backwards ? "asc" : "desc";
+  const [pageRows, total, summaryRows, beforeAnchor] = await db.$transaction(
     [
       db.expenseTransaction.findMany({
-        where,
-        orderBy: [
-          { transactionDate: "desc" },
-          { createdAt: "desc" },
-          { id: "desc" },
-        ],
-        skip: query.offset,
+        where: anchor ? { AND: [where, expensePageBoundary(anchor, backwards ? "gt" : "lt")] } : where,
+        orderBy: [{ transactionDate: sort }, { createdAt: sort }, { id: sort }],
+        skip: anchor ? 0 : query.offset,
         take: query.limit,
       }),
       db.expenseTransaction.count({ where }),
       db.$queryRaw<ExpenseSummaryRow[]>(
         expenseSummarySql(expenseAggregateScope(a, scope), query),
       ),
+      ...(anchor ? [db.expenseTransaction.count({
+        where: {
+          AND: [where, {
+            OR: [
+              expensePageBoundary(anchor, "gt"),
+              ...(!backwards ? [{ id: anchor[2], transactionDate: new Date(anchor[0]), createdAt: new Date(anchor[1]) }] : []),
+            ],
+          }],
+        },
+      })] : []),
     ],
     { isolationLevel: "RepeatableRead" },
   );
+  const rows = backwards ? pageRows.reverse() : pageRows;
+  const offset = beforeAnchor === undefined
+    ? query.offset
+    : backwards ? beforeAnchor - rows.length : beforeAnchor;
+  const nextOffset = offset + rows.length < total ? offset + rows.length : null;
+  const first = rows[0], last = rows.at(-1);
   return {
     rows,
     total,
     summary: expenseSummaryResult(summaryRows),
-    offset: query.offset,
+    offset,
     limit: query.limit,
-    nextOffset:
-      query.offset + rows.length < total ? query.offset + rows.length : null,
+    nextOffset,
+    nextCursor: last && nextOffset !== null ? expensePageCursor(last) : null,
+    previousCursor: first && offset > 0 ? expensePageCursor(first) : null,
   };
 }
 export async function expenseSummaryForActor(

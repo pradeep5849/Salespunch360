@@ -1274,10 +1274,29 @@ test("A052 expenses search older rows before pagination and respect selected bra
   await expect(
     page.getByRole("link", { name: "OTHER-BRANCH", exact: true }),
   ).toHaveCount(0);
+  const shown = () => page.getByRole("link", { name: /^PAGE-\d{3}$/ }).allTextContents();
+  const webFirst = await shown();
+  expect(webFirst).toHaveLength(50);
+  const insertExpense = () => db.expenseTransaction.create({
+    data: {
+      companyId, branchId, categoryId: paginationCategory.id,
+      type: "OFFICE_EXPENSE", status: "DRAFT", transactionNumber: "PAGE-NEW",
+      transactionDate: new Date("2026-10-03"), taxableAmount: "100",
+      totalAmount: "100", createdById: userId,
+    },
+  });
+  const webInsertion = await insertExpense();
   await page.getByRole("link", { name: "Next page", exact: true }).click();
   await expect(
     page.getByRole("navigation", { name: "Expense pagination" }),
-  ).toContainText("51–100");
+  ).toContainText("52–101 of 206 transactions");
+  const webSecond = await shown();
+  expect(webSecond).toHaveLength(50);
+  expect(webSecond.filter(name => webFirst.includes(name))).toEqual([]);
+  await page.getByRole("link", { name: "Previous page", exact: true }).click();
+  await expect(page.getByRole("navigation", { name: "Expense pagination" })).toContainText("2–51 of 206 transactions");
+  expect(await shown()).toEqual(webFirst);
+  await db.expenseTransaction.delete({ where: { id: webInsertion.id } });
   await page
     .getByRole("textbox", { name: "Search expenses" })
     .fill("old-search-target");
@@ -1322,6 +1341,20 @@ test("A052 expenses search older rows before pagination and respect selected bra
   expect(firstData.total).toBe(205);
   expect(firstData.summary).toMatchObject({ expense: "0.00", income: "0.00" });
   expect(firstData.nextOffset).toBe(50);
+  expect(firstData.nextCursor).toBeTruthy();
+  const apiInsertion = await insertExpense();
+  const endpoint = `/api/v1/mobile/account/expenses?page=1&categoryId=${paginationCategory.id}&branchId=${branchId}`;
+  const next = await request.get(endpoint + "&cursor=" + encodeURIComponent(firstData.nextCursor), { headers });
+  expect(next.status()).toBe(200);
+  const second = await next.json();
+  expect(second).toMatchObject({ total: 206, offset: 51, nextOffset: 101, summary: firstData.summary });
+  expect(second.rows).toHaveLength(50);
+  const firstIds = firstData.rows.map((row: { id: string }) => row.id);
+  expect(second.rows.filter((row: { id: string }) => firstIds.includes(row.id))).toEqual([]);
+  const back = await request.get(endpoint + "&direction=previous&cursor=" + encodeURIComponent(second.previousCursor), { headers });
+  expect(back.status()).toBe(200);
+  expect((await back.json()).rows.map((row: { id: string }) => row.id)).toEqual(firstIds);
+  await db.expenseTransaction.delete({ where: { id: apiInsertion.id } });
   const terminal = await request.get(
     `/api/v1/mobile/account/expenses?page=1&categoryId=${paginationCategory.id}&branchId=${branchId}&offset=200`,
     { headers },

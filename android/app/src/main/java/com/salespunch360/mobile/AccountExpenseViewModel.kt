@@ -9,27 +9,29 @@ import java.util.UUID
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.*
 import kotlinx.serialization.json.*
-data class ExpenseState(val recurringTemplateId:String?=null,val recurringOpen:Boolean=false,val recurringRows:List<JsonObject> = emptyList(),val loading:Boolean=false,val saving:Boolean=false,val query:String="",val status:String?=null,val type:String?=null,val categoryId:String?=null,val summary:JsonObject?=null,val total:Int=0,val nextOffset:Int?=null,val rows:List<JsonObject> = emptyList(),val options:JsonObject=buildJsonObject{},val detail:JsonObject?=null,val editing:JsonObject?=null,val requestKey:String=UUID.randomUUID().toString(),val error:String?=null,val message:String?=null,val newCategoryId:String?=null,val categoryOpen:Boolean=false,val downloaded:Pair<String,ByteArray>?=null)
+data class ExpenseState(val recurringTemplateId:String?=null,val recurringOpen:Boolean=false,val recurringRows:List<JsonObject> = emptyList(),val loading:Boolean=false,val saving:Boolean=false,val query:String="",val status:String?=null,val type:String?=null,val categoryId:String?=null,val summary:JsonObject?=null,val total:Int=0,val nextOffset:Int?=null,val nextCursor:String?=null,val rows:List<JsonObject> = emptyList(),val options:JsonObject=buildJsonObject{},val detail:JsonObject?=null,val editing:JsonObject?=null,val requestKey:String=UUID.randomUUID().toString(),val error:String?=null,val message:String?=null,val newCategoryId:String?=null,val categoryOpen:Boolean=false,val downloaded:Pair<String,ByteArray>?=null)
 class AccountExpenseViewModel(app:Application):AndroidViewModel(app){
  private val api=ApiClient(SecureSession(app));private val _state=MutableStateFlow(ExpenseState());val state:StateFlow<ExpenseState> = _state
  private var loadJob:Job?=null;private var detailJob:Job?=null
+ private var contextQuery=""
  init{refresh()}
  fun refresh(){load(false)}
- private var contextQuery=""
  fun context(query:String){contextQuery=query;_state.value=_state.value.copy(recurringTemplateId=null);load(false)}
  fun recurringBills(id:String,branchId:String){contextQuery="templateId=$id&branchId=$branchId";_state.value=_state.value.copy(recurringTemplateId=id,recurringOpen=false,query="",status=null,type=null,categoryId=null);load(false)}
  fun clearRecurringBills(){contextQuery=contextQuery.split("&").filterNot{it.startsWith("templateId=")}.joinToString("&");_state.value=_state.value.copy(recurringTemplateId=null);load(false)}
  private fun load(debounce:Boolean,append:Boolean=false){
   if(append&&_state.value.loading)return
   loadJob?.cancel();val snapshot=_state.value;val offset=if(append)snapshot.nextOffset?:return else 0
+  val queryContext=contextQuery
+  val cursor=if(append)snapshot.nextCursor else null
   loadJob=viewModelScope.launch{
    if(debounce)delay(250)
-   _state.value=_state.value.copy(loading=true,error=null,rows=if(append)snapshot.rows else emptyList(),total=if(append)snapshot.total else 0,nextOffset=if(append)snapshot.nextOffset else null)
+   _state.value=_state.value.copy(loading=true,error=null,rows=if(append)snapshot.rows else emptyList(),total=if(append)snapshot.total else 0,nextOffset=if(append)snapshot.nextOffset else null,nextCursor=cursor)
    try{
     val o=api.expenseOptions()
-    val result=api.expensePage(snapshot.query,snapshot.status,snapshot.type,snapshot.categoryId,offset,contextQuery)
+    val result=api.expensePage(snapshot.query,snapshot.status,snapshot.type,snapshot.categoryId,offset,queryContext,cursor)
     val rows=result["rows"]!!.jsonArray.map{it.jsonObject}
-    _state.value=_state.value.copy(loading=false,options=o,rows=if(append)(snapshot.rows+rows).distinctBy{it.str("id")}else rows,summary=result["summary"] as? JsonObject,total=result["total"]!!.jsonPrimitive.int,nextOffset=result["nextOffset"]?.jsonPrimitive?.intOrNull,error=null)
+    _state.value=_state.value.copy(loading=false,options=o,rows=if(append)(snapshot.rows+rows).distinctBy{it.str("id")}else rows,summary=result["summary"] as? JsonObject,total=result["total"]!!.jsonPrimitive.int,nextOffset=result["nextOffset"]?.jsonPrimitive?.intOrNull,nextCursor=result["nextCursor"]?.jsonPrimitive?.contentOrNull,error=null)
    }catch(e:CancellationException){throw e}catch(e:Exception){fail(e)}
   }
  }
@@ -61,5 +63,5 @@ class AccountExpenseViewModel(app:Application):AndroidViewModel(app){
  fun download(id:String,name:String)=viewModelScope.launch{try{_state.value=_state.value.copy(downloaded=name to api.expenseAttachment(id))}catch(e:Exception){fail(e)}}
  fun consumedDownload(){_state.value=_state.value.copy(downloaded=null)}
  fun attach(id:String,name:String,mime:String,bytes:ByteArray)=viewModelScope.launch{if(_state.value.saving)return@launch;_state.value=_state.value.copy(saving=true,error=null);try{api.uploadExpenseAttachment(id,name,mime,bytes);_state.value=_state.value.copy(saving=false,message="Attachment uploaded.");open(id)}catch(e:Exception){fail(e)}}
- private fun fail(e:Exception){val denied=e is ApiException&&e.status==403;_state.value=_state.value.copy(loading=false,saving=false,rows=if(denied)emptyList()else _state.value.rows,options=if(denied)buildJsonObject{}else _state.value.options,total=if(denied)0 else _state.value.total,nextOffset=if(denied)null else _state.value.nextOffset,error=when{e is IOException->"You're offline. No expense change was confirmed; your inputs were kept.";e is ApiException&&e.serverMessage!=null->e.serverMessage;e is ApiException&&e.status==403->"Permission or module settings do not allow this action.";else->"The server rejected the expense action. Check the fields and try again."})}
+ private fun fail(e:Exception){val denied=e is ApiException&&e.status==403;_state.value=_state.value.copy(loading=false,saving=false,rows=if(denied)emptyList()else _state.value.rows,options=if(denied)buildJsonObject{}else _state.value.options,total=if(denied)0 else _state.value.total,nextOffset=if(denied)null else _state.value.nextOffset,nextCursor=if(denied)null else _state.value.nextCursor,error=when{e is IOException->"You're offline. No expense change was confirmed; your inputs were kept.";e is ApiException&&e.serverMessage!=null->e.serverMessage;e is ApiException&&e.status==403->"Permission or module settings do not allow this action.";else->"The server rejected the expense action. Check the fields and try again."})}
 }

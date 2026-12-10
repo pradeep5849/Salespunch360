@@ -24,6 +24,11 @@ vi.mock("@/lib/account/modules", () => ({ requireAccountModules: m.module }));
 import { expensePageForActor, expenseSummaryForActor } from "./expenses";
 import type { ProjectActor } from "./projects";
 const branch = "00000000-0000-4000-8000-000000000001";
+const mockExpense = {
+  id: branch,
+  transactionDate: new Date("2026-10-01"),
+  createdAt: new Date("2026-10-01T10:00:00Z"),
+};
 const actor = {
   id: "user",
   companyId: "tenant",
@@ -36,7 +41,7 @@ describe("A052 scoped database pagination", () => {
     vi.resetAllMocks();
     m.branches.mockResolvedValue([branch]);
     m.module.mockResolvedValue(undefined);
-    m.rows.mockResolvedValue([{ id: "row" }]);
+    m.rows.mockResolvedValue([mockExpense]);
     m.count.mockResolvedValue(205);
     m.summary.mockResolvedValue([]);
     m.transaction.mockImplementation((queries) => Promise.all(queries));
@@ -96,7 +101,7 @@ describe("A052 scoped database pagination", () => {
     });
   });
   it("provides a terminal page without a false continuation", async () => {
-    m.rows.mockResolvedValue(Array.from({ length: 5 }, (_, id) => ({ id })));
+    m.rows.mockResolvedValue(Array.from({ length: 5 }, () => mockExpense));
     expect(
       (await expensePageForActor(actor, { offset: 200 })).nextOffset,
     ).toBeNull();
@@ -114,6 +119,8 @@ describe("A052 scoped database pagination", () => {
     { type: "WRONG" },
     { offset: -1 },
     { limit: 201 },
+    { cursor: "invalid" },
+    { direction: "invalid" },
   ])("rejects invalid common filters %j", async (query) => {
     await expect(expensePageForActor(actor, query)).rejects.toThrow();
     expect(m.rows).not.toHaveBeenCalled();

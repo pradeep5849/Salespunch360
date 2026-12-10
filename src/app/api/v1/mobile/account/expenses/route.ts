@@ -23,6 +23,8 @@ export async function GET(r: Request) {
         "branchId",
         "scope",
         "offset",
+        "cursor",
+        "direction",
         "limit",
       ].flatMap((key) => {
         const value = u.searchParams.get(key);
