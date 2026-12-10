@@ -1,10 +1,34 @@
 package com.salespunch360.mobile.account
 
+import com.salespunch360.mobile.AccountReportState
+import com.salespunch360.mobile.withRouteFilters
 import kotlinx.serialization.json.*
 import org.junit.Assert.*
 import org.junit.Test
 
 class AccountReportDataTest {
+    @Test fun reportDeepLinksKeepEntityContextAndClearStaleFilters() {
+        val route = mapOf(
+            "branchId" to "branch", "projectId" to "project", "ledgerId" to "ledger",
+            "customerId" to "customer", "vendorId" to "vendor", "ownerId" to "owner",
+            "productId" to "product", "asOf" to "2026-12-10",
+        )
+        val state = AccountReportState(itemSearch = "old").withRouteFilters(route::get)
+        assertEquals("branch", state.branchId)
+        assertEquals("project", state.projectId)
+        assertEquals("ledger", state.ledgerId)
+        assertEquals("customer", state.customerId)
+        assertEquals("vendor", state.vendorId)
+        assertEquals("owner", state.ownerId)
+        assertEquals("product", state.productId)
+        assertEquals("2026-12-10", state.to)
+        assertEquals("", state.itemSearch)
+        val next = state.withRouteFilters(mapOf("ledgerId" to "another-ledger")::get)
+        assertEquals("another-ledger", next.ledgerId)
+        assertEquals("", next.projectId)
+        assertEquals("", next.ownerId)
+    }
+
     @Test fun asOfReportsMatchWebWithoutAnInventedFromDate(){
         for(report in listOf("stock-category","stock-summary","low-stock-summary","item-serial","item-batch")){
             assertEquals(mapOf("to" to "2026-11-01"),accountReportRequestFilters(buildJsonObject{},report,mapOf("from" to "2026-11-01","to" to "2026-11-01")))
