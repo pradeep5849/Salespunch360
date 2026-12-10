@@ -34,7 +34,7 @@ describe("A11-A14 runtime closure", () => {
     );
     expect(s).toContain("projectRecordScope");
     expect(route).toContain('requirePermission("ACCOUNT_REPORTS")');
-    expect(route).toContain("runFinancialReport(report,filter)");
+    expect(route).toMatch(/runFinancialReport\(report,\s*filter\)/);
   });
   it("hardens same-company historical relations forward-only", () => {
     const s = read(

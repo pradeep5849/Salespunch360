@@ -1,5 +1,6 @@
 import { beforeEach, it, expect, vi } from "vitest";
 import { NextRequest } from "next/server";
+import { z } from "zod";
 const m = vi.hoisted(() => ({ run: vi.fn(), permission: vi.fn() }));
 vi.mock("@/lib/auth/authorization", () => ({
   requirePermission: m.permission,
@@ -44,17 +45,39 @@ for (const format of ["csv", "xlsx", "pdf"])
   });
 it("does not silently discard unknown business filters", async () => {
   m.run.mockRejectedValue(new Error("REPORT_FILTER_NOT_SUPPORTED"));
-  await expect(
-    GET(
-      new NextRequest(
-        "http://localhost/api/account/reports/sale-report/csv?generate=1&foreignScope=untrusted",
-      ),
-      { params: Promise.resolve({ report: "sale-report", format: "csv" }) },
+  const response = await GET(
+    new NextRequest(
+      "http://localhost/api/account/reports/sale-report/csv?generate=1&foreignScope=untrusted",
     ),
-  ).rejects.toThrow("REPORT_FILTER_NOT_SUPPORTED");
+    { params: Promise.resolve({ report: "sale-report", format: "csv" }) },
+  );
+  expect(response.status).toBe(400);
+  expect(await response.json()).toMatchObject({ error: "INVALID_REPORT_FILTER" });
   expect(m.run).toHaveBeenCalledWith("sale-report", {
     foreignScope: "untrusted",
   });
+});
+it.each(["csv", "xlsx", "pdf"])("returns an actionable validation error for an invalid %s filter", async (format) => {
+  m.run.mockImplementationOnce(async (_report, values) =>
+    z.object({ branchId: z.string().uuid() }).parse(values),
+  );
+  const response = await GET(
+    new NextRequest(`http://localhost/api/account/reports/profit-loss/${format}?branchId=invalid-branch-id`),
+    { params: Promise.resolve({ report: "profit-loss", format }) },
+  );
+  expect(response.status).toBe(400);
+  expect(await response.json()).toEqual({
+    error: "INVALID_REPORT_FILTER",
+    message: "Check the report filters and try again.",
+  });
+});
+it("preserves unexpected errors for the server error handler", async () => {
+  const unexpected = new Error("service unavailable");
+  m.run.mockRejectedValueOnce(unexpected);
+  await expect(GET(
+    new NextRequest("http://localhost/api/account/reports/profit-loss/csv"),
+    { params: Promise.resolve({ report: "profit-loss", format: "csv" }) },
+  )).rejects.toBe(unexpected);
 });
 it("returns a clear bounded-result response for an oversized profitability export", async () => {
   m.run.mockRejectedValue(new Error("REPORT_RESULT_LIMIT_EXCEEDED"));
