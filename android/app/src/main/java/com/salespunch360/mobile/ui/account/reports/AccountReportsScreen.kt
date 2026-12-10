@@ -199,6 +199,7 @@ fun AccountReportsScreen(initial: String?, padding: PaddingValues, vm: AccountRe
                 }
             } else if(state.report in setOf("invoices","customers")) {
                 val rows=accountReportRows(data)
+                val partyIdColumn=accountReportColumns(data).indexOf("Party ID")
                 if(rows.isEmpty()) Text("No profit records match the selected filters.")
                 if(rows.isNotEmpty()) LazyColumn(Modifier.fillMaxWidth().heightIn(max=600.dp),verticalArrangement=Arrangement.spacedBy(12.dp)) {
                     itemsIndexed(rows) { index,row ->
@@ -206,6 +207,9 @@ fun AccountReportsScreen(initial: String?, padding: PaddingValues, vm: AccountRe
                         Card(Modifier.fillMaxWidth().clickable(enabled=link!=null){link?.let(onNavigate)}) { Column(Modifier.padding(16.dp)) {
                             Text(row.getOrNull(0).orEmpty(),style=MaterialTheme.typography.titleMedium,modifier=Modifier.semantics{heading()})
                             if(state.report=="invoices") {Text(row.getOrNull(7).orEmpty());Text(row.getOrNull(6).orEmpty());Text(row.getOrNull(8).orEmpty().replace('_',' '))}
+                            if(state.report=="customers") row.getOrNull(partyIdColumn)?.takeIf{it.isNotBlank()}?.let {
+                                Text("Party ID: $it",style=MaterialTheme.typography.bodySmall)
+                            }
                             Text("Revenue (excluding tax): ${row.getOrNull(2).orEmpty()}")
                             Text("Profit / Loss: ${row.getOrNull(4).orEmpty()}",fontWeight=FontWeight.Bold)
                             Text("Quantity: ${row.getOrNull(1).orEmpty()}",style=MaterialTheme.typography.bodySmall)
