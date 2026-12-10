@@ -19,8 +19,14 @@ import com.salespunch360.mobile.CustomerReceiptViewModel
 fun AdvanceApplicationScreen(padding: PaddingValues,duplicateId:String?=null, initialProjectId:String?=null, requestedType:String?=null, initialBranchId:String?=null, vm: CustomerReceiptViewModel = viewModel()) {
     var preview by remember{mutableStateOf<com.salespunch360.mobile.ReceiptRow?>(null)}
     val state = vm.state.collectAsStateWithLifecycle().value
-    LaunchedEffect(state.loading,initialProjectId,requestedType){vm.initialRoute(initialProjectId,requestedType,initialBranchId)}
-    LaunchedEffect(duplicateId,state.loading){vm.duplicate(duplicateId)}
+    LaunchedEffect(state.loading,initialProjectId,requestedType,initialBranchId){vm.initialRoute(initialProjectId,requestedType,initialBranchId)}
+    LaunchedEffect(duplicateId,state.loading,requestedType,state.allowedTypes){
+     if (requestedType == null || requestedType in state.allowedTypes) vm.duplicate(duplicateId)
+ }
+ if (requestedType != null && !state.loading && requestedType !in state.allowedTypes) {
+     Text(state.error ?: "Requested customer payment type is unavailable for this account.", Modifier.padding(padding).padding(16.dp))
+     return
+ }
     val customers = state.customers.filter { it.branchId == state.branchId }
     val projects = state.projects.filter { it.branchId == state.branchId && state.projectCustomers[it.id] == state.customerId }
     val invoices = state.invoices.filter { it.branchId == state.branchId && it.customerId == state.customerId && it.projectId == state.projectId }

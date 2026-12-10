@@ -65,7 +65,7 @@ data class ReceiptState(
 )
 
 class CustomerReceiptViewModel(app: Application) : AndroidViewModel(app) {
-    private var initialRouteApplied=false
+    private var initialRouteKey: Triple<String?, String?, String?>? = null
     private val api = ApiClient(SecureSession(app))
     private val _state = MutableStateFlow(ReceiptState())
     val state: StateFlow<ReceiptState> = _state
@@ -128,9 +128,27 @@ class CustomerReceiptViewModel(app: Application) : AndroidViewModel(app) {
     private var accountCreationKey=UUID.randomUUID().toString()
     fun createAccount(name:String,type:String,done:()->Unit){val s=_state.value;if(s.saving)return;_state.value=s.copy(saving=true,error=null);viewModelScope.launch{try{val row=api.moneyAction("accounts",buildJsonObject{put("branchId",s.branchId);put("name",name);put("type",type);put("creationRequestKey",accountCreationKey)}).jsonObject;accountCreationKey=UUID.randomUUID().toString();_state.value=s.copy(saving=false,moneyAccountId=row.str("id"),mode=if(type=="CASH")"CASH"else"BANK");refresh();done()}catch(e:Exception){_state.value=s.copy(saving=false,error=errorText(e))}}}
     fun initialRoute(projectId:String?,requestedType:String?,branchId:String?=null){
-        val s=_state.value;if(s.loading||initialRouteApplied)return;initialRouteApplied=true
-        val project=s.projects.find{it.id==projectId}
-        _state.value=s.copy(type=if(requestedType!="APPLY_ADVANCE"&&"CUSTOMER_RECEIPT" in s.allowedTypes)"CUSTOMER_RECEIPT"else requestedType?.takeIf{it in s.allowedTypes}?:s.type.takeIf{it in s.allowedTypes}?:s.allowedTypes.firstOrNull().orEmpty(),projectId=project?.id.orEmpty(),branchId=project?.branchId?:s.branches.find{it.id==branchId}?.id?:s.branchId,customerId=project?.let{s.projectCustomers[it.id]}.orEmpty(),billingName=project?.let{projectRow->s.customers.find{it.id==s.projectCustomers[projectRow.id]}?.name}.orEmpty())
+        val s = _state.value
+        val routeKey = Triple(projectId, requestedType, branchId)
+        if (s.loading || s.saving || s.uncertain || routeKey == initialRouteKey) return
+        initialRouteKey = routeKey
+        val project = s.projects.find { it.id == projectId }
+        val customerId = project?.let { s.projectCustomers[it.id] }.orEmpty()
+        val selected = com.salespunch360.mobile.account.initialCustomerPaymentType(requestedType, s.allowedTypes, s.type)
+        _state.value = s.copy(
+            type = selected,
+            projectId = project?.id.orEmpty(),
+            branchId = project?.branchId ?: s.branches.find { it.id == branchId }?.id ?: s.branchId,
+            customerId = customerId,
+            billingName = s.customers.find { it.id == customerId }?.name.orEmpty(),
+            invoiceId = "",
+            advanceId = "",
+            links = emptyMap(),
+            discountAmount = "",
+            error = if (requestedType != null && selected.isBlank()) {
+                "Requested customer payment type is unavailable for this account."
+            } else s.error,
+        )
         loadReview()
     }
     private var duplicateApplied:String?=null

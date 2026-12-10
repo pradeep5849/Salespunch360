@@ -22,8 +22,14 @@ import java.math.BigDecimal
 fun CustomerReceiptScreen(padding:PaddingValues,duplicateId:String?=null,initialProjectId:String?=null,requestedType:String?=null,initialBranchId:String?=null,vm:CustomerReceiptViewModel=viewModel()){
  if(requestedType=="APPLY_ADVANCE"){AdvanceApplicationScreen(padding,duplicateId,initialProjectId,requestedType,initialBranchId,vm);return}
  val s=vm.state.collectAsStateWithLifecycle().value
- LaunchedEffect(s.loading,initialProjectId,requestedType){vm.initialRoute(initialProjectId,requestedType,initialBranchId)}
- LaunchedEffect(duplicateId,s.loading){vm.duplicate(duplicateId)}
+ LaunchedEffect(s.loading,initialProjectId,requestedType,initialBranchId){vm.initialRoute(initialProjectId,requestedType,initialBranchId)}
+ LaunchedEffect(duplicateId,s.loading,requestedType,s.allowedTypes){
+     if (requestedType == null || requestedType in s.allowedTypes) vm.duplicate(duplicateId)
+ }
+ if (requestedType != null && !s.loading && requestedType !in s.allowedTypes) {
+     Text(s.error ?: "Requested customer payment type is unavailable for this account.", Modifier.padding(padding).padding(16.dp))
+     return
+ }
  var query by remember{mutableStateOf("")};var editor by remember{mutableStateOf<String?>(null)};var name by remember{mutableStateOf("")};var phone by remember{mutableStateOf("")};var accountType by remember{mutableStateOf("CASH")};var more by remember{mutableStateOf(false)}
  var draftLinks by remember{mutableStateOf<Map<String,String>>(emptyMap())};var draftAmount by remember{mutableStateOf("")}
  val invoices=s.invoices.filter{it.branchId==s.branchId&&it.customerId==s.customerId&&(s.projectId.isBlank()||it.projectId==s.projectId)}
@@ -32,7 +38,7 @@ fun CustomerReceiptScreen(padding:PaddingValues,duplicateId:String?=null,initial
  val locked=s.loading||s.saving||s.uncertain
  Scaffold(modifier=Modifier.padding(padding),bottomBar={Surface(tonalElevation=3.dp){Row(Modifier.fillMaxWidth().padding(10.dp),horizontalArrangement=Arrangement.spacedBy(8.dp)){OutlinedButton(onClick=vm::saveAndNew,enabled=!s.loading&&!s.saving,modifier=Modifier.weight(1f)){Text("Save & New")};Button(onClick={vm.save()},enabled=!s.loading&&!s.saving,modifier=Modifier.weight(1f)){Text(if(s.saving)"Saving…"else"Save")};Box{TextButton(onClick={more=true},enabled=!s.loading&&!s.saving){Text("⋮")};DropdownMenu(expanded=more,onDismissRequest={more=false}){DropdownMenuItem(text={Text("Share")},onClick={more=false;vm.save()});DropdownMenuItem(text={Text("Print")},onClick={more=false;vm.save()})}}}}}){inner->
  LazyColumn(Modifier.fillMaxSize().padding(inner),contentPadding=PaddingValues(16.dp),verticalArrangement=Arrangement.spacedBy(12.dp)){
-  item{Text("Payment-In",style=MaterialTheme.typography.headlineSmall);if(s.companyName.isNotBlank())Text("Firm: ${s.companyName}")}
+  item{Text(if (s.type == "CUSTOMER_ADVANCE") "Customer advance" else "Payment-In",style=MaterialTheme.typography.headlineSmall);if(s.companyName.isNotBlank())Text("Firm: ${s.companyName}")}
   if(s.loading)item{LinearProgressIndicator(Modifier.fillMaxWidth())}
   s.error?.let{item{Text(it,color=MaterialTheme.colorScheme.error)}};s.message?.let{item{Text(it)}}
   item{Text("Receipt No.: ${if(full)s.receiptNumber.ifBlank{"Assigned when saved"}else s.advanceNumber.ifBlank{"Assigned when saved"}}");Text("Preview only; confirmed number is assigned when saved.",style=MaterialTheme.typography.bodySmall);OutlinedTextField(s.date,{value->vm.update{it.copy(date=value)}},enabled=!locked,label={Text("Date (YYYY-MM-DD)")},modifier=Modifier.fillMaxWidth())}

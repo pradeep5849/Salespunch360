@@ -1,8 +1,23 @@
 package com.salespunch360.mobile.account
 
-/** Return only supported vendor settlement types from a native deep-link path. */
-fun nativeVendorPaymentType(path: String): String? {
+private fun nativeMoneyType(path: String): String? {
     if (path.substringBefore('?') != "/workspace/account/transactions/money") return null
-    val requested = Regex("(?:\\?|&)type=([A-Z_]+)").find(path)?.groupValues?.get(1)
-    return requested?.takeIf { it == "VENDOR_PAYMENT" || it == "VENDOR_ADVANCE" }
+    return Regex("(?:\\?|&)type=([A-Z_]+)(?:&|$)").find(path)?.groupValues?.get(1)
+}
+
+fun nativeVendorPaymentType(path: String): String? =
+    nativeMoneyType(path)?.takeIf { it == "VENDOR_PAYMENT" || it == "VENDOR_ADVANCE" }
+
+fun nativeCustomerPaymentType(path: String): String? =
+    nativeMoneyType(path)?.takeIf {
+        it == "CUSTOMER_RECEIPT" || it == "CUSTOMER_ADVANCE" || it == "APPLY_ADVANCE"
+    }
+
+internal fun initialCustomerPaymentType(
+    requestedType: String?,
+    allowedTypes: List<String>,
+    currentType: String,
+): String {
+    if (requestedType != null) return requestedType.takeIf(allowedTypes::contains).orEmpty()
+    return currentType.takeIf(allowedTypes::contains) ?: allowedTypes.firstOrNull().orEmpty()
 }
