@@ -103,9 +103,23 @@ jobs:
       - uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4
         with:
           packages: platform-tools
-      - name: Android unit tests and lint
+      - name: Android release unit tests, lint and unsigned APK
         working-directory: android
-        run: ./gradlew testReleaseUnitTest lintRelease --no-daemon
+        run: ./gradlew testReleaseUnitTest lintRelease assembleRelease --no-daemon
+      - name: Verify unsigned APK archive
+        working-directory: android/app/build/outputs/apk/release
+        run: |
+          unzip -tq app-release-unsigned.apk
+          sha256sum app-release-unsigned.apk | tee apk.sha256
+      - name: Retain unsigned verification APK
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: android-unsigned-release-apk
+          path: |
+            android/app/build/outputs/apk/release/app-release-unsigned.apk
+            android/app/build/outputs/apk/release/apk.sha256
+          if-no-files-found: error
+          retention-days: 7
 
   migration:
     runs-on: ubuntu-latest
