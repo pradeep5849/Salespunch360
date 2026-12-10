@@ -5,6 +5,7 @@ import com.salespunch360.mobile.account.nativeCustomerPaymentType
 import com.salespunch360.mobile.account.nativePurchaseType
 import com.salespunch360.mobile.account.nativeVendorPaymentType
 import com.salespunch360.mobile.account.purchaseInitialLineType
+import com.salespunch360.mobile.account.purchaseInitialPurpose
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
@@ -23,6 +24,12 @@ class TransactionRouteTypesTest {
     @Test fun `job work purchase starts with a subcontract line`() {
         assertEquals("SUBCONTRACT", purchaseInitialLineType("SUBCONTRACT_PURCHASE"))
         assertEquals("MATERIAL", purchaseInitialLineType("PURCHASE_BILL"))
+    }
+
+    @Test fun `subcontract drafts default to a non-stock purpose and preserve a selected project`() {
+        assertEquals("GENERAL_OFFICE", purchaseInitialPurpose("SUBCONTRACT_PURCHASE", false))
+        assertEquals("PROJECT", purchaseInitialPurpose("SUBCONTRACT_PURCHASE", true))
+        assertEquals("INVENTORY_SALES", purchaseInitialPurpose("PURCHASE_BILL", false))
     }
 
     @Test fun `vendor payment deep link preserves an allowed advance type`() {

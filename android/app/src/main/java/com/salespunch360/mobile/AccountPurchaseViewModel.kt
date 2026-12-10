@@ -107,7 +107,7 @@ class AccountPurchaseViewModel(app: Application) : AndroidViewModel(app) {
                 lines = listOf(SalesLineDraft(lineType = purchaseInitialLineType(type))),
                 taxMode=purchaseInitialTaxMode(_state.value.accountSettings),
                 branchId = project?.branchId ?: _state.value.branches.firstOrNull{it.id==initialBranchId}?.id ?: _state.value.branches.firstOrNull()?.id.orEmpty(),
-                purpose=if(projectId.isNullOrBlank())"INVENTORY_SALES" else "PROJECT",
+                purpose=purchaseInitialPurpose(type, project != null),
                 projectId=projectId.orEmpty(),
                 notes=purchaseDefaultTerms(_state.value.accountSettings,type,!projectId.isNullOrBlank())
             )

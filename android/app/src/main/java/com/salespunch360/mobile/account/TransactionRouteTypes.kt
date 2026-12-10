@@ -9,3 +9,9 @@ fun nativePurchaseType(path: String): String? {
 }
 
 fun purchaseInitialLineType(type: String) = if (type == "SUBCONTRACT_PURCHASE") "SUBCONTRACT" else "MATERIAL"
+
+internal fun purchaseInitialPurpose(type: String, hasProject: Boolean) = when {
+    hasProject -> "PROJECT"
+    type == "SUBCONTRACT_PURCHASE" -> "GENERAL_OFFICE"
+    else -> "INVENTORY_SALES"
+}
