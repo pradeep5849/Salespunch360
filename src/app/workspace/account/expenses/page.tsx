@@ -37,6 +37,8 @@ async function loadExpensePage(
       branchId:
         scoped.context.mode === "BRANCH" ? scoped.context.branchId : undefined,
       offset: query.offset ?? 0,
+      cursor: query.cursor || undefined,
+      direction: query.direction || undefined,
     };
     const data = await expensePageForActor(
       { ...actor, companyId: actor.companyId! },
@@ -64,7 +66,7 @@ async function loadExpensePage(
     const scopeQuery = scoped.context.mode === "BRANCH"
       ? `branchId=${scoped.context.branchId}`
       : "scope=all";
-    const href = (offset: number) => {
+    const href = (offset: number, cursor: string | null, direction: "next" | "previous") => {
       const params = new URLSearchParams();
       for (const key of [
         "q",
@@ -78,7 +80,12 @@ async function loadExpensePage(
         if (query[key]) params.set(key, query[key]!);
       }
       for (const [key, value] of new URLSearchParams(scopeQuery)) params.set(key, value);
-      params.set("offset", String(offset));
+      if (cursor) {
+        params.set("cursor", cursor);
+        params.set("direction", direction);
+      } else {
+        params.set("offset", String(offset));
+      }
       return `/workspace/account/expenses?${params}`;
     };
     return {
@@ -296,14 +303,14 @@ export default async function Page({
             of {data.total} transactions
           </p>
           {data.offset > 0 && (
-            <Link href={href(Math.max(0, data.offset - data.limit))}>
+            <Link href={href(Math.max(0, data.offset - data.limit), data.previousCursor, "previous")}>
               Previous page
             </Link>
           )}
           {data.nextOffset !== null && (
             <>
               {" "}
-              · <Link href={href(data.nextOffset)}>Next page</Link>
+              · <Link href={href(data.nextOffset, data.nextCursor, "next")}>Next page</Link>
             </>
           )}
         </nav>

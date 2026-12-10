@@ -171,9 +171,17 @@ class ApiClient(private val session:SecureSession,private val pinnedToken:String
  suspend fun uploadItemPhoto(kind:String,id:String,mime:String,bytes:ByteArray)=multipart("api/v1/mobile/account/item-photos/$kind/$id","photo","item-photo",mime,bytes,emptyMap())
  suspend fun saveExpenseItem(name:String,requestKey:String,photoName:String?,photoMime:String?,photo:ByteArray?)=json.parseToJsonElement(multipart("api/v1/mobile/account/expense-items","photo",photoName?:"empty",photoMime?:"application/octet-stream",photo?:ByteArray(0),mapOf("name" to name,"requestKey" to requestKey))).jsonObject
  suspend fun expenseOptions()=json.parseToJsonElement(call("api/v1/mobile/account/expenses/options")).jsonObject
- suspend fun expensePage(q:String="",status:String?=null,type:String?=null,categoryId:String?=null,offset:Int=0,contextQuery:String=""):JsonObject{
+ suspend fun expensePage(q:String="",status:String?=null,type:String?=null,categoryId:String?=null,offset:Int=0,contextQuery:String="",cursor:String?=null):JsonObject{
   val context=android.net.Uri.parse("https://local.invalid/?$contextQuery")
-  val query=buildList{add("page=1");add("offset=$offset");if(q.isNotBlank())add("q=${enc(q)}");status?.let{add("status=${enc(it)}")};type?.let{add("type=${enc(it)}")};categoryId?.let{add("categoryId=${enc(it)}")};listOf("branchId","scope").forEach{key->context.getQueryParameter(key)?.let{add("$key=${enc(it)}")}}}.joinToString("&")
+  val query=buildList {
+   add("page=1")
+   add(expenseContinuationQuery(offset,cursor))
+   if(q.isNotBlank())add("q=${enc(q)}")
+   status?.let{add("status=${enc(it)}")}
+   type?.let{add("type=${enc(it)}")}
+   categoryId?.let{add("categoryId=${enc(it)}")}
+   listOf("branchId","scope","templateId").forEach{key->context.getQueryParameter(key)?.let{add("$key=${enc(it)}")}}
+  }.joinToString("&")
   return json.parseToJsonElement(call("api/v1/mobile/account/expenses?$query")).jsonObject
  }
  suspend fun expenses(q:String="",status:String?=null)=json.parseToJsonElement(call("api/v1/mobile/account/expenses"+buildList{if(q.isNotBlank())add("q=${enc(q)}");status?.let{add("status=${enc(it)}")}}.joinToString("&",prefix="?").takeIf{it!="?"}.orEmpty())).jsonArray
@@ -329,3 +337,8 @@ class ApiClient(private val session:SecureSession,private val pinnedToken:String
 }
 class ApiException(val status:Int,val code:String?=null,val distanceMeters:Double?=null,val serverMessage:String?=null):Exception("API request failed")
 class ForbiddenMobileRoleException:Exception("Mobile role is not allowed")
+
+
+internal fun expenseContinuationQuery(offset: Int, cursor: String?): String =
+    if (cursor == null) "offset=$offset"
+    else "cursor=${java.net.URLEncoder.encode(cursor, "UTF-8")}"
