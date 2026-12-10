@@ -28,6 +28,7 @@ jobs:
         run: >-
           npx vitest run
           src/lib/security/request-body.test.ts
+          src/app/api/pre-auth-body-limits.test.ts
           src/app/api/v1/mobile/multipart-limits.routes.test.ts
           src/app/api/billing/cashfree/webhook
           src/lib/reports/exceljs-archive-compatibility.test.ts

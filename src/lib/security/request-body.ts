@@ -43,3 +43,8 @@ export async function readBoundedMultipart(request: Request, limit: number) {
     throw new SyntaxError("Invalid multipart request");
   }
 }
+
+export async function readBoundedJson(request: Request): Promise<unknown> {
+  const bytes = await readBoundedBody(request, 64 * 1024);
+  return JSON.parse(new TextDecoder().decode(bytes));
+}
