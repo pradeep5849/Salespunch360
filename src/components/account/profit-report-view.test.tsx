@@ -11,7 +11,7 @@ it("A203-F01 shows each saved party ID on compact profitability cards", () => {
       ["Same party name", "1", "100", "0", "100", "100.00", "party-second"],
     ],
   }} />);
-  const cards = [...html.matchAll(/<article>(.*?)<\/article>/gs)].map(match => match[1]);
+  const cards = [...html.matchAll(/<article>([\s\S]*?)<\/article>/g)].map(match => match[1]);
   expect(cards).toHaveLength(2);
   expect(cards[0]).toContain("Party ID: party-first");
   expect(cards[1]).toContain("Party ID: party-second");
