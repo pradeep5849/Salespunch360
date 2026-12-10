@@ -1,5 +1,7 @@
 package com.salespunch360.mobile
 
+import com.salespunch360.mobile.account.initialCustomerPaymentType
+import com.salespunch360.mobile.account.nativeCustomerPaymentType
 import com.salespunch360.mobile.account.nativePurchaseType
 import com.salespunch360.mobile.account.nativeVendorPaymentType
 import com.salespunch360.mobile.account.purchaseInitialLineType
@@ -28,5 +30,19 @@ class TransactionRouteTypesTest {
         assertEquals("VENDOR_PAYMENT", nativeVendorPaymentType("/workspace/account/transactions/money?branchId=branch&type=VENDOR_PAYMENT"))
         assertNull(nativeVendorPaymentType("/workspace/account/transactions/money?type=CUSTOMER_ADVANCE"))
         assertNull(nativeVendorPaymentType("/workspace/account/transactions/money/new?type=VENDOR_ADVANCE"))
+    }
+    @Test fun `customer payment links accept type after branch and reject unrelated paths`() {
+        assertEquals("CUSTOMER_ADVANCE", nativeCustomerPaymentType("/workspace/account/transactions/money?branchId=branch&type=CUSTOMER_ADVANCE"))
+        assertEquals("APPLY_ADVANCE", nativeCustomerPaymentType("/workspace/account/transactions/money?type=APPLY_ADVANCE"))
+        assertNull(nativeCustomerPaymentType("/workspace/account/transactions/money/new?type=CUSTOMER_ADVANCE"))
+        assertNull(nativeCustomerPaymentType("/workspace/account/transactions/money?type=CUSTOMER_ADVANCE1"))
+    }
+
+    @Test fun `customer payment starts with the allowed requested type`() {
+        val allowed = listOf("CUSTOMER_RECEIPT", "CUSTOMER_ADVANCE", "APPLY_ADVANCE")
+        assertEquals("CUSTOMER_ADVANCE", initialCustomerPaymentType("CUSTOMER_ADVANCE", allowed, "CUSTOMER_RECEIPT"))
+        assertEquals("APPLY_ADVANCE", initialCustomerPaymentType("APPLY_ADVANCE", allowed, "CUSTOMER_RECEIPT"))
+        assertEquals("CUSTOMER_RECEIPT", initialCustomerPaymentType(null, allowed, "CUSTOMER_RECEIPT"))
+        assertEquals("", initialCustomerPaymentType("CUSTOMER_ADVANCE", listOf("CUSTOMER_RECEIPT"), "CUSTOMER_RECEIPT"))
     }
 }

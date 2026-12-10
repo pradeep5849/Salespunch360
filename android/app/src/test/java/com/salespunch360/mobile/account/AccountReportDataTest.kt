@@ -164,6 +164,14 @@ class AccountReportDataTest {
         assertEquals(listOf("18/10/2026","Customer","CREDIT_NOTE"),row.drop(6))
         assertEquals("/workspace/account/sales/$id",accountReportDestination(accountReportLinks(data).single()))
     }
+    @Test fun partyProfitRetainsDifferentIdsForIdenticalNames() {
+        val data = Json.parseToJsonElement(
+            """{"columns":["Party","Party ID"],"rows":[["Same name","first-id"],["Same name","second-id"]]}"""
+        ).jsonObject
+        val partyIdColumn = accountReportColumns(data).indexOf("Party ID")
+        val partyIds = accountReportRows(data).map { row -> row.getOrNull(partyIdColumn) }
+        assertEquals(listOf("first-id", "second-id"), partyIds)
+    }
     @Test fun orderReportsRetainExplicitTypeStatusAndSafeDestination(){
         val options=Json.parseToJsonElement("""{"catalogue":[{"key":"order-items","filters":["orderType","orderStatus","customerId","vendorId"]}]}""").jsonObject
         assertEquals(mapOf("orderType" to "PURCHASE_ORDER","orderStatus" to "OPEN","vendorId" to "vendor"),accountReportRequestFilters(options,"order-items",mapOf("orderType" to "PURCHASE_ORDER","orderStatus" to "OPEN","vendorId" to "vendor","productId" to "stale")))
