@@ -15,7 +15,7 @@ export default async function CustomersPage({searchParams}:{searchParams:Promise
   if(!user.companyId)throw new Error("Company access required");
   const branches=await operationalBranchContext({...user,companyId:user.companyId});
   const canManage=user.salesRole==="PRIMARY_ADMIN"||user.salesRole==="ADMIN";
-  const canCreateLead=canManage||(user.salesRole==="MANAGER"&&user.managerType==="FIELD_MANAGER");
+  const canCreateLead=canManage||user.salesRole==="MANAGER";
   const loaded=await searchCustomersForCompany(user.companyId,q,canManage?null:user.id,branches.branchIds,window.page,window.take);
   const result=pageResult(loaded,{page:window.page,pageSize:window.pageSize}),unassigned=result.items;
   const assignees=user.salesRole==="PRIMARY_ADMIN"||user.salesRole==="ADMIN"?await db.user.findMany({where:{companyId:user.companyId,isActive:true,salesAccessActive:true,OR:[{salesRole:"SALES"},{salesRole:"MANAGER",managerType:"FIELD_MANAGER"}]},select:{id:true,name:true,salesRole:true,branchAccessScope:true,branchAccesses:{select:{branchId:true}}},orderBy:[{name:"asc"},{id:"asc"}]}):[];

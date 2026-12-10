@@ -1,5 +1,6 @@
 import { saveTaxCatalogEntry } from "@/lib/account/tax-catalog";
 import { revalidatePath } from "next/cache";
+import { ZodError } from "zod";
 import {
   TaxListReference,
   type CustomTaxGroup,
@@ -19,6 +20,7 @@ async function saveEntry(kind: "RATE" | "GROUP", form: FormData) {
       form,
     );
   } catch (error) {
+    if (error instanceof ZodError) return { saveError: "TAX_CATALOG_INVALID_INPUT" };
     if (
       error instanceof Error &&
       ["TAX_CATALOG_FULL", "TAX_GROUP_SPLIT_MUST_MATCH_RATE"].includes(

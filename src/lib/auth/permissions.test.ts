@@ -104,6 +104,19 @@ describe("static module permission matrix", () => {
     });
   });
 
+  it("lets both Manager types create team leads without granting customer management or personal field permissions", () => {
+    for (const managerType of ["FIELD_MANAGER", "MANAGER_ONLY"] as const) {
+      const manager = sales("MANAGER", { managerType });
+      expect(canMutate(manager, "SALES_LEAD_CREATE")).toBe(true);
+      expect(canMutate(manager, "SALES_CUSTOMERS")).toBe(false);
+      expect(canMutate({ ...manager, salesAccessActive: false }, "SALES_LEAD_CREATE")).toBe(false);
+    }
+    const officeManager = sales("MANAGER", { managerType: "MANAGER_ONLY" });
+    expect(canMutate(officeManager, "SALES_LEADS")).toBe(false);
+    expect(canMutate(officeManager, "SALES_CHECK_INS")).toBe(false);
+    expect(canMutate(sales("SALES"), "SALES_LEAD_CREATE")).toBe(false);
+  });
+
   it("allows Sales administrators to manage targets, leads and follow-ups without opening check-ins", () => {
     expect(canMutate(sales("PRIMARY_ADMIN"), "SALES_TARGETS")).toBe(true);
     expect(canMutate(sales("ADMIN"), "SALES_TARGETS")).toBe(true);
