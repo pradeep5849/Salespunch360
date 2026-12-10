@@ -2,7 +2,7 @@ import {Prisma,type ExpenseTransaction} from "@prisma/client";
 import {db} from "@/lib/db";
 import {AuthorizationError} from "@/lib/auth/authorization";
 import {requireAccountModules} from "../modules";
-import {economicDocumentsAt} from "../commercial-report-policy";
+import {gstDocumentsInPeriod} from "../commercial-report-policy";
 import {postedJournalAt} from "../settlement-policy";
 import type {FinancialReportContext,ReportResult} from "./service";
 const D=Prisma.Decimal.clone({precision:48});
@@ -25,7 +25,7 @@ export async function gstRateReport(c:FinancialReportContext):Promise<ReportResu
   }
   let cursor:string|undefined;
   for(;;){
-   const docs=await tx.commercialDocument.findMany({where:{companyId:c.actor.companyId,...c.branch,...economicDocumentsAt(c.to),issueDate:{gte:c.from,lte:c.to},type:{in:["SALES_INVOICE","CREDIT_NOTE","PURCHASE_BILL","DEBIT_NOTE"]}},select:{id:true,type:true,cgstTotal:true,sgstTotal:true,igstTotal:true,cessTotal:true,lines:{select:{taxRate:true,cessRate:true,cgstAmount:true,sgstAmount:true,igstAmount:true,cessAmount:true}}},orderBy:[{issueDate:"asc"},{createdAt:"asc"},{id:"asc"}],take:1000,...(cursor?{cursor:{id:cursor},skip:1}:{})});
+   const docs=await tx.commercialDocument.findMany({where:{companyId:c.actor.companyId,...c.branch,...gstDocumentsInPeriod(c.from,c.to),type:{in:["SALES_INVOICE","CREDIT_NOTE","PURCHASE_BILL","DEBIT_NOTE"]}},select:{id:true,type:true,cgstTotal:true,sgstTotal:true,igstTotal:true,cessTotal:true,lines:{select:{taxRate:true,cessRate:true,cgstAmount:true,sgstAmount:true,igstAmount:true,cessAmount:true}}},orderBy:[{issueDate:"asc"},{createdAt:"asc"},{id:"asc"}],take:1000,...(cursor?{cursor:{id:cursor},skip:1}:{})});
    for(const doc of docs){
     const incoming=doc.type==="SALES_INVOICE"||doc.type==="CREDIT_NOTE",sign=doc.type==="CREDIT_NOTE"||doc.type==="DEBIT_NOTE"?-1:1;
     const remainder:Amounts={cgst:new D(doc.cgstTotal),sgst:new D(doc.sgstTotal),igst:new D(doc.igstTotal),cess:new D(doc.cessTotal)};

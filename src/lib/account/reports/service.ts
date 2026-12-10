@@ -287,6 +287,7 @@ export async function runFinancialReportForActor(
       });
     return {
       title: "GST / Tax",
+      note: "Replacement sales are included in their posting period and retain their printed document date.",
       columns: [
         "Date",
         "Document",

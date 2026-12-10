@@ -915,6 +915,63 @@ describe.skipIf(!url)(
         expect(october.rows.reduce((sum, row) => sum + Number(row[2]), 0), report).toBe(100);
       }
     });
+    it("A084-F15 GST working reports place a backdated replacement in its posting period once", async () => {
+      await client.accountSettings.update({ where: { companyId }, data: { enabledModules: ["GST_ADVANCED"] } });
+      try {
+        const party = await client.customer.create({
+          data: { companyId, branchId, name: "GST correction party", isAccountCustomer: true },
+        });
+        const input = {
+          type: "SALES_INVOICE", branchId, partyId: party.id, issueDate: "2026-10-23",
+          stateOfSupplyCode: "29",
+        };
+        const line = { lineType: "CUSTOM", itemName: "GST correction", quantity: "1", taxRate: "18" };
+        const original = await createCommercialDocumentForActor(actor, {
+          ...input, idempotencyKey: randomUUID(), lines: [{ ...line, rate: "100" }],
+        });
+        await postCommercialDocumentForActor(actor, { documentId: original.id });
+        vi.useFakeTimers({ toFake: ["Date"] });
+        vi.setSystemTime(new Date("2026-11-20T06:00:00Z"));
+        const replacement = await replacePostedSaleForActor(actor, original.id, {
+          ...input, idempotencyKey: randomUUID(), lines: [{ ...line, rate: "140" }],
+        }).finally(() => vi.useRealTimers());
+        const snapshot = await client.saleLifecycleSnapshot.findFirstOrThrow({
+          where: { companyId, invoiceId: original.id },
+        });
+
+        const report = async (from: string, to: string) =>
+          gstReportForActor(actor, { from, to, branchId });
+        const november = { from: "2026-11-20", to: "2026-11-20", branchId };
+        const sameParty = (result: Awaited<ReturnType<typeof report>>) =>
+          result.rows.filter(row => row.party === party.name);
+        const octoberRows = sameParty(await report("2026-10-01", "2026-10-31"));
+        expect(octoberRows.map(row => row.id)).toEqual([original.id]);
+        const novemberRows = sameParty(await report(november.from, november.to));
+        expect(novemberRows.map(row => row.id).sort()).toEqual([replacement.id, snapshot.correctionCreditId].sort());
+        expect(novemberRows.find(row => row.id === replacement.id)?.date.toISOString().slice(0, 10)).toBe(input.issueDate);
+        expect(novemberRows.reduce((sum, row) => sum + Number(row.taxable), 0)).toBe(40);
+
+        const ledger = await client.ledgerAccount.findMany({
+          where: { companyId, systemKey: { in: ["CGST_PAYABLE", "SGST_PAYABLE", "IGST_PAYABLE"] } },
+        });
+        const journals = await Promise.all(ledger.map(row => runFinancialReportForActor(actor, "general-ledger", { ...november, ledgerId: row.id })));
+        const netTax = journals.flatMap(report => report.rows).reduce((sum, row) => sum.add(String(row[5])).sub(String(row[4])), new Prisma.Decimal(0));
+        expect(netTax.toFixed(2)).toBe("7.20");
+        const detailed = await runFinancialReportForActor(actor, "gstr-1", november);
+        expect(detailed.rows).toHaveLength(2);
+        expect(detailed.totals?.[8]).toBe("40.00");
+        for (const key of ["gstr-3b", "gstr-9", "gst-rate", "gst-party"]) {
+          const data = await runFinancialReportForActor(actor, key, november);
+          expect(data.summary?.[0].value, key).toBe(netTax.toFixed(2));
+          if (key === "gstr-9") expect(data.rows.map(row => row[0])).toEqual(["2026-11", "2026-11"]);
+        }
+        const combined = sameParty(await report("2026-10-01", "2026-11-30"));
+        expect(combined).toHaveLength(3);
+        expect(combined.reduce((sum, row) => sum + Number(row.taxable), 0)).toBe(140);
+      } finally {
+        await client.accountSettings.update({ where: { companyId }, data: { enabledModules: [] } });
+      }
+    });
     it("fully offsets GST, cess, charges, round-off and withholding when correcting an unpaid sale", async () => {
       await client.branch.update({
         where: { id: branchId },

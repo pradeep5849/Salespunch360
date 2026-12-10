@@ -1,4 +1,4 @@
-import { economicDocumentsAt } from "./commercial-report-policy";
+import { gstDocumentsInPeriod } from "./commercial-report-policy";
 import { postedJournalAt } from "./settlement-policy";
 import { Prisma } from "@prisma/client";
 import { z } from "zod";
@@ -29,7 +29,7 @@ if(d.to<d.from)throw new Error("INVALID_DATE_RANGE");
 if(d.branchId&&a.branchAccessScope==="SELECTED_BRANCHES"&&!a.branchIds?.includes(d.branchId))throw new AuthorizationError();
 if(d.branchId&&!await db.branch.findFirst({where:{id:d.branchId,companyId:a.companyId,isActive:true},select:{id:true}}))throw new AuthorizationError();
 const branch=d.branchId?{branchId:d.branchId}:a.branchAccessScope==="SELECTED_BRANCHES"?{branchId:{in:a.branchIds??[]}}:{},
- rows=await db.commercialDocument.findMany({where:{companyId:a.companyId,...economicDocumentsAt(d.to),issueDate:{gte:d.from,lte:d.to},type:{in:["SALES_INVOICE","CREDIT_NOTE","PURCHASE_BILL","DEBIT_NOTE"]},...branch},include:{lines:true},orderBy:{issueDate:"asc"}}),
+ rows=await db.commercialDocument.findMany({where:{companyId:a.companyId,...gstDocumentsInPeriod(d.from,d.to),type:{in:["SALES_INVOICE","CREDIT_NOTE","PURCHASE_BILL","DEBIT_NOTE"]},...branch},include:{lines:true},orderBy:{issueDate:"asc"}}),
  expenses=await db.expenseTransaction.findMany({where:{companyId:a.companyId,...branch,status:{in:["POSTED","REVERSED"]},type:{not:"OTHER_INCOME"},journalEntryId:{not:null},transactionDate:{gte:d.from,lte:d.to}},select:{id:true,transactionNumber:true,transactionDate:true,type:true,journalEntryId:true,taxableAmount:true,cgstAmount:true,sgstAmount:true,igstAmount:true,cessAmount:true},orderBy:[{transactionDate:"asc"},{id:"asc"}]}),
  eligibleJournals=expenses.length?await db.journalEntry.findMany({where:{companyId:a.companyId,...branch,...postedJournalAt(d.to),id:{in:expenses.flatMap(expense=>expense.journalEntryId?[expense.journalEntryId]:[])}},select:{id:true}}):[],
  eligibleJournalIds=new Set(eligibleJournals.map(entry=>entry.id)),
