@@ -26,6 +26,9 @@ export async function availableReportCatalogueForActor(actor: Actor) {
     ?await db.accountSettings.findUnique({where:{companyId:actor.companyId!},select:{itemSettings:true}}):null;
   const canStock=modules.includes("INVENTORY")&&canUsePermission(user,user.company!.productEdition,"ACCOUNT_STOCK")
     &&(stockSettings?.itemSettings as {enabled?:boolean}|null)?.enabled!==false;
+  const canViewMaterialCosts =
+    canUsePermission(user, user.company!.productEdition, "ACCOUNT_PROJECT_MATERIAL_VIEW") &&
+    canUsePermission(user, user.company!.productEdition, "ACCOUNT_PROJECT_COST_VIEW");
   return reportCatalogueWithFilters(reportsForRole(user.accountRole)).filter(
     (x) =>
       (!["order-transactions","order-items"].includes(x.key)||((modules.includes("SALES")&&modules.includes("SALES_ORDER"))||(modules.includes("PURCHASES")&&modules.includes("PURCHASE_ORDER"))))&&
@@ -35,6 +38,7 @@ export async function availableReportCatalogueForActor(actor: Actor) {
       (!["day-book","bank-statement","loan-statement"].includes(x.key)||canUsePermission(user,user.company!.productEdition,"ACCOUNT_MONEY_VIEW"))&&
       (!["stock-category","stock-detail","stock-summary","low-stock-summary","item-serial","item-batch","category-trade","item-detail"].includes(x.key)||canStock)&&
       (!["purchase-register","purchase-report"].includes(x.key)||modules.includes("PURCHASES")) &&
+      (!["material-consumption", "project-transfer"].includes(x.key) || canViewMaterialCosts) &&
       (!["projects", "budget-vs-actual", "material-consumption", "project-transfer"].includes(x.key) ||
       (modules.includes("PROJECTS") &&
         (x.key === "projects" || modules.includes("PROJECT_COSTING")))),
