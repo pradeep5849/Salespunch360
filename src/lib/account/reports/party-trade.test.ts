@@ -28,7 +28,7 @@ it("reports GST by saved party identity with signed return taxes and no TDS/TCS"
  expect(r.rows).toEqual([["Same name","Customer","16.00","0.00"],["Same name","Vendor","0.00","8.00"]]);expect(r.totals).toEqual(["Total","","16.00","8.00"]);
  expect(r.note).toContain("Standalone expenses have no party identity");expect(r.note).toContain("TDS and TCS");
  expect(formatReport(r,{...DEFAULT_DISPLAY_PREFERENCES,baseCurrency:"USD"}).rows[0][2]).toContain("$");expect(formatReport(r,DEFAULT_DISPLAY_PREFERENCES,true).rows[1][3]).toBe("8.00");
- expect(m.documents.mock.calls[0][0].where).toMatchObject({companyId:"company",branchId:{in:["branch"]},issueDate:{gte:new Date("2026-10-01"),lte:new Date("2026-10-21")}});
+ expect(m.documents.mock.calls[0][0].where).toMatchObject({companyId:"company",branchId:{in:["branch"]},OR:[{previousLifecycleSources:{none:{}},issueDate:{gte:new Date("2026-10-01"),lte:new Date("2026-10-21")}},{previousLifecycleSources:{some:{}},journalEntry:{is:{entryDate:{gte:new Date("2026-10-01"),lte:new Date("2026-10-21")}}}}]});
 });
 it("requires accounting edition and report permission before tax document reads",async()=>{
  m.company.mockResolvedValue({productEdition:"SALESPUNCH360",accountSettings:null});
