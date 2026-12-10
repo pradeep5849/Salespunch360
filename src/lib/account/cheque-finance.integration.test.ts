@@ -876,6 +876,45 @@ describe.skipIf(!url)(
         expect(later.rows.find(row=>row[0]===party.name)?.[2]).toBe("-100");
       }finally{await client.accountSettings.update({where:{companyId},data:{enabledModules:[]}})}
     });
+    it("A084-F15 later sale revision reporting reconciles to the dated general ledger", async () => {
+      const party = await client.customer.create({ data: { companyId, branchId, name: "Isolated revision cutoff party", isAccountCustomer: true } });
+      const sale = await invoice("100", party.id);
+      vi.useFakeTimers({ toFake: ["Date"] });
+      vi.setSystemTime(new Date("2026-11-15T06:00:00Z"));
+      try {
+        await replacePostedSaleForActor(actor, sale.id, {
+          type: "SALES_INVOICE", idempotencyKey: randomUUID(), branchId,
+          partyId: party.id, issueDate: "2026-10-10",
+          lines: [{ lineType: "CUSTOM", itemName: "Cheque source invoice", quantity: "1", rate: "140", taxRate: "0" }],
+        });
+      } finally {
+        vi.useRealTimers();
+      }
+      const ledger = await client.ledgerAccount.findFirstOrThrow({ where: { companyId, systemKey: "SALES_INCOME" } });
+      for (const [from, to, expected] of [
+        ["2026-11-01", "2026-11-14", 0],
+        ["2026-11-15", "2026-11-15", 40],
+        ["2026-11-15", "2026-11-30", 40],
+      ] as const) {
+        const filters = { from, to, branchId };
+        const generalLedger = await runFinancialReportForActor(actor, "general-ledger", { ...filters, ledgerId: ledger.id });
+        const netRevenue = generalLedger.rows.reduce((sum, row) => sum + Number(row[5]) - Number(row[4]), 0);
+        expect(netRevenue).toBe(expected);
+        for (const report of ["invoices", "items", "customers"]) {
+          const result = await runFinancialReportForActor(actor, report, { ...filters, customerId: party.id });
+          expect(result.rows.reduce((sum, row) => sum + Number(row[2]), 0), report).toBe(netRevenue);
+        }
+        const partyReport = await runFinancialReportForActor(actor, "customer-ledger", { ...filters, customerId: party.id });
+        const partyMovement = Number(partyReport.rows.at(-1)?.[5]) - Number(partyReport.rows[0][5]);
+        expect(partyMovement).toBe(netRevenue);
+      }
+      for (const report of ["invoices", "items", "customers"]) {
+        const october = await runFinancialReportForActor(actor, report, {
+          from: "2026-10-01", to: "2026-10-31", branchId, customerId: party.id,
+        });
+        expect(october.rows.reduce((sum, row) => sum + Number(row[2]), 0), report).toBe(100);
+      }
+    });
     it("fully offsets GST, cess, charges, round-off and withholding when correcting an unpaid sale", async () => {
       await client.branch.update({
         where: { id: branchId },
