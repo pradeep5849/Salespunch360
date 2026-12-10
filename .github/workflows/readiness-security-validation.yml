@@ -18,6 +18,9 @@ jobs:
   isolated-security:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: readiness-snapshot
     services:
       postgres:
         image: postgres:17
@@ -34,12 +37,30 @@ jobs:
       PGPASSWORD: isolated-ci-fixture-only
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
         with:
           node-version: "22"
           cache: npm
-      - run: npm ci
-      - run: npm run prisma:generate
+      - name: Install current locked dependencies
+        working-directory: .
+        run: npm ci
+      # The approved rehearsal compares the 148-migration baseline with the
+      # 11 reviewed October migrations. Keep its schema and scripts together.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 8a77bc909df5cc37574d70cadd07836ddff3f331
+          path: readiness-snapshot
+          persist-credentials: false
+          sparse-checkout: |
+            prisma
+            scripts
+            docs/production-readiness
+      - name: Generate the reviewed schema client with the current Prisma package
+        run: |
+          ln -s "$GITHUB_WORKSPACE/node_modules" node_modules
+          npm run prisma:generate
       - run: node scripts/production-readiness/bootstrap-baseline.mjs
       - name: Create synthetic Supabase role and grant fixture
         run: |
