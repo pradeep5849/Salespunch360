@@ -188,6 +188,30 @@ it.skipIf(!url)("hides Project material report destinations when optional module
  await client.accountSettings.update({where:{companyId},data:{enabledModules:[]}});expect((await availableReportCatalogueForActor(actor)).map(x=>x.key)).not.toContain("projects");
 });
 
+it.skipIf(!url)("A084-F17 hides project material reports and favourites without cost access", async () => {
+  const actor = { id: a, companyId };
+  await client.accountSettings.upsert({
+    where: { companyId },
+    create: { companyId, enabledModules: ["PROJECTS", "PROJECT_COSTING"] },
+    update: { enabledModules: ["PROJECTS", "PROJECT_COSTING"] },
+  });
+  await setReportFavouriteForActor(actor, { reportKey: "material-consumption", favourite: true });
+  await client.user.update({ where: { id: a }, data: { accountRole: "ACCOUNTANT" } });
+  try {
+    const catalogue = (await availableReportCatalogueForActor(actor)).map((report) => report.key);
+    expect(catalogue).not.toContain("material-consumption");
+    expect(catalogue).not.toContain("project-transfer");
+    expect(await reportFavouritesForActor(actor)).not.toContain("material-consumption");
+    await expect(setReportFavouriteForActor(actor, { reportKey: "project-transfer", favourite: true })).rejects.toThrow();
+    expect(await client.accountReportFavourite.count({
+      where: { companyId, userId: a, reportKey: "material-consumption" },
+    })).toBe(1);
+  } finally {
+    await client.user.update({ where: { id: a }, data: { accountRole: "ACCOUNT_ADMIN" } });
+    await setReportFavouriteForActor(actor, { reportKey: "material-consumption", favourite: false });
+  }
+});
+
 it.skipIf(!url)("hides stock report destinations when Items is off without deleting favourites",async()=>{
  const actor={id:a,companyId};await client.user.update({where:{id:a},data:{accountRole:"ACCOUNT_ADMIN"}});
  await client.accountSettings.upsert({where:{companyId},create:{companyId,enabledModules:["INVENTORY"],itemSettings:{enabled:true}},update:{enabledModules:["INVENTORY"],itemSettings:{enabled:true}}});
