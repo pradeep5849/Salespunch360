@@ -6,15 +6,17 @@ const mocks=vi.hoisted(()=>{
   lead:{findFirst:vi.fn(),create:vi.fn()},
   leadActivity:{create:vi.fn()}
  };
- return{role:vi.fn(),tx,transaction:vi.fn(async(cb:(client:typeof tx)=>unknown)=>cb(tx))};
+ return{role:vi.fn(),operationalWrite:vi.fn(),tx,transaction:vi.fn(async(cb:(client:typeof tx)=>unknown)=>cb(tx))};
 });
 vi.mock("@/lib/auth/authorization",()=>({requirePermissionForMutation:mocks.role,requirePermission:mocks.role}));
+vi.mock("@/lib/billing/entitlement",()=>({assertOperationalWrite:mocks.operationalWrite}));
 vi.mock("@/lib/db",()=>({db:{$transaction:mocks.transaction}}));
 import{createCustomer}from"./service";
 
 describe("Customer creation boundary",()=>{
  beforeEach(()=>{
   vi.clearAllMocks();
+  mocks.operationalWrite.mockResolvedValue(undefined);
   mocks.role.mockResolvedValue({id:"admin",role:"COMPANY_ADMIN",salesRole:"PRIMARY_ADMIN",companyId:"company"});
   mocks.tx.customer.create.mockResolvedValue({id:"customer",name:"Acme",phone:"+12025550110"});
   mocks.tx.lead.findFirst.mockResolvedValue(null);
@@ -54,9 +56,18 @@ describe("Customer creation boundary",()=>{
   expect(mocks.tx.customer.create).not.toHaveBeenCalled();
   expect(mocks.tx.lead.create).not.toHaveBeenCalled();
  });
- it("rejects Managers without Field Manager scope",async()=>{
+ it("allows a Manager Only to create a lead for their own Sales team",async()=>{
   mocks.role.mockResolvedValue({id:"manager",role:"MANAGER",salesRole:"MANAGER",managerType:"MANAGER_ONLY",companyId:"company"});
-  await expect(createCustomer({name:"Office lead",phone:"+12025550110"})).rejects.toThrow("NOT_AUTHORIZED");
+  mocks.tx.user.findFirst.mockResolvedValue({id:"sales"});
+  await createCustomer({name:"Office lead",phone:"+12025550110",assignedUserId:"11111111-1111-4111-8111-111111111111"});
+  expect(mocks.role).toHaveBeenCalledWith("SALES_LEAD_CREATE");
+  expect(mocks.operationalWrite).toHaveBeenCalledWith("company");
+  expect(mocks.tx.user.findFirst).toHaveBeenCalledWith({where:{id:"11111111-1111-4111-8111-111111111111",companyId:"company",isActive:true,salesAccessActive:true,salesRole:"SALES",managerId:"manager"},select:{id:true}});
+  expect(mocks.tx.lead.create).toHaveBeenCalledWith({data:expect.objectContaining({createdByUserId:"manager",assignedUserId:"sales"})});
+ });
+ it("requires Managers Only to select a Sales assignee",async()=>{
+  mocks.role.mockResolvedValue({id:"manager",role:"MANAGER",salesRole:"MANAGER",managerType:"MANAGER_ONLY",companyId:"company"});
+  await expect(createCustomer({name:"Office lead",phone:"+12025550110"})).rejects.toThrow("ASSIGNMENT_REQUIRED");
   expect(mocks.transaction).not.toHaveBeenCalled();
  });
  it("rejects ordinary Sales Customer creation",async()=>{

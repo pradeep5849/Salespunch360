@@ -142,7 +142,11 @@ fun AdminManagerAuthenticatedApp(
      route=="Dashboard"->AdminOverviewScreen(data,role,openCheckIns=if(fieldManager){{navigate("Check-ins")}}else null){navigate("Report:check-ins")}
      route=="Employees"->EmployeesScreen()
      route=="Attendance"->if(fieldManager)FieldManagerAttendanceScreen(data,attendance)else TeamAttendanceScreen(role)
-     route=="Create Lead"->if(role==MobileRole.ADMIN)CustomerAdminScreen()else CustomersScreen{if(fieldManager)navigate("Check-ins")}
+     route=="Create Lead"->CustomerAdminScreen(
+      requireAssignee=role==MobileRole.MANAGER,
+      onOpenCustomers=if(fieldManager){{navigate("Field Customers")}}else null
+     )
+     route=="Field Customers"&&fieldManager->CustomersScreen{navigate("Check-ins")}
      route=="Check-ins"&&fieldManager->FieldScreen(
       initialFollowUpTask=checkInTask,
       onInitialFollowUpConsumed={checkInTask=null},

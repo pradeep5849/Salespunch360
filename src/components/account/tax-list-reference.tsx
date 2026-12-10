@@ -196,6 +196,8 @@ function TaxEntryDialog({
         action={action}
         onSuccess={close}
         errorMessages={{
+          TAX_CATALOG_INVALID_INPUT:
+            "Enter a tax name and valid rates between 0 and 100, with up to three decimal places.",
           TAX_CATALOG_FULL:
             "The tax catalogue has reached its 100-entry limit. Edit an existing name to replace that entry.",
           TAX_GROUP_SPLIT_MUST_MATCH_RATE:
