@@ -854,9 +854,8 @@ export async function runFinancialReportForActor(
   if (["items", "invoices", "customers"].includes(name)) {
     const where: Prisma.CommercialDocumentWhereInput = {
         companyId: c.actor.companyId,
-        ...economicDocumentsAt(c.to),
+        ...economicDocumentsAt(c.to, c.from),
         type: { in: ["SALES_INVOICE", "CREDIT_NOTE"] },
-        issueDate: { gte: c.from, lte: c.to },
         ...c.branch,
         ...(c.f.customerId ? { customerId: c.f.customerId } : {}),
         ...(c.f.projectId ? { projectId: c.f.projectId } : {}),
