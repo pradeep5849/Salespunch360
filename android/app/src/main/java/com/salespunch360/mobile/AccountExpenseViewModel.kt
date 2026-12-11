@@ -10,8 +10,11 @@ import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.*
 import kotlinx.serialization.json.*
 data class ExpenseState(val recurringTemplateId:String?=null,val recurringOpen:Boolean=false,val recurringRows:List<JsonObject> = emptyList(),val loading:Boolean=false,val saving:Boolean=false,val query:String="",val status:String?=null,val type:String?=null,val categoryId:String?=null,val summary:JsonObject?=null,val total:Int=0,val nextOffset:Int?=null,val nextCursor:String?=null,val rows:List<JsonObject> = emptyList(),val options:JsonObject=buildJsonObject{},val detail:JsonObject?=null,val editing:JsonObject?=null,val requestKey:String=UUID.randomUUID().toString(),val error:String?=null,val message:String?=null,val newCategoryId:String?=null,val categoryOpen:Boolean=false,val downloaded:Pair<String,ByteArray>?=null)
-class AccountExpenseViewModel(app:Application):AndroidViewModel(app){
- private val api=ApiClient(SecureSession(app));private val _state=MutableStateFlow(ExpenseState());val state:StateFlow<ExpenseState> = _state
+class AccountExpenseViewModel @JvmOverloads constructor(
+ app: Application,
+ private val api: ApiClient = ApiClient(SecureSession(app)),
+) : AndroidViewModel(app) {
+ private val _state=MutableStateFlow(ExpenseState());val state:StateFlow<ExpenseState> = _state
  private var loadJob:Job?=null;private var detailJob:Job?=null
  private var contextQuery=""
  init{refresh()}
