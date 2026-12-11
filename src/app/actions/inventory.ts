@@ -10,6 +10,7 @@ import {
   recordAdjustment,
   recordOpeningStock,
   registerSerialNumber,
+  setWarehouseProductAssignment,
   transferStock,
   updateInventoryProduct,
   updateProductPrice,
@@ -30,6 +31,18 @@ export async function warehouseAction(f: FormData) {
   else await createWarehouse(raw(f, "operation", "id"));
   revalidatePath("/workspace/account/inventory/warehouses");
 }
+export async function warehouseProductAssignmentAction(form: FormData) {
+  const operation = form.get("operation");
+  if (operation !== "assign" && operation !== "unassign") throw new Error("INVALID_INPUT");
+  await setWarehouseProductAssignment({
+    warehouseId: form.get("warehouseId"),
+    productId: form.get("productId"),
+    assigned: operation === "assign",
+  });
+  revalidatePath("/workspace/account/inventory/warehouses");
+  revalidatePath("/workspace/account/inventory/low-stock");
+}
+
 export async function inventoryProductAction(f: FormData) {
   await updateInventoryProduct(String(f.get("productId")), raw(f, "productId"));
   revalidatePath("/workspace/account/inventory/items");

@@ -9,6 +9,7 @@ vi.mock("./inventory-context", () => ({ inventoryContext: mocks.context }));
 vi.mock("./inventory", () => ({
   listInventoryProductsForActor: mocks.products,
   inventorySnapshotForActor: mocks.snapshot,
+  lowStockEligiblePositions: mocks.snapshot,
 }));
 import {
   stockSummaryQuery,
