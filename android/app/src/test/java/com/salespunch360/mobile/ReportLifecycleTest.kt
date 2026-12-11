@@ -62,4 +62,21 @@ class ReportLifecycleTest {
   vm.dates("2026-01-01","2026-01-02");vm.choose("purchase-report");assertEquals("",vm.state.value.from);assertEquals("",vm.state.value.to)
   vm.export("pdf");verify(api).accountReportOptions();verifyNoMoreInteractions(api)
  }
+ @Test fun accountReportRouteUsesTheSameScopedFiltersForGenerateAndExport() = runTest {
+  val context = mapOf("branchId" to "selected-branch", "customerId" to "selected-customer", "projectId" to "unsupported-project", "from" to "2026-12-01", "to" to "2026-12-08")
+  val expected = context - "projectId"
+  val options = Json.parseToJsonElement("""{"catalogue":[{"key":"customer-ledger","filters":["customerId"]}]}""").jsonObject
+  `when`(api.accountReportOptions()).thenReturn(options)
+  `when`(api.accountReport("customer-ledger", expected)).thenReturn(report)
+  `when`(api.accountReportExport("customer-ledger", "pdf", expected)).thenReturn(byteArrayOf(1))
+  val vm = AccountReportViewModel(app, api)
+  vm.choose("customer-ledger")
+  vm.context(context::get)
+  vm.run()
+  verify(api).accountReport("customer-ledger", expected)
+  assertEquals(expected, vm.state.value.appliedFilters)
+  vm.export("pdf")
+  verify(api).accountReportExport("customer-ledger", "pdf", expected)
+  assertEquals("customer-ledger.pdf", vm.state.value.export?.first)
+ }
 }

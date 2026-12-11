@@ -130,7 +130,7 @@ fun AccountUtilityScreen(
         }}
     }
 
-    LaunchedEffect(mode, initialImportId) { vm.load(mode, initialImportId = initialImportId) }
+    LaunchedEffect(mode, initialImportId) { vm.openRoute(mode, initialImportId) }
 
     LaunchedEffect(state.file) {
         state.file?.let { downloadable ->

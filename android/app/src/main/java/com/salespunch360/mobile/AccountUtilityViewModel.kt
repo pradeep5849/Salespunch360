@@ -7,6 +7,7 @@ import com.salespunch360.mobile.data.ApiClient
 import com.salespunch360.mobile.data.SecureSession
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.serialization.json.*
 
@@ -28,13 +29,20 @@ data class UtilityState(
     val message: String? = null
 )
 
-class AccountUtilityViewModel(app: Application) : AndroidViewModel(app) {
-    private val api = ApiClient(SecureSession(app))
+class AccountUtilityViewModel @JvmOverloads constructor(
+    app: Application,
+    private val api: ApiClient = ApiClient(SecureSession(app)),
+) : AndroidViewModel(app) {
     private val _state = MutableStateFlow(UtilityState())
     val state = _state.asStateFlow()
 
     fun setRecycleQuery(value:String){_state.value=_state.value.copy(recycleQuery=value.take(160))}
     fun setRecycleType(value:String){_state.value=_state.value.copy(recycleType=value)}
+    suspend fun openRoute(mode: String, initialImportId: String?) {
+        if (mode == "import") state.first { !it.loading }
+        load(mode, initialImportId = initialImportId)
+    }
+
     fun load(mode: String, more: Boolean = false, initialImportId: String? = null) {
         if (_state.value.loading) return
         val recycleQuery=if(more)_state.value.recycleAppliedQuery else _state.value.recycleQuery
@@ -46,7 +54,11 @@ class AccountUtilityViewModel(app: Application) : AndroidViewModel(app) {
             viewModelScope.launch {runCatching{api.accountUtility("export-types").map{it.jsonPrimitive.content}}.onSuccess{_state.value=_state.value.copy(loading=false,exportTypes=it)}.onFailure{_state.value=_state.value.copy(loading=false,error="Could not load authorized exports. Retry.")}}
             return
         }
-        _state.value = _state.value.copy(loading = true, error = null)
+        _state.value = _state.value.copy(
+            loading = true,
+            error = null,
+            preview = if (mode == "import" && initialImportId != null) null else _state.value.preview,
+        )
         viewModelScope.launch {
             runCatching {
                 if (mode == "import") {

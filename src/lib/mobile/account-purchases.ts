@@ -20,6 +20,7 @@ const TYPES = new Set<CommercialDocumentType>([
   "PURCHASE_BILL",
   "PURCHASE_ORDER",
   "DEBIT_NOTE",
+  "SUBCONTRACT_PURCHASE",
 ]);
 
 function permit(
@@ -134,7 +135,7 @@ export async function mobilePostPurchase(u: MobileAppPrincipal, id: string) {
   await assertOperationalWrite(u.companyId);
   const a = permit(u, "ACCOUNT_JOURNAL_POST"),
     x = await getCommercialDocumentForActor(a, id);
-  if (!TYPES.has(x.type)) throw new Error("MOBILE_FORBIDDEN");
+  if (!TYPES.has(x.type) || x.type === "SUBCONTRACT_PURCHASE") throw new Error("MOBILE_FORBIDDEN");
   return postCommercialDocumentForActor(a, { documentId: id });
 }
 

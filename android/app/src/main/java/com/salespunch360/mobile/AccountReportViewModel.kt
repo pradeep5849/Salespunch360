@@ -44,6 +44,28 @@ data class AccountReportState(
     val error: String? = null
 )
 
+internal fun AccountReportState.withRouteFilters(parameter: (String) -> String?) = copy(
+    projectId = parameter("projectId").orEmpty(),
+    customerId = parameter("customerId").orEmpty(),
+    vendorId = parameter("vendorId").orEmpty(),
+    productId = parameter("productId").orEmpty(),
+    ledgerId = parameter("ledgerId").orEmpty(),
+    ownerId = parameter("ownerId").orEmpty(),
+    classificationSide = parameter("classificationSide").orEmpty(),
+    orderType = parameter("orderType").orEmpty(),
+    orderStatus = parameter("orderStatus").orEmpty(),
+    loanId = parameter("loanId").orEmpty(),
+    itemSearch = parameter("itemSearch").orEmpty(),
+    stockLevel = parameter("stockLevel").orEmpty(),
+    moneyAccountId = parameter("moneyAccountId").orEmpty(),
+    categoryId = parameter("categoryId").orEmpty(),
+    itemStatus = parameter("itemStatus").orEmpty(),
+    accountType = parameter("accountType").orEmpty(),
+    branchId = parameter("branchId").orEmpty(),
+    from = parameter("from") ?: from,
+    to = parameter("to") ?: parameter("asOf") ?: to,
+)
+
 class AccountReportViewModel @JvmOverloads constructor(app:Application,private val api:ApiClient=ApiClient(SecureSession(app))) : AndroidViewModel(app) {
     private val _state = MutableStateFlow(AccountReportState())
     val state: StateFlow<AccountReportState> = _state
@@ -72,10 +94,14 @@ class AccountReportViewModel @JvmOverloads constructor(app:Application,private v
         catch(error:Exception){_state.value=_state.value.copy(favouriteSaving=false);fail(error)}
     }
 
-    fun context(query:String) {
+    fun context(query: String) {
+        val route = android.net.Uri.parse("https://internal.invalid/?$query")
+        context(route::getQueryParameter)
+    }
+
+    internal fun context(parameter: (String) -> String?) {
         invalidate()
-        val q=android.net.Uri.parse("https://internal.invalid/?$query")
-        _state.value=_state.value.copy(projectId=q.getQueryParameter("projectId").orEmpty(),customerId=q.getQueryParameter("customerId").orEmpty(),vendorId=q.getQueryParameter("vendorId").orEmpty(),productId=q.getQueryParameter("productId").orEmpty(),ledgerId=q.getQueryParameter("ledgerId").orEmpty(),ownerId=q.getQueryParameter("ownerId").orEmpty(),classificationSide=q.getQueryParameter("classificationSide").orEmpty(),orderType=q.getQueryParameter("orderType").orEmpty(),orderStatus=q.getQueryParameter("orderStatus").orEmpty(),loanId=q.getQueryParameter("loanId").orEmpty(),itemSearch=q.getQueryParameter("itemSearch").orEmpty(),stockLevel=q.getQueryParameter("stockLevel").orEmpty(),moneyAccountId=q.getQueryParameter("moneyAccountId").orEmpty(),categoryId=q.getQueryParameter("categoryId").orEmpty(),itemStatus=q.getQueryParameter("itemStatus").orEmpty(),accountType=q.getQueryParameter("accountType").orEmpty(),branchId=q.getQueryParameter("branchId").orEmpty(),from=q.getQueryParameter("from")?:_state.value.from,to=q.getQueryParameter("to")?:q.getQueryParameter("asOf")?:_state.value.to)
+        _state.value = _state.value.withRouteFilters(parameter)
     }
     fun choose(report: String?) {
         invalidate()
