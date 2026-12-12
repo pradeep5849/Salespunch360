@@ -6,8 +6,8 @@ The [master register](master-register.json) records the disposition of all 601 f
 
 | Disposition | Count |
 | --- | ---: |
-| Complete — verified | 246 |
-| Implemented, acceptance evidence pending | 337 |
+| Complete — verified | 284 |
+| Implemented, acceptance evidence pending | 299 |
 | Implementation incomplete | 1 |
 | Confirmed defect or regression | 0 |
 | Physical-device certification deferred | 9 |
@@ -18,26 +18,26 @@ The [master register](master-register.json) records the disposition of all 601 f
 
 ## Consolidated acceptance batches
 
-The [batch index](acceptance-batches.json) assigns all 466 findings to 16 groups by shared behavior, APIs, permissions, platform and existing suites. The [regression record](final-regression.md) links the passing checks to the application revision. This pass verified 129 of the 466 findings. The remaining 337 retain their original criteria and implementation evidence.
+The [batch index](acceptance-batches.json) assigns all 466 findings to 16 groups by shared behavior, APIs, permissions, platform and existing suites. The [regression record](final-regression.md) links the passing checks to the application revision. The consolidated passes verified 167 of the 466 findings. The remaining 299 retain their original criteria and implementation evidence.
 
-| Module | Verified in this pass | Evidence pending |
+| Module | Verified in these passes | Evidence pending |
 | --- | ---: | ---: |
-| Identity, registration and public discovery | 2 | 7 |
-| Account masters, assets and custom fields | 10 | 25 |
-| Journals, financial years, and period locks | 8 | 13 |
+| Identity, registration and public discovery | 3 | 6 |
+| Account masters, assets and custom fields | 11 | 24 |
+| Journals, financial years, and period locks | 10 | 11 |
 | Account dashboard, transaction discovery and launch | 4 | 23 |
 | Expenses, recurring schedules and reminders | 13 | 39 |
 | Catalogue, units, warehouses and stock | 17 | 40 |
-| Money accounts, transfers, owner funds and loans | 5 | 40 |
+| Money accounts, transfers, owner funds and loans | 12 | 33 |
 | Project access, costing and materials | 1 | 9 |
 | Quotations, sales, purchases, receipts and printing | 1 | 41 |
-| Account reports, report access and taxes | 3 | 25 |
-| Audit history, backups, imports, exports and data verification | 5 | 25 |
-| Subscriptions, checkout and payment history | 18 | 8 |
-| Company and branch management | 3 | 5 |
-| Attendance, tracking, check-ins and travel | 15 | 14 |
-| Sales, Account and Telecaller employees | 8 | 8 |
-| Sales customers, leads, follow-ups and targets | 16 | 15 |
+| Account reports, report access and taxes | 14 | 14 |
+| Audit history, backups, imports, exports and data verification | 12 | 18 |
+| Subscriptions, checkout and payment history | 21 | 5 |
+| Company and branch management | 4 | 4 |
+| Attendance, tracking, check-ins and travel | 17 | 12 |
+| Sales, Account and Telecaller employees | 9 | 7 |
+| Sales customers, leads, follow-ups and targets | 18 | 13 |
 
 
 A shared test is credited when its assertions satisfy the original criterion. The batch register distinguishes archived passing results, current PostgreSQL and Chromium results, source checks and the Android release workflow. The nine already deferred findings remain in the physical-device queue. The owner-approved A090-F01 Hindi deferral and English fallback remain in place.
@@ -65,7 +65,7 @@ The [master register](master-register.json) records the merged heads and passing
 
 | Merged PR | Disposition |
 | --- | --- |
-| [#334](https://github.com/pradeep5849/Salespunch360/pull/334) | **Evidence pending.** A084-F17 costed project report catalogue and favorites permissions are implemented. Original desktop, mobile Web and Android visibility evidence remains open. |
+| [#334](https://github.com/pradeep5849/Salespunch360/pull/334) | **Verified.** A084-F17 costed project report catalogue, favorites and authorization are covered by archived desktop/mobile and Android API cases and the targeted live-fixture SQL role/module cases. |
 | [#335](https://github.com/pradeep5849/Salespunch360/pull/335) | **Verified.** A084-F15, A202-F01 and A202-F02 cover dated profitability corrections and ledger reconciliation. |
 | [#336](https://github.com/pradeep5849/Salespunch360/pull/336) | **Verified.** Completes the GST reversal and replacement criterion for A084-F15 and closes A204-F01. |
 | [#337](https://github.com/pradeep5849/Salespunch360/pull/337) | **Verified.** A052-F04 covers stable pagination with inserted transactions, older-row search and branch filtering. |

@@ -41,7 +41,7 @@
             "Web",
             "Android code/API"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A006-F02",
@@ -89,8 +89,8 @@
         }
       ],
       "acceptance_counts": {
-        "ACCEPTANCE EVIDENCE PENDING": 7,
-        "COMPLETE — VERIFIED": 2
+        "ACCEPTANCE EVIDENCE PENDING": 6,
+        "COMPLETE — VERIFIED": 3
       }
     },
     {
@@ -367,12 +367,12 @@
           "criteria_review_dimensions": [
             "Permissions and scope"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         }
       ],
       "acceptance_counts": {
-        "ACCEPTANCE EVIDENCE PENDING": 25,
-        "COMPLETE — VERIFIED": 10
+        "ACCEPTANCE EVIDENCE PENDING": 24,
+        "COMPLETE — VERIFIED": 11
       }
     },
     {
@@ -425,7 +425,7 @@
             "Web",
             "Android code/API"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A114-F02",
@@ -505,7 +505,7 @@
         {
           "id": "A176-F01",
           "criteria_review_dimensions": [],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A177-F01",
@@ -533,8 +533,8 @@
         }
       ],
       "acceptance_counts": {
-        "COMPLETE — VERIFIED": 8,
-        "ACCEPTANCE EVIDENCE PENDING": 13
+        "COMPLETE — VERIFIED": 10,
+        "ACCEPTANCE EVIDENCE PENDING": 11
       }
     },
     {
@@ -1732,7 +1732,7 @@
             "Permissions and scope",
             "Data and API"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A064-F11",
@@ -1747,7 +1747,7 @@
             "Permissions and scope",
             "Data and API"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A064-F13",
@@ -1769,7 +1769,7 @@
             "Permissions and scope",
             "Data and API"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A065-F03",
@@ -1810,7 +1810,7 @@
             "Permissions and scope",
             "Data and API"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A065-F08",
@@ -1893,14 +1893,14 @@
             "Permissions and scope",
             "Data and API"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A066-F07",
           "criteria_review_dimensions": [
             "Data and API"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A066-F08",
@@ -1975,7 +1975,7 @@
           "criteria_review_dimensions": [
             "Permissions and scope"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A067-F08",
@@ -2000,8 +2000,8 @@
         }
       ],
       "acceptance_counts": {
-        "ACCEPTANCE EVIDENCE PENDING": 40,
-        "COMPLETE — VERIFIED": 5
+        "ACCEPTANCE EVIDENCE PENDING": 33,
+        "COMPLETE — VERIFIED": 12
       }
     },
     {
@@ -2441,7 +2441,7 @@
           "criteria_review_dimensions": [
             "Data and API"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A084-F02",
@@ -2477,7 +2477,7 @@
             "Permissions and scope",
             "Data and API"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A084-F07",
@@ -2485,7 +2485,7 @@
             "Permissions and scope",
             "Data and API"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A084-F08",
@@ -2494,7 +2494,7 @@
             "Permissions and scope",
             "Data and API"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A084-F09",
@@ -2526,7 +2526,7 @@
             "Android code/API",
             "Data and API"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A084-F13",
@@ -2538,7 +2538,7 @@
         {
           "id": "A084-F14",
           "criteria_review_dimensions": [],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A084-F16",
@@ -2547,7 +2547,7 @@
             "Android code/API",
             "Permissions and scope"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A084-F17",
@@ -2556,7 +2556,7 @@
             "Android code/API",
             "Permissions and scope"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A084-F18",
@@ -2574,7 +2574,7 @@
             "Permissions and scope",
             "Data and API"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A085-F02",
@@ -2598,7 +2598,7 @@
           "criteria_review_dimensions": [
             "Data and API"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A104-F02",
@@ -2606,7 +2606,7 @@
             "Android code/API",
             "Data and API"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A104-F04",
@@ -2649,8 +2649,8 @@
         }
       ],
       "acceptance_counts": {
-        "ACCEPTANCE EVIDENCE PENDING": 25,
-        "COMPLETE — VERIFIED": 3
+        "COMPLETE — VERIFIED": 14,
+        "ACCEPTANCE EVIDENCE PENDING": 14
       }
     },
     {
@@ -2694,7 +2694,7 @@
             "Web",
             "Data and API"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A111-F03",
@@ -2702,7 +2702,7 @@
             "Web",
             "Data and API"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A111-F04",
@@ -2719,7 +2719,7 @@
             "Web",
             "Permissions and scope"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A112-F01",
@@ -2792,14 +2792,14 @@
             "Permissions and scope",
             "Data and API"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A115-F03",
           "criteria_review_dimensions": [
             "Data and API"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A115-F04",
@@ -2855,7 +2855,7 @@
             "Android code/API",
             "Permissions and scope"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A119-F01",
@@ -2864,7 +2864,7 @@
             "Android code/API",
             "Permissions and scope"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A119-F02",
@@ -2918,8 +2918,8 @@
         }
       ],
       "acceptance_counts": {
-        "ACCEPTANCE EVIDENCE PENDING": 25,
-        "COMPLETE — VERIFIED": 5
+        "ACCEPTANCE EVIDENCE PENDING": 18,
+        "COMPLETE — VERIFIED": 12
       }
     },
     {
@@ -2994,7 +2994,7 @@
         {
           "id": "A126-F02",
           "criteria_review_dimensions": [],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A126-F03",
@@ -3059,7 +3059,7 @@
             "Permissions and scope",
             "Data and API"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A129-F01",
@@ -3121,12 +3121,12 @@
             "Permissions and scope",
             "Data and API"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         }
       ],
       "acceptance_counts": {
-        "COMPLETE — VERIFIED": 18,
-        "ACCEPTANCE EVIDENCE PENDING": 8
+        "COMPLETE — VERIFIED": 21,
+        "ACCEPTANCE EVIDENCE PENDING": 5
       }
     },
     {
@@ -3147,7 +3147,7 @@
             "Android code/API",
             "Permissions and scope"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A134-F04",
@@ -3210,8 +3210,8 @@
         }
       ],
       "acceptance_counts": {
-        "ACCEPTANCE EVIDENCE PENDING": 5,
-        "COMPLETE — VERIFIED": 3
+        "COMPLETE — VERIFIED": 4,
+        "ACCEPTANCE EVIDENCE PENDING": 4
       }
     },
     {
@@ -3283,7 +3283,7 @@
             "Permissions and scope",
             "Data and API"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A136-F02",
@@ -3372,7 +3372,7 @@
             "Android code/API",
             "Permissions and scope"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A155-F02",
@@ -3465,8 +3465,8 @@
         }
       ],
       "acceptance_counts": {
-        "ACCEPTANCE EVIDENCE PENDING": 14,
-        "COMPLETE — VERIFIED": 15
+        "ACCEPTANCE EVIDENCE PENDING": 12,
+        "COMPLETE — VERIFIED": 17
       }
     },
     {
@@ -3530,7 +3530,7 @@
             "Android code/API",
             "Permissions and scope"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A142-F02",
@@ -3620,8 +3620,8 @@
         }
       ],
       "acceptance_counts": {
-        "COMPLETE — VERIFIED": 8,
-        "ACCEPTANCE EVIDENCE PENDING": 8
+        "COMPLETE — VERIFIED": 9,
+        "ACCEPTANCE EVIDENCE PENDING": 7
       }
     },
     {
@@ -3673,7 +3673,7 @@
             "Android code/API",
             "Permissions and scope"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A147-F01",
@@ -3689,7 +3689,7 @@
             "Web",
             "Android code/API"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A147-F03",
@@ -3903,14 +3903,14 @@
         }
       ],
       "acceptance_counts": {
-        "COMPLETE — VERIFIED": 16,
-        "ACCEPTANCE EVIDENCE PENDING": 15
+        "COMPLETE — VERIFIED": 18,
+        "ACCEPTANCE EVIDENCE PENDING": 13
       }
     }
   ],
   "outcomes": {
-    "ACCEPTANCE EVIDENCE PENDING": 337,
-    "COMPLETE — VERIFIED": 129
+    "ACCEPTANCE EVIDENCE PENDING": 299,
+    "COMPLETE — VERIFIED": 167
   },
   "validation_runs": {
     "final-acceptance-vitest": {
@@ -3929,7 +3929,193 @@
       "passed": 46,
       "skipped": 0,
       "failed": 0,
-      "runner_output": "final-regression.md"
+      "runner_output": "final-regression.md",
+      "passing_cases": [
+        {
+          "file": "src/lib/billing/unified-order-atomic.integration.test.ts",
+          "case": "commits base order, Telecaller amount and one marker together"
+        },
+        {
+          "file": "src/lib/billing/unified-order-atomic.integration.test.ts",
+          "case": "concurrent native retries increment the amount exactly once"
+        },
+        {
+          "file": "src/lib/billing/unified-order-atomic.integration.test.ts",
+          "case": "concurrent web retries reuse the same fully enriched order"
+        },
+        {
+          "file": "src/lib/billing/unified-order-atomic.integration.test.ts",
+          "case": "marker failure rolls back the new base order and audit, permitting clean retry"
+        },
+        {
+          "file": "src/lib/billing/unified-order-atomic.integration.test.ts",
+          "case": "rejects changed Telecaller intent without changing the saved total"
+        },
+        {
+          "file": "src/lib/billing/unified-order-atomic.integration.test.ts",
+          "case": "repairs a legacy pending base order once using its stored target on web retry"
+        },
+        {
+          "file": "src/lib/billing/unified-order-atomic.integration.test.ts",
+          "case": "does not enrich or reopen a cancelled legacy order"
+        },
+        {
+          "file": "src/lib/billing/unified-order-atomic.integration.test.ts",
+          "case": "web marker failure also leaves no partial new order"
+        },
+        {
+          "file": "src/lib/billing/unified-order-atomic.integration.test.ts",
+          "case": "failed legacy enrichment rolls back the amount and succeeds once on retry"
+        },
+        {
+          "file": "src/lib/billing/unified-order-atomic.integration.test.ts",
+          "case": "same-capacity renewal charges full Sales and Telecaller term and starts at current expiry"
+        },
+        {
+          "file": "src/lib/billing/unified-order-atomic.integration.test.ts",
+          "case": "explicit increased-capacity renewal does not mutate the current term"
+        },
+        {
+          "file": "src/lib/billing/unified-order-atomic.integration.test.ts",
+          "case": "team addition is prorated and keeps the current expiry"
+        },
+        {
+          "file": "src/lib/billing/unified-order-atomic.integration.test.ts",
+          "case": "identical seat targets with different purpose cannot reuse a pending order"
+        },
+        {
+          "file": "src/lib/billing/unified-order-atomic.integration.test.ts",
+          "case": "expired addition term rejects capture atomically"
+        },
+        {
+          "file": "src/lib/billing/unified-order-atomic.integration.test.ts",
+          "case": "changed addition expiry rejects capture without changing seats or payments"
+        },
+        {
+          "file": "src/lib/billing/unified-order-atomic.integration.test.ts",
+          "case": "successive full renewals queue after already paid future terms without overlap"
+        },
+        {
+          "file": "src/lib/billing/unified-order-atomic.integration.test.ts",
+          "case": "native quote preserves renewal intent and matches its online order"
+        },
+        {
+          "file": "src/lib/billing/unified-order-atomic.integration.test.ts",
+          "case": "Plus Account reductions wait for the renewed term boundary"
+        },
+        {
+          "file": "src/lib/billing/unified-order-atomic.integration.test.ts",
+          "case": "Plus Account-only addition preserves Sales/Telecaller capacity and expiry"
+        },
+        {
+          "file": "src/lib/billing/unified-order-atomic.integration.test.ts",
+          "case": "changed priced capacity rejects addition capture before any payment"
+        },
+        {
+          "file": "src/lib/billing/unified-order-atomic.integration.test.ts",
+          "case": "increased Telecaller usage cannot activate an undersized renewal and rolls back capture"
+        },
+        {
+          "file": "src/lib/targets/monthly-race.integration.test.ts",
+          "case": "allows only one competing first save and keeps the two metrics paired"
+        },
+        {
+          "file": "src/lib/targets/monthly-race.integration.test.ts",
+          "case": "rejects a stale editor without changing either saved metric"
+        },
+        {
+          "file": "src/lib/account/expense-summary.integration.test.ts",
+          "case": "A052 posted expense/income aggregate on isolated PostgreSQL reconciles all matching recurring bills without including other schedules or branches"
+        },
+        {
+          "file": "src/lib/account/expense-summary.integration.test.ts",
+          "case": "A052 posted expense/income aggregate on isolated PostgreSQL reconciles exact P&L including reversal while excluding draft, tax assets and loan principal"
+        },
+        {
+          "file": "src/lib/account/expense-summary.integration.test.ts",
+          "case": "A052 posted expense/income aggregate on isolated PostgreSQL applies company and branch isolation with zero for an empty scope"
+        },
+        {
+          "file": "src/lib/account/expense-summary.integration.test.ts",
+          "case": "A052 posted expense/income aggregate on isolated PostgreSQL preserves project-manager project and expense-type scope"
+        },
+        {
+          "file": "src/lib/account/expense-summary.integration.test.ts",
+          "case": "A052 posted expense/income aggregate on isolated PostgreSQL filters category, lifecycle and literal wildcard search without recognizing drafts"
+        },
+        {
+          "file": "src/lib/account/item-opening.integration.test.ts",
+          "case": "A058 atomic item opening stock saves independent purchase cost, location and exact opening valuation together"
+        },
+        {
+          "file": "src/lib/account/item-opening.integration.test.ts",
+          "case": "A058 atomic item opening stock concurrent retry creates one item, opening and audit, and changed payload is rejected"
+        },
+        {
+          "file": "src/lib/account/item-opening.integration.test.ts",
+          "case": "A058 atomic item opening stock opening audit failure rolls back both item and movement"
+        },
+        {
+          "file": "src/lib/account/item-opening.integration.test.ts",
+          "case": "A058 atomic item opening stock denies foreign/missing warehouse and empty assigned branch scope before creating an item"
+        },
+        {
+          "file": "src/lib/account/item-opening.integration.test.ts",
+          "case": "A058 atomic item opening stock a retry cannot disclose an opening after branch access is removed"
+        },
+        {
+          "file": "src/lib/account/item-opening.integration.test.ts",
+          "case": "A058 atomic item opening stock zero opening creates the item without a stock entry"
+        },
+        {
+          "file": "src/lib/account/item-opening.integration.test.ts",
+          "case": "A058 atomic item opening stock disabled price switches block direct writes and enabled rates are audited"
+        },
+        {
+          "file": "src/lib/account/item-opening.integration.test.ts",
+          "case": "A058 atomic item opening stock price audit failure rolls back the price record"
+        },
+        {
+          "file": "src/lib/account/item-opening.integration.test.ts",
+          "case": "A058 atomic item opening stock persists explicit secondary units for product/service and rejects invalid pairs without stock writes"
+        },
+        {
+          "file": "src/lib/account/stock-retry.integration.test.ts",
+          "case": "opening and inbound adjustment replay return their original movement without changing stock twice"
+        },
+        {
+          "file": "src/lib/account/stock-retry.integration.test.ts",
+          "case": "transfer replay returns the same paired movements even after source stock is consumed"
+        },
+        {
+          "file": "src/lib/account/stock-retry.integration.test.ts",
+          "case": "changed payload with the same request key rejects without another movement"
+        },
+        {
+          "file": "src/lib/account/stock-retry.integration.test.ts",
+          "case": "native opening and adjustment preserve supplied request keys across retries"
+        },
+        {
+          "file": "src/lib/account/stock-retry.integration.test.ts",
+          "case": "native transfer replay preserves one paired stock transfer"
+        },
+        {
+          "file": "src/lib/account/stock-retry.integration.test.ts",
+          "case": "concurrent retries cannot create two opening movements"
+        },
+        {
+          "file": "src/lib/account/verification-actions.integration.test.ts",
+          "case": "returns actionable affected journal records only from the scanned company"
+        },
+        {
+          "file": "src/lib/account/reports/date-storage.integration.test.ts",
+          "case": "A084-F13 commercial and journal report columns retain native date storage"
+        },
+        {
+          "file": "src/lib/account/reports/date-storage.integration.test.ts",
+          "case": "A084-F13 final-day start noon and end are included while the next day is excluded"
+        }
+      ]
     },
     "final-acceptance-closing-sql": {
       "source": "local isolated PostgreSQL acceptance run",
@@ -3938,7 +4124,181 @@
       "passed": 43,
       "skipped": 0,
       "failed": 0,
-      "runner_output": "final-regression.md"
+      "runner_output": "final-regression.md",
+      "passing_cases": [
+        {
+          "file": "src/lib/account/close-books.integration.test.ts",
+          "case": "close-books review and posting serialization review is read-only; branch-scoped administrators and missing reasons cannot close"
+        },
+        {
+          "file": "src/lib/account/close-books.integration.test.ts",
+          "case": "close-books review and posting serialization serializes posting and close, preserves history and makes repeated close idempotent"
+        },
+        {
+          "file": "src/lib/account/close-books.integration.test.ts",
+          "case": "close-books review and posting serialization serializes year close with lock advancement and never reopens the closed period"
+        },
+        {
+          "file": "src/lib/account/implementation.integration.test.ts",
+          "case": "A042/A045/A046 real PostgreSQL integrity A084 expense reports reconcile posted costs, billed lines, historical reversals and tenant scope"
+        },
+        {
+          "file": "src/lib/account/implementation.integration.test.ts",
+          "case": "A042/A045/A046 real PostgreSQL integrity A052 paid entry posts once immediately while approval remains a review"
+        },
+        {
+          "file": "src/lib/account/implementation.integration.test.ts",
+          "case": "A042/A045/A046 real PostgreSQL integrity A052 paid entry rolls back missing, inaccessible and wrong-branch payment accounts"
+        },
+        {
+          "file": "src/lib/account/implementation.integration.test.ts",
+          "case": "A042/A045/A046 real PostgreSQL integrity A052 paid entry excludes real foreign-company accounts, categories and branches without writes"
+        },
+        {
+          "file": "src/lib/account/implementation.integration.test.ts",
+          "case": "A042/A045/A046 real PostgreSQL integrity A052 paid entry rolls back its journal and expense when posting audit fails"
+        },
+        {
+          "file": "src/lib/account/implementation.integration.test.ts",
+          "case": "A042/A045/A046 real PostgreSQL integrity A054 batch and serial dates persist with company/tracking and calendar guards"
+        },
+        {
+          "file": "src/lib/account/implementation.integration.test.ts",
+          "case": "A042/A045/A046 real PostgreSQL integrity allocates company-unique asset numbers across branches"
+        },
+        {
+          "file": "src/lib/account/implementation.integration.test.ts",
+          "case": "A042/A045/A046 real PostgreSQL integrity deduplicates concurrent create requests without duplicate numbers or audits"
+        },
+        {
+          "file": "src/lib/account/implementation.integration.test.ts",
+          "case": "A042/A045/A046 real PostgreSQL integrity preserves assignment notes across return and writes one return audit"
+        },
+        {
+          "file": "src/lib/account/implementation.integration.test.ts",
+          "case": "A042/A045/A046 real PostgreSQL integrity rejects conflicting assignment/status operations without invalid state"
+        },
+        {
+          "file": "src/lib/account/implementation.integration.test.ts",
+          "case": "A042/A045/A046 real PostgreSQL integrity rolls back a vendor when required custom fields fail"
+        },
+        {
+          "file": "src/lib/account/implementation.integration.test.ts",
+          "case": "A042/A045/A046 real PostgreSQL integrity reverses expense and journal atomically and rejects repeated reversal"
+        },
+        {
+          "file": "src/lib/account/implementation.integration.test.ts",
+          "case": "A042/A045/A046 real PostgreSQL integrity rolls back asset status when its audit insert fails in PostgreSQL"
+        },
+        {
+          "file": "src/lib/account/implementation.integration.test.ts",
+          "case": "A042/A045/A046 real PostgreSQL integrity preserves richer asset fields on partial edit and clears explicitly nullable fields"
+        },
+        {
+          "file": "src/lib/account/implementation.integration.test.ts",
+          "case": "A042/A045/A046 real PostgreSQL integrity retains reversed journals and inactive historic ledgers in reports"
+        },
+        {
+          "file": "src/lib/account/implementation.integration.test.ts",
+          "case": "A042/A045/A046 real PostgreSQL integrity uses separate validated BOTH category mappings for income and expense"
+        },
+        {
+          "file": "src/lib/account/implementation.integration.test.ts",
+          "case": "A042/A045/A046 real PostgreSQL integrity rejects changed category classification after approval without posting"
+        },
+        {
+          "file": "src/lib/account/implementation.integration.test.ts",
+          "case": "A042/A045/A046 real PostgreSQL integrity blocks an inactive selected cash account instead of silently posting payable"
+        },
+        {
+          "file": "src/lib/account/implementation.integration.test.ts",
+          "case": "A042/A045/A046 real PostgreSQL integrity deduplicates expense creation and posts balanced line/charge/rounding totals"
+        },
+        {
+          "file": "src/lib/account/implementation.integration.test.ts",
+          "case": "A042/A045/A046 real PostgreSQL integrity includes ordinary cash ledgers in cash-flow without systemKey and keeps branch scope"
+        },
+        {
+          "file": "src/lib/account/implementation.integration.test.ts",
+          "case": "A042/A045/A046 real PostgreSQL integrity rejects income CESS and zero-valued drafts before creation"
+        },
+        {
+          "file": "src/lib/account/implementation.integration.test.ts",
+          "case": "A042/A045/A046 real PostgreSQL integrity retains scoped before/after category history and rolls back rejected audit writes"
+        },
+        {
+          "file": "src/lib/account/implementation.integration.test.ts",
+          "case": "A042/A045/A046 real PostgreSQL integrity rolls back the journal reversal if expense audit fails"
+        },
+        {
+          "file": "src/lib/account/implementation.integration.test.ts",
+          "case": "A042/A045/A046 real PostgreSQL integrity persists explicit clears for nullable asset metadata and rejects incomplete opening fields in SQL"
+        },
+        {
+          "file": "src/lib/account/implementation.integration.test.ts",
+          "case": "A042/A045/A046 real PostgreSQL integrity provides complete paginated asset search without crossing branch scope"
+        },
+        {
+          "file": "src/lib/account/implementation.integration.test.ts",
+          "case": "A042/A045/A046 real PostgreSQL integrity retains rejection reason and actor/time and denies non-admin approval"
+        },
+        {
+          "file": "src/lib/account/implementation.integration.test.ts",
+          "case": "A042/A045/A046 real PostgreSQL integrity edits creator drafts atomically with audit and rejects terminal and foreign edits"
+        },
+        {
+          "file": "src/lib/account/implementation.integration.test.ts",
+          "case": "A042/A045/A046 real PostgreSQL integrity rejects duplicate categories without changing existing mappings or audit history"
+        },
+        {
+          "file": "src/lib/account/implementation.integration.test.ts",
+          "case": "A042/A045/A046 real PostgreSQL integrity posts multi-line journals once across repeated responses and refuses altered retry content"
+        },
+        {
+          "file": "src/lib/account/implementation.integration.test.ts",
+          "case": "A042/A045/A046 real PostgreSQL integrity A052 paid entry honors the closed period without leaving an expense or journal"
+        },
+        {
+          "file": "src/lib/account/implementation.integration.test.ts",
+          "case": "A042/A045/A046 real PostgreSQL integrity discovers older journals beyond 100 with stable scoped history pages"
+        },
+        {
+          "file": "src/lib/account/implementation.integration.test.ts",
+          "case": "A042/A045/A046 real PostgreSQL integrity enforces module OFF without deleting historical assets"
+        },
+        {
+          "file": "src/lib/account/implementation.integration.test.ts",
+          "case": "A042/A045/A046 real PostgreSQL integrity A052 expense reads isolate selected branches, assigned projects and companies"
+        },
+        {
+          "file": "src/lib/account/imports.integration.test.ts",
+          "case": "real import confirmation concurrency and scope commits one creation when two confirmations arrive together"
+        },
+        {
+          "file": "src/lib/account/imports.integration.test.ts",
+          "case": "real import confirmation concurrency and scope blocks a changed execution plan for already completed raw file bytes"
+        },
+        {
+          "file": "src/lib/account/imports.integration.test.ts",
+          "case": "real import confirmation concurrency and scope rejects a persisted customer preview after assigned branch access was removed"
+        },
+        {
+          "file": "src/lib/account/imports.integration.test.ts",
+          "case": "real import confirmation concurrency and scope shows before/after values and refuses to overwrite a target changed after review"
+        },
+        {
+          "file": "src/lib/account/tax-settings.integration.test.ts",
+          "case": "atomic tax settings, catalogue and downstream enforcement preserves concurrent catalogue and preference saves and unrelated settings"
+        },
+        {
+          "file": "src/lib/account/tax-settings.integration.test.ts",
+          "case": "atomic tax settings, catalogue and downstream enforcement rejects disabled TCS/TDS at the document boundary and requires a composition category"
+        },
+        {
+          "file": "src/lib/account/tax-settings.integration.test.ts",
+          "case": "atomic tax settings, catalogue and downstream enforcement rejects capacity overflow without evicting a saved rate"
+        }
+      ]
     },
     "final-acceptance-browser": {
       "source": "local production build with isolated PostgreSQL",
@@ -3947,7 +4307,108 @@
       "passed": 22,
       "skipped": 0,
       "failed": 0,
-      "runner_output": "final-regression.md"
+      "runner_output": "final-regression.md",
+      "passing_scenarios": [
+        {
+          "file": "e2e/a043-accounting.spec.ts",
+          "case": "three-line journal validation is recoverable and history confirms the posted entry",
+          "result_source": "final-acceptance-browser",
+          "profiles": [
+            "desktop-chromium",
+            "mobile-chromium"
+          ]
+        },
+        {
+          "file": "e2e/a049-a051-expenses.spec.ts",
+          "case": "Other Income category eligibility, posting, reversal and direct tax validation are consistent",
+          "result_source": "final-acceptance-browser",
+          "profiles": [
+            "desktop-chromium",
+            "mobile-chromium"
+          ]
+        },
+        {
+          "file": "e2e/a049-a051-expenses.spec.ts",
+          "case": "A053 recurring schedules retain inputs, reject premature bills and replay the requested occurrence",
+          "result_source": "final-acceptance-browser",
+          "profiles": [
+            "desktop-chromium",
+            "mobile-chromium"
+          ]
+        },
+        {
+          "file": "e2e/a049-a051-expenses.spec.ts",
+          "case": "A055 active items sum every warehouse and support accessible bulk activation",
+          "result_source": "final-acceptance-browser",
+          "profiles": [
+            "desktop-chromium",
+            "mobile-chromium"
+          ]
+        },
+        {
+          "file": "e2e/a049-a051-expenses.spec.ts",
+          "case": "A054 inventory forms accept React metadata and expose accessible adjustment fields",
+          "result_source": "final-acceptance-browser",
+          "profiles": [
+            "desktop-chromium",
+            "mobile-chromium"
+          ]
+        },
+        {
+          "file": "e2e/a049-a051-expenses.spec.ts",
+          "case": "A057 no-op legacy settings save preserves effective defaults and conversion metadata",
+          "result_source": "final-acceptance-browser",
+          "profiles": [
+            "desktop-chromium",
+            "mobile-chromium"
+          ]
+        },
+        {
+          "file": "e2e/a049-a051-expenses.spec.ts",
+          "case": "A058 Accountant can open Add Item without settings administration",
+          "result_source": "final-acceptance-browser",
+          "profiles": [
+            "desktop-chromium",
+            "mobile-chromium"
+          ]
+        },
+        {
+          "file": "e2e/a049-a051-expenses.spec.ts",
+          "case": "A058 item settings govern web controls and direct native creation without erasing historical fields",
+          "result_source": "final-acceptance-browser",
+          "profiles": [
+            "desktop-chromium",
+            "mobile-chromium"
+          ]
+        },
+        {
+          "file": "e2e/a049-a051-expenses.spec.ts",
+          "case": "A052 paid save posts once under concurrent retries and review never posts payment again",
+          "result_source": "final-acceptance-browser",
+          "profiles": [
+            "desktop-chromium",
+            "mobile-chromium"
+          ]
+        },
+        {
+          "file": "e2e/a090-settings.spec.ts",
+          "case": "A064 shared account balances follow validated branch context on web and native API",
+          "result_source": "final-acceptance-browser",
+          "profiles": [
+            "desktop-chromium",
+            "mobile-chromium"
+          ]
+        },
+        {
+          "file": "e2e/a090-settings.spec.ts",
+          "case": "A070 expense alerts reconcile badge and paginated web/native branch scope without dashboard-only disclosure",
+          "result_source": "final-acceptance-browser",
+          "profiles": [
+            "desktop-chromium",
+            "mobile-chromium"
+          ]
+        }
+      ]
     },
     "main-android-release": {
       "source": "GitHub Actions",
@@ -3956,6 +4417,126 @@
       "run": 48935668446,
       "job": 150508265323,
       "runner_output": "final-regression.md"
+    },
+    "followup-browser": {
+      "source": "local production-build workflow and report acceptance",
+      "application_base": "c6bf7f658aaba3c692b70f4f1ee4be310f77cd6a",
+      "node_version": "22.23.5",
+      "passed": 20,
+      "skipped": 0,
+      "failed": 0,
+      "runner_output": "final-regression.md",
+      "passing_scenarios": [
+        {
+          "file": "e2e/a001-login-recovery.spec.ts",
+          "case": "login offline retry retains credentials and confirms session before another attempt",
+          "result_source": "followup-browser",
+          "profiles": [
+            "desktop-chromium",
+            "mobile-chromium"
+          ]
+        },
+        {
+          "file": "e2e/a001-login-recovery.spec.ts",
+          "case": "lost login body revalidates the established cookie without another session rotation",
+          "result_source": "followup-browser",
+          "profiles": [
+            "desktop-chromium",
+            "mobile-chromium"
+          ]
+        },
+        {
+          "file": "e2e/a090-settings.spec.ts",
+          "case": "A084 party ledger opening and export balances match web and native scoped results",
+          "result_source": "followup-browser",
+          "profiles": [
+            "desktop-chromium",
+            "mobile-chromium"
+          ]
+        },
+        {
+          "file": "e2e/a090-settings.spec.ts",
+          "case": "A084 profitability filters constrain web exports and native results",
+          "result_source": "followup-browser",
+          "profiles": [
+            "desktop-chromium",
+            "mobile-chromium"
+          ]
+        },
+        {
+          "file": "e2e/a090-settings.spec.ts",
+          "case": "A084 report periods apply to visible results and exports and ignored filters are rejected",
+          "result_source": "followup-browser",
+          "profiles": [
+            "desktop-chromium",
+            "mobile-chromium"
+          ]
+        },
+        {
+          "file": "e2e/a090-settings.spec.ts",
+          "case": "A084 GST Report nets party tax across Web native and exports",
+          "result_source": "followup-browser",
+          "profiles": [
+            "desktop-chromium",
+            "mobile-chromium"
+          ]
+        },
+        {
+          "file": "e2e/a090-settings.spec.ts",
+          "case": "A084 HSN SAC saved sales classifications Web native and exports",
+          "result_source": "followup-browser",
+          "profiles": [
+            "desktop-chromium",
+            "mobile-chromium"
+          ]
+        },
+        {
+          "file": "e2e/a090-settings.spec.ts",
+          "case": "A084 Day Book reconciles one day across Web native exports and scoped historical cash",
+          "result_source": "followup-browser",
+          "profiles": [
+            "desktop-chromium",
+            "mobile-chromium"
+          ]
+        },
+        {
+          "file": "e2e/a104-a117-review.spec.ts",
+          "case": "close-books review shows company, check scope and blockers without closing",
+          "result_source": "followup-browser",
+          "profiles": [
+            "desktop-chromium",
+            "mobile-chromium"
+          ]
+        },
+        {
+          "file": "e2e/a104-a117-review.spec.ts",
+          "case": "A114 early-close validation retains the review and allows correction",
+          "result_source": "followup-browser",
+          "profiles": [
+            "desktop-chromium",
+            "mobile-chromium"
+          ]
+        }
+      ]
+    },
+    "report-policy-sql": {
+      "source": "local targeted report policy PostgreSQL acceptance",
+      "application_base": "c6bf7f658aaba3c692b70f4f1ee4be310f77cd6a",
+      "node_version": "22.23.5",
+      "passed": 2,
+      "skipped": 8,
+      "failed": 0,
+      "runner_output": "final-regression.md",
+      "passing_cases": [
+        {
+          "file": "src/lib/account/reports/favourites.integration.test.ts",
+          "case": "hides Project material report destinations when optional modules are disabled"
+        },
+        {
+          "file": "src/lib/account/reports/favourites.integration.test.ts",
+          "case": "A084-F17 hides project material reports and favourites without cost access"
+        }
+      ]
     }
   }
 }
