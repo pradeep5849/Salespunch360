@@ -40,4 +40,13 @@ A127-F03 remained open because a rejected Web checkout quote could reach the gen
 - Read-only close-books preview and early-close validation recovery.
 - Account report periods, party ledger, profitability filters, GST, HSN/SAC and Day Book across Web and Android API/export paths.
 
-Each suite is evidence for the assertions it makes. The original acceptance criteria still govern open rows. Examples include authenticated production-only evidence for A052-F01, the missing login reference and installed interaction evidence for A001-F04, and the role/viewport combinations still open within the module batches. The nine physical-device-only findings remain documented separately in the [master register](master-register.json).
+Each suite is evidence for the assertions it makes. The original acceptance criteria still govern open rows. Examples include authenticated production-only evidence for A052-F01, the missing login reference and installed interaction evidence for A001-F04, and the role/viewport combinations still open within the module batches. Physical-device-only findings remain documented separately in the [master register](master-register.json).
+
+
+## Account, inventory, receipts and native billing continuation
+
+The isolated run used the application tree from PR #346. With two test workers, four database suites hit PostgreSQL serialization conflicts. The other five suites passed. The four affected suites then passed all 97 cases with one test worker. The contention scenarios within each suite still ran concurrently. Taken together, the final per-suite results passed all 137 cases across nine suites.
+
+Ten targeted acceptance cases passed against the production build, with five on desktop Chromium and five on mobile Chromium. They cover multi-line accounting and lock-field labels, audit-history redaction, private receipt evidence, interrupted receipt recovery and Save & New.
+
+For A125-F01, the native Add Sales Team screen now validates each role against the same 10,000-seat total enforced by the Web form and order API. Invalid additions leave quote review disabled. The Android unit cases cover exact remaining capacity, overflow and malformed counts. Existing pricing, renewal and server checks remain authoritative.
