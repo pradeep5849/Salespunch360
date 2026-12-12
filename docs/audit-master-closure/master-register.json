@@ -5,8 +5,7 @@
   "findings": 601,
   "authoritative_current_counts": {
     "ACCEPTANCE EVIDENCE PENDING": 480,
-    "BLOCKED — OWNER DECISION": 1,
-    "COMPLETE — VERIFIED": 104,
+    "COMPLETE — VERIFIED": 105,
     "DEVICE CERTIFICATION DEFERRED": 8,
     "SUPERSEDED": 4,
     "WITHDRAWN": 4
@@ -10328,7 +10327,7 @@
       "id": "A186-F01",
       "scope": "A118–A201",
       "original_disposition": "DISCLOSED_LIMITATION",
-      "status": "BLOCKED — OWNER DECISION",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/a186/audit-register.json",
         "docs/a186/audit-checkpoint.md"
@@ -10339,11 +10338,20 @@
         "src/lib/account/inventory.ts",
         "src/app/workspace/account/inventory/[section]/page.tsx",
         "prisma/schema.prisma",
-        "docs/full-audit-2026-12-05/master-finding-index.json"
+        "docs/full-audit-2026-12-05/master-finding-index.json",
+        "src/lib/account/warehouse-assignments.integration.test.ts",
+        "src/lib/account/company-restore.integration.test.ts"
       ],
-      "acceptance_note": "Low-stock intentionally lists recorded product/warehouse positions. Current inventory and schema review found no explicit assignment that establishes a never-stocked position. Adding implicit warehouse combinations would change the recorded-stock policy. Keep the existing disclosure and require a product decision on explicit assignments before expanding alerts.",
+      "acceptance_note": "PR #342 establishes explicit product/warehouse assignment and uses the same eligible positions in Web, Android API and stock reports. Isolated PostgreSQL verified a never-stocked assigned position, previously stocked zero positions, removal, branch scope, date cutoff and backup/restore. Unassigned never-stocked positions remain excluded.",
       "archived_historical_evidence": [
         "docs/runtime-native-followup-2/a186/audit-register.json"
+      ],
+      "merged_evidence": [
+        {
+          "pr": 342,
+          "tested_head": "8a9a7a57fc8ff8bb1da43fef7b1e8f586d4d99e9",
+          "verification": "21 focused PostgreSQL and report cases passed after including assignments in reviewed backups. The required PR CI is the merge gate."
+        }
       ]
     },
     {
