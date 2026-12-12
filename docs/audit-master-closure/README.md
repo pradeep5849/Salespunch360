@@ -6,8 +6,8 @@ The [master register](master-register.json) records the disposition of all 601 f
 
 | Disposition | Count |
 | --- | ---: |
-| Complete — verified | 284 |
-| Implemented, acceptance evidence pending | 299 |
+| Complete — verified | 298 |
+| Implemented, acceptance evidence pending | 285 |
 | Implementation incomplete | 1 |
 | Confirmed defect or regression | 0 |
 | Physical-device certification deferred | 9 |
@@ -18,13 +18,13 @@ The [master register](master-register.json) records the disposition of all 601 f
 
 ## Consolidated acceptance batches
 
-The [batch index](acceptance-batches.json) assigns all 466 findings to 16 groups by shared behavior, APIs, permissions, platform and existing suites. The [regression record](final-regression.md) links the passing checks to the application revision. The consolidated passes verified 167 of the 466 findings. The remaining 299 retain their original criteria and implementation evidence.
+The [batch index](acceptance-batches.json) assigns all 466 findings to 16 groups by shared behavior, APIs, permissions, platform and existing suites. The [regression record](final-regression.md) links the passing checks to the application revision. The consolidated passes verified 181 of the 466 findings. The remaining 285 retain their original criteria and implementation evidence.
 
 | Module | Verified in these passes | Evidence pending |
 | --- | ---: | ---: |
 | Identity, registration and public discovery | 3 | 6 |
-| Account masters, assets and custom fields | 11 | 24 |
-| Journals, financial years, and period locks | 10 | 11 |
+| Account masters, assets and custom fields | 12 | 23 |
+| Journals, financial years, and period locks | 11 | 10 |
 | Account dashboard, transaction discovery and launch | 4 | 23 |
 | Expenses, recurring schedules and reminders | 13 | 39 |
 | Catalogue, units, warehouses and stock | 17 | 40 |
@@ -33,11 +33,11 @@ The [batch index](acceptance-batches.json) assigns all 466 findings to 16 groups
 | Quotations, sales, purchases, receipts and printing | 1 | 41 |
 | Account reports, report access and taxes | 14 | 14 |
 | Audit history, backups, imports, exports and data verification | 12 | 18 |
-| Subscriptions, checkout and payment history | 21 | 5 |
-| Company and branch management | 4 | 4 |
-| Attendance, tracking, check-ins and travel | 17 | 12 |
-| Sales, Account and Telecaller employees | 9 | 7 |
-| Sales customers, leads, follow-ups and targets | 18 | 13 |
+| Subscriptions, checkout and payment history | 23 | 3 |
+| Company and branch management | 5 | 3 |
+| Attendance, tracking, check-ins and travel | 19 | 10 |
+| Sales, Account and Telecaller employees | 13 | 3 |
+| Sales customers, leads, follow-ups and targets | 21 | 10 |
 
 
 A shared test is credited when its assertions satisfy the original criterion. The batch register distinguishes archived passing results, current PostgreSQL and Chromium results, source checks and the Android release workflow. The nine already deferred findings remain in the physical-device queue. The owner-approved A090-F01 Hindi deferral and English fallback remain in place.

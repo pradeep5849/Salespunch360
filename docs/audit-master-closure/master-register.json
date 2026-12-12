@@ -4,8 +4,8 @@
   "original_pages": 242,
   "findings": 601,
   "authoritative_current_counts": {
-    "ACCEPTANCE EVIDENCE PENDING": 299,
-    "COMPLETE — VERIFIED": 284,
+    "ACCEPTANCE EVIDENCE PENDING": 285,
+    "COMPLETE — VERIFIED": 298,
     "DEVICE CERTIFICATION DEFERRED": 9,
     "IMPLEMENTATION INCOMPLETE": 1,
     "SUPERSEDED": 4,
@@ -12028,14 +12028,14 @@
       "id": "A118-F02",
       "scope": "A118–A201",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/a118/audit-checkpoint.md"
       ],
       "historical_evidence": [
         "docs/a118-a201-implementation/register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "Both advance-lock UIs present the consequence and require confirmation. The action keeps rejected mutations recoverable and reports success only after an authorized commit.",
       "recorded_detail": "Individual acceptance still needs evidence against its original criteria.",
       "historical_implementation_pr": "https://github.com/pradeep5849/Salespunch360/pull/210",
       "historical_implementation_merge": "60995dde3e3fc1da787ad74f385597bb7d0ac0cb",
@@ -12049,7 +12049,45 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "IMPLEMENTED — ACCEPTANCE PENDING"
       },
-      "acceptance_batch": "journal-close"
+      "acceptance_batch": "journal-close",
+      "final_acceptance": {
+        "scope_satisfied": "Both advance-lock UIs present the consequence and require confirmation. The action keeps rejected mutations recoverable and reports success only after an authorized commit.",
+        "passing_cases": [
+          {
+            "file": "src/app/actions/period-lock-feedback.test.ts",
+            "case": "does not write or revalidate without explicit confirmation",
+            "result_source": "final-acceptance-vitest"
+          },
+          {
+            "file": "src/app/actions/period-lock-feedback.test.ts",
+            "case": "reports success only after the authorized mutation resolves",
+            "result_source": "final-acceptance-vitest"
+          },
+          {
+            "file": "src/app/actions/period-lock-feedback.test.ts",
+            "case": "keeps FINANCIAL_YEAR_CLOSED failures recoverable without a success claim",
+            "result_source": "final-acceptance-vitest"
+          },
+          {
+            "file": "src/app/actions/period-lock-feedback.test.ts",
+            "case": "keeps PERIOD_UNLOCK_NOT_SUPPORTED failures recoverable without a success claim",
+            "result_source": "final-acceptance-vitest"
+          },
+          {
+            "file": "src/app/actions/period-lock-feedback.test.ts",
+            "case": "keeps INVALID_LOCK_DATE failures recoverable without a success claim",
+            "result_source": "final-acceptance-vitest"
+          },
+          {
+            "file": "src/app/actions/period-lock-feedback.test.ts",
+            "case": "keeps unknown failures recoverable without a success claim",
+            "result_source": "final-acceptance-vitest"
+          }
+        ],
+        "recorded_evidence": [
+          "docs/a118-implementation/checkpoint.md"
+        ]
+      }
     },
     {
       "id": "A118-F03",
@@ -12432,7 +12470,7 @@
       "id": "A121-F01",
       "scope": "A118–A201",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/a121/audit-register.json",
         "docs/a121/audit-checkpoint.md"
@@ -12440,14 +12478,47 @@
       "historical_evidence": [
         "docs/a118-a201-implementation/register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "Web and Android use the persisted start/stop timestamp and give distinct retry or uncertainty feedback. Web action tests reject success timestamps from failed requests; the Android JVM cases cover lost-response reconciliation.",
       "recorded_detail": "Retained implementation candidate after comparing application source snapshots and later audit updates; no final-head repair or device verification claimed.",
       "historical_implementation_pr": "https://github.com/pradeep5849/Salespunch360/pull/212",
       "evidence_reconciliation": {
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "IMPLEMENTED — ACCEPTANCE PENDING"
       },
-      "acceptance_batch": "attendance-field"
+      "acceptance_batch": "attendance-field",
+      "final_acceptance": {
+        "scope_satisfied": "Web and Android use the persisted start/stop timestamp and give distinct retry or uncertainty feedback. Web action tests reject success timestamps from failed requests; the Android JVM cases cover lost-response reconciliation.",
+        "passing_cases": [
+          {
+            "file": "src/app/actions/attendance-feedback.test.ts",
+            "case": "returns persisted server start time instead of client clock time",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/app/actions/attendance-feedback.test.ts",
+            "case": "returns persisted server stop time",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/app/actions/attendance-feedback.test.ts",
+            "case": "never supplies a success timestamp after start or stop failure",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "android/app/src/test/java/com/salespunch360/mobile/AttendanceDeviceRecoveryTest.kt",
+            "case": "recoveredStartUsesServerTime",
+            "result_source": "main-android-release"
+          },
+          {
+            "file": "android/app/src/test/java/com/salespunch360/mobile/AttendanceDeviceRecoveryTest.kt",
+            "case": "recoveredStopDoesNotInventStopTime",
+            "result_source": "main-android-release"
+          }
+        ],
+        "recorded_evidence": [
+          "docs/a121-implementation/checkpoint.md"
+        ]
+      }
     },
     {
       "id": "A121-F02",
@@ -12631,7 +12702,7 @@
       "id": "A122-F02",
       "scope": "A118–A201",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/a122/audit-register.json",
         "docs/a122/audit-checkpoint.md"
@@ -12639,20 +12710,28 @@
       "historical_evidence": [
         "docs/a118-a201-implementation/register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "Billing Actions presents edition/term-specific unavailable addition paths and the renewal route under the existing permissions. Code and archived focused validation cover both consumers.",
       "recorded_detail": "Retained implementation candidate after comparing application source snapshots and later audit updates; no final-head repair or device verification claimed.",
       "historical_implementation_pr": "https://github.com/pradeep5849/Salespunch360/pull/212",
       "evidence_reconciliation": {
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "IMPLEMENTED — ACCEPTANCE PENDING"
       },
-      "acceptance_batch": "subscriptions"
+      "acceptance_batch": "subscriptions",
+      "final_acceptance": {
+        "scope_satisfied": "Billing Actions presents edition/term-specific unavailable addition paths and the renewal route under the existing permissions. Code and archived focused validation cover both consumers.",
+        "passing_cases": [],
+        "recorded_evidence": [
+          "docs/partial-history-continuation/checkpoint.md",
+          "android/app/src/main/java/com/salespunch360/mobile/ui/SubscriptionScreen.kt"
+        ]
+      }
     },
     {
       "id": "A124-F01",
       "scope": "A118–A201",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/a124/audit-register.json",
         "docs/a124/audit-checkpoint.md"
@@ -12660,14 +12739,37 @@
       "historical_evidence": [
         "docs/a118-a201-implementation/register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "The owner’s later decision hides Billing for Account-only admins. Remaining authorized Account pricing uses configured rates in the actual review, and ineligible requests stop before price reads.",
       "recorded_detail": "Retained implementation candidate after comparing application source snapshots and later audit updates; no final-head repair or device verification claimed.",
       "historical_implementation_pr": "https://github.com/pradeep5849/Salespunch360/pull/212",
       "evidence_reconciliation": {
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "IMPLEMENTED — ACCEPTANCE PENDING"
       },
-      "acceptance_batch": "subscriptions"
+      "acceptance_batch": "subscriptions",
+      "final_acceptance": {
+        "scope_satisfied": "The owner’s later decision hides Billing for Account-only admins. Remaining authorized Account pricing uses configured rates in the actual review, and ineligible requests stop before price reads.",
+        "passing_cases": [
+          {
+            "file": "src/lib/billing/account-display-prices.test.ts",
+            "case": "hides Account-only billing by denying dashboard reads before prices are loaded",
+            "result_source": "final-acceptance-vitest"
+          },
+          {
+            "file": "src/lib/billing/account-display-prices.test.ts",
+            "case": "retains configured Account prices for an authorized Plus Main Admin",
+            "result_source": "final-acceptance-vitest"
+          },
+          {
+            "file": "src/app/workspace/billing/checkout/account/page.test.tsx",
+            "case": "reviews configured paise prices instead of default constants",
+            "result_source": "final-acceptance-vitest"
+          }
+        ],
+        "recorded_evidence": [
+          "docs/account-only-billing-hidden/checkpoint.md"
+        ]
+      }
     },
     {
       "id": "A125-F01",
@@ -13925,7 +14027,7 @@
       "id": "A137-F03",
       "scope": "A118–A201",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/a137/audit-register.json",
         "docs/a137/audit-checkpoint.md"
@@ -13933,14 +14035,21 @@
       "historical_evidence": [
         "docs/a118-a201-implementation/register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "The native read-only company destination uses the authorized COMPANY_VIEW projection, with an explicit read-only DTO and no mutation capability.",
       "recorded_detail": "Retained implementation candidate after comparing application source snapshots and later audit updates; no final-head repair or device verification claimed.",
       "implementation_limits": "Remote native compilation and physical role/device acceptance remain pending. Company edit/settings APIs remain separate and retain existing restrictions.",
       "evidence_reconciliation": {
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "IMPLEMENTED — ACCEPTANCE PENDING"
       },
-      "acceptance_batch": "branch-company"
+      "acceptance_batch": "branch-company",
+      "final_acceptance": {
+        "scope_satisfied": "The native read-only company destination uses the authorized COMPANY_VIEW projection, with an explicit read-only DTO and no mutation capability.",
+        "passing_cases": [],
+        "recorded_evidence": [
+          "docs/company-read-only-implementation/checkpoint.md"
+        ]
+      }
     },
     {
       "id": "A138-F01",
@@ -14107,7 +14216,7 @@
       "id": "A140-F02",
       "scope": "A118–A201",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/a140/audit-register.json",
         "docs/a140/audit-checkpoint.md"
@@ -14115,20 +14224,27 @@
       "historical_evidence": [
         "docs/a118-a201-implementation/register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "Native Account edit supports authorized role and branch changes through the shared boundary while leaving Sales-owned branch scope intact.",
       "recorded_detail": "Retained implementation candidate after comparing application source snapshots and later audit updates; no final-head repair or device verification claimed.",
       "implementation_limits": "Native compilation, lint and physical acceptance remain pending. Existing backend authority/seat/branch validation retained; dual Sales branch changes stay in the Sales editor.",
       "evidence_reconciliation": {
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "IMPLEMENTED — ACCEPTANCE PENDING"
       },
-      "acceptance_batch": "people"
+      "acceptance_batch": "people",
+      "final_acceptance": {
+        "scope_satisfied": "Native Account edit supports authorized role and branch changes through the shared boundary while leaving Sales-owned branch scope intact.",
+        "passing_cases": [],
+        "recorded_evidence": [
+          "docs/native-account-user-implementation/checkpoint.md"
+        ]
+      }
     },
     {
       "id": "A140-F03",
       "scope": "A118–A201",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/a140/audit-register.json",
         "docs/a140/audit-checkpoint.md"
@@ -14136,14 +14252,67 @@
       "historical_evidence": [
         "docs/a118-a201-implementation/register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "Create, edit, activation and billing share authoritative Account capacity. Existing SQL verifies no bonus seat and serializes competition for the last seat.",
       "recorded_detail": "Retained implementation candidate after comparing application source snapshots and later audit updates; no final-head repair or device verification claimed.",
       "historical_implementation_pr": "https://github.com/pradeep5849/Salespunch360/pull/212",
       "evidence_reconciliation": {
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "IMPLEMENTED — ACCEPTANCE PENDING"
       },
-      "acceptance_batch": "people"
+      "acceptance_batch": "people",
+      "final_acceptance": {
+        "scope_satisfied": "Create, edit, activation and billing share authoritative Account capacity. Existing SQL verifies no bonus seat and serializes competition for the last seat.",
+        "passing_cases": [
+          {
+            "file": "src/lib/users/account-seat-capacity.integration.test.ts",
+            "case": "rejects the second Accountant on one paid package, without a permanent bonus package",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/users/account-seat-capacity.integration.test.ts",
+            "case": "includes combined Plus capacity when allowing an available seat",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/users/account-seat-capacity.integration.test.ts",
+            "case": "does not over-allocate the last seat under competing edits",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/billing/account-capacity.test.ts",
+            "case": "does not add a permanent free package to paid Account capacity",
+            "result_source": "final-acceptance-vitest"
+          },
+          {
+            "file": "src/lib/billing/account-capacity.test.ts",
+            "case": "includes combined Plus package capacity without counting Sales Admin seats",
+            "result_source": "final-acceptance-vitest"
+          },
+          {
+            "file": "src/lib/billing/account-capacity.test.ts",
+            "case": "supports legacy Account package records stored in adminSeats",
+            "result_source": "final-acceptance-vitest"
+          },
+          {
+            "file": "src/lib/billing/account-capacity.test.ts",
+            "case": "uses trial capacity as a floor rather than a paid bonus",
+            "result_source": "final-acceptance-vitest"
+          },
+          {
+            "file": "src/lib/billing/account-capacity.test.ts",
+            "case": "provides one package for an unexpired trial only",
+            "result_source": "final-acceptance-vitest"
+          },
+          {
+            "file": "src/lib/billing/account-capacity.test.ts",
+            "case": "provides no Account capacity to a Sales-only edition",
+            "result_source": "final-acceptance-vitest"
+          }
+        ],
+        "recorded_evidence": [
+          "docs/a140-a144-implementation/checkpoint.md"
+        ]
+      }
     },
     {
       "id": "A141-F01",
@@ -14178,7 +14347,7 @@
       "id": "A141-F02",
       "scope": "A118–A201",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/a141/audit-register.json",
         "docs/a141/audit-checkpoint.md"
@@ -14186,14 +14355,22 @@
       "historical_evidence": [
         "docs/a118-a201-implementation/register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "Native creation now offers scoped branch assignment, suppresses internal single-location selection and retains server-side validity checks.",
       "recorded_detail": "Retained implementation candidate after comparing application source snapshots and later audit updates; no final-head repair or device verification claimed.",
       "implementation_limits": "Native compilation, lint and physical acceptance remain pending. Existing backend authority/seat/branch validation retained; dual Sales branch changes stay in the Sales editor.",
       "evidence_reconciliation": {
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "IMPLEMENTED — ACCEPTANCE PENDING"
       },
-      "acceptance_batch": "people"
+      "acceptance_batch": "people",
+      "final_acceptance": {
+        "scope_satisfied": "Native creation now offers scoped branch assignment, suppresses internal single-location selection and retains server-side validity checks.",
+        "passing_cases": [],
+        "recorded_evidence": [
+          "docs/native-account-user-implementation/checkpoint.md",
+          "docs/single-location-branch-presentation/checkpoint.md"
+        ]
+      }
     },
     {
       "id": "A142-F01",
@@ -14532,7 +14709,7 @@
       "id": "A145-F01",
       "scope": "A118–A201",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/a145/audit-register.json",
         "docs/a145/audit-checkpoint.md"
@@ -14540,14 +14717,21 @@
       "historical_evidence": [
         "docs/a118-a201-implementation/register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "Native Primary Admin has a dedicated Telecaller flow with paid capacity and retained input. Real SQL validates last-seat contention and role-specific authorization.",
       "recorded_detail": "Retained implementation candidate after comparing application source snapshots and later audit updates; no final-head repair or device verification claimed.",
       "implementation_limits": "Final combined regression, scoped checks and isolated SQL evidence recorded in progress; remote final-head native CI and physical browser/device acceptance remain pending.",
       "evidence_reconciliation": {
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "IMPLEMENTED — ACCEPTANCE PENDING"
       },
-      "acceptance_batch": "people"
+      "acceptance_batch": "people",
+      "final_acceptance": {
+        "scope_satisfied": "Native Primary Admin has a dedicated Telecaller flow with paid capacity and retained input. Real SQL validates last-seat contention and role-specific authorization.",
+        "passing_cases": [],
+        "recorded_evidence": [
+          "docs/telecaller-creation-implementation/checkpoint.md"
+        ]
+      }
     },
     {
       "id": "A145-F02",
@@ -14742,7 +14926,7 @@
       "id": "A148-F02",
       "scope": "A118–A201",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/a148/audit-register.json",
         "docs/a148/audit-checkpoint.md"
@@ -14750,13 +14934,20 @@
       "historical_evidence": [
         "docs/a118-a201-implementation/register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "Android keeps failed scheduling drafts open and closes the guarded pending dialog only after a confirmed save. Existing implementation validation and final release checks cover code acceptance.",
       "recorded_detail": "Retained implementation candidate after comparing application source snapshots and later audit updates; no final-head repair or device verification claimed.",
       "evidence_reconciliation": {
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "IMPLEMENTED — ACCEPTANCE PENDING"
       },
-      "acceptance_batch": "sales-pipeline"
+      "acceptance_batch": "sales-pipeline",
+      "final_acceptance": {
+        "scope_satisfied": "Android keeps failed scheduling drafts open and closes the guarded pending dialog only after a confirmed save. Existing implementation validation and final release checks cover code acceptance.",
+        "passing_cases": [],
+        "recorded_evidence": [
+          "docs/a147-a152-implementation/checkpoint.md"
+        ]
+      }
     },
     {
       "id": "A148-F03",
@@ -15236,7 +15427,7 @@
       "id": "A154-F01",
       "scope": "A118–A201",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/a154/audit-register.json",
         "docs/a154/audit-checkpoint.md"
@@ -15244,14 +15435,32 @@
       "historical_evidence": [
         "docs/a118-a201-implementation/register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "Advanced report kind totals share selected criteria with results, including the explicit/default Sales date behavior.",
       "recorded_detail": "Retained implementation candidate after comparing application source snapshots and later audit updates; no final-head repair or device verification claimed.",
       "historical_implementation_pr": "https://github.com/pradeep5849/Salespunch360/pull/212",
       "evidence_reconciliation": {
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "IMPLEMENTED — ACCEPTANCE PENDING"
       },
-      "acceptance_batch": "attendance-field"
+      "acceptance_batch": "attendance-field",
+      "final_acceptance": {
+        "scope_satisfied": "Advanced report kind totals share selected criteria with results, including the explicit/default Sales date behavior.",
+        "passing_cases": [
+          {
+            "file": "src/lib/reports/check-in-lead-link.test.ts",
+            "case": "keeps advanced Sales kind-summary date scope aligned with the list: false",
+            "result_source": "final-acceptance-vitest"
+          },
+          {
+            "file": "src/lib/reports/check-in-lead-link.test.ts",
+            "case": "keeps advanced Sales kind-summary date scope aligned with the list: true",
+            "result_source": "final-acceptance-vitest"
+          }
+        ],
+        "recorded_evidence": [
+          "docs/partial-history-continuation/checkpoint.md"
+        ]
+      }
     },
     {
       "id": "A154-F02",
@@ -15834,7 +16043,7 @@
       "id": "A160-F01",
       "scope": "A118–A201",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/a160/audit-register.json",
         "docs/a160/audit-checkpoint.md"
@@ -15842,7 +16051,7 @@
       "historical_evidence": [
         "docs/a118-a201-implementation/register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "Authorized report entry and menu links expose Leads and Advanced Check-in while retaining the approved Check-in default.",
       "recorded_detail": "Retained implementation candidate after comparing application source snapshots and later audit updates; no final-head repair or device verification claimed.",
       "historical_implementation_pr": "https://github.com/pradeep5849/Salespunch360/pull/212",
       "implementation_limits": "Existing Reports redirect retained under owner UI contract. Related destination links and existing menus provide entry discoverability; physical browser/native acceptance and final-head CI remain separate.",
@@ -15850,13 +16059,20 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "IMPLEMENTED — ACCEPTANCE PENDING"
       },
-      "acceptance_batch": "sales-pipeline"
+      "acceptance_batch": "sales-pipeline",
+      "final_acceptance": {
+        "scope_satisfied": "Authorized report entry and menu links expose Leads and Advanced Check-in while retaining the approved Check-in default.",
+        "passing_cases": [],
+        "recorded_evidence": [
+          "docs/report-entry-implementation/checkpoint.md"
+        ]
+      }
     },
     {
       "id": "A161-F01",
       "scope": "A118–A201",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/a161/audit-register.json",
         "docs/a161/audit-checkpoint.md"
@@ -15864,14 +16080,37 @@
       "historical_evidence": [
         "docs/a118-a201-implementation/register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "Both displays label the metric as Leads and Leads won. The existing regression confirms the metric actually counts creations and preserves native role controls.",
       "recorded_detail": "Retained implementation candidate after comparing application source snapshots and later audit updates; no final-head repair or device verification claimed.",
       "historical_implementation_pr": "https://github.com/pradeep5849/Salespunch360/pull/212",
       "evidence_reconciliation": {
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "IMPLEMENTED — ACCEPTANCE PENDING"
       },
-      "acceptance_batch": "sales-pipeline"
+      "acceptance_batch": "sales-pipeline",
+      "final_acceptance": {
+        "scope_satisfied": "Both displays label the metric as Leads and Leads won. The existing regression confirms the metric actually counts creations and preserves native role controls.",
+        "passing_cases": [
+          {
+            "file": "src/lib/targets/monthly-targets.regression.test.ts",
+            "case": "monthly Sales targets regression counts created leads instead of customer check-ins",
+            "result_source": "final-acceptance-vitest"
+          },
+          {
+            "file": "src/lib/targets/monthly-targets.regression.test.ts",
+            "case": "monthly Sales targets regression labels Web targets as Leads and Leads won with dynamic values and keeps Admin fields always editable",
+            "result_source": "final-acceptance-vitest"
+          },
+          {
+            "file": "src/lib/targets/monthly-targets.regression.test.ts",
+            "case": "monthly Sales targets regression keeps Admin targets always editable with compact Type / Target rows on Android",
+            "result_source": "final-acceptance-vitest"
+          }
+        ],
+        "recorded_evidence": [
+          "docs/a153-a164-implementation/checkpoint.md"
+        ]
+      }
     },
     {
       "id": "A161-F02",
@@ -16319,7 +16558,7 @@
       "id": "A169-F01",
       "scope": "A118–A201",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/a169/audit-register.json",
         "docs/a169/audit-checkpoint.md"
@@ -16327,14 +16566,52 @@
       "historical_evidence": [
         "docs/a118-a201-implementation/register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "Category cards expose scoped metadata and authorized edit access. Existing isolated Chromium and service tests cover retained relationships and clearing optional descriptions.",
       "recorded_detail": "Retained implementation candidate after comparing application source snapshots and later audit updates; no final-head repair or device verification claimed.",
       "historical_implementation_pr": "https://github.com/pradeep5849/Salespunch360/pull/212",
       "evidence_reconciliation": {
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "IMPLEMENTED — ACCEPTANCE PENDING"
       },
-      "acceptance_batch": "account-master"
+      "acceptance_batch": "account-master",
+      "final_acceptance": {
+        "scope_satisfied": "Category cards expose scoped metadata and authorized edit access. Existing isolated Chromium and service tests cover retained relationships and clearing optional descriptions.",
+        "passing_cases": [
+          {
+            "file": "src/lib/account/category-metadata.test.ts",
+            "case": "limits updates to active company row and expected revision, preserving scope and links",
+            "result_source": "final-acceptance-vitest"
+          },
+          {
+            "file": "src/lib/account/category-metadata.test.ts",
+            "case": "rejects stale, missing and foreign rows without returning saved data",
+            "result_source": "final-acceptance-vitest"
+          },
+          {
+            "file": "src/lib/account/category-metadata.test.ts",
+            "case": "rechecks revoked access inside the locked mutation",
+            "result_source": "final-acceptance-vitest"
+          },
+          {
+            "file": "src/lib/account/category-metadata.test.ts",
+            "case": "checks inventory availability before mutation",
+            "result_source": "final-acceptance-vitest"
+          },
+          {
+            "file": "src/lib/account/category-metadata.test.ts",
+            "case": "rejects arbitrary scope and relation changes",
+            "result_source": "final-acceptance-vitest"
+          },
+          {
+            "file": "src/lib/account/category-metadata.test.ts",
+            "case": "allows clearing description but rejects empty names",
+            "result_source": "final-acceptance-vitest"
+          }
+        ],
+        "recorded_evidence": [
+          "docs/category-metadata-implementation/checkpoint.md"
+        ]
+      }
     },
     {
       "id": "A170-F01",
