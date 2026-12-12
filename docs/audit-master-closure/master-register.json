@@ -4,8 +4,8 @@
   "original_pages": 242,
   "findings": 601,
   "authoritative_current_counts": {
-    "ACCEPTANCE EVIDENCE PENDING": 272,
-    "COMPLETE — VERIFIED": 311,
+    "ACCEPTANCE EVIDENCE PENDING": 271,
+    "COMPLETE — VERIFIED": 312,
     "DEVICE CERTIFICATION DEFERRED": 9,
     "IMPLEMENTATION INCOMPLETE": 1,
     "SUPERSEDED": 4,
@@ -13528,7 +13528,7 @@
       "id": "A127-F03",
       "scope": "A118–A201",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/a127/audit-register.json",
         "docs/a127/audit-checkpoint.md"
@@ -13536,13 +13536,48 @@
       "historical_evidence": [
         "docs/a118-a201-implementation/register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "Web checkout now keeps the reviewed selection on quote and pricing-prerequisite failures, displays safe retry guidance and preserves authorization and successful cart behavior. Existing Android quote recovery stays in place.",
       "recorded_detail": "Retained implementation candidate after comparing application source snapshots and later audit updates; no final-head repair or device verification claimed.",
       "evidence_reconciliation": {
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "IMPLEMENTED — ACCEPTANCE PENDING"
       },
-      "acceptance_batch": "subscriptions"
+      "acceptance_batch": "subscriptions",
+      "final_acceptance": {
+        "scope_satisfied": "Web checkout now keeps the reviewed selection on quote and pricing-prerequisite failures, displays safe retry guidance and preserves authorization and successful cart behavior. Existing Android quote recovery stays in place.",
+        "passing_cases": [
+          {
+            "file": "src/app/workspace/billing/checkout/page.test.tsx",
+            "case": "shows recoverable pricing feedback and retains the reviewed selection",
+            "result_source": "checkout-quote-recovery"
+          },
+          {
+            "file": "src/app/workspace/billing/checkout/page.test.tsx",
+            "case": "uses a safe fallback for unexpected quote failures",
+            "result_source": "checkout-quote-recovery"
+          },
+          {
+            "file": "src/app/workspace/billing/checkout/page.test.tsx",
+            "case": "keeps pricing prerequisite failures on the same recoverable path",
+            "result_source": "checkout-quote-recovery"
+          },
+          {
+            "file": "src/app/workspace/billing/checkout/page.test.tsx",
+            "case": "does not turn authorization redirects or errors into a quote review",
+            "result_source": "checkout-quote-recovery"
+          },
+          {
+            "file": "src/app/workspace/billing/checkout/page.test.tsx",
+            "case": "offers the existing cart controls after a successful retry",
+            "result_source": "checkout-quote-recovery"
+          }
+        ],
+        "recorded_evidence": [
+          "src/app/workspace/billing/checkout/page.tsx",
+          "docs/report-billing-continuation/checkpoint.md"
+        ],
+        "confirmed_gap": "Web checkout awaited billing context and the quote without a recoverable response for failed pricing requests. Two targeted cases failed before the fix."
+      }
     },
     {
       "id": "A128-F01",
