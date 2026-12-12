@@ -50,3 +50,10 @@ The isolated run used the application tree from PR #346. With two test workers, 
 Ten targeted acceptance cases passed against the production build, with five on desktop Chromium and five on mobile Chromium. They cover multi-line accounting and lock-field labels, audit-history redaction, private receipt evidence, interrupted receipt recovery and Save & New.
 
 For A125-F01, the native Add Sales Team screen now validates each role against the same 10,000-seat total enforced by the Web form and order API. Invalid additions leave quote review disabled. The Android unit cases cover exact remaining capacity, overflow and malformed counts. Existing pricing, renewal and server checks remain authoritative.
+
+
+## Shared platform presentation and permissions continuation
+
+PR #347 merged after Android release (including the new seat-limit JVM checks), Web, migration and both Lighthouse jobs passed. The isolated PostgreSQL cases for that PR were reused here. [Targeted CI](https://github.com/pradeep5849/Salespunch360/actions/runs/48981472192)
+
+This batch verifies 26 more findings using existing implementation, scoped SQL/browser archives, Android release evidence and 44 passing focused Vitest cases. The selected suites cover setup/owner presentation, notification scoping and paging, lead reports, warehouse authority, opening balances, saved master data and period-lock feedback. All application behavior in this batch was already present on the checked revision.
