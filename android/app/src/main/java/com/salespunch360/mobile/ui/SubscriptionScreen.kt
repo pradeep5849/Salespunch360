@@ -129,17 +129,35 @@ private fun billingHistoryTime(value:String?):String=if(value==null)"Not recorde
  val context=LocalContext.current;val api=remember{ApiClient(SecureSession(context))};val scope=rememberCoroutineScope();val s=data.sales?:return
  val period=s.billingPeriod?:return ContentCard("Reload subscription","The active billing period is unavailable. Reload Billing before adding seats.")
  var addAdmins by remember{mutableStateOf("0")};var addManagers by remember{mutableStateOf("0")};var addSales by remember{mutableStateOf("0")};var addTelecallers by remember{mutableStateOf("0")};var busy by remember{mutableStateOf(false)}
- val addAdminCount=addAdmins.toIntOrNull()?:0;val addManagerCount=if(data.teamStructure==TeamStructure.SALES_ONLY)0 else addManagers.toIntOrNull()?:0;val addSalesCount=addSales.toIntOrNull()?:0;val addTelecallerCount=addTelecallers.toIntOrNull()?:0
- val adminTarget=s.adminLimit+addAdminCount;val managerTarget=if(data.teamStructure==TeamStructure.SALES_ONLY)0 else s.managerLimit+addManagerCount;val salesTarget=s.salesLimit+addSalesCount;val telecallerTarget=s.telecallerLimit+addTelecallerCount;val accountPackages=if(data.isPlus)(data.account?.packageCount?:1).coerceAtLeast(1)else 0;val hasAddition=addAdminCount+addManagerCount+addSalesCount+addTelecallerCount>0
+ val managersEnabled = data.teamStructure != TeamStructure.SALES_ONLY
+ val addAdminCount = addedBillingSeatCount(addAdmins, s.adminLimit)
+ val addManagerCount = if (managersEnabled) addedBillingSeatCount(addManagers, s.managerLimit) else 0
+ val addSalesCount = addedBillingSeatCount(addSales, s.salesLimit)
+ val addTelecallerCount = addedBillingSeatCount(addTelecallers, s.telecallerLimit)
+ val additions = listOf(addAdminCount, addManagerCount, addSalesCount, addTelecallerCount)
+ val invalidAddition = additions.any { it == null }
+ val hasAddition = additions.any { it != null && it > 0 }
+ val adminTarget = s.adminLimit + (addAdminCount ?: 0)
+ val managerTarget = if (managersEnabled) s.managerLimit + (addManagerCount ?: 0) else 0
+ val salesTarget = s.salesLimit + (addSalesCount ?: 0)
+ val telecallerTarget = s.telecallerLimit + (addTelecallerCount ?: 0)
+ val accountPackages = if (data.isPlus) (data.account?.packageCount ?: 1).coerceAtLeast(1) else 0
  ContentCard("Add Sales Team","Add Admin, Manager, Sales or Telecaller seats now without renewing. Only added seats are prorated to the current expiry."){
   Text("Current period: ${periodLabel(period)}",style=MaterialTheme.typography.bodySmall,color=SalesMuted);s.endsAt?.let{Text("Common expiry: ${it.take(10)}",style=MaterialTheme.typography.bodySmall,color=SalesMuted)}
-  NumberField("Add Additional Admin",addAdmins){addAdmins=it};Text("New Additional Admin total: $adminTarget",style=MaterialTheme.typography.labelMedium)
-  if(data.teamStructure!=TeamStructure.SALES_ONLY){NumberField("Add Manager",addManagers){addManagers=it};Text("New Manager total: $managerTarget",style=MaterialTheme.typography.labelMedium)}
-  NumberField("Add Sales",addSales){addSales=it};Text("New Sales total: $salesTarget",style=MaterialTheme.typography.labelMedium)
-  NumberField("Add Telecaller",addTelecallers){addTelecallers=it};Text("New Telecaller total: $telecallerTarget · ₹600 / 6 months · ₹1,000 / year",style=MaterialTheme.typography.labelMedium)
+  NumberField("Add Additional Admin", addAdmins) { addAdmins = it }
+  if (addAdminCount != null) Text("New Additional Admin total: $adminTarget", style = MaterialTheme.typography.labelMedium)
+  if (managersEnabled) {
+   NumberField("Add Manager", addManagers) { addManagers = it }
+   if (addManagerCount != null) Text("New Manager total: $managerTarget", style = MaterialTheme.typography.labelMedium)
+  }
+  NumberField("Add Sales", addSales) { addSales = it }
+  if (addSalesCount != null) Text("New Sales total: $salesTarget", style = MaterialTheme.typography.labelMedium)
+  NumberField("Add Telecaller", addTelecallers) { addTelecallers = it }
+  if (addTelecallerCount != null) Text("New Telecaller total: $telecallerTarget · ₹600 / 6 months · ₹1,000 / year", style = MaterialTheme.typography.labelMedium)
+  if (invalidAddition) Text("Each role can have at most 10,000 seats including existing seats.", color = MaterialTheme.colorScheme.error)
   if(data.isPlus)Text("Account packages stay unchanged at $accountPackages.",style=MaterialTheme.typography.bodySmall,color=SalesMuted)
   Text("Retention is not used for Add Sales Team. Renewal and seat reductions are handled separately.",style=MaterialTheme.typography.bodySmall,color=SalesMuted)
-  Button({busy=true;scope.launch{runCatching{api.billingQuote(BillingQuoteRequest(purchaseMode="ADD_TEAM",billingPeriod=period,adminSeats=adminTarget,managerSeats=managerTarget,salesSeats=salesTarget,telecallerSeats=telecallerTarget,accountPackages=accountPackages))}.onSuccess(onQuote).onFailure(onError);busy=false}},enabled=!busy&&hasAddition,modifier=Modifier.fillMaxWidth()){Text(if(busy)"Calculating…" else "Review Prorated Price")}
+  Button({busy=true;scope.launch{runCatching{api.billingQuote(BillingQuoteRequest(purchaseMode="ADD_TEAM",billingPeriod=period,adminSeats=adminTarget,managerSeats=managerTarget,salesSeats=salesTarget,telecallerSeats=telecallerTarget,accountPackages=accountPackages))}.onSuccess(onQuote).onFailure(onError);busy=false}},enabled=!busy&&!invalidAddition&&hasAddition,modifier=Modifier.fillMaxWidth()){Text(if(busy)"Calculating…" else "Review Prorated Price")}
  }
 }
 
