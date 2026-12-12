@@ -7,7 +7,8 @@ Verification used the application tree from `c6bf7f658aaba3c692b70f4f1ee4be310f7
 | Shared Vitest batch | 604 passed, 38 environment-gated skips, 0 failed. 84 test files passed. |
 | Isolated PostgreSQL acceptance | 46 passed in seven suites. Includes unified billing, large-scope verification links, expense aggregation, item opening, stock request replay, report dates and competing target writes. |
 | Isolated PostgreSQL close, tax, import and Account workflows | 43 passed across four suites. Includes accounting permissions and history, concurrent changes, role/company/branch boundaries and import replay. |
-| Production-build Chromium | 22 passed, 0 skipped, 0 failed. Eleven scenarios each in desktop and mobile Chromium. |
+| Production-build Chromium | 42 passed, 0 skipped, 0 failed. Two batches ran 21 scenarios each in desktop and mobile Chromium. |
+| Targeted costed-report PostgreSQL | 2 passed, 8 excluded by the case filter. Confirms cost-role, module and saved favorite behavior. |
 | TypeScript and ESLint | Both passed. |
 | Prisma | Schema valid. All 179 migrations applied to the fresh fixture. |
 | Production build | Passed deployment-history and runtime-schema checks and built on Node 22.23.5. |
@@ -16,6 +17,8 @@ Verification used the application tree from `c6bf7f658aaba3c692b70f4f1ee4be310f7
 The local shared Vitest run used Node 24.22.3. The isolated SQL and production-build Chromium runs used Node 22.23.5. The first local build rejected the development URL and SMTP settings as designed. The successful build used the production environment contract and synthetic credentials. No live payments, email delivery, customer data, or production deployment were used as acceptance evidence.
 
 The Android release workflow ran the unit test, lint and unsigned APK targets and checked the APK archive. Installed Android interactions remain subject to the original criterion. [Targeted validation](https://github.com/pradeep5849/Salespunch360/actions/runs/48935668446) · [Android release job](https://github.com/pradeep5849/Salespunch360/actions/runs/48935668446/job/150508265323) · [Build Lighthouse](https://github.com/pradeep5849/Salespunch360/actions/runs/48935668455)
+
+The first documentation checkpoint merged after Web, Android, migration and both build Lighthouse jobs passed on the PR head. [PR #344](https://github.com/pradeep5849/Salespunch360/pull/344)
 
 ## Browser scenarios
 
@@ -29,5 +32,8 @@ The Android release workflow ran the unit test, lint and unsigned APK targets an
 - Paid expense retry and exactly-once posting.
 - Selected-branch balance parity across Web and the native API.
 - Expense alert badge, paging, role and branch visibility.
+- Offline sign-in retry and established-session recovery after an interrupted response.
+- Read-only close-books preview and early-close validation recovery.
+- Account report periods, party ledger, profitability filters, GST, HSN/SAC and Day Book across Web and Android API/export paths.
 
-Each suite is evidence for the assertions it makes. The original acceptance criteria still govern open rows. Examples include authenticated production-only evidence for A052-F01, the costed project report visibility matrix for A084-F17, and the missing login reference and installed interaction evidence for A001-F04. The nine physical-device-only findings remain documented separately in the [master register](master-register.json).
+Each suite is evidence for the assertions it makes. The original acceptance criteria still govern open rows. Examples include authenticated production-only evidence for A052-F01, the missing login reference and installed interaction evidence for A001-F04, and the role/viewport combinations still open within the module batches. The nine physical-device-only findings remain documented separately in the [master register](master-register.json).
