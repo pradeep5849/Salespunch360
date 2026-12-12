@@ -276,6 +276,11 @@ fun AccountUtilityScreen(
                     OutlinedTextField(state.recycleQuery,vm::setRecycleQuery,label={Text("Search archived name")},enabled=!state.loading,modifier=Modifier.fillMaxWidth())
                     Row(Modifier.horizontalScroll(rememberScrollState())){listOf("","CUSTOMER","VENDOR","PRODUCT","PROJECT").forEach{type->FilterChip(selected=state.recycleType==type,onClick={vm.setRecycleType(type)},enabled=!state.loading,label={Text(type.ifEmpty{"All types"})})}}
                     Button(enabled=!state.loading,onClick={vm.load("recycle")}){Text("Search archived records")}
+                    if (state.loading) {
+                        Text("Loading archived records…")
+                    } else if (state.error == null && state.rows.isEmpty()) {
+                        Text("No archived records match these filters.")
+                    }
                 }
                 if(state.recycleHasMore) Button(enabled=!state.loading,onClick={vm.load("recycle",true)}) { Text("Load more archived records") }
                 JsonList(state.rows, !state.loading) { id -> confirmRestore = id }
