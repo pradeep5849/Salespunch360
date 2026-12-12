@@ -14455,7 +14455,7 @@
       "historical_evidence": [
         "docs/a118-a201-implementation/register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "Web provides pending and result feedback. The current follow-up gives Android selected-record pending feedback, suppresses duplicate submissions, distinguishes unavailable records and scoped business conflicts, and preserves the transactional restore. Four mobile route tests pass locally. Android verification remains a merge gate.",
       "recorded_detail": "Individual acceptance still needs evidence against its original criteria.",
       "historical_implementation_pr": "https://github.com/pradeep5849/Salespunch360/pull/211",
       "historical_implementation_merge": "d332ca65e1d499a4e04a5ce8695751aa867cae38",
@@ -14468,7 +14468,12 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "IMPLEMENTED — ACCEPTANCE PENDING"
       },
-      "acceptance_batch": "recovery-governance"
+      "acceptance_batch": "recovery-governance",
+      "current_verification": {
+        "local_route_passed": 4,
+        "android_regression": "android/app/src/test/java/com/salespunch360/mobile/RecycleRestoreFeedbackTest.kt",
+        "required_gate": "Android release test, lint and unsigned APK job"
+      }
     },
     {
       "id": "A119-F03",

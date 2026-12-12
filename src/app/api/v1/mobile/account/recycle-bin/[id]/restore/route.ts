@@ -18,6 +18,22 @@ export async function POST(
       ),
     );
   } catch (e) {
+    if (e instanceof Error) {
+      if (e.message === "RECYCLE_RECORD_NOT_FOUND") {
+        return mobileJson({
+          error: e.message,
+          message: "This record is no longer available or was already restored. Search again to refresh the list.",
+        }, 404);
+      }
+      if (e.message === "RESTORE_BUSINESS_KEY_CONFLICT" || e.message === "RESTORE_DEPENDENCY_MISSING") {
+        return mobileJson({
+          error: e.message,
+          message: e.message === "RESTORE_BUSINESS_KEY_CONFLICT"
+            ? "An active record already uses the same identifier. Resolve the conflict before restoring."
+            : "A record needed for this restore is missing. Refresh the list before trying again.",
+        }, 409);
+      }
+    }
     return (
       mobileUnauthorized(e) ??
       mobileAuthorizationFailure(e) ??
