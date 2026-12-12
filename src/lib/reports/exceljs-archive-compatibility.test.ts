@@ -14,7 +14,7 @@ it("resolves a patched unzipper version from ExcelJS", () => {
     version: string;
   };
   const [major, minor, patch] = version.split(".").map(Number);
-  expect(major > 0 || minor > 12 || (minor === 12 && patch >= 4)).toBe(true);
+  expect(major > 0 || minor > 12 || (minor === 12 && patch >= 5)).toBe(true);
 });
 
 it("preserves archiver-utils synchronous glob exclusions in a brace-containing root", async () => {
