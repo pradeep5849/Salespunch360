@@ -2,36 +2,77 @@
 
 The [master register](master-register.json) records the disposition of all 601 findings and decisions from the original 242-page audit. Every original ID links to its acceptance criteria and existing evidence. The December 5 snapshot remains available as the historical record.
 
+## Master status
+
 | Disposition | Count |
 | --- | ---: |
-| Complete — verified | 105 |
-| Acceptance evidence pending | 480 |
-| Device certification deferred | 8 |
+| Complete — verified | 246 |
+| Implemented, acceptance evidence pending | 337 |
+| Implementation incomplete | 1 |
+| Confirmed defect or regression | 0 |
+| Physical-device certification deferred | 9 |
 | Blocked | 0 |
 | Superseded | 4 |
 | Withdrawn | 4 |
 | **Total** | **601** |
 
-The verified total includes 68 previously accepted findings, 11 bounded verifications and resolutions from December 5, and 26 findings accepted against later merged evidence. The 480 pending rows retain the available implementation and tests. They need evidence that satisfies their individual criteria before they can be closed.
+## Consolidated acceptance batches
 
-## Recent fixes
+The [batch index](acceptance-batches.json) assigns all 466 findings to 16 groups by shared behavior, APIs, permissions, platform and existing suites. The [regression record](final-regression.md) links the passing checks to the application revision. This pass verified 129 of the 466 findings. The remaining 337 retain their original criteria and implementation evidence.
 
-The register links the eight merged follow-up PRs in the recent fix window to their exact reviewed heads and passing workflows.
+| Module | Verified in this pass | Evidence pending |
+| --- | ---: | ---: |
+| Identity, registration and public discovery | 2 | 7 |
+| Account masters, assets and custom fields | 10 | 25 |
+| Journals, financial years, and period locks | 8 | 13 |
+| Account dashboard, transaction discovery and launch | 4 | 23 |
+| Expenses, recurring schedules and reminders | 13 | 39 |
+| Catalogue, units, warehouses and stock | 17 | 40 |
+| Money accounts, transfers, owner funds and loans | 5 | 40 |
+| Project access, costing and materials | 1 | 9 |
+| Quotations, sales, purchases, receipts and printing | 1 | 41 |
+| Account reports, report access and taxes | 3 | 25 |
+| Audit history, backups, imports, exports and data verification | 5 | 25 |
+| Subscriptions, checkout and payment history | 18 | 8 |
+| Company and branch management | 3 | 5 |
+| Attendance, tracking, check-ins and travel | 15 | 14 |
+| Sales, Account and Telecaller employees | 8 | 8 |
+| Sales customers, leads, follow-ups and targets | 16 | 15 |
 
-| PR | Implementation and existing evidence |
+
+A shared test is credited when its assertions satisfy the original criterion. The batch register distinguishes archived passing results, current PostgreSQL and Chromium results, source checks and the Android release workflow. The nine already deferred findings remain in the physical-device queue. The owner-approved A090-F01 Hindi deferral and English fallback remain in place.
+
+## Reconciliation of the 480 previously pending findings
+
+| Category | Count |
+| --- | ---: |
+| Implemented and verified with historical evidence | 12 |
+| Implemented with outstanding acceptance evidence | 466 |
+| Incomplete implementation | 1 |
+| Confirmed defect or regression | 0 |
+| Physical-device certification only | 1 |
+| **Total** | **480** |
+
+The reconciliation joined the 480 finding IDs to their original criteria, historical implementation records and archived passing case ledgers. The register records the classification on each row. Exact-ID cases are evidence leads until their assertions satisfy the finding's criteria. Historical runs were reused for the 12 upgraded rows, alongside source or commit review where needed.
+
+The old pending total combined 260 rows marked fixed with test limitations, 67 implemented with final validation pending, 152 implemented with acceptance pending, and one partial finding. Earlier records frequently tracked merged implementation and passing suites at the module level. The original acceptance criteria can require narrower evidence such as a particular role and branch combination, a browser recovery path, export parity, or an installed Android interaction. Those 466 form the consolidated acceptance cohort above.
+
+A090-F01 is the partial finding. It retains the owner's decision to defer complete Hindi coverage and use English fallback where needed. A049-F04 moves to physical-device certification. The Android attachment path, provider mapping and scoped URI grant are in source, and historical JVM tests cover file containment and uniqueness. Installed PDF, JPEG and PNG sharing remains to be certified. Android implementation and non-device evidence remain in scope.
+
+## Disposition of the eight previously pending fixes
+
+The [master register](master-register.json) records the merged heads and passing workflows used for these dispositions.
+
+| Merged PR | Disposition |
 | --- | --- |
-| [#334](https://github.com/pradeep5849/Salespunch360/pull/334) | Project material report catalogue and favorites respect cost permissions. A084-F17 retains its original browser and native acceptance criteria. |
-| [#335](https://github.com/pradeep5849/Salespunch360/pull/335) | Invoice, item and customer profitability uses the correction posting period and reconciles with the ledger. |
-| [#336](https://github.com/pradeep5849/Salespunch360/pull/336) | GST working reports include the dated reversal and replacement in the correct periods. |
-| [#337](https://github.com/pradeep5849/Salespunch360/pull/337) | Web and mobile expense continuation stays stable when new transactions arrive. The browser fixture also verifies older-row search and branch filtering. |
-| [#338](https://github.com/pradeep5849/Salespunch360/pull/338) | Compact profitability cards identify same-named parties. Native payment links honor the authorized type. |
-| [#339](https://github.com/pradeep5849/Salespunch360/pull/339) | Both Manager roles can create leads for their own team. Web tax validation and cheque receipt behavior retain the established rules. |
-| [#340](https://github.com/pradeep5849/Salespunch360/pull/340) | Saved import navigation, report filters and export parity, and authorized nonfinancial subcontract drafts have Kotlin and isolated backend evidence. |
-| [#341](https://github.com/pradeep5849/Salespunch360/pull/341) | Tax dialog focus restores after dismissal and save. Android tests established recovery after a failed refresh and use of the cancelled filter. |
-
-This reconciliation addresses a remaining Android expense gap in A052-F09. A failed refresh keeps the last result for the same filters and route. Changed scope and access denial clear the rows. The initial error, stale results, and successful empty result render distinctly. An in-progress edit and its request identity survive refresh. The expanded Kotlin regression also checks the A052-F10 All, Cancelled, detail and Posted paths. Installed interactions remain in the device certification queue.
-
-The consolidated local regression passed 85 tests across nine expense, reporting, tax, authorization and receipt suites. The reconciliation PR uses the existing mandatory Android, Web, migration and Lighthouse jobs. Deployment follows Hostinger's automatic workflow.
+| [#334](https://github.com/pradeep5849/Salespunch360/pull/334) | **Evidence pending.** A084-F17 costed project report catalogue and favorites permissions are implemented. Original desktop, mobile Web and Android visibility evidence remains open. |
+| [#335](https://github.com/pradeep5849/Salespunch360/pull/335) | **Verified.** A084-F15, A202-F01 and A202-F02 cover dated profitability corrections and ledger reconciliation. |
+| [#336](https://github.com/pradeep5849/Salespunch360/pull/336) | **Verified.** Completes the GST reversal and replacement criterion for A084-F15 and closes A204-F01. |
+| [#337](https://github.com/pradeep5849/Salespunch360/pull/337) | **Verified.** A052-F04 covers stable pagination with inserted transactions, older-row search and branch filtering. |
+| [#338](https://github.com/pradeep5849/Salespunch360/pull/338) | **Verified** for A203-F01 and A237-F01. **Device certification deferred** for N263-F01 after the authorized native payment routing was verified. |
+| [#339](https://github.com/pradeep5849/Salespunch360/pull/339) | **Verified.** ACT077-F02, A105-F05 and UI-RECEIPT-CHEQUE-F01 cover manager lead creation, tax validation and cheque receipts. |
+| [#340](https://github.com/pradeep5849/Salespunch360/pull/340) | **Device certification deferred.** A236-F01, N197-F01 and N261-F01 have existing Android code and isolated backend/JVM evidence for import navigation, report filters and export parity, and authorized subcontract drafts. |
+| [#341](https://github.com/pradeep5849/Salespunch360/pull/341) | **Verified** for A105-F06. **Device certification deferred** for A052-F09/F10 after the expense refresh and filter follow-up in [#343](https://github.com/pradeep5849/Salespunch360/pull/343). |
 
 ## Resolved low-stock blocker
 

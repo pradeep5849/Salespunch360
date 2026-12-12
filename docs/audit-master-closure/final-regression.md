@@ -1,0 +1,33 @@
+# Consolidated acceptance regression
+
+Verification used the application tree from `c6bf7f658aaba3c692b70f4f1ee4be310f77cd6a`. The reconciliation changes are confined to audit documents. Database work used owned, disposable PostgreSQL databases on localhost.
+
+| Evidence | Result |
+| --- | --- |
+| Shared Vitest batch | 604 passed, 38 environment-gated skips, 0 failed. 84 test files passed. |
+| Isolated PostgreSQL acceptance | 46 passed in seven suites. Includes unified billing, large-scope verification links, expense aggregation, item opening, stock request replay, report dates and competing target writes. |
+| Isolated PostgreSQL close, tax, import and Account workflows | 43 passed across four suites. Includes accounting permissions and history, concurrent changes, role/company/branch boundaries and import replay. |
+| Production-build Chromium | 22 passed, 0 skipped, 0 failed. Eleven scenarios each in desktop and mobile Chromium. |
+| TypeScript and ESLint | Both passed. |
+| Prisma | Schema valid. All 179 migrations applied to the fresh fixture. |
+| Production build | Passed deployment-history and runtime-schema checks and built on Node 22.23.5. |
+| Main GitHub checks | Web, Android release unit tests/lint/unsigned APK, migration and both build Lighthouse profiles passed. |
+
+The local shared Vitest run used Node 24.22.3. The isolated SQL and production-build Chromium runs used Node 22.23.5. The first local build rejected the development URL and SMTP settings as designed. The successful build used the production environment contract and synthetic credentials. No live payments, email delivery, customer data, or production deployment were used as acceptance evidence.
+
+The Android release workflow ran the unit test, lint and unsigned APK targets and checked the APK archive. Installed Android interactions remain subject to the original criterion. [Targeted validation](https://github.com/pradeep5849/Salespunch360/actions/runs/48935668446) · [Android release job](https://github.com/pradeep5849/Salespunch360/actions/runs/48935668446/job/150508265323) · [Build Lighthouse](https://github.com/pradeep5849/Salespunch360/actions/runs/48935668455)
+
+## Browser scenarios
+
+- Journal form, balanced multi-line posting and period-lock feedback.
+- Other Income category, tax validation, posting and reversal.
+- Recurring expense form, premature bill denial and replay.
+- Stock totals and bulk activation.
+- Inventory adjustment forms and accessible fields.
+- Item setting defaults and saved conversion metadata.
+- Accountant Add Item access and shared native creation configuration.
+- Paid expense retry and exactly-once posting.
+- Selected-branch balance parity across Web and the native API.
+- Expense alert badge, paging, role and branch visibility.
+
+Each suite is evidence for the assertions it makes. The original acceptance criteria still govern open rows. Examples include authenticated production-only evidence for A052-F01, the costed project report visibility matrix for A084-F17, and the missing login reference and installed interaction evidence for A001-F04. The nine physical-device-only findings remain documented separately in the [master register](master-register.json).
