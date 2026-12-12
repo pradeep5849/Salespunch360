@@ -6,8 +6,8 @@ The [master register](master-register.json) records the disposition of all 601 f
 
 | Disposition | Count |
 | --- | ---: |
-| Complete — verified | 298 |
-| Implemented, acceptance evidence pending | 285 |
+| Complete — verified | 311 |
+| Implemented, acceptance evidence pending | 272 |
 | Implementation incomplete | 1 |
 | Confirmed defect or regression | 0 |
 | Physical-device certification deferred | 9 |
@@ -18,7 +18,7 @@ The [master register](master-register.json) records the disposition of all 601 f
 
 ## Consolidated acceptance batches
 
-The [batch index](acceptance-batches.json) assigns all 466 findings to 16 groups by shared behavior, APIs, permissions, platform and existing suites. The [regression record](final-regression.md) links the passing checks to the application revision. The consolidated passes verified 181 of the 466 findings. The remaining 285 retain their original criteria and implementation evidence.
+The [batch index](acceptance-batches.json) assigns all 466 findings to 16 groups by shared behavior, APIs, permissions, platform and existing suites. The [regression record](final-regression.md) links the passing checks to the application revision. The consolidated passes verified 194 of the 466 findings. The remaining 272 retain their original criteria and implementation evidence.
 
 | Module | Verified in these passes | Evidence pending |
 | --- | ---: | ---: |
@@ -29,8 +29,8 @@ The [batch index](acceptance-batches.json) assigns all 466 findings to 16 groups
 | Expenses, recurring schedules and reminders | 13 | 39 |
 | Catalogue, units, warehouses and stock | 17 | 40 |
 | Money accounts, transfers, owner funds and loans | 12 | 33 |
-| Project access, costing and materials | 1 | 9 |
-| Quotations, sales, purchases, receipts and printing | 1 | 41 |
+| Project access, costing and materials | 7 | 3 |
+| Quotations, sales, purchases, receipts and printing | 8 | 34 |
 | Account reports, report access and taxes | 14 | 14 |
 | Audit history, backups, imports, exports and data verification | 12 | 18 |
 | Subscriptions, checkout and payment history | 23 | 3 |

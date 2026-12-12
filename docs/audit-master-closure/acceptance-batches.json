@@ -2023,7 +2023,7 @@
             "Android code/API",
             "Permissions and scope"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A072-F02",
@@ -2032,7 +2032,7 @@
             "Android code/API",
             "Permissions and scope"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A073-F01",
@@ -2041,7 +2041,7 @@
             "Android code/API",
             "Permissions and scope"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A074-F01",
@@ -2068,7 +2068,7 @@
             "Android code/API",
             "Permissions and scope"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A076-F02",
@@ -2086,7 +2086,7 @@
             "Android code/API",
             "Permissions and scope"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A078-F02",
@@ -2095,7 +2095,7 @@
             "Android code/API",
             "Permissions and scope"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A199-F01",
@@ -2107,8 +2107,8 @@
         }
       ],
       "acceptance_counts": {
-        "ACCEPTANCE EVIDENCE PENDING": 9,
-        "COMPLETE — VERIFIED": 1
+        "COMPLETE — VERIFIED": 7,
+        "ACCEPTANCE EVIDENCE PENDING": 3
       }
     },
     {
@@ -2168,12 +2168,12 @@
             "Android code/API",
             "Permissions and scope"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A080-F04",
           "criteria_review_dimensions": [],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A081-F01",
@@ -2214,7 +2214,7 @@
           "criteria_review_dimensions": [
             "Data and API"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A082-F04",
@@ -2234,12 +2234,12 @@
           "criteria_review_dimensions": [
             "Data and API"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A086-F01",
           "criteria_review_dimensions": [],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A086-F02",
@@ -2346,7 +2346,7 @@
         {
           "id": "A107-F03",
           "criteria_review_dimensions": [],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A107-F04",
@@ -2382,7 +2382,7 @@
         {
           "id": "A108-F03",
           "criteria_review_dimensions": [],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A108-F04",
@@ -2419,8 +2419,8 @@
         }
       ],
       "acceptance_counts": {
-        "ACCEPTANCE EVIDENCE PENDING": 41,
-        "COMPLETE — VERIFIED": 1
+        "ACCEPTANCE EVIDENCE PENDING": 34,
+        "COMPLETE — VERIFIED": 8
       }
     },
     {
@@ -3909,8 +3909,8 @@
     }
   ],
   "outcomes": {
-    "ACCEPTANCE EVIDENCE PENDING": 285,
-    "COMPLETE — VERIFIED": 181
+    "ACCEPTANCE EVIDENCE PENDING": 272,
+    "COMPLETE — VERIFIED": 194
   },
   "validation_runs": {
     "final-acceptance-vitest": {

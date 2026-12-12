@@ -4,8 +4,8 @@
   "original_pages": 242,
   "findings": 601,
   "authoritative_current_counts": {
-    "ACCEPTANCE EVIDENCE PENDING": 285,
-    "COMPLETE — VERIFIED": 298,
+    "ACCEPTANCE EVIDENCE PENDING": 272,
+    "COMPLETE — VERIFIED": 311,
     "DEVICE CERTIFICATION DEFERRED": 9,
     "IMPLEMENTATION INCOMPLETE": 1,
     "SUPERSEDED": 4,
@@ -8143,14 +8143,14 @@
       "id": "A072-F01",
       "scope": "A001–A103",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "Archived responsive acceptance verifies Project Costing groups, final status and permitted scoped totals, retaining authorized access.",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -8160,20 +8160,35 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "NOT VERIFIED"
       },
-      "acceptance_batch": "projects"
+      "acceptance_batch": "projects",
+      "final_acceptance": {
+        "scope_satisfied": "Archived responsive acceptance verifies Project Costing groups, final status and permitted scoped totals, retaining authorized access.",
+        "passing_cases": [
+          {
+            "file": "e2e/a090-settings.spec.ts",
+            "case": "A072 costing groups preserve scope final-state rules and saved display preferences",
+            "result_source": "docs/a052-a103/final-test-evidence.json",
+            "profiles": [
+              "desktop-chromium",
+              "mobile-chromium"
+            ]
+          }
+        ],
+        "recorded_evidence": []
+      }
     },
     {
       "id": "A072-F02",
       "scope": "A001–A103",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "Supporting cost rows honor saved formatting without recalculating accounting values. The same archived browser scenario verifies display preferences and scope.",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -8183,20 +8198,35 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "NOT VERIFIED"
       },
-      "acceptance_batch": "projects"
+      "acceptance_batch": "projects",
+      "final_acceptance": {
+        "scope_satisfied": "Supporting cost rows honor saved formatting without recalculating accounting values. The same archived browser scenario verifies display preferences and scope.",
+        "passing_cases": [
+          {
+            "file": "e2e/a090-settings.spec.ts",
+            "case": "A072 costing groups preserve scope final-state rules and saved display preferences",
+            "result_source": "docs/a052-a103/final-test-evidence.json",
+            "profiles": [
+              "desktop-chromium",
+              "mobile-chromium"
+            ]
+          }
+        ],
+        "recorded_evidence": []
+      }
     },
     {
       "id": "A073-F01",
       "scope": "A001–A103",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "Archived browser cases verify failed Project edits retain submitted values and provide visible recovery while preserving authorized navigation.",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -8206,7 +8236,22 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "NOT VERIFIED"
       },
-      "acceptance_batch": "projects"
+      "acceptance_batch": "projects",
+      "final_acceptance": {
+        "scope_satisfied": "Archived browser cases verify failed Project edits retain submitted values and provide visible recovery while preserving authorized navigation.",
+        "passing_cases": [
+          {
+            "file": "e2e/a090-settings.spec.ts",
+            "case": "A073 project edits retain rejected input and A076 A078 navigation lands correctly",
+            "result_source": "docs/a052-a103/final-test-evidence.json",
+            "profiles": [
+              "desktop-chromium",
+              "mobile-chromium"
+            ]
+          }
+        ],
+        "recorded_evidence": []
+      }
     },
     {
       "id": "A074-F01",
@@ -8258,14 +8303,14 @@
       "id": "A076-F01",
       "scope": "A001–A103",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "The Project materials Back action returns to the scoped project destination in both archived Chromium profiles.",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -8275,7 +8320,22 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "NOT VERIFIED"
       },
-      "acceptance_batch": "projects"
+      "acceptance_batch": "projects",
+      "final_acceptance": {
+        "scope_satisfied": "The Project materials Back action returns to the scoped project destination in both archived Chromium profiles.",
+        "passing_cases": [
+          {
+            "file": "e2e/a090-settings.spec.ts",
+            "case": "A073 project edits retain rejected input and A076 A078 navigation lands correctly",
+            "result_source": "docs/a052-a103/final-test-evidence.json",
+            "profiles": [
+              "desktop-chromium",
+              "mobile-chromium"
+            ]
+          }
+        ],
+        "recorded_evidence": []
+      }
     },
     {
       "id": "A076-F02",
@@ -8304,14 +8364,14 @@
       "id": "A078-F01",
       "scope": "A001–A103",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "Project dashboard View All resolves to the designated scoped list rather than a different destination.",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -8321,20 +8381,44 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "NOT VERIFIED"
       },
-      "acceptance_batch": "projects"
+      "acceptance_batch": "projects",
+      "final_acceptance": {
+        "scope_satisfied": "Project dashboard View All resolves to the designated scoped list rather than a different destination.",
+        "passing_cases": [
+          {
+            "file": "e2e/a090-settings.spec.ts",
+            "case": "A073 project edits retain rejected input and A076 A078 navigation lands correctly",
+            "result_source": "docs/a052-a103/final-test-evidence.json",
+            "profiles": [
+              "desktop-chromium",
+              "mobile-chromium"
+            ]
+          },
+          {
+            "file": "e2e/a090-settings.spec.ts",
+            "case": "A078 project dashboard renders empty state totals statuses and module-aware shortcuts",
+            "result_source": "docs/a052-a103/final-test-evidence.json",
+            "profiles": [
+              "desktop-chromium",
+              "mobile-chromium"
+            ]
+          }
+        ],
+        "recorded_evidence": []
+      }
     },
     {
       "id": "A078-F02",
       "scope": "A001–A103",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "Project dashboard shows truthful empty/populated totals, status and only the appropriate module shortcuts.",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -8344,7 +8428,22 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "NOT VERIFIED"
       },
-      "acceptance_batch": "projects"
+      "acceptance_batch": "projects",
+      "final_acceptance": {
+        "scope_satisfied": "Project dashboard shows truthful empty/populated totals, status and only the appropriate module shortcuts.",
+        "passing_cases": [
+          {
+            "file": "e2e/a090-settings.spec.ts",
+            "case": "A078 project dashboard renders empty state totals statuses and module-aware shortcuts",
+            "result_source": "docs/a052-a103/final-test-evidence.json",
+            "profiles": [
+              "desktop-chromium",
+              "mobile-chromium"
+            ]
+          }
+        ],
+        "recorded_evidence": []
+      }
     },
     {
       "id": "A079-F01",
@@ -8531,14 +8630,14 @@
       "id": "A080-F03",
       "scope": "A001–A103",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "Quotation capability cases permit Data Entry draft edits/submission, deny issued lifecycle and sharing, and keep broader authorized-role actions and final API enforcement.",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -8548,20 +8647,46 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "NOT VERIFIED"
       },
-      "acceptance_batch": "quotation-commerce"
+      "acceptance_batch": "quotation-commerce",
+      "final_acceptance": {
+        "scope_satisfied": "Quotation capability cases permit Data Entry draft edits/submission, deny issued lifecycle and sharing, and keep broader authorized-role actions and final API enforcement.",
+        "passing_cases": [
+          {
+            "file": "src/lib/quotations/action-capabilities.test.ts",
+            "case": "quotation role and state action controls preserves approval permissions for admin accountant and project manager",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/quotations/action-capabilities.test.ts",
+            "case": "quotation role and state action controls offers Data Entry draft edit/submission but no issued lifecycle or sharing",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/quotations/action-capabilities.test.ts",
+            "case": "quotation role and state action controls keeps revision eligibility distinct from immutable issued-document editing",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/quotations/action-capabilities.test.ts",
+            "case": "quotation role and state action controls returns no mutations for an inactive identity or unavailable Account workspace",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          }
+        ],
+        "recorded_evidence": []
+      }
     },
     {
       "id": "A080-F04",
       "scope": "A001–A103",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "Recorded customer-PDF cases embed fonts, preserve Indian scripts, accented names and the rupee sign, and exercise multilingual layout on long documents.",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -8571,7 +8696,40 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "NOT VERIFIED"
       },
-      "acceptance_batch": "quotation-commerce"
+      "acceptance_batch": "quotation-commerce",
+      "final_acceptance": {
+        "scope_satisfied": "Recorded customer-PDF cases embed fonts, preserve Indian scripts, accented names and the rupee sign, and exercise multilingual layout on long documents.",
+        "passing_cases": [
+          {
+            "file": "src/lib/quotations/pdf.test.ts",
+            "case": "customer Unicode PDF contains required safe customer content in a parseable embedded-font PDF",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/quotations/pdf.test.ts",
+            "case": "customer Unicode PDF retains accented, Hindi and Kannada customer text and rupee values",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/quotations/pdf.test.ts",
+            "case": "customer Unicode PDF wraps long words and multiline notes over pages without losing content",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/quotations/pdf.test.ts",
+            "case": "customer Unicode PDF escapes PDF operators and retains literal customer punctuation",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/quotations/pdf.test.ts",
+            "case": "customer Unicode PDF does not serialize private fields even if an extra property reaches the renderer",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          }
+        ],
+        "recorded_evidence": [
+          "docs/a052-a103/implementation-register.md"
+        ]
+      }
     },
     {
       "id": "A081-F01",
@@ -8669,14 +8827,14 @@
       "id": "A082-F03",
       "scope": "A001–A103",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "Live quotation preview and saved totals use the same inclusive/exclusive, round-off, discount and taxable-charge arithmetic. The existing save, revision and PDF validations retain those values.",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -8686,7 +8844,39 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "NOT VERIFIED"
       },
-      "acceptance_batch": "quotation-commerce"
+      "acceptance_batch": "quotation-commerce",
+      "final_acceptance": {
+        "scope_satisfied": "Live quotation preview and saved totals use the same inclusive/exclusive, round-off, discount and taxable-charge arithmetic. The existing save, revision and PDF validations retain those values.",
+        "passing_cases": [
+          {
+            "file": "e2e/a090-settings.spec.ts",
+            "case": "A082 quotation live totals agree with saved server calculation",
+            "result_source": "docs/a052-a103/final-test-evidence.json",
+            "profiles": [
+              "desktop-chromium",
+              "mobile-chromium"
+            ]
+          },
+          {
+            "file": "src/lib/quotations/calculation.test.ts",
+            "case": "quotation rate tax mode uses shared tax rounding for inclusive rates, discounts and taxable charges",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/quotations/calculation.test.ts",
+            "case": "quotation rate tax mode matches the existing commercial tax basis at the inclusive minimum-cent boundary",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/quotations/calculation.test.ts",
+            "case": "quotation rate tax mode keeps exclusive defaults and tax-free inclusive lines compatible",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          }
+        ],
+        "recorded_evidence": [
+          "docs/a052-a103/implementation-register.md"
+        ]
+      }
     },
     {
       "id": "A082-F04",
@@ -8738,14 +8928,14 @@
       "id": "A083-F02",
       "scope": "A001–A103",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "Shared quotation list, detail, options and customer/PDF routes check module availability before accessing quotation data. Browser and authenticated mobile coverage preserve the same boundary.",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -8755,7 +8945,42 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "NOT VERIFIED"
       },
-      "acceptance_batch": "quotation-commerce"
+      "acceptance_batch": "quotation-commerce",
+      "final_acceptance": {
+        "scope_satisfied": "Shared quotation list, detail, options and customer/PDF routes check module availability before accessing quotation data. Browser and authenticated mobile coverage preserve the same boundary.",
+        "passing_cases": [
+          {
+            "file": "src/lib/quotations/service.runtime.test.ts",
+            "case": "A083 authenticated quotation read module boundary denies list before reading quotation data when the module is unavailable",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/quotations/service.runtime.test.ts",
+            "case": "A083 authenticated quotation read module boundary denies detail before reading quotation data when the module is unavailable",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/quotations/service.runtime.test.ts",
+            "case": "A083 authenticated quotation read module boundary denies options before reading quotation data when the module is unavailable",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/quotations/service.runtime.test.ts",
+            "case": "A083 authenticated quotation read module boundary denies customer before reading quotation data when the module is unavailable",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "e2e/a090-settings.spec.ts",
+            "case": "A080 fifteen quotation themes preview cancel apply and native authorization preserve document values",
+            "result_source": "docs/a052-a103/final-test-evidence.json",
+            "profiles": [
+              "desktop-chromium",
+              "mobile-chromium"
+            ]
+          }
+        ],
+        "recorded_evidence": []
+      }
     },
     {
       "id": "A084-F01",
@@ -9686,14 +9911,14 @@
       "id": "A086-F01",
       "scope": "A001–A103",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "Sale previews and the save-time accounting calculation agree for inclusive/exclusive tax, cess, discounts and rounding. Shared tests preserve persisted financial totals.",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -9703,7 +9928,68 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "NOT VERIFIED"
       },
-      "acceptance_batch": "quotation-commerce"
+      "acceptance_batch": "quotation-commerce",
+      "final_acceptance": {
+        "scope_satisfied": "Sale previews and the save-time accounting calculation agree for inclusive/exclusive tax, cess, discounts and rounding. Shared tests preserve persisted financial totals.",
+        "passing_cases": [
+          {
+            "file": "src/lib/account/sale-preview-calculation.test.ts",
+            "case": "A086 authoritative sale preview rounding decomposes retained inclusive GST and cess without charging tax twice",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/account/sale-preview-calculation.test.ts",
+            "case": "A086 authoritative sale preview rounding adds exclusive GST and cess once",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/account/sale-preview-calculation.test.ts",
+            "case": "A086 authoritative sale preview rounding rounds entered base and percentage discount before decomposing inclusive tax",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/account/sale-preview-calculation.test.ts",
+            "case": "A086 authoritative sale preview rounding sums rounded line tax instead of taxing the aggregate",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/account/sale-preview-calculation.test.ts",
+            "case": "A086 authoritative sale preview rounding keeps fractional quantities and fixed discounts at the server rounding boundary",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/account/sale-preview-calculation.test.ts",
+            "case": "A086 authoritative sale preview rounding keeps incomplete/invalid quantities editable without a render exception: ",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/account/sale-preview-calculation.test.ts",
+            "case": "A086 authoritative sale preview rounding keeps incomplete/invalid quantities editable without a render exception: -1",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/account/sale-preview-calculation.test.ts",
+            "case": "A086 authoritative sale preview rounding keeps incomplete/invalid quantities editable without a render exception: 1e9999999",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/account/sale-preview-calculation.test.ts",
+            "case": "A086 authoritative sale preview rounding keeps incomplete/invalid quantities editable without a render exception: invalid",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/account/sale-preview-calculation.test.ts",
+            "case": "A086 authoritative sale preview rounding matches persisted document aggregation when inclusive line rounding differs from entered gross",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/account/sale-preview-calculation.test.ts",
+            "case": "A086 authoritative sale preview rounding keeps invalid discounts rejected by the shared save-time contract",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          }
+        ],
+        "recorded_evidence": []
+      }
     },
     {
       "id": "A086-F02",
@@ -10690,7 +10976,7 @@
       "id": "A107-F03",
       "scope": "A104–A117",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/a107/audit-register.json"
       ],
@@ -10698,13 +10984,24 @@
         "docs/a104-a117-implementation/register.json",
         "docs/full-audit-2026-12-05/a104-a117-acceptance-review.json"
       ],
-      "acceptance_note": "Historical implementation retained. Associated current tests and original browser cases support bounded behavior only; no blanket upgrade of all UI/device/provider/role criteria.",
+      "acceptance_note": "Purchase duplication prepares independent values without writes or copied settlements, preserving the existing posted cash and bill history.",
       "recorded_detail": "Individual acceptance still needs evidence against its original criteria.",
       "evidence_reconciliation": {
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "IMPLEMENTED_PENDING_FINAL_VALIDATION"
       },
-      "acceptance_batch": "quotation-commerce"
+      "acceptance_batch": "quotation-commerce",
+      "final_acceptance": {
+        "scope_satisfied": "Purchase duplication prepares independent values without writes or copied settlements, preserving the existing posted cash and bill history.",
+        "passing_cases": [
+          {
+            "file": "src/lib/account/allocated-payment.integration.test.ts",
+            "case": "single-cash partial payment and unused advance prepares purchase duplicates and corrections without writes, and retains original cash and bill history",
+            "result_source": "docs/full-audit-2026-12-05/evidence/all-integration-case-ledger.json"
+          }
+        ],
+        "recorded_evidence": []
+      }
     },
     {
       "id": "A107-F04",
@@ -10810,7 +11107,7 @@
       "id": "A108-F03",
       "scope": "A104–A117",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/a108/audit-register.json"
       ],
@@ -10818,13 +11115,54 @@
         "docs/a104-a117-implementation/register.json",
         "docs/full-audit-2026-12-05/a104-a117-acceptance-review.json"
       ],
-      "acceptance_note": "Historical implementation retained. Associated current tests and original browser cases support bounded behavior only; no blanket upgrade of all UI/device/provider/role criteria.",
+      "acceptance_note": "Real PostgreSQL verifies one cash posting spread across multiple invoices with unused advance, opening debt rules, authorized target enforcement, exactly-once retry and rollback.",
       "recorded_detail": "Individual acceptance still needs evidence against its original criteria.",
       "evidence_reconciliation": {
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "IMPLEMENTED_PENDING_FINAL_VALIDATION"
       },
-      "acceptance_batch": "quotation-commerce"
+      "acceptance_batch": "quotation-commerce",
+      "final_acceptance": {
+        "scope_satisfied": "Real PostgreSQL verifies one cash posting spread across multiple invoices with unused advance, opening debt rules, authorized target enforcement, exactly-once retry and rollback.",
+        "passing_cases": [
+          {
+            "file": "src/lib/account/allocated-payment.integration.test.ts",
+            "case": "single-cash partial payment and unused advance records cash once, links two invoices, keeps the remainder and binds retry to the original plan",
+            "result_source": "docs/full-audit-2026-12-05/evidence/all-integration-case-ledger.json"
+          },
+          {
+            "file": "src/lib/account/allocated-payment.integration.test.ts",
+            "case": "single-cash partial payment and unused advance rolls back the cash receipt if an allocation target fails authorization",
+            "result_source": "docs/full-audit-2026-12-05/evidence/all-integration-case-ledger.json"
+          },
+          {
+            "file": "src/lib/account/allocated-payment.integration.test.ts",
+            "case": "single-cash partial payment and unused advance partially pays opening debt once and rejects excess without leaving cash records",
+            "result_source": "docs/full-audit-2026-12-05/evidence/all-integration-case-ledger.json"
+          },
+          {
+            "file": "src/lib/account/allocated-payment.integration.test.ts",
+            "case": "single-cash partial payment and unused advance keeps partial cheque links pending, posts at clearance, reverses and reapplies without duplicate cash",
+            "result_source": "docs/full-audit-2026-12-05/evidence/all-integration-case-ledger.json"
+          },
+          {
+            "file": "src/lib/account/allocated-payment.integration.test.ts",
+            "case": "single-cash partial payment and unused advance prepares purchase duplicates and corrections without writes, and retains original cash and bill history",
+            "result_source": "docs/full-audit-2026-12-05/evidence/all-integration-case-ledger.json"
+          },
+          {
+            "file": "src/lib/account/allocated-payment.integration.test.ts",
+            "case": "single-cash partial payment and unused advance reference Payment-In posts one chosen bank account, clears 593 and keeps 507 unused, with exact ledger balance and retry",
+            "result_source": "docs/full-audit-2026-12-05/evidence/all-integration-case-ledger.json"
+          },
+          {
+            "file": "src/lib/account/allocated-payment.integration.test.ts",
+            "case": "single-cash partial payment and unused advance rejects one of two competing receipts instead of over-allocating the same invoice",
+            "result_source": "docs/full-audit-2026-12-05/evidence/all-integration-case-ledger.json"
+          }
+        ],
+        "recorded_evidence": []
+      }
     },
     {
       "id": "A108-F04",

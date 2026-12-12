@@ -18,6 +18,8 @@ The local shared Vitest run used Node 24.22.3. The isolated SQL and production-b
 
 The Android release workflow ran the unit test, lint and unsigned APK targets and checked the APK archive. Installed Android interactions remain subject to the original criterion. [Targeted validation](https://github.com/pradeep5849/Salespunch360/actions/runs/48935668446) · [Android release job](https://github.com/pradeep5849/Salespunch360/actions/runs/48935668446/job/150508265323) · [Build Lighthouse](https://github.com/pradeep5849/Salespunch360/actions/runs/48935668455)
 
+The first documentation checkpoint merged after Web, Android, migration and both build Lighthouse jobs passed on the PR head. [PR #344](https://github.com/pradeep5849/Salespunch360/pull/344)
+
 ## Browser scenarios
 
 - Journal form, balanced multi-line posting and period-lock feedback.
