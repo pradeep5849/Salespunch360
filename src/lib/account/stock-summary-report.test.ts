@@ -131,6 +131,12 @@ describe("shared stock summary dataset", () => {
       stockSummaryQuery.parse({ asOf: "", status: "", q: "  " }),
     ).toMatchObject({ asOf: undefined, status: undefined, q: "" });
   });
+
+  it("accepts the real leap day and rejects a non-leap day and timestamp", () => {
+    expect(stockSummaryQuery.safeParse({ asOf: "2028-02-29" }).success).toBe(true);
+    expect(stockSummaryQuery.safeParse({ asOf: "2027-02-29" }).success).toBe(false);
+    expect(stockSummaryQuery.safeParse({ asOf: "2028-02-29T00:00:00Z" }).success).toBe(false);
+  });
   it("propagates denied module/branch context without reading company stock", async () => {
     mocks.context.mockRejectedValue(new Error("DENIED"));
     await expect(stockSummaryReportForActor(actor, {})).rejects.toThrow(

@@ -59,6 +59,35 @@ beforeEach(() => {
   m.record.mockImplementation(async ({ data }) => data);
 });
 describe("A088 backup shared financial dependencies", () => {
+  it("redacts nested audit and recycle metadata in the serialized backup", async () => {
+    const identity = await m.identity();
+    m.identity.mockResolvedValueOnce({
+      ...identity,
+      recycleBinRecords: [
+        {
+          entityType: "CUSTOMER",
+          snapshot: { phone: "0000000000", metadata: { privateKey: "fixture-value" } },
+        },
+      ],
+    });
+    m.reads.set("accountOperationalAudit", vi.fn().mockResolvedValue([
+      { metadata: { rows: [{ authorization: "fixture-value", amount: "24.50" }] } },
+    ]));
+
+    const result = await createAccountBackupForActor(actor);
+    const text = new TextDecoder().decode(result.bytes);
+    const { data } = JSON.parse(text);
+    expect(text).not.toContain("fixture-value");
+    expect(data.accountOperationalAudit[0].metadata.rows[0]).toEqual({
+      authorization: "[REDACTED]",
+      amount: "24.50",
+    });
+    expect(data.recycleBinRecords[0].snapshot).toEqual({
+      phone: "0000000000",
+      metadata: { privateKey: "[REDACTED]" },
+    });
+  });
+
   it("includes scoped transfer attachments and immutable asset-funding history in one snapshot", async () => {
     const financialModels = [
       "moneyTransferImage",

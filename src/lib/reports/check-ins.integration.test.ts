@@ -30,3 +30,36 @@ it.skipIf(!databaseUrl)('advanced report executes UUID-scoped SQL and includes c
 it.skipIf(!databaseUrl)('status summaries remain inside the selected active scope',async()=>{await visit(null,true);await visit(null,false);const r=await checkInReport({...raw,status:'ACTIVE'},true,actor);expect(r.summary.total).toBe(1);expect(r.summary.completed).toBe(0);expect(r.summary.pending).toBe(1)});
 it.skipIf(!databaseUrl)('kind summaries honor selected customer',async()=>{const c=await db.customer.create({data:{companyId:company,branchId:branch,name:'Selected customer'}});await visit(c.id,true);await visit(null,true);const r=await checkInReport({...raw,customerId:c.id},true,actor);expect(r.summary.total).toBe(1);expect(r.summary.firstVisits+r.summary.repeatVisits).toBe(1)});
 it.skipIf(!databaseUrl)('native advanced report executes without UUID text mismatch',async()=>{await visit(null,true);const r=await mobileReport({...actor,managerType:null,role:'SALES',email:'fixture@example.invalid'}as Parameters<typeof mobileReport>[0],'advanced-check-ins',raw);expect("rows" in r ? r.rows : []).toHaveLength(1)});
+
+it.skipIf(!databaseUrl)("classifies a customer's first and repeat visits consistently within the selected branch and export", async () => {
+  const other = await db.branch.create({
+    data: { companyId: company, name: "Previous branch", code: "PRIOR" },
+  });
+  const customer = await db.customer.create({
+    data: { companyId: company, branchId: branch, name: "Customer with historical visits" },
+  });
+  const history = await visit(customer.id, true);
+  await db.customerVisit.update({
+    where: { id: history.id },
+    data: {
+      branchId: other.id,
+      checkedInAt: new Date("2026-11-18T06:00:00Z"),
+      checkedOutAt: new Date("2026-11-18T06:01:00Z"),
+    },
+  });
+  const first = await visit(customer.id, true);
+  const repeat = await visit(customer.id);
+  await db.customerVisit.update({
+    where: { id: repeat.id },
+    data: { checkedInAt: new Date("2026-11-19T08:00:00Z") },
+  });
+
+  for (const exportMode of [false, true]) {
+    const report = await checkInReport({ ...raw, branchId: branch }, true, actor, exportMode);
+    expect(report.rows.map(({ id, visitKind }) => ({ id, visitKind }))).toEqual([
+      { id: repeat.id, visitKind: "REPEAT VISIT" },
+      { id: first.id, visitKind: "FIRST VISIT" },
+    ]);
+    expect(report.summary).toMatchObject({ total: 2, firstVisits: 1, repeatVisits: 1 });
+  }
+});
