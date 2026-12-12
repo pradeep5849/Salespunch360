@@ -167,6 +167,15 @@ describe.skipIf(!url)(
     });
     it("restores the original company, removes later entries, retains identity and other tenants, and is replay-safe", async () => {
       const logoKey = `companies/${companyId}/logos/restored-fixture.png`;
+      const warehouse = await client.warehouse.create({
+        data: { companyId, branchId, name: "Saved warehouse", code: "SAVED" },
+      });
+      const product = await client.accountProduct.create({
+        data: { companyId, name: "Assigned item", trackInventory: true },
+      });
+      const assignment = await client.warehouseProductAssignment.create({
+        data: { companyId, warehouseId: warehouse.id, productId: product.id },
+      });
       storage.set(logoKey, Buffer.from("fixture-logo-bytes"));
       await client.company.update({where:{id:companyId},data:{logoObjectKey:logoKey}});
       const backup = await createAccountBackupForActor(
@@ -182,6 +191,16 @@ describe.skipIf(!url)(
       expect(bundle.data.restoreSnapshot.models.JournalEntry[0].entryDate).toBe(
         "2026-11-05T00:00:00.000Z",
       );
+      expect(bundle.data.restoreSnapshot.models.WarehouseProductAssignment).toEqual([
+        { ...assignment, assignedAt: assignment.assignedAt.toISOString() },
+      ]);
+      await client.warehouseProductAssignment.deleteMany({ where: { companyId } });
+      const laterProduct = await client.accountProduct.create({
+        data: { companyId, name: "Later assigned item", trackInventory: true },
+      });
+      await client.warehouseProductAssignment.create({
+        data: { companyId, warehouseId: warehouse.id, productId: laterProduct.id },
+      });
       const laterCustomer=await client.customer.create({data:{companyId,branchId,name:"Later quotation customer"}});
       const laterQuote = await client.quotationDocument.create({data:{companyId,branchId,customerId:laterCustomer.id,createdById:userId,documentType:"QUOTATION",documentNumber:"AFTER-BACKUP"}});
       const laterRevision = await client.quotationRevision.create({data:{companyId,documentId:laterQuote.id,revisionNumber:1,issueDate:new Date("2026-11-05"),customerName:"Later quote"}});
@@ -206,6 +225,8 @@ describe.skipIf(!url)(
       expect(await client.pendingStorageDeletion.count({where:{companyId,objectKey:logoKey}})).toBe(0);
       expect(storage.get(logoKey)?.toString()).toBe("fixture-logo-bytes");
       expect(await client.quotationShare.count({where:{companyId}})).toBe(0);
+      expect(await client.warehouseProductAssignment.findMany({ where: { companyId } })).toEqual([assignment]);
+      expect(await client.accountProduct.findUnique({ where: { id: laterProduct.id } })).toBeNull();
       expect(await client.quotationDocument.findUnique({where:{id:laterQuote.id}})).toBeNull();
       expect(
         await client.vendor.findUnique({ where: { id: later.id } }),

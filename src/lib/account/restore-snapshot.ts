@@ -105,6 +105,7 @@ const reviewedTables = new Set([
   "owner_asset_funding_returns",
   "owner_transactions",
   "warehouses",
+  "warehouse_product_assignments",
   "inventory_batches",
   "inventory_serial_numbers",
   "stock_movements",
