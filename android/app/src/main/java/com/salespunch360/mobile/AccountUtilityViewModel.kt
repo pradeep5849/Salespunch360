@@ -4,6 +4,7 @@ import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.salespunch360.mobile.data.ApiClient
+import com.salespunch360.mobile.data.ApiException
 import com.salespunch360.mobile.data.SecureSession
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -15,6 +16,7 @@ data class UtilityState(
     val loading: Boolean = false,
     val recyclePage: Int = 1,
     val recycleHasMore: Boolean = false,
+    val restoringRecycleId: String? = null,
     val recycleQuery:String="",
     val recycleType:String="",
     val recycleAppliedQuery:String="",
@@ -162,11 +164,30 @@ class AccountUtilityViewModel @JvmOverloads constructor(
 
     fun restored(id: String) {
         if (_state.value.loading) return
-        _state.value = _state.value.copy(loading=true,error=null,message=null)
+        _state.value = _state.value.copy(
+            loading = true, restoringRecycleId = id, error = null, message = null,
+        )
         viewModelScope.launch {
             runCatching { api.restoreAccountRecycle(id) }
-                .onSuccess { _state.value = _state.value.copy(loading=false,message="Record restored successfully."); load("recycle") }
-                .onFailure { _state.value = _state.value.copy(loading=false,error = it.message) }
+                .onSuccess {
+                    _state.value = _state.value.copy(
+                        loading = false, restoringRecycleId = null, message = "Record restored successfully.",
+                    )
+                    load("recycle")
+                }
+                .onFailure {
+                    val apiError = it as? ApiException
+                    _state.value = _state.value.copy(
+                        loading = false,
+                        restoringRecycleId = null,
+                        error = when {
+                            apiError?.code == "RECYCLE_RECORD_NOT_FOUND" ->
+                                "This record is no longer available or was already restored. Search again to refresh the list."
+                            else -> apiError?.serverMessage
+                                ?: "Restore was not confirmed. Search again to verify the record before retrying."
+                        },
+                    )
+                }
         }
     }
 

@@ -276,14 +276,14 @@ fun AccountUtilityScreen(
                     OutlinedTextField(state.recycleQuery,vm::setRecycleQuery,label={Text("Search archived name")},enabled=!state.loading,modifier=Modifier.fillMaxWidth())
                     Row(Modifier.horizontalScroll(rememberScrollState())){listOf("","CUSTOMER","VENDOR","PRODUCT","PROJECT").forEach{type->FilterChip(selected=state.recycleType==type,onClick={vm.setRecycleType(type)},enabled=!state.loading,label={Text(type.ifEmpty{"All types"})})}}
                     Button(enabled=!state.loading,onClick={vm.load("recycle")}){Text("Search archived records")}
-                    if (state.loading) {
+                    if (state.loading && state.restoringRecycleId == null) {
                         Text("Loading archived records…")
-                    } else if (state.error == null && state.rows.isEmpty()) {
+                    } else if (!state.loading && state.error == null && state.rows.isEmpty()) {
                         Text("No archived records match these filters.")
                     }
                 }
                 if(state.recycleHasMore) Button(enabled=!state.loading,onClick={vm.load("recycle",true)}) { Text("Load more archived records") }
-                JsonList(state.rows, !state.loading) { id -> confirmRestore = id }
+                JsonList(state.rows, !state.loading, state.restoringRecycleId) { id -> confirmRestore = id }
             }
         }
     }
@@ -300,7 +300,7 @@ fun AccountUtilityScreen(
 }
 
 @Composable
-private fun JsonList(rows: JsonArray, enabled: Boolean = true, onRestore: ((String) -> Unit)? = null) {
+private fun JsonList(rows: JsonArray, enabled: Boolean = true, restoringId: String? = null, onRestore: ((String) -> Unit)? = null) {
     LazyColumn {
         items(rows.toList()) { element ->
             val item = element.jsonObject
@@ -315,7 +315,9 @@ private fun JsonList(rows: JsonArray, enabled: Boolean = true, onRestore: ((Stri
                     }
                     onRestore?.let { restore ->
                         val id = item["id"]?.jsonPrimitive?.contentOrNull
-                        if (id != null) Button(enabled=enabled,onClick = { restore(id) }) { Text("Restore") }
+                        if (id != null) Button(enabled=enabled,onClick = { restore(id) }) {
+                            Text(if (id == restoringId) "Restoring…" else "Restore")
+                        }
                     }
                 }
             }
