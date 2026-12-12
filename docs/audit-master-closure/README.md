@@ -6,11 +6,11 @@ The [master register](master-register.json) records the disposition of all 601 f
 
 | Disposition | Count |
 | --- | ---: |
-| Complete — verified | 406 |
-| Implemented, acceptance evidence pending | 176 |
+| Complete — verified | 415 |
+| Implemented, acceptance evidence pending | 166 |
 | Implementation incomplete | 1 |
 | Confirmed defect or regression | 0 |
-| Physical-device certification deferred | 10 |
+| Physical-device certification deferred | 11 |
 | Blocked | 0 |
 | Superseded | 4 |
 | Withdrawn | 4 |
@@ -18,7 +18,7 @@ The [master register](master-register.json) records the disposition of all 601 f
 
 ## Consolidated acceptance batches
 
-The [batch index](acceptance-batches.json) assigns all 466 findings to 16 groups by shared behavior, APIs, permissions, platform and existing suites. The [regression record](final-regression.md) links the passing checks to the application revision. The consolidated passes verified 289 of the 466 findings. The remaining 176 retain their original criteria and implementation evidence. One additional finding moved to installed Android certification.
+The [batch index](acceptance-batches.json) assigns all 466 findings to 16 groups by shared behavior, APIs, permissions, platform and existing suites. The [regression record](final-regression.md) links the passing checks to the application revision. The consolidated passes verified 298 of the 466 findings. The remaining 166 retain their original criteria and implementation evidence. Two additional findings moved to installed Android certification.
 
 | Module | Verified in these passes | Evidence pending | Physical-device only |
 | --- | ---: | ---: | ---: |
@@ -32,15 +32,15 @@ The [batch index](acceptance-batches.json) assigns all 466 findings to 16 groups
 | Project access, costing and materials | 7 | 3 | 0 |
 | Quotations, sales, purchases, receipts and printing | 18 | 24 | 0 |
 | Account reports, report access and taxes | 21 | 7 | 0 |
-| Audit history, backups, imports, exports and data verification | 15 | 15 | 0 |
+| Audit history, backups, imports, exports and data verification | 18 | 11 | 1 |
 | Subscriptions, checkout and payment history | 26 | 0 | 0 |
 | Company and branch management | 8 | 0 | 0 |
-| Attendance, tracking, check-ins and travel | 20 | 9 | 0 |
-| Sales, Account and Telecaller employees | 15 | 1 | 0 |
-| Sales customers, leads, follow-ups and targets | 29 | 2 | 0 |
+| Attendance, tracking, check-ins and travel | 23 | 6 | 0 |
+| Sales, Account and Telecaller employees | 16 | 0 | 0 |
+| Sales customers, leads, follow-ups and targets | 31 | 0 | 0 |
 
 
-A shared test is credited when its assertions satisfy the original criterion. The batch register distinguishes archived passing results, current PostgreSQL and Chromium results, source checks and the Android release workflow. The physical-device queue includes PUB-F01, whose original criteria require an installed Android Custom Tab session to certify navigation, forms and Back behavior. The owner-approved A090-F01 Hindi deferral and English fallback remain in place.
+A shared test is credited when its assertions satisfy the original criterion. The batch register distinguishes archived passing results, current PostgreSQL and Chromium results, source checks and the Android release workflow. The physical-device queue includes PUB-F01, whose original criteria require an installed Android Custom Tab session to certify navigation, forms and Back behavior. A113-F06 also retains installed chooser and receiving-app checks for CSV, XLSX and JSON deliveries. The owner-approved A090-F01 Hindi deferral and English fallback remain in place.
 
 ## Reconciliation of the 480 previously pending findings
 

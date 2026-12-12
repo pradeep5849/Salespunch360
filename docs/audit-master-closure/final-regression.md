@@ -57,3 +57,9 @@ For A125-F01, the native Add Sales Team screen now validates each role against t
 PR #347 merged after Android release (including the new seat-limit JVM checks), Web, migration and both Lighthouse jobs passed. The isolated PostgreSQL cases for that PR were reused here. [Targeted CI](https://github.com/pradeep5849/Salespunch360/actions/runs/48981472192)
 
 This batch verifies 26 more findings using existing implementation, scoped SQL/browser archives, Android release evidence and 44 passing focused Vitest cases. The selected suites cover setup/owner presentation, notification scoping and paging, lead reports, warehouse authority, opening balances, saved master data and period-lock feedback. All application behavior in this batch was already present on the checked revision.
+
+## Export policy, recycle presentation and scoped Sales acceptance
+
+Eight export-access checks passed using the real module and item policy with mocked persistence. The two new cases verify discovery and authorization for enabled items, disabled items and unavailable Inventory. The changed test file passed ESLint. Older passing cases cover stable empty export headers and the scoped Sales workflows in this batch. The earlier PostgreSQL and browser results were reused.
+
+The Android recycle list now reports loading and successful empty results. Archive details and selected-record confirmation continue to use the saved record. Installed chooser and receiver checks for A113-F06 remain deferred.
