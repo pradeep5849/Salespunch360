@@ -20,6 +20,7 @@ import {
   listProductPrices,
   listSerialNumbers,
   listWarehouses,
+  warehouseProductAssignments,
 } from "@/lib/account/inventory";
 import {
   adjustmentAction,
@@ -29,6 +30,7 @@ import {
   serialAction,
   transferAction,
   warehouseAction,
+  warehouseProductAssignmentAction,
 } from "@/app/actions/inventory";
 const valid = new Set([
   "items",
@@ -51,7 +53,14 @@ export default async function Page({
   if (!valid.has(section)) notFound();
   const o = await inventoryOptions(section);
   if (section === "warehouses") {
-    const rows = await listWarehouses();
+    const [rows, assignments] = await Promise.all([listWarehouses(), warehouseProductAssignments()]);
+    const byWarehouse = new Map<string, typeof assignments>();
+    for (const item of assignments) {
+      const warehouseAssignments = byWarehouse.get(item.warehouseId) ?? [];
+      warehouseAssignments.push(item);
+      byWarehouse.set(item.warehouseId, warehouseAssignments);
+    }
+    const products = o.products.filter((product) => product.trackInventory);
     return (
       <Shell title="Warehouses">
         <form action={warehouseAction} className="stack">
@@ -84,6 +93,30 @@ export default async function Page({
           </label>
           <button>Create warehouse</button>
         </form>
+        <details>
+          <summary>Assign a product for low-stock monitoring</summary>
+          <p>Assigned products are monitored even before the first stock movement.</p>
+          <SaveFeedbackForm action={warehouseProductAssignmentAction} successMessage="Product assigned">
+            <input type="hidden" name="operation" value="assign" />
+            <label>Warehouse
+              <select name="warehouseId" defaultValue="" required>
+                <option value="" disabled>Select an active warehouse</option>
+                {rows.filter((warehouse) => warehouse.isActive).map((warehouse) => (
+                  <option key={warehouse.id} value={warehouse.id}>{warehouse.name} ({warehouse.code})</option>
+                ))}
+              </select>
+            </label>
+            <label>Product
+              <select name="productId" defaultValue="" required>
+                <option value="" disabled>Select a tracked product</option>
+                {products.map((product) => (
+                  <option key={product.id} value={product.id}>{product.name}{product.code ? ` (${product.code})` : ""}</option>
+                ))}
+              </select>
+            </label>
+            <SaveSubmitButton disabled={!products.length || !rows.some((warehouse) => warehouse.isActive)}>Assign product</SaveSubmitButton>
+          </SaveFeedbackForm>
+        </details>
         {rows.map((x) => (
           <article key={x.id}>
             <b>
@@ -101,6 +134,20 @@ export default async function Page({
               <label>Default warehouse<select name="isDefault" defaultValue={String(x.isDefault)}><option value="true">Yes</option><option value="false">No</option></select></label>
               <SaveSubmitButton>Save warehouse</SaveSubmitButton>
             </SaveFeedbackForm></details>
+            {x.isActive && (byWarehouse.get(x.id)?.length ?? 0) > 0 && (
+              <details>
+                <summary>Low-stock products</summary>
+                {(byWarehouse.get(x.id) ?? []).map(({ product }) => (
+                  <SaveFeedbackForm key={product.id} action={warehouseProductAssignmentAction} successMessage="Assignment removed">
+                    <input type="hidden" name="operation" value="unassign" />
+                    <input type="hidden" name="warehouseId" value={x.id} />
+                    <input type="hidden" name="productId" value={product.id} />
+                    <span>{product.name}</span>
+                    <SaveSubmitButton>Remove assignment for {product.name}</SaveSubmitButton>
+                  </SaveFeedbackForm>
+                ))}
+              </details>
+            )}
             {x.isActive && (
               <form action={warehouseAction}>
                 <input type="hidden" name="id" value={x.id} />
@@ -309,8 +356,9 @@ export default async function Page({
         <p>
           <span data-branch-ui>{scoped.context.mode === "COMPANY"
             ? "Company consolidated"
-            : scoped.context.branchName} · </span>As of {query.asOf ? <AccountDate value={query.asOf} /> : "today"}. Warehouse positions with recorded
-          movements; active warehouses only.
+            : scoped.context.branchName} · </span>As of {query.asOf ? <AccountDate value={query.asOf} /> : "today"}. {section === "low-stock"
+            ? "Previously stocked or explicitly assigned products in active warehouses."
+            : "Warehouse positions with recorded movements in active warehouses."}
         </p>
         <div role="region" aria-label="Warehouse stock positions" tabIndex={0} style={{maxWidth:"100%",overflowX:"auto"}}>
         <table>

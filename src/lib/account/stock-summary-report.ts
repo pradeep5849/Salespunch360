@@ -4,6 +4,7 @@ import { inventoryContext } from "./inventory-context";
 import {
   inventorySnapshotForActor,
   listInventoryProductsForActor,
+  lowStockEligiblePositions,
 } from "./inventory";
 import type { ProjectActor } from "./projects";
 
@@ -30,7 +31,9 @@ export async function stockSummaryReportForActor(
   const scoped = await inventoryContext(actor, query);
   const [products, snapshot] = await Promise.all([
     listInventoryProductsForActor(scoped.actor, { includeInactive: true }),
-    inventorySnapshotForActor(scoped.actor, scoped.asOf),
+    query.level === "low"
+      ? lowStockEligiblePositions(scoped.actor, scoped.asOf)
+      : inventorySnapshotForActor(scoped.actor, scoped.asOf),
   ]);
   const totals = new Map<
     string,
@@ -62,6 +65,7 @@ export async function stockSummaryReportForActor(
   const filtered = rows.filter((row) => {
     const quantity = new Prisma.Decimal(row.quantity);
     return (
+      (query.level !== "low" || totals.has(row.id)) &&
       row.name.toLowerCase().includes(query.q?.toLowerCase() ?? "") &&
       (!query.category || row.category === query.category) &&
       (!query.status || String(row.active) === query.status) &&

@@ -1897,6 +1897,7 @@ model AccountProduct {
   createdAt   DateTime         @default(now())
   updatedAt   DateTime         @updatedAt
 
+  warehouseAssignments WarehouseProductAssignment[]
   quotationLines  QuotationLine[]
   commercialLines CommercialDocumentLine[]
 
@@ -3542,10 +3543,25 @@ model Warehouse {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
+  productAssignments WarehouseProductAssignment[]
+
   @@unique([companyId, id])
   @@unique([companyId, branchId, code])
   @@index([companyId, branchId, isActive])
   @@map("warehouses")
+}
+
+model WarehouseProductAssignment {
+  companyId   String   @db.Uuid
+  warehouseId String   @db.Uuid
+  productId   String   @db.Uuid
+  assignedAt  DateTime @default(now())
+  warehouse   Warehouse @relation(fields: [companyId, warehouseId], references: [companyId, id], onDelete: Cascade)
+  product     AccountProduct @relation(fields: [companyId, productId], references: [companyId, id], onDelete: Cascade)
+
+  @@id([companyId, warehouseId, productId], map: "warehouse_product_assignments_pkey")
+  @@index([companyId, productId], map: "warehouse_product_assignments_product_idx")
+  @@map("warehouse_product_assignments")
 }
 
 model InventoryBatch {

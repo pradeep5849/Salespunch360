@@ -339,6 +339,7 @@ export async function inventorySnapshotForActor(a: ProjectActor, asOf?: Date) {
           warehouseId: string;
           productId: string;
           quantity: Prisma.Decimal;
+          previouslyStocked: boolean;
           value: Prisma.Decimal;
         }
       >();
@@ -374,6 +375,7 @@ export async function inventorySnapshotForActor(a: ProjectActor, asOf?: Date) {
               warehouseId: row.warehouseId,
               productId: row.productId,
               quantity: Z,
+              previouslyStocked: false,
               value: Z,
             };
           const q = signedQuantity(row.movementType, row.quantity);
@@ -381,6 +383,7 @@ export async function inventorySnapshotForActor(a: ProjectActor, asOf?: Date) {
             stockMovementValue(state.quantity, state.value, row),
           );
           state.quantity = state.quantity.add(q);
+          state.previouslyStocked ||= q.gt(0);
           grouped.set(key, state);
         }
         if (rows.length < 1000) break;
@@ -390,6 +393,7 @@ export async function inventorySnapshotForActor(a: ProjectActor, asOf?: Date) {
         warehouseId: row.warehouseId,
         productId: row.productId,
         quantity: row.quantity,
+        previouslyStocked: row.previouslyStocked,
         averageUnitCost: row.quantity.gt(0)
           ? row.value.div(row.quantity).toDecimalPlaces(4)
           : Z,
@@ -959,6 +963,7 @@ export async function inventoryOptionsForActor(
       [
         "all",
         "batches",
+        "warehouses",
         "stock",
         "low-stock",
         "opening",
@@ -1006,15 +1011,95 @@ export async function inventoryOptionsForActor(
 export async function inventoryOptions(section = "all") {
   return inventoryOptionsForActor(await actor(), section);
 }
+type StockPosition = Awaited<ReturnType<typeof inventorySnapshotForActor>>[number];
+
+export async function lowStockEligiblePositions(
+  a: ProjectActor,
+  asOf?: Date,
+  existingSnapshot?: StockPosition[],
+): Promise<StockPosition[]> {
+  const [recorded, assigned] = await Promise.all([
+    existingSnapshot ?? inventorySnapshotForActor(a, asOf),
+    db.warehouseProductAssignment.findMany({
+      where: {
+        companyId: a.companyId!,
+        warehouse: {
+          isActive: true,
+          ...(a.branchAccessScope === "SELECTED_BRANCHES"
+            ? { branchId: { in: a.branchIds ?? [] } }
+            : {}),
+        },
+        ...(asOf ? { assignedAt: { lte: asOf } } : {}),
+      },
+      select: { warehouseId: true, productId: true },
+    }),
+  ]);
+  const key = (row: { warehouseId: string; productId: string }) =>
+    `${row.warehouseId}:${row.productId}`;
+  const positions = new Map(recorded.map((row) => [key(row), row]));
+  const eligible = new Map(recorded.filter((row) => row.previouslyStocked).map((row) => [key(row), row]));
+  for (const row of assigned) {
+    const id = key(row);
+    eligible.set(id, positions.get(id) ?? {
+      ...row, quantity: Z, averageUnitCost: Z, stockValue: Z, previouslyStocked: false,
+    });
+  }
+  return [...eligible.values()];
+}
+
+export async function warehouseProductAssignments() {
+  const a = await actor();
+  return db.warehouseProductAssignment.findMany({
+    where: {
+      companyId: a.companyId!,
+      warehouse: {
+        isActive: true,
+        ...(a.branchAccessScope === "SELECTED_BRANCHES"
+          ? { branchId: { in: a.branchIds ?? [] } }
+          : {}),
+      },
+    },
+    select: { warehouseId: true, product: { select: { id: true, name: true } } },
+    orderBy: [{ warehouseId: "asc" }, { product: { name: "asc" } }],
+  });
+}
+
+export async function setWarehouseProductAssignmentForActor(a: ProjectActor, raw: unknown) {
+  if (!a.accountRole || !ACCOUNT_ROLE_PERMISSIONS[a.accountRole].includes("ACCOUNT_STOCK"))
+    throw new AuthorizationError();
+  await assertInventoryAvailable(a);
+  const input = z.object({
+    warehouseId: z.string().guid(),
+    productId: z.string().guid(),
+    assigned: z.boolean(),
+  }).strict().parse(raw);
+  const companyId = a.companyId!;
+  await db.$transaction(async (tx) => {
+    await warehouse(tx, a, input.warehouseId);
+    if (input.assigned) await product(tx, a, input.productId);
+    const identity = { companyId, warehouseId: input.warehouseId, productId: input.productId };
+    const change = input.assigned
+      ? await tx.warehouseProductAssignment.createMany({ data: identity, skipDuplicates: true })
+      : await tx.warehouseProductAssignment.deleteMany({ where: identity });
+    if (change.count) {
+      await auditInventory(tx, a,
+        input.assigned ? "WAREHOUSE_PRODUCT_ASSIGNED" : "WAREHOUSE_PRODUCT_UNASSIGNED",
+        "WAREHOUSE", input.warehouseId, { productId: input.productId });
+    }
+  });
+}
+
+export async function setWarehouseProductAssignment(raw: unknown) {
+  return setWarehouseProductAssignmentForActor(await actor(true), raw);
+}
+
 export async function lowStockSnapshotForActor(
   a: ProjectActor,
   asOf?: Date,
   existingSnapshot?: Awaited<ReturnType<typeof inventorySnapshotForActor>>,
 ) {
   const [snapshot, products, warehouses] = await Promise.all([
-      existingSnapshot
-        ? Promise.resolve(existingSnapshot)
-        : inventorySnapshotForActor(a, asOf),
+      lowStockEligiblePositions(a, asOf, existingSnapshot),
       listInventoryProductsForActor(a),
       listWarehousesForActor(a),
     ]),
