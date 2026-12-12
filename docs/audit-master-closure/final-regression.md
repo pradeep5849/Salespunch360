@@ -74,3 +74,10 @@ The follow-up reused passing report, import, document-list and close-books cases
 A001-F04 is tied to original reference A001-R01. The historical PDF records the image dimensions and approved layout on page 211, and explains on page 19 that the source chat screenshots were not included in the export. The original image is still required for comparison. [Historical report export](https://github.com/pradeep5849/Salespunch360/tree/41be5934/audit-export)
 
 A052-F01 retains its previous schema remediation and successful full ORM read. The live Expenses route redirected the current browser to sign-in. A read-only route check with the intended production Account Admin remains outstanding.
+
+
+## Expense and import acceptance
+
+Eight focused tests passed across upload and confirmation, opening journal context and Expenses empty states. The upload cases compare Web and mobile at the exact limit and one byte over. The opening cases reject mismatched branch, year and date before any allocation or posting. The rendered Expenses cases distinguish and recover from empty scope and empty filters. Existing SQL and browser runs were reused for the remaining criteria in this batch.
+
+Web and Android now show an actionable oversized upload message. The import review also keeps a stale confirmation recoverable without marking it complete or consuming the original review. The mobile upload regression is included in the release workflow.

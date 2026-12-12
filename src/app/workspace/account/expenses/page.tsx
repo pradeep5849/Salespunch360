@@ -247,7 +247,9 @@ export default async function Page({
         </form>
         {data.rows.length === 0 ? (
           <p role="status">
-            No expenses match these filters.
+            {query.q || query.status || query.type || query.categoryId || query.templateId
+              ? <>No expenses match these filters. <Link href={`/workspace/account/expenses?${scopeQuery}`}>Clear filters</Link>.</>
+              : "No expenses have been recorded for this scope."}
             {canCreate && (
               <>
                 {" "}

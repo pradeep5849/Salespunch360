@@ -52,6 +52,8 @@ vi.mock("@/lib/auth/authorization", () => ({
 }));
 vi.mock("@/lib/accounting/service", () => ({ postJournalInTx: vi.fn() }));
 vi.mock("./numbering", () => ({ allocateDocumentNumberInTx: vi.fn() }));
+import { postJournalInTx } from "@/lib/accounting/service";
+import { allocateDocumentNumberInTx } from "./numbering";
 import {
   previewAccountImportForActor,
   saveImportPreviewForActor,
@@ -129,6 +131,29 @@ it("rejects an out-of-scope persisted branch before execution", async () => {
     ),
   ).rejects.toThrow("IMPORT_BRANCH_OUTSIDE_SCOPE");
   expect(m.create).not.toHaveBeenCalled();
+});
+
+it.each([
+  { branchId: "other-branch", financialYearId: "year", effectiveDate: "2026-10-01" },
+  { branchId: "branch", financialYearId: "other-year", effectiveDate: "2026-10-01" },
+  { branchId: "branch", financialYearId: "year", effectiveDate: "2026-10-02" },
+])("rejects mixed opening contexts before allocation and posting: %o", async (other) => {
+  m.job = {
+    id,
+    status: "READY",
+    importType: "OPENING_BALANCES",
+    metadata: preview([
+      { ...row, values: { effective_date: "2026-10-01" }, resolved: { branchId: "branch", financialYearId: "year" } },
+      { ...row, rowNumber: 3, values: { effective_date: other.effectiveDate }, resolved: {
+        branchId: other.branchId, financialYearId: other.financialYearId,
+      } },
+    ], "OPENING_BALANCES"),
+  };
+  await expect(executeAccountImportForActor(actor, id)).rejects.toThrow("IMPORT_MIXED_OPENING_CONTEXT");
+  expect(allocateDocumentNumberInTx).not.toHaveBeenCalled();
+  expect(postJournalInTx).not.toHaveBeenCalled();
+  expect(m.create).not.toHaveBeenCalled();
+  expect(m.job.status).toBe("READY");
 });
 it("gives different confirmation identities to UPDATE and SKIP plans for identical bytes", async () => {
   const first = preview([

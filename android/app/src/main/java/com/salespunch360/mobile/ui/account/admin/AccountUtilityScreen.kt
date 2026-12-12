@@ -33,7 +33,7 @@ private suspend fun readImportBytes(context: android.content.Context, uri: Uri):
     val declaredSize = context.contentResolver.query(uri, arrayOf(OpenableColumns.SIZE), null, null, null)?.use { cursor ->
         if (cursor.moveToFirst()) cursor.getLong(0).takeIf { it >= 0L } else null
     }
-    if (declaredSize != null && declaredSize > MAX_IMPORT_BYTES) throw IllegalArgumentException("Import file is larger than 10 MB.")
+    if (declaredSize != null && declaredSize > MAX_IMPORT_BYTES) throw IllegalArgumentException("Choose a file no larger than 10 MiB.")
     val stream = context.contentResolver.openInputStream(uri) ?: throw IllegalArgumentException("The selected file could not be opened.")
     stream.use { input ->
         val output = ByteArrayOutputStream(if (declaredSize != null) minOf(declaredSize, MAX_IMPORT_BYTES).toInt() else 32 * 1024)
@@ -43,7 +43,7 @@ private suspend fun readImportBytes(context: android.content.Context, uri: Uri):
             val read = input.read(buffer)
             if (read < 0) break
             total += read
-            if (total > MAX_IMPORT_BYTES) throw IllegalArgumentException("Import file is larger than 10 MB.")
+            if (total > MAX_IMPORT_BYTES) throw IllegalArgumentException("Choose a file no larger than 10 MiB.")
             output.write(buffer, 0, read)
         }
         if (total == 0L) throw IllegalArgumentException("Import file is empty.")
@@ -182,7 +182,7 @@ fun AccountUtilityScreen(
                     enabled = !fileBusy && !state.loading,
                     onClick = { picker.launch(arrayOf("text/csv", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "application/vnd.ms-excel")) }
                 ) { Text(if (fileBusy) "Reading file…" else "Choose CSV, XLSX or XLS") }
-                Text("Maximum import size: 10 MB", style = MaterialTheme.typography.bodySmall)
+                Text("Maximum import size: 10 MiB", style = MaterialTheme.typography.bodySmall)
                 if (fileBusy) LinearProgressIndicator(Modifier.fillMaxWidth())
                 Text("Saved imports", style = MaterialTheme.typography.titleSmall)
                 if (state.rows.isEmpty() && !state.loading) Text("No saved imports.")

@@ -84,7 +84,15 @@ class AccountUtilityViewModel @JvmOverloads constructor(
         viewModelScope.launch {
             runCatching { api.uploadAccountImport(type, name, mime, bytes, update) }
                 .onSuccess { _state.value = _state.value.copy(preview = it, loading=false, message = "Validated on server") }
-                .onFailure { _state.value = _state.value.copy(loading=false,error = it.message) }
+                .onFailure {
+                    val apiError = it as? ApiException
+                    val message = when {
+                        apiError?.status == 413 -> "Choose a file no larger than 10 MiB."
+                        apiError?.code == "INVALID_IMPORT_FILE" -> "Choose a nonempty CSV, XLSX or XLS file."
+                        else -> "The file could not be validated. Check the file and try again."
+                    }
+                    _state.value = _state.value.copy(loading = false, error = message)
+                }
         }
     }
 
@@ -115,7 +123,14 @@ class AccountUtilityViewModel @JvmOverloads constructor(
                     _state.value = _state.value.copy(loading=false,message = "Import committed by server: created ${it["created"] ?: 0}, updated ${it["updated"] ?: 0}, skipped ${it["skipped"] ?: 0}", preview = null)
                     load("import")
                 }
-                .onFailure { _state.value = _state.value.copy(loading=false,error = it.message) }
+                .onFailure {
+                    val apiError = it as? ApiException
+                    _state.value = _state.value.copy(
+                        loading = false,
+                        error = apiError?.serverMessage
+                            ?: "Import confirmation failed. Refresh the saved preview to check its status before retrying.",
+                    )
+                }
         }
     }
 

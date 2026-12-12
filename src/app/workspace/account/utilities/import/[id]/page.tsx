@@ -4,12 +4,12 @@ import {
 } from "@/components/account/account-shell";
 import { requirePermission } from "@/lib/auth/authorization";
 import { db } from "@/lib/db";
+import { confirmAccountImport } from "@/app/actions/account-finalization";
+import { SaveFeedbackForm, SaveSubmitButton } from "@/components/account/save-feedback";
 import {
-  executeAccountImport,
   assertImportPreviewScope,
   type ImportPreview,
 } from "@/lib/account/imports";
-import { revalidatePath } from "next/cache";
 export default async function Page({
   params,
 }: {
@@ -25,11 +25,6 @@ export default async function Page({
     result?: { created: number; updated: number; skipped: number };
   };
   assertImportPreviewScope(actor, preview);
-  async function confirm() {
-    "use server";
-    await executeAccountImport(id);
-    revalidatePath(`/workspace/account/utilities/import/${id}`);
-  }
   return (
     <>
       <AccountPageHeader
@@ -71,13 +66,22 @@ export default async function Page({
           ))}
         </div>
         {job.invalidCount === 0 && job.status === "READY" && (
-          <form action={confirm}>
+          <SaveFeedbackForm
+            action={confirmAccountImport.bind(null, id)}
+            errorMessages={{
+              IMPORT_REVIEW_CHANGED: "A record changed after this preview. Validate the file again and review the latest values.",
+              IMPORT_NOT_AUTHORIZED: "You no longer have permission to execute this import.",
+              IMPORT_CONFIRMATION_UNAVAILABLE: "This preview can no longer be confirmed. Refresh to review its status.",
+            }}
+          >
             <p>
               Confirm these row values and actions before changing company
               records.
             </p>
-            <button className="account-danger">Confirm & execute import</button>
-          </form>
+            <SaveSubmitButton className="account-danger" pendingLabel="Executing import…">
+              Confirm & execute import
+            </SaveSubmitButton>
+          </SaveFeedbackForm>
         )}
       </AccountCard>
     </>
