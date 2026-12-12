@@ -1,5 +1,7 @@
 # Full application audit continuation — 5 December 2026
 
+See the [current master reconciliation](../audit-master-closure/README.md) for dispositions based on later merged work and retained acceptance evidence.
+
 This is the consolidated **source and automated audit pass**, resumed from the interrupted full inventory review. It is audit-only: application code, existing tests, UI, permissions, pricing, payment state, database schemas, Firebase, signing and production configuration are not changed by this branch. Findings are prepared for later implementation.
 
 **The entire application is not universally accepted or certified.** The source/automated discovery pass below is recorded; the resumed original-finding acceptance review and its remaining device/provider gaps are reported separately. Mapping 4,567 inventory IDs or passing CI does not close those gaps. See the remaining verification table below before interpreting “complete.”
