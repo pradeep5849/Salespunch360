@@ -75,7 +75,9 @@ class ExpenseRefreshTest {
             val api = mock(ApiClient::class.java)
             `when`(api.expenseOptions()).thenReturn(buildJsonObject {})
             `when`(api.expensePage("", null, null, null, 0, "", null))
-                .thenReturn(page("POSTED")).thenThrow(ApiException(403)).thenReturn(page("POSTED"))
+                .thenReturn(page("POSTED"))
+                .thenAnswer { throw ApiException(403) }
+                .thenReturn(page("POSTED"))
             `when`(api.expensePage("", "CANCELLED", null, null, 0, "", null))
                 .thenThrow(IllegalStateException("fixture failure"))
 
