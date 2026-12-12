@@ -1,7 +1,9 @@
 import { cashfreeAvailable } from "@/lib/billing/cashfree-config";
 import CartControls from "@/app/workspace/billing/cart/cart-controls";
 import Link from 'next/link';
-import {redirect} from 'next/navigation';
+import {redirect, unstable_rethrow} from 'next/navigation';
+import {AuthorizationError} from '@/lib/auth/authorization';
+import {orderErrors} from '../billing-page-data';
 import {billingDashboard} from '@/lib/billing/service';
 import {getTelecallerBillingOverview} from '@/lib/billing/telecaller';
 import {quoteUnifiedSalesTeam} from '@/lib/billing/unified-sales-team';
@@ -13,7 +15,43 @@ const count=(v:string|string[]|undefined)=>Number(one(v)??0);
 const money=(n:number)=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:2}).format(n);
 
 export default async function Page({searchParams}:{searchParams:Search}){
- const q=await searchParams,r=await billingDashboard();if(!r.hasSales)redirect('/workspace/billing');
+ const query = await searchParams;
+ try {
+  return await reviewCheckout(query);
+ } catch (error) {
+  unstable_rethrow(error);
+  if (error instanceof AuthorizationError) throw error;
+
+  const code = error instanceof Error ? error.message : "";
+  const message = Object.hasOwn(orderErrors, code)
+   ? orderErrors[code]
+   : "Unable to load the subscription quote. Please try again shortly.";
+  const retry = new URLSearchParams();
+  for (const key of [
+   "purchaseMode", "billingPeriod", "adminSeats", "managerSeats", "salesSeats",
+   "telecallerSeats", "accountPackages", "retainAdminUserIds",
+   "retainManagerUserIds", "retainSalesUserIds", "cartRevision",
+  ]) {
+   const value = query[key];
+   if (typeof value === "string") retry.set(key, value);
+   else for (const selected of value ?? []) retry.append(key, selected);
+  }
+
+  return (
+   <main className="billing-content">
+    <section className="billing-card">
+     <h1>Review subscription</h1>
+     <p role="alert" className="form-error">{message}</p>
+     <Link href={`/workspace/billing/checkout?${retry}`}>Retry quote</Link>
+     <p><Link href="/workspace/billing">Return to Billing</Link></p>
+    </section>
+   </main>
+  );
+ }
+}
+
+async function reviewCheckout(q: Awaited<Search>) {
+ const r=await billingDashboard();if(!r.hasSales)redirect('/workspace/billing');
  const period=one(q.billingPeriod);if(period!=='SIX_MONTH'&&period!=='YEARLY')redirect('/workspace/billing');
  const admin=count(q.adminSeats),manager=count(q.managerSeats),sales=count(q.salesSeats),telecallerSeats=count(q.telecallerSeats);if([admin,manager,sales,telecallerSeats].some(value=>!Number.isInteger(value)||value<0||value>10000)||manager+sales===0)redirect('/workspace/billing');
  const isPlus=r.company?.productEdition==='SALESPUNCH360_PLUS',accountPackages=isPlus?count(q.accountPackages??'1'):0,purchaseMode=one(q.purchaseMode),isAddTeam=purchaseMode==='ADD_TEAM',isAddAccount=purchaseMode==='ADD_ACCOUNT',e=r.entitlement,currentAccountPackages=Math.max(1,r.account.packageCount),telecaller=await getTelecallerBillingOverview();

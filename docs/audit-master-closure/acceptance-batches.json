@@ -3023,7 +3023,7 @@
         {
           "id": "A127-F03",
           "criteria_review_dimensions": [],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A128-F01",
@@ -3125,8 +3125,8 @@
         }
       ],
       "acceptance_counts": {
-        "COMPLETE — VERIFIED": 23,
-        "ACCEPTANCE EVIDENCE PENDING": 3
+        "COMPLETE — VERIFIED": 24,
+        "ACCEPTANCE EVIDENCE PENDING": 2
       }
     },
     {
@@ -3909,8 +3909,8 @@
     }
   ],
   "outcomes": {
-    "ACCEPTANCE EVIDENCE PENDING": 272,
-    "COMPLETE — VERIFIED": 194
+    "ACCEPTANCE EVIDENCE PENDING": 271,
+    "COMPLETE — VERIFIED": 195
   },
   "validation_runs": {
     "final-acceptance-vitest": {
@@ -4537,6 +4537,14 @@
           "case": "A084-F17 hides project material reports and favourites without cost access"
         }
       ]
+    },
+    "checkout-quote-recovery": {
+      "source": "local Web checkout recovery verification",
+      "tested_change": "src/app/workspace/billing/checkout/page.tsx",
+      "passed": 30,
+      "skipped": 0,
+      "failed": 0,
+      "runner_output": "final-regression.md"
     }
   }
 }

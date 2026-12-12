@@ -6,8 +6,8 @@ The [master register](master-register.json) records the disposition of all 601 f
 
 | Disposition | Count |
 | --- | ---: |
-| Complete — verified | 311 |
-| Implemented, acceptance evidence pending | 272 |
+| Complete — verified | 312 |
+| Implemented, acceptance evidence pending | 271 |
 | Implementation incomplete | 1 |
 | Confirmed defect or regression | 0 |
 | Physical-device certification deferred | 9 |
@@ -18,7 +18,7 @@ The [master register](master-register.json) records the disposition of all 601 f
 
 ## Consolidated acceptance batches
 
-The [batch index](acceptance-batches.json) assigns all 466 findings to 16 groups by shared behavior, APIs, permissions, platform and existing suites. The [regression record](final-regression.md) links the passing checks to the application revision. The consolidated passes verified 194 of the 466 findings. The remaining 272 retain their original criteria and implementation evidence.
+The [batch index](acceptance-batches.json) assigns all 466 findings to 16 groups by shared behavior, APIs, permissions, platform and existing suites. The [regression record](final-regression.md) links the passing checks to the application revision. The consolidated passes verified 195 of the 466 findings. The remaining 271 retain their original criteria and implementation evidence.
 
 | Module | Verified in these passes | Evidence pending |
 | --- | ---: | ---: |
@@ -33,7 +33,7 @@ The [batch index](acceptance-batches.json) assigns all 466 findings to 16 groups
 | Quotations, sales, purchases, receipts and printing | 8 | 34 |
 | Account reports, report access and taxes | 14 | 14 |
 | Audit history, backups, imports, exports and data verification | 12 | 18 |
-| Subscriptions, checkout and payment history | 23 | 3 |
+| Subscriptions, checkout and payment history | 24 | 2 |
 | Company and branch management | 5 | 3 |
 | Attendance, tracking, check-ins and travel | 19 | 10 |
 | Sales, Account and Telecaller employees | 13 | 3 |

@@ -1,6 +1,6 @@
 # Consolidated acceptance regression
 
-Verification used the application tree from `c6bf7f658aaba3c692b70f4f1ee4be310f77cd6a`. The reconciliation changes are confined to audit documents. Database work used owned, disposable PostgreSQL databases on localhost.
+Verification used the application tree from `c6bf7f658aaba3c692b70f4f1ee4be310f77cd6a`. The consolidated evidence passes use the unchanged application tree. The targeted checkout fix below has its own verification. Database work used owned, disposable PostgreSQL databases on localhost.
 
 | Evidence | Result |
 | --- | --- |
@@ -19,6 +19,10 @@ The local shared Vitest run used Node 24.22.3. The isolated SQL and production-b
 The Android release workflow ran the unit test, lint and unsigned APK targets and checked the APK archive. Installed Android interactions remain subject to the original criterion. [Targeted validation](https://github.com/pradeep5849/Salespunch360/actions/runs/48935668446) · [Android release job](https://github.com/pradeep5849/Salespunch360/actions/runs/48935668446/job/150508265323) · [Build Lighthouse](https://github.com/pradeep5849/Salespunch360/actions/runs/48935668455)
 
 The first documentation checkpoint merged after Web, Android, migration and both build Lighthouse jobs passed on the PR head. [PR #344](https://github.com/pradeep5849/Salespunch360/pull/344)
+
+## Targeted Web checkout recovery
+
+A127-F03 remained open because a rejected Web checkout quote could reach the generic error page even though Android already displayed recovery guidance. Two tests reproduced the failure. The focused checkout, purchase-intent and order-history run then passed 30 tests, including preserved selections, known and unexpected pricing errors, eligibility redirects and successful checkout. The fix leaves quote amounts and order creation rules intact. The changed files passed ESLint, and the production build passed its TypeScript, migration and runtime-schema gates on the isolated fixture.
 
 ## Browser scenarios
 
