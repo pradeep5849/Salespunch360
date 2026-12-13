@@ -1157,7 +1157,7 @@
             "Android code/API",
             "Data and API"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A070-F03",
@@ -1190,8 +1190,8 @@
         }
       ],
       "acceptance_counts": {
-        "COMPLETE — VERIFIED": 41,
-        "ACCEPTANCE EVIDENCE PENDING": 11
+        "COMPLETE — VERIFIED": 42,
+        "ACCEPTANCE EVIDENCE PENDING": 10
       }
     },
     {
@@ -3903,8 +3903,8 @@
     }
   ],
   "outcomes": {
-    "ACCEPTANCE EVIDENCE PENDING": 47,
-    "COMPLETE — VERIFIED": 417,
+    "ACCEPTANCE EVIDENCE PENDING": 46,
+    "COMPLETE — VERIFIED": 418,
     "DEVICE CERTIFICATION DEFERRED": 2
   },
   "validation_runs": {
@@ -4956,6 +4956,60 @@
             "mobile-chromium"
           ],
           "result_source": "post366-expense-lifecycle"
+        }
+      ],
+      "runner_output": "final-regression.md"
+    },
+    "post367-notification-tabs": {
+      "application_base": "1121dd12714075aea3a418ee1a699807d94b6809",
+      "source": "Chromium on isolated local PostgreSQL",
+      "passed": 2,
+      "failed": 0,
+      "passing_scenarios": [
+        {
+          "file": "e2e/a090-settings.spec.ts",
+          "case": "A070 Account notification tabs retain the selected category and branch on reload",
+          "profiles": [
+            "desktop-chromium",
+            "mobile-chromium"
+          ],
+          "result_source": "post367-notification-tabs"
+        }
+      ],
+      "runner_output": "final-regression.md"
+    },
+    "post367-notification-scope": {
+      "application_base": "1121dd12714075aea3a418ee1a699807d94b6809",
+      "source": "Chromium on isolated local PostgreSQL",
+      "passed": 1,
+      "failed": 0,
+      "passing_scenarios": [
+        {
+          "file": "e2e/a090-settings.spec.ts",
+          "case": "A070 expense alerts reconcile badge and paginated web/native branch scope without dashboard-only disclosure",
+          "profiles": [
+            "desktop-chromium"
+          ],
+          "result_source": "post367-notification-scope"
+        }
+      ],
+      "runner_output": "final-regression.md"
+    },
+    "post367-notification-states": {
+      "application_base": "1121dd12714075aea3a418ee1a699807d94b6809",
+      "source": "focused local Vitest",
+      "passed": 2,
+      "failed": 0,
+      "passing_scenarios": [
+        {
+          "file": "src/app/workspace/account/notifications/route-states.test.tsx",
+          "case": "announces loading independently of an empty notification list",
+          "result_source": "post367-notification-states"
+        },
+        {
+          "file": "src/app/workspace/account/notifications/route-states.test.tsx",
+          "case": "offers a retry and Account return after a notification read failure",
+          "result_source": "post367-notification-states"
         }
       ],
       "runner_output": "final-regression.md"
