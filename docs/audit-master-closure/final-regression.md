@@ -119,3 +119,8 @@ A second targeted PostgreSQL case covered both expense entry eligibility and rec
 Five targeted Chromium profile runs passed for the recurring form and Expenses list. They cover empty and populated list landmarks, keyboard access and 320 CSS pixel reflow, and recurring form field descriptions with retained input during interrupted and retried submission. The first new keyboard scenario assumed the Branch selector was visible in a single-branch fixture. Corrected expectations cover the approved hidden selector and focus on the first visible field.
 
 The isolated PostgreSQL validation case rejected invalid amount/date/category and unauthorized branch inputs without a schedule write. Five focused Web and mobile route tests passed, covering original file bytes, Unicode filename encoding, private cache headers and controlled download errors. Historical browser upload, scope, audit and posted aggregate evidence was retained.
+
+
+## Inventory catalogue paging and failure recovery
+
+One isolated PostgreSQL and Chromium scenario verified 205 products, services, categories and units, including active-only paging beyond 200, late record name/code and unit short-name search, activation via the Android API, other-company isolation, and exact active category totals. Existing Android page-boundary and partial-read cases were reused. The new Android release cases exercise stale branch completion, recoverable connection and server failures, authorization loss, and successful empty retry through the production view model.

@@ -1139,6 +1139,181 @@ test("A052 exposes the expense list and totals at keyboard and narrow layouts", 
   ).toEqual([]);
 });
 
+test("A055 A056 A060 A062 retain late catalogue records, counts and company boundaries", async ({
+  page,
+  request,
+}) => {
+  const foreignId = randomUUID();
+  const selectedCategory = randomUUID();
+  const selectedUnit = randomUUID();
+  const indices = Array.from({ length: 205 }, (_, index) =>
+    String(index).padStart(3, "0"),
+  );
+  const masterRows = indices.map((suffix, index) => ({
+    companyId,
+    name: `Master ${suffix}`,
+    code: `CODE-${suffix}`,
+    categoryId: index >= 200 ? selectedCategory : null,
+    unitId: index === 204 ? selectedUnit : null,
+    isActive: index >= 2 && index !== 204,
+  }));
+  await db.company.create({
+    data: {
+      id: foreignId,
+      name: "Other catalogue fixture",
+      slug: `catalogue-${foreignId}`,
+      productEdition: "SALESPUNCH360_ACCOUNT",
+    },
+  });
+  try {
+    await db.accountCategory.createMany({
+      data: indices.map((suffix) => ({
+        companyId,
+        name: `Category ${suffix}`,
+        ...(suffix === "204" ? { id: selectedCategory } : {}),
+      })),
+    });
+    await db.accountUnit.createMany({
+      data: indices.map((suffix) => ({
+        companyId,
+        name: `Unit ${suffix}`,
+        symbol: `U-${suffix}`,
+        ...(suffix === "204" ? { id: selectedUnit } : {}),
+      })),
+    });
+    await db.accountProduct.createMany({ data: masterRows });
+    await db.accountService.createMany({ data: masterRows });
+    const foreignRows = [
+      { companyId: foreignId, name: "Master 204", code: "CODE-204" },
+    ];
+    await db.accountProduct.createMany({ data: foreignRows });
+    await db.accountService.createMany({ data: foreignRows });
+    await db.accountCategory.create({
+      data: { companyId: foreignId, name: "Category 204" },
+    });
+    await db.accountUnit.create({
+      data: { companyId: foreignId, name: "Unit 204", symbol: "U-204" },
+    });
+    const login = await request.post("/api/v1/mobile/auth/login", {
+      data: {
+        identifier: email,
+        password,
+        deviceId: randomUUID(),
+        deviceName: "Catalogue paging fixture",
+      },
+    });
+    expect(login.status()).toBe(200);
+    const headers = {
+      authorization: `Bearer ${(await login.json()).accessToken}`,
+    };
+    const master = async (kind: string, query: Record<string, string>) => {
+      const result = await request.get(
+        `/api/v1/mobile/account/master-data/${kind}`,
+        {
+          headers,
+          params: { active: "all", ...query },
+        },
+      );
+      expect(result.status()).toBe(200);
+      return (await result.json()) as {
+        id: string;
+        companyId: string;
+        name: string;
+        code: string;
+        categoryId?: string;
+        unitId?: string;
+        isActive: boolean;
+      }[];
+    };
+    for (const kind of ["items", "services", "categories", "units"]) {
+      const first = await master(kind, { offset: "0" });
+      const second = await master(kind, { offset: "200" });
+      expect(first).toHaveLength(200);
+      expect(second).toHaveLength(5);
+      expect(new Set([...first, ...second].map((row) => row.id)).size).toBe(
+        205,
+      );
+      expect(
+        [...first, ...second].every((row) => row.companyId === companyId),
+      ).toBe(true);
+      if (kind === "items" || kind === "services") {
+        const late = second.find((row) => row.code === "CODE-204")!;
+        expect(late).toMatchObject({
+          categoryId: selectedCategory,
+          unitId: selectedUnit,
+          isActive: false,
+        });
+        expect(
+          (await master(kind, { q: "Master 204" })).map(({ id }) => id),
+        ).toEqual([late.id]);
+        expect(
+          (await master(kind, { q: "code-204" })).map(({ id }) => id),
+        ).toEqual([late.id]);
+        expect(
+          [...first, ...second].filter(
+            ({ categoryId }) => categoryId === selectedCategory,
+          ),
+        ).toHaveLength(5);
+        expect(
+          await master(kind, { active: "true", offset: "200" }),
+        ).toHaveLength(2);
+        const activate = await request.post(
+          "/api/v1/mobile/account/item-management",
+          {
+            headers,
+            data: {
+              action: "SET_ACTIVE",
+              kind,
+              ids: [late.id],
+              isActive: true,
+            },
+          },
+        );
+        expect(activate.status()).toBe(200);
+        expect(await activate.json()).toMatchObject({ count: 1 });
+        expect(
+          (await master(kind, { q: "code-204", active: "true" })).map(
+            ({ id }) => id,
+          ),
+        ).toEqual([late.id]);
+      } else {
+        const name = kind === "units" ? "Unit 204" : "Category 204";
+        const id = kind === "units" ? selectedUnit : selectedCategory;
+        expect((await master(kind, { q: name })).map((row) => row.id)).toEqual([
+          id,
+        ]);
+        if (kind === "units")
+          expect(
+            (await master(kind, { q: "u-204" })).map((row) => row.id),
+          ).toEqual([id]);
+      }
+    }
+    await page.goto("/sign-in");
+    await page.getByLabel("Email", { exact: true }).fill(email);
+    await page.getByLabel("Password", { exact: true }).fill(password);
+    await page.getByRole("button", { name: "Sign In", exact: true }).click();
+    await expect(page).toHaveURL(/\/workspace\/account/);
+    await page.goto("/workspace/account/inventory/categories");
+    await page
+      .getByRole("textbox", { name: "Search categories" })
+      .fill("Category 204");
+    const rows = page.locator(".manager-row");
+    await expect(rows).toHaveCount(2);
+    await expect(
+      rows.filter({ hasText: "Category 204" }).locator("b"),
+    ).toHaveText("10");
+    await expect(
+      rows.filter({ hasText: "Items Not in Any Category" }).locator("b"),
+    ).toHaveText("396");
+  } finally {
+    await db.accountProduct.deleteMany({ where: { companyId: foreignId } });
+    await db.accountService.deleteMany({ where: { companyId: foreignId } });
+    await db.accountCategory.deleteMany({ where: { companyId: foreignId } });
+    await db.accountUnit.deleteMany({ where: { companyId: foreignId } });
+    await db.company.delete({ where: { id: foreignId } });
+  }
+});
+
 test("A055 active items sum every warehouse and support accessible bulk activation", async ({
   page,
   request,

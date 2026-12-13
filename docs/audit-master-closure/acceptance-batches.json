@@ -1267,7 +1267,7 @@
             "Permissions and scope",
             "Data and API"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A055-F03",
@@ -1299,7 +1299,7 @@
           "criteria_review_dimensions": [
             "Permissions and scope"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A056-F03",
@@ -1436,12 +1436,12 @@
             "Permissions and scope",
             "Data and API"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A060-F03",
           "criteria_review_dimensions": [],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A060-F04",
@@ -1569,7 +1569,7 @@
           "criteria_review_dimensions": [
             "Android code/API"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A062-F07",
@@ -1637,8 +1637,8 @@
         }
       ],
       "acceptance_counts": {
-        "COMPLETE — VERIFIED": 36,
-        "ACCEPTANCE EVIDENCE PENDING": 21
+        "COMPLETE — VERIFIED": 41,
+        "ACCEPTANCE EVIDENCE PENDING": 16
       }
     },
     {
@@ -3904,8 +3904,8 @@
     }
   ],
   "outcomes": {
-    "ACCEPTANCE EVIDENCE PENDING": 60,
-    "COMPLETE — VERIFIED": 404,
+    "ACCEPTANCE EVIDENCE PENDING": 55,
+    "COMPLETE — VERIFIED": 409,
     "DEVICE CERTIFICATION DEFERRED": 2
   },
   "validation_runs": {
@@ -4796,6 +4796,23 @@
           "file": "src/app/api/v1/mobile/account/expense-attachments/[id]/route.test.ts",
           "case": "returns a private denial without revealing the attachment",
           "result_source": "post357-attachment"
+        }
+      ],
+      "runner_output": "final-regression.md"
+    },
+    "post358-catalogue": {
+      "application_base": "dc22d0c7bbfcfa9bfa77890a7ba20068a1306cca",
+      "source": "Chromium and authenticated mobile API against isolated local PostgreSQL",
+      "passed": 1,
+      "failed": 0,
+      "passing_scenarios": [
+        {
+          "file": "e2e/a049-a051-expenses.spec.ts",
+          "case": "A055 A056 A060 A062 retain late catalogue records, counts and company boundaries",
+          "profiles": [
+            "desktop-chromium"
+          ],
+          "result_source": "post358-catalogue"
         }
       ],
       "runner_output": "final-regression.md"
