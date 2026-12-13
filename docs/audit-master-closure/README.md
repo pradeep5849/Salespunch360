@@ -6,8 +6,8 @@ The [master register](master-register.json) records the disposition of all 601 f
 
 | Disposition | Count |
 | --- | ---: |
-| Complete — verified | 490 |
-| Implemented, acceptance evidence pending | 91 |
+| Complete — verified | 510 |
+| Implemented, acceptance evidence pending | 71 |
 | Implementation incomplete | 1 |
 | Confirmed defect or regression | 0 |
 | Physical-device certification deferred | 11 |
@@ -18,20 +18,20 @@ The [master register](master-register.json) records the disposition of all 601 f
 
 ## Consolidated acceptance batches
 
-The [batch index](acceptance-batches.json) assigns all 466 findings to 16 groups by shared behavior, APIs, permissions, platform and existing suites. The [regression record](final-regression.md) links the passing checks to the application revision. The consolidated passes verified 373 of the 466 findings. The remaining 91 retain their original criteria and implementation evidence. Two additional findings moved to installed Android certification.
+The [batch index](acceptance-batches.json) assigns all 466 findings to 16 groups by shared behavior, APIs, permissions, platform and existing suites. The [regression record](final-regression.md) links the passing checks to the application revision. The consolidated passes verified 393 of the 466 findings. The remaining 71 retain their original criteria and implementation evidence. Two additional findings moved to installed Android certification.
 
 | Module | Verified in these passes | Evidence pending | Physical-device only |
 | --- | ---: | ---: | ---: |
 | Identity, registration and public discovery | 6 | 2 | 1 |
-| Account masters, assets and custom fields | 32 | 3 | 0 |
+| Account masters, assets and custom fields | 33 | 2 | 0 |
 | Journals, financial years, and period locks | 20 | 1 | 0 |
 | Account dashboard, transaction discovery and launch | 18 | 9 | 0 |
 | Expenses, recurring schedules and reminders | 28 | 24 | 0 |
 | Catalogue, units, warehouses and stock | 36 | 21 | 0 |
-| Money accounts, transfers, owner funds and loans | 39 | 6 | 0 |
+| Money accounts, transfers, owner funds and loans | 41 | 4 | 0 |
 | Project access, costing and materials | 10 | 0 | 0 |
-| Quotations, sales, purchases, receipts and printing | 21 | 21 | 0 |
-| Account reports, report access and taxes | 24 | 4 | 0 |
+| Quotations, sales, purchases, receipts and printing | 36 | 6 | 0 |
+| Account reports, report access and taxes | 26 | 2 | 0 |
 | Audit history, backups, imports, exports and data verification | 29 | 0 | 1 |
 | Subscriptions, checkout and payment history | 26 | 0 | 0 |
 | Company and branch management | 8 | 0 | 0 |

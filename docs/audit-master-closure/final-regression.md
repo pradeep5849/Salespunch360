@@ -93,3 +93,8 @@ PRs #351 and #352 passed Web, Android, migrations, GitGuardian and both Lighthou
 ## Assets and financial workflow acceptance
 
 Ten new focused asset cases passed for persisted asset types and fractional values, distinct acquisition/depreciation dates, exact linked purchase value, ledger-class scoping and bounded list reads. The Android release gate runs the new asynchronous search and empty/access regressions. Earlier passing accounting, owner, cheque and Android cases were reused. The asset editor option catalogue query remains open under A047-F04. The current fix caches authorized editor options during list requests, but does not cap or remove eligible choices.
+
+
+## Commercial document and print acceptance
+
+Two newly targeted Web tests passed for saved and changed quotation dates under different time zones. Archived report, payment, printing, owner and quotation evidence was reused. The Android release workflow exercises the new confirmed-save detail recovery and vendor opening-allocation cases. The quotation reload uses a detail-only retry after a confirmed write, and refreshes the list on leaving the saved detail.
