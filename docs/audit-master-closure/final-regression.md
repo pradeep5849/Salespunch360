@@ -98,3 +98,8 @@ Ten new focused asset cases passed for persisted asset types and fractional valu
 ## Commercial document and print acceptance
 
 Two newly targeted Web tests passed for saved and changed quotation dates under different time zones. Archived report, payment, printing, owner and quotation evidence was reused. The Android release workflow exercises the new confirmed-save detail recovery and vendor opening-allocation cases. The quotation reload uses a detail-only retry after a confirmed write, and refreshes the list on leaving the saved detail.
+
+
+## Recurring expense acceptance
+
+The desktop and mobile Chromium profiles passed the same isolated PostgreSQL scenario. Concurrent schedule and occurrence requests replayed their original records. A different payload under the same identity remained a conflict, and independent schedule keys and due dates remained distinct. Approval-dependent guidance matched the generated state, and generation did not write a journal. The audit event retained one actor-linked record with before and after metadata across concurrent requests. A targeted audit-write rollback case is still pending for A053-F10.

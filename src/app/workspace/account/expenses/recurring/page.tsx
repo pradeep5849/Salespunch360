@@ -35,6 +35,10 @@ export default async function Page() {
           actual payment date and account. Approval reviews the recorded payment
           without posting it again.
         </p>
+        <p>
+          Each generated bill is a draft or awaits approval, depending on your
+          expense approval settings.
+        </p>
         {o.canCreateExpense && (
           <details>
             <summary>Create recurring schedule</summary>

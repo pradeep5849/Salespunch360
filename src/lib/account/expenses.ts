@@ -1595,7 +1595,18 @@ export async function createRecurringTemplateForActor(a: Actor, raw: unknown) {
           "RECURRING_TEMPLATE_CREATED",
           "RECURRING_EXPENSE_TEMPLATE",
           row.id,
-          { requestHash: recurringCreationHash(d) },
+          {
+            requestHash: recurringCreationHash(d),
+            before: null,
+            after: {
+              branchId: row.branchId,
+              categoryId: row.categoryId,
+              projectId: row.projectId,
+              nextDueDate: row.nextDueDate.toISOString().slice(0, 10),
+              frequency: row.frequency,
+              amount: row.amount.toFixed(2),
+            },
+          },
         );
         return row;
       },
