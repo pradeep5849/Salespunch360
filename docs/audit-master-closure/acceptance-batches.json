@@ -933,7 +933,7 @@
           "criteria_review_dimensions": [
             "Permissions and scope"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A051-F06",
@@ -1190,8 +1190,8 @@
         }
       ],
       "acceptance_counts": {
-        "COMPLETE — VERIFIED": 38,
-        "ACCEPTANCE EVIDENCE PENDING": 14
+        "COMPLETE — VERIFIED": 39,
+        "ACCEPTANCE EVIDENCE PENDING": 13
       }
     },
     {
@@ -3903,8 +3903,8 @@
     }
   ],
   "outcomes": {
-    "ACCEPTANCE EVIDENCE PENDING": 50,
-    "COMPLETE — VERIFIED": 414,
+    "ACCEPTANCE EVIDENCE PENDING": 49,
+    "COMPLETE — VERIFIED": 415,
     "DEVICE CERTIFICATION DEFERRED": 2
   },
   "validation_runs": {
@@ -4901,6 +4901,25 @@
             "mobile-chromium"
           ],
           "result_source": "post364-navigation"
+        }
+      ],
+      "runner_output": "final-regression.md"
+    },
+    "post365-expense-relations": {
+      "application_base": "9532e872052a25ac1beedc4dda11e27671900f12",
+      "source": "focused Vitest on isolated local PostgreSQL",
+      "passed": 2,
+      "failed": 0,
+      "passing_scenarios": [
+        {
+          "file": "src/lib/account/implementation.integration.test.ts",
+          "case": "A051 and A053 enforce expense entry and recurrence project scope for each role",
+          "result_source": "post365-expense-relations"
+        },
+        {
+          "file": "src/lib/account/implementation.integration.test.ts",
+          "case": "A051 permits company-wide cash and uses BOTH categories without relaxing branch relations",
+          "result_source": "post365-expense-relations"
         }
       ],
       "runner_output": "final-regression.md"
