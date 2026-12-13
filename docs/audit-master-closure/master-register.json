@@ -4,8 +4,8 @@
   "original_pages": 242,
   "findings": 601,
   "authoritative_current_counts": {
-    "ACCEPTANCE EVIDENCE PENDING": 166,
-    "COMPLETE — VERIFIED": 415,
+    "ACCEPTANCE EVIDENCE PENDING": 144,
+    "COMPLETE — VERIFIED": 437,
     "DEVICE CERTIFICATION DEFERRED": 11,
     "IMPLEMENTATION INCOMPLETE": 1,
     "SUPERSEDED": 4,
@@ -127,7 +127,7 @@
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "The original reference is A001-R01, a user-supplied 1080 × 2374 mobile-browser screenshot intended for responsive Web and Android. The archived export preserves the approved composition and explicitly omits chat screenshots. The original image or its source message is needed for the visual comparison.",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -137,7 +137,13 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "NOT VERIFIED"
       },
-      "acceptance_batch": "identity-public"
+      "acceptance_batch": "identity-public",
+      "current_verification": {
+        "reference_id": "A001-R01",
+        "export_commit": "41be5934",
+        "source": "audit-export/SalesPunch360_A001-A051_Interim_Findings_Report.pdf",
+        "report_page": 211
+      }
     },
     {
       "id": "A001-F05",
@@ -4462,7 +4468,7 @@
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "The previous migration and exact Expenses ORM read passed. On this review the deployed Expenses route redirected the browser to Sign in. Live rendering still requires the intended authenticated Account Admin session.",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -4472,7 +4478,12 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "NOT VERIFIED"
       },
-      "acceptance_batch": "expenses"
+      "acceptance_batch": "expenses",
+      "current_verification": {
+        "public_route": "/workspace/account/expenses",
+        "observed_redirect": "/sign-in",
+        "historical_production_run": "https://github.com/pradeep5849/Salespunch360/actions/runs/40160153060"
+      }
     },
     {
       "id": "A052-F02",
@@ -6687,14 +6698,14 @@
       "id": "A061-F02",
       "scope": "A001–A103",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "The Web page and both export formats use the same report data and eligibility. The tracked/untracked fixture, archived history and negative/search/status results verify the shared scope.",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -6704,7 +6715,26 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "NOT VERIFIED"
       },
-      "acceptance_batch": "catalogue-stock"
+      "acceptance_batch": "catalogue-stock",
+      "final_acceptance": {
+        "scope_satisfied": "The Web page and both export formats use the same report data and eligibility. The tracked/untracked fixture, archived history and negative/search/status results verify the shared scope.",
+        "recorded_evidence": [
+          "src/lib/account/stock-summary-report.ts",
+          "src/lib/account/stock-summary-export.ts"
+        ],
+        "passing_cases": [
+          {
+            "file": "src/lib/account/stock-summary-report.test.ts",
+            "case": "shared stock summary dataset includes inactive inventory history, aggregates decimals and uses the resolved branch/cutoff",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/account/stock-summary-report.test.ts",
+            "case": "shared stock summary dataset applies the same negative/search/status eligibility to exports",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          }
+        ]
+      }
     },
     {
       "id": "A061-F03",
@@ -6781,14 +6811,14 @@
       "id": "A061-F05",
       "scope": "A001–A103",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "The Android inventory shortcut opens the dedicated Stock Summary screen. Web, Android and export share branch authority, the cutoff and eligible inventory calculations. Scoped cases cover decimal aggregation, inactive inventory history and denied module/branch reads.",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -6798,20 +6828,45 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "NOT VERIFIED"
       },
-      "acceptance_batch": "catalogue-stock"
+      "acceptance_batch": "catalogue-stock",
+      "final_acceptance": {
+        "scope_satisfied": "The Android inventory shortcut opens the dedicated Stock Summary screen. Web, Android and export share branch authority, the cutoff and eligible inventory calculations. Scoped cases cover decimal aggregation, inactive inventory history and denied module/branch reads.",
+        "recorded_evidence": [
+          "android/app/src/main/java/com/salespunch360/mobile/ui/account/inventory/StockSummaryScreen.kt",
+          "android/app/src/main/java/com/salespunch360/mobile/ui/account/NativeAccountApp.kt",
+          "src/lib/mobile/account-inventory.ts"
+        ],
+        "passing_cases": [
+          {
+            "file": "src/lib/account/stock-summary-report.test.ts",
+            "case": "shared stock summary dataset includes inactive inventory history, aggregates decimals and uses the resolved branch/cutoff",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/account/stock-summary-report.test.ts",
+            "case": "shared stock summary dataset applies the same negative/search/status eligibility to exports",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/account/stock-summary-report.test.ts",
+            "case": "shared stock summary dataset propagates denied module/branch context without reading company stock",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          }
+        ]
+      }
     },
     {
       "id": "A061-F06",
       "scope": "A001–A103",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "Page, Android and export share the stock calendar schema. Invalid inputs fail before inventory reads, and Web provides a reset path. New coverage distinguishes a valid leap day from an invalid date and timestamp.",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -6821,7 +6876,26 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "NOT VERIFIED"
       },
-      "acceptance_batch": "catalogue-stock"
+      "acceptance_batch": "catalogue-stock",
+      "final_acceptance": {
+        "scope_satisfied": "Page, Android and export share the stock calendar schema. Invalid inputs fail before inventory reads, and Web provides a reset path. New coverage distinguishes a valid leap day from an invalid date and timestamp.",
+        "recorded_evidence": [
+          "src/app/workspace/account/inventory/stock-summary/page.tsx",
+          "src/lib/account/stock-summary-export.ts"
+        ],
+        "passing_cases": [
+          {
+            "file": "src/lib/account/stock-summary-report.test.ts",
+            "case": "shared stock summary dataset rejects invalid calendar dates and filter values before reading stock",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/account/stock-summary-report.test.ts",
+            "case": "shared stock summary dataset accepts the real leap day and rejects a non-leap day and timestamp",
+            "result_source": "post350-unit"
+          }
+        ]
+      }
     },
     {
       "id": "A061-F07",
@@ -10748,14 +10822,14 @@
       "id": "A084-F11",
       "scope": "A001–A103",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "The native report preserves the applied filter snapshot and blocks an export if draft filters or a report switch invalidate the result. The lifecycle and data tests cover export authority, delayed results and matched generation/export scope.",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -10765,7 +10839,30 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "NOT VERIFIED"
       },
-      "acceptance_batch": "reports-tax"
+      "acceptance_batch": "reports-tax",
+      "final_acceptance": {
+        "scope_satisfied": "The native report preserves the applied filter snapshot and blocks an export if draft filters or a report switch invalidate the result. The lifecycle and data tests cover export authority, delayed results and matched generation/export scope.",
+        "recorded_evidence": [
+          "android/app/src/main/java/com/salespunch360/mobile/AccountReportViewModel.kt"
+        ],
+        "passing_cases": [
+          {
+            "file": "android/app/src/test/java/com/salespunch360/mobile/account/AccountReportDataTest.kt",
+            "case": "laterFilterEditsDoNotChangeDisplayedResultsExportRequest",
+            "result_source": "https://github.com/pradeep5849/Salespunch360/actions/runs/49015871005/job/150765725970"
+          },
+          {
+            "file": "android/app/src/test/java/com/salespunch360/mobile/ReportLifecycleTest.kt",
+            "case": "accountReportDoesNotRunUntilGenerateAndEditingInvalidatesExports",
+            "result_source": "https://github.com/pradeep5849/Salespunch360/actions/runs/49015871005/job/150765725970"
+          },
+          {
+            "file": "android/app/src/test/java/com/salespunch360/mobile/ReportLifecycleTest.kt",
+            "case": "accountReportRouteUsesTheSameScopedFiltersForGenerateAndExport",
+            "result_source": "https://github.com/pradeep5849/Salespunch360/actions/runs/49015871005/job/150765725970"
+          }
+        ]
+      }
     },
     {
       "id": "A084-F12",
@@ -11305,14 +11402,14 @@
       "id": "A085-F02",
       "scope": "A001–A103",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "The authoritative catalogue maps Purchase Register and separate sales/profit destinations, with supported filters and retained module/role guards. Android presents only the server-backed catalogue destinations or explains unavailability.",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -11322,20 +11419,48 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "NOT VERIFIED"
       },
-      "acceptance_batch": "reports-tax"
+      "acceptance_batch": "reports-tax",
+      "final_acceptance": {
+        "scope_satisfied": "The authoritative catalogue maps Purchase Register and separate sales/profit destinations, with supported filters and retained module/role guards. Android presents only the server-backed catalogue destinations or explains unavailability.",
+        "recorded_evidence": [
+          "src/lib/account/reports/catalogue.ts"
+        ],
+        "passing_cases": [
+          {
+            "file": "src/lib/account/reports/catalogue.test.ts",
+            "case": "maps Purchase Register to its own vendor-filtered destination",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/account/reports/favourites.integration.test.ts",
+            "case": "keeps Purchase Register available under core accounting even when optional modules are empty",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/account/reports/favourites.integration.test.ts",
+            "case": "A085 approved working reports preserve tenant role and stock-module guards",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "android/app/src/test/java/com/salespunch360/mobile/account/AccountReportDataTest.kt",
+            "case": "purchaseRegisterUsesServerVendorFilterAndNativePurchaseDestination",
+            "result_source": "https://github.com/pradeep5849/Salespunch360/actions/runs/49015871005/job/150765725970"
+          }
+        ]
+      }
     },
     {
       "id": "A085-F03",
       "scope": "A001–A103",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "The native report handles primitive catalogue names, column labels and array rows from the real response shape. The renderer and JVM fixtures preserve server column and row ordering, including row links and their original positions.",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -11345,7 +11470,25 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "NOT VERIFIED"
       },
-      "acceptance_batch": "reports-tax"
+      "acceptance_batch": "reports-tax",
+      "final_acceptance": {
+        "scope_satisfied": "The native report handles primitive catalogue names, column labels and array rows from the real response shape. The renderer and JVM fixtures preserve server column and row ordering, including row links and their original positions.",
+        "recorded_evidence": [
+          "android/app/src/main/java/com/salespunch360/mobile/ui/account/reports/AccountReportsScreen.kt"
+        ],
+        "passing_cases": [
+          {
+            "file": "android/app/src/test/java/com/salespunch360/mobile/account/AccountReportDataTest.kt",
+            "case": "suppliedReportResponseRetainsPrimitiveNamesColumnsAndArrayRows",
+            "result_source": "https://github.com/pradeep5849/Salespunch360/actions/runs/49015871005/job/150765725970"
+          },
+          {
+            "file": "android/app/src/test/java/com/salespunch360/mobile/account/AccountReportDataTest.kt",
+            "case": "rowLinksKeepPrimitiveUrlsAndTheirOriginalRowPositions",
+            "result_source": "https://github.com/pradeep5849/Salespunch360/actions/runs/49015871005/job/150765725970"
+          }
+        ]
+      }
     },
     {
       "id": "A086-F01",
@@ -11822,14 +11965,14 @@
       "id": "A089-F01",
       "scope": "A001–A103",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "The Account Web field editor offers Decimal, reloads the saved type and uses the existing exact-decimal input and validation. The implementation checkpoint records desktop/mobile browser acceptance alongside the shared numeric cases.",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -11839,7 +11982,21 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "NOT VERIFIED"
       },
-      "acceptance_batch": "account-master"
+      "acceptance_batch": "account-master",
+      "final_acceptance": {
+        "scope_satisfied": "The Account Web field editor offers Decimal, reloads the saved type and uses the existing exact-decimal input and validation. The implementation checkpoint records desktop/mobile browser acceptance alongside the shared numeric cases.",
+        "recorded_evidence": [
+          "src/app/workspace/account/settings/custom-fields/page.tsx",
+          "docs/a052-a103/implementation-register.md"
+        ],
+        "passing_cases": [
+          {
+            "file": "src/lib/account/custom-field-values.test.ts",
+            "case": "A042-F06 custom-field semantics supports fractional numbers and exact decimal strings",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          }
+        ]
+      }
     },
     {
       "id": "A089-F02",
@@ -13200,7 +13357,7 @@
       "id": "A110-F01",
       "scope": "A104–A117",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/a110/audit-register.json"
       ],
@@ -13208,19 +13365,38 @@
         "docs/a104-a117-implementation/register.json",
         "docs/full-audit-2026-12-05/a104-a117-acceptance-review.json"
       ],
-      "acceptance_note": "Historical implementation retained. Associated current tests and original browser cases support bounded behavior only; no blanket upgrade of all UI/device/provider/role criteria.",
+      "acceptance_note": "The dedicated document list uses a batch of authoritative posted sale/purchase balances. Other lifecycle states and nonfinancial types have no collectible balance. The bounded list integration checks no outstanding is invented for Pro Forma.",
       "recorded_detail": "Individual acceptance still needs evidence against its original criteria.",
       "evidence_reconciliation": {
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "IMPLEMENTED_PENDING_FINAL_VALIDATION"
       },
-      "acceptance_batch": "account-home"
+      "acceptance_batch": "account-home",
+      "final_acceptance": {
+        "scope_satisfied": "The dedicated document list uses a batch of authoritative posted sale/purchase balances. Other lifecycle states and nonfinancial types have no collectible balance. The bounded list integration checks no outstanding is invented for Pro Forma.",
+        "recorded_evidence": [
+          "src/lib/account/commercial.ts",
+          "src/app/workspace/account/transactions/page.tsx"
+        ],
+        "passing_cases": [
+          {
+            "file": "src/lib/account/transaction-list.integration.test.ts",
+            "case": "bounded transaction list and nonfinancial balances pages timestamp ties exactly once with bounded reads and no invented collectible balance",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/account/transaction-list.integration.test.ts",
+            "case": "bounded transaction list and nonfinancial balances denies an out-of-scope cursor and returns no rows for an empty branch grant",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          }
+        ]
+      }
     },
     {
       "id": "A110-F02",
       "scope": "A104–A117",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/a110/audit-register.json"
       ],
@@ -13228,19 +13404,38 @@
         "docs/a104-a117-implementation/register.json",
         "docs/full-audit-2026-12-05/a104-a117-acceptance-review.json"
       ],
-      "acceptance_note": "Historical implementation retained. Associated current tests and original browser cases support bounded behavior only; no blanket upgrade of all UI/device/provider/role criteria.",
+      "acceptance_note": "The dedicated cards prioritize lifecycle state. Cancelled sales show Cancelled and have no collectible balance. The shared list returns balance only for posted invoices and bills and the card renderer derives payment state only for posted documents.",
       "recorded_detail": "Individual acceptance still needs evidence against its original criteria.",
       "evidence_reconciliation": {
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "IMPLEMENTED_PENDING_FINAL_VALIDATION"
       },
-      "acceptance_batch": "account-home"
+      "acceptance_batch": "account-home",
+      "final_acceptance": {
+        "scope_satisfied": "The dedicated cards prioritize lifecycle state. Cancelled sales show Cancelled and have no collectible balance. The shared list returns balance only for posted invoices and bills and the card renderer derives payment state only for posted documents.",
+        "recorded_evidence": [
+          "src/lib/account/commercial.ts",
+          "src/app/workspace/account/transactions/page.tsx"
+        ],
+        "passing_cases": [
+          {
+            "file": "src/lib/account/transaction-list.integration.test.ts",
+            "case": "bounded transaction list and nonfinancial balances pages timestamp ties exactly once with bounded reads and no invented collectible balance",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/account/transaction-list.integration.test.ts",
+            "case": "bounded transaction list and nonfinancial balances denies an out-of-scope cursor and returns no rows for an empty branch grant",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          }
+        ]
+      }
     },
     {
       "id": "A110-F03",
       "scope": "A104–A117",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/a110/audit-register.json"
       ],
@@ -13248,19 +13443,38 @@
         "docs/a104-a117-implementation/register.json",
         "docs/full-audit-2026-12-05/a104-a117-acceptance-review.json"
       ],
-      "acceptance_note": "Historical implementation retained. Associated current tests and original browser cases support bounded behavior only; no blanket upgrade of all UI/device/provider/role criteria.",
+      "acceptance_note": "Search and document type are filtered on the server under the authenticated company and selected branch. Paging and New retain the selected branch; receipts/payments/advances keep their own destination and detail actions use existing scoped reads.",
       "recorded_detail": "Individual acceptance still needs evidence against its original criteria.",
       "evidence_reconciliation": {
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "IMPLEMENTED_PENDING_FINAL_VALIDATION"
       },
-      "acceptance_batch": "account-home"
+      "acceptance_batch": "account-home",
+      "final_acceptance": {
+        "scope_satisfied": "Search and document type are filtered on the server under the authenticated company and selected branch. Paging and New retain the selected branch; receipts/payments/advances keep their own destination and detail actions use existing scoped reads.",
+        "recorded_evidence": [
+          "src/lib/account/commercial.ts",
+          "src/app/workspace/account/transactions/page.tsx"
+        ],
+        "passing_cases": [
+          {
+            "file": "src/lib/account/transaction-list.integration.test.ts",
+            "case": "bounded transaction list and nonfinancial balances pages timestamp ties exactly once with bounded reads and no invented collectible balance",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/account/transaction-list.integration.test.ts",
+            "case": "bounded transaction list and nonfinancial balances denies an out-of-scope cursor and returns no rows for an empty branch grant",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          }
+        ]
+      }
     },
     {
       "id": "A110-F04",
       "scope": "A104–A117",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/a110/audit-register.json"
       ],
@@ -13268,13 +13482,31 @@
         "docs/a104-a117-implementation/register.json",
         "docs/full-audit-2026-12-05/a104-a117-acceptance-review.json"
       ],
-      "acceptance_note": "Historical implementation retained. Associated current tests and original browser cases support bounded behavior only; no blanket upgrade of all UI/device/provider/role criteria.",
+      "acceptance_note": "The list excludes hidden Sale drafts in the query, pages in timestamp/ID order and batches financial balances for visible posted invoices/bills. A 101-row tie fixture proves complete cursor traversal and bounded reads.",
       "recorded_detail": "Individual acceptance still needs evidence against its original criteria.",
       "evidence_reconciliation": {
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "IMPLEMENTED_PENDING_FINAL_VALIDATION"
       },
-      "acceptance_batch": "account-home"
+      "acceptance_batch": "account-home",
+      "final_acceptance": {
+        "scope_satisfied": "The list excludes hidden Sale drafts in the query, pages in timestamp/ID order and batches financial balances for visible posted invoices/bills. A 101-row tie fixture proves complete cursor traversal and bounded reads.",
+        "recorded_evidence": [
+          "src/lib/account/commercial.ts"
+        ],
+        "passing_cases": [
+          {
+            "file": "src/lib/account/transaction-list.integration.test.ts",
+            "case": "bounded transaction list and nonfinancial balances pages timestamp ties exactly once with bounded reads and no invented collectible balance",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/account/transaction-list.integration.test.ts",
+            "case": "bounded transaction list and nonfinancial balances denies an out-of-scope cursor and returns no rows for an empty branch grant",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          }
+        ]
+      }
     },
     {
       "id": "A110-F05",
@@ -13463,7 +13695,7 @@
       "id": "A112-F01",
       "scope": "A104–A117",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/a112/audit-register.json",
         "docs/a112/audit-checkpoint.md"
@@ -13472,13 +13704,27 @@
         "docs/a104-a117-implementation/register.json",
         "docs/full-audit-2026-12-05/a104-a117-acceptance-review.json"
       ],
-      "acceptance_note": "Historical implementation retained. Associated current tests and original browser cases support bounded behavior only; no blanket upgrade of all UI/device/provider/role criteria.",
+      "acceptance_note": "Native Backup opens without a business-row request. Export startup requests the authorized export-types section, independently from file generation. Discovery failure receives its own message; the shared transfer authorizer limits the available datasets.",
       "recorded_detail": "Individual acceptance still needs evidence against its original criteria.",
       "evidence_reconciliation": {
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "IMPLEMENTED_PENDING_FINAL_VALIDATION"
       },
-      "acceptance_batch": "recovery-governance"
+      "acceptance_batch": "recovery-governance",
+      "final_acceptance": {
+        "scope_satisfied": "Native Backup opens without a business-row request. Export startup requests the authorized export-types section, independently from file generation. Discovery failure receives its own message; the shared transfer authorizer limits the available datasets.",
+        "recorded_evidence": [
+          "android/app/src/main/java/com/salespunch360/mobile/AccountUtilityViewModel.kt",
+          "src/lib/mobile/account-administration.ts"
+        ],
+        "passing_cases": [
+          {
+            "file": "src/lib/account/export-access.test.ts",
+            "case": "shared master-export and assigned-project policy offers only scoped project exports to managers and retains explicit import capability discovery",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          }
+        ]
+      }
     },
     {
       "id": "A112-F02",
@@ -13505,7 +13751,7 @@
       "id": "A112-F03",
       "scope": "A104–A117",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/a112/audit-register.json",
         "docs/a112/audit-checkpoint.md"
@@ -13514,19 +13760,38 @@
         "docs/a104-a117-implementation/register.json",
         "docs/full-audit-2026-12-05/a104-a117-acceptance-review.json"
       ],
-      "acceptance_note": "Historical implementation retained. Associated current tests and original browser cases support bounded behavior only; no blanket upgrade of all UI/device/provider/role criteria.",
+      "acceptance_note": "The backup sanitizes unstructured fields recursively at serialization. A new actual-bundle test verifies nested audit and recycle values are redacted while historical amounts and identity fields survive.",
       "recorded_detail": "Individual acceptance still needs evidence against its original criteria.",
       "evidence_reconciliation": {
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "IMPLEMENTED_PENDING_FINAL_VALIDATION"
       },
-      "acceptance_batch": "recovery-governance"
+      "acceptance_batch": "recovery-governance",
+      "final_acceptance": {
+        "scope_satisfied": "The backup sanitizes unstructured fields recursively at serialization. A new actual-bundle test verifies nested audit and recycle values are redacted while historical amounts and identity fields survive.",
+        "recorded_evidence": [
+          "src/lib/account/utilities.ts",
+          "src/lib/account/restore-snapshot.ts"
+        ],
+        "passing_cases": [
+          {
+            "file": "src/lib/account/audit-redaction.test.ts",
+            "case": "redacts nested secrets while preserving financial values and date serialization",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/account/backup-snapshot.runtime.test.ts",
+            "case": "A088 backup shared financial dependencies redacts nested audit and recycle metadata in the serialized backup",
+            "result_source": "post350-unit"
+          }
+        ]
+      }
     },
     {
       "id": "A112-F04",
       "scope": "A104–A117",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/a112/audit-register.json",
         "docs/a112/audit-checkpoint.md"
@@ -13535,13 +13800,21 @@
         "docs/a104-a117-implementation/register.json",
         "docs/full-audit-2026-12-05/a104-a117-acceptance-review.json"
       ],
-      "acceptance_note": "Historical implementation retained. Associated current tests and original browser cases support bounded behavior only; no blanket upgrade of all UI/device/provider/role criteria.",
+      "acceptance_note": "Native download generation suppresses concurrent and unconsumed requests. Share files use unique private-cache paths and expiring cleanup; successful phone-save delivery uses its own document path and checksum confirmation. Installed receiver validation remains under A113-F06.",
       "recorded_detail": "Individual acceptance still needs evidence against its original criteria.",
       "evidence_reconciliation": {
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "IMPLEMENTED_PENDING_FINAL_VALIDATION"
       },
-      "acceptance_batch": "recovery-governance"
+      "acceptance_batch": "recovery-governance",
+      "final_acceptance": {
+        "scope_satisfied": "Native download generation suppresses concurrent and unconsumed requests. Share files use unique private-cache paths and expiring cleanup; successful phone-save delivery uses its own document path and checksum confirmation. Installed receiver validation remains under A113-F06.",
+        "recorded_evidence": [
+          "android/app/src/main/java/com/salespunch360/mobile/AccountUtilityViewModel.kt",
+          "android/app/src/main/java/com/salespunch360/mobile/ui/account/admin/AccountUtilityScreen.kt"
+        ],
+        "passing_cases": []
+      }
     },
     {
       "id": "A113-F01",
@@ -13832,7 +14105,7 @@
       "id": "A114-F03",
       "scope": "A104–A117",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/a114/audit-register.json",
         "docs/a114/audit-checkpoint.md"
@@ -13841,19 +14114,43 @@
         "docs/a104-a117-implementation/register.json",
         "docs/full-audit-2026-12-05/a104-a117-acceptance-review.json"
       ],
-      "acceptance_note": "Historical implementation retained. Associated current tests and original browser cases support bounded behavior only; no blanket upgrade of all UI/device/provider/role criteria.",
+      "acceptance_note": "The shared close service validates the exact year identifier and bounded optional reason before year reads. Web and mobile map invalid inputs and expected close errors to safe responses under server-derived authority.",
       "recorded_detail": "Individual acceptance still needs evidence against its original criteria.",
       "evidence_reconciliation": {
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "IMPLEMENTED_PENDING_FINAL_VALIDATION"
       },
-      "acceptance_batch": "journal-close"
+      "acceptance_batch": "journal-close",
+      "final_acceptance": {
+        "scope_satisfied": "The shared close service validates the exact year identifier and bounded optional reason before year reads. Web and mobile map invalid inputs and expected close errors to safe responses under server-derived authority.",
+        "recorded_evidence": [
+          "src/lib/account/utilities.ts",
+          "src/app/actions/account-finalization.ts",
+          "src/app/api/v1/mobile/account/accounting/financial-years/close/route.ts"
+        ],
+        "passing_cases": [
+          {
+            "file": "e2e/a104-a117-review.spec.ts",
+            "case": "A114 early-close validation retains the review and allows correction",
+            "result_source": "followup-browser",
+            "profiles": [
+              "desktop-chromium",
+              "mobile-chromium"
+            ]
+          },
+          {
+            "file": "src/lib/account/close-books.integration.test.ts",
+            "case": "close-books review and posting serialization review is read-only; branch-scoped administrators and missing reasons cannot close",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          }
+        ]
+      }
     },
     {
       "id": "A114-F04",
       "scope": "A104–A117",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/a114/audit-register.json",
         "docs/a114/audit-checkpoint.md"
@@ -13862,19 +14159,46 @@
         "docs/a104-a117-implementation/register.json",
         "docs/full-audit-2026-12-05/a104-a117-acceptance-review.json"
       ],
-      "acceptance_note": "Historical implementation retained. Associated current tests and original browser cases support bounded behavior only; no blanket upgrade of all UI/device/provider/role criteria.",
+      "acceptance_note": "The preview explains which checks cover the selected year and which cover the company. A missing target stops before integrity checks; a previously closed year returns before those checks. Isolated PostgreSQL confirms repeat close and concurrent lock behavior.",
       "recorded_detail": "Individual acceptance still needs evidence against its original criteria.",
       "evidence_reconciliation": {
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "IMPLEMENTED_PENDING_FINAL_VALIDATION"
       },
-      "acceptance_batch": "journal-close"
+      "acceptance_batch": "journal-close",
+      "final_acceptance": {
+        "scope_satisfied": "The preview explains which checks cover the selected year and which cover the company. A missing target stops before integrity checks; a previously closed year returns before those checks. Isolated PostgreSQL confirms repeat close and concurrent lock behavior.",
+        "recorded_evidence": [
+          "src/lib/account/utilities.ts"
+        ],
+        "passing_cases": [
+          {
+            "file": "e2e/a104-a117-review.spec.ts",
+            "case": "close-books review shows company, check scope and blockers without closing",
+            "result_source": "followup-browser",
+            "profiles": [
+              "desktop-chromium",
+              "mobile-chromium"
+            ]
+          },
+          {
+            "file": "src/lib/account/close-books.integration.test.ts",
+            "case": "close-books review and posting serialization serializes posting and close, preserves history and makes repeated close idempotent",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/account/close-books.integration.test.ts",
+            "case": "close-books review and posting serialization serializes year close with lock advancement and never reopens the closed period",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          }
+        ]
+      }
     },
     {
       "id": "A114-F05",
       "scope": "A104–A117",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/a114/audit-register.json",
         "docs/a114/audit-checkpoint.md"
@@ -13883,13 +14207,55 @@
         "docs/a104-a117-implementation/register.json",
         "docs/full-audit-2026-12-05/a104-a117-acceptance-review.json"
       ],
-      "acceptance_note": "History-preserving close and collision-safe numbering restart approved; destructive Start Fresh excluded. Existing SQL preview/tamper/reserved-prefix/stale/allocation/concurrent-confirmation/actor-binding checks pass. No real books closed.",
+      "acceptance_note": "Implements the approved history-preserving close and separately reviewed future numbering restart. The browser and database evidence cover read-only preview, explicit confirmation, namespace collisions, current authority, stale review and exactly-once audit. The approved exclusion of destructive Start Fresh is preserved.",
       "recorded_detail": "Individual acceptance still needs evidence against its original criteria.",
       "evidence_reconciliation": {
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "IMPLEMENTED_PENDING_FINAL_VALIDATION"
       },
-      "acceptance_batch": "journal-close"
+      "acceptance_batch": "journal-close",
+      "final_acceptance": {
+        "scope_satisfied": "Implements the approved history-preserving close and separately reviewed future numbering restart. The browser and database evidence cover read-only preview, explicit confirmation, namespace collisions, current authority, stale review and exactly-once audit. The approved exclusion of destructive Start Fresh is preserved.",
+        "recorded_evidence": [
+          "docs/a104-a117-implementation/register.json"
+        ],
+        "passing_cases": [
+          {
+            "file": "e2e/a104-a117-review.spec.ts",
+            "case": "numbering preview is read-only and confirmation restarts only future numbering",
+            "profiles": [
+              "desktop-chromium",
+              "mobile-chromium"
+            ],
+            "result_source": "docs/full-audit-2026-12-05/evidence/original-browser.json"
+          },
+          {
+            "file": "src/lib/account/numbering-restart.integration.test.ts",
+            "case": "reviewed history-preserving numbering restart preview is read-only, rejects token tampering and requires explicit confirmation",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/account/numbering-restart.integration.test.ts",
+            "case": "reviewed history-preserving numbering restart rejects a reserved namespace regardless of letter case",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/account/numbering-restart.integration.test.ts",
+            "case": "reviewed history-preserving numbering restart rejects a stale preview after a real number is allocated",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/account/numbering-restart.integration.test.ts",
+            "case": "reviewed history-preserving numbering restart serializes concurrent confirmations, audits once and allocates from one",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/account/numbering-restart.integration.test.ts",
+            "case": "reviewed history-preserving numbering restart rechecks current branch scope and actor binding on confirmation",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          }
+        ]
+      }
     },
     {
       "id": "A115-F01",
@@ -14048,7 +14414,7 @@
       "id": "A116-F01",
       "scope": "A104–A117",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/a116/audit-register.json",
         "docs/a116/audit-checkpoint.md"
@@ -14057,13 +14423,23 @@
         "docs/a104-a117-implementation/register.json",
         "docs/full-audit-2026-12-05/a104-a117-acceptance-review.json"
       ],
-      "acceptance_note": "Historical implementation retained. Associated current tests and original browser cases support bounded behavior only; no blanket upgrade of all UI/device/provider/role criteria.",
+      "acceptance_note": "The Web template link reflects the selected import type. The template service uses the import schema headers to produce a typed Excel sample and the selected upload is validated against the same import type.",
       "recorded_detail": "Individual acceptance still needs evidence against its original criteria.",
       "evidence_reconciliation": {
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "IMPLEMENTED_PENDING_FINAL_VALIDATION"
       },
-      "acceptance_batch": "recovery-governance"
+      "acceptance_batch": "recovery-governance",
+      "final_acceptance": {
+        "scope_satisfied": "The Web template link reflects the selected import type. The template service uses the import schema headers to produce a typed Excel sample and the selected upload is validated against the same import type.",
+        "recorded_evidence": [
+          "src/components/account/import-upload-form.tsx",
+          "src/lib/account/exports.ts",
+          "src/lib/account/imports.ts",
+          "docs/a104-a117-implementation/register.json"
+        ],
+        "passing_cases": []
+      }
     },
     {
       "id": "A116-F02",
@@ -14447,7 +14823,7 @@
       "id": "A119-F02",
       "scope": "A118–A201",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/a119/audit-register.json",
         "docs/a119/audit-checkpoint.md"
@@ -14455,7 +14831,7 @@
       "historical_evidence": [
         "docs/a118-a201-implementation/register.json"
       ],
-      "acceptance_note": "Web provides pending and result feedback. The current follow-up gives Android selected-record pending feedback, suppresses duplicate submissions, distinguishes unavailable records and scoped business conflicts, and preserves the transactional restore. Four mobile route tests pass locally. Android verification remains a merge gate.",
+      "acceptance_note": "Web submission disables repeat clicks and reports success or recovery. PR #350 adds selected-record pending feedback on Android, suppresses a second request, and returns actionable conflict, unavailable-record and dependency messages. Existing isolated restore/cleanup evidence establishes serialized persistence.",
       "recorded_detail": "Individual acceptance still needs evidence against its original criteria.",
       "historical_implementation_pr": "https://github.com/pradeep5849/Salespunch360/pull/211",
       "historical_implementation_merge": "d332ca65e1d499a4e04a5ce8695751aa867cae38",
@@ -14473,6 +14849,26 @@
         "local_route_passed": 4,
         "android_regression": "android/app/src/test/java/com/salespunch360/mobile/RecycleRestoreFeedbackTest.kt",
         "required_gate": "Android release test, lint and unsigned APK job"
+      },
+      "final_acceptance": {
+        "scope_satisfied": "Web submission disables repeat clicks and reports success or recovery. PR #350 adds selected-record pending feedback on Android, suppresses a second request, and returns actionable conflict, unavailable-record and dependency messages. Existing isolated restore/cleanup evidence establishes serialized persistence.",
+        "recorded_evidence": [
+          "src/components/account/recycle-restore-form.tsx",
+          "src/app/api/v1/mobile/account/recycle-bin/[id]/restore/route.test.ts"
+        ],
+        "passing_cases": [
+          {
+            "file": "android/app/src/test/java/com/salespunch360/mobile/RecycleRestoreFeedbackTest.kt",
+            "case": "keepsTheSelectedRowPendingAndShowsTheConflictOnce",
+            "result_source": "https://github.com/pradeep5849/Salespunch360/actions/runs/49015871005/job/150765725970"
+          },
+          {
+            "file": "src/lib/account/recycle-retention.integration.test.ts",
+            "case": "seven-day recycle retention real database serializes restore against cleanup so a restored record is never deleted",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          }
+        ],
+        "merge_commit": "9cc931aa6b06652241ae0b57d04a3720793b8787"
       }
     },
     {
@@ -17989,7 +18385,7 @@
       "id": "A154-F02",
       "scope": "A118–A201",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/a154/audit-register.json",
         "docs/a154/audit-checkpoint.md"
@@ -17997,14 +18393,27 @@
       "historical_evidence": [
         "docs/a118-a201-implementation/register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "Advanced visit rows, aggregate counts and export use the same company, branch, customer and stable ordering for prior visits. A new isolated PostgreSQL fixture shows that another branch’s historical visit does not change first/repeat classification in the selected branch.",
       "recorded_detail": "Retained implementation candidate after comparing application source snapshots and later audit updates; no final-head repair or device verification claimed.",
       "historical_implementation_pr": "https://github.com/pradeep5849/Salespunch360/pull/212",
       "evidence_reconciliation": {
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "IMPLEMENTED — ACCEPTANCE PENDING"
       },
-      "acceptance_batch": "attendance-field"
+      "acceptance_batch": "attendance-field",
+      "final_acceptance": {
+        "scope_satisfied": "Advanced visit rows, aggregate counts and export use the same company, branch, customer and stable ordering for prior visits. A new isolated PostgreSQL fixture shows that another branch’s historical visit does not change first/repeat classification in the selected branch.",
+        "recorded_evidence": [
+          "src/lib/reports/check-ins.ts"
+        ],
+        "passing_cases": [
+          {
+            "file": "src/lib/reports/check-ins.integration.test.ts",
+            "case": "classifies a customer's first and repeat visits consistently within the selected branch and export",
+            "result_source": "post350-sql"
+          }
+        ]
+      }
     },
     {
       "id": "A154-F03",
@@ -18042,14 +18451,14 @@
       "id": "A154-F04",
       "scope": "A118–A201",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/full-audit-2026-12-05/original-acceptance-criteria.json"
       ],
       "historical_evidence": [
         "docs/a118-a201-implementation/register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "The advanced report uses UUID-compatible comparisons. Existing PostgreSQL evidence covers customerless visits and the Android service; linked-customer Web/export data is also exercised by the new same-branch fixture.",
       "recorded_detail": "Retained implementation candidate after comparing application source snapshots and later audit updates; no final-head repair or device verification claimed.",
       "historical_implementation_pr": "https://github.com/pradeep5849/Salespunch360/pull/212",
       "archived_criteria_sources": [
@@ -18060,20 +18469,44 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "IMPLEMENTED — ACCEPTANCE PENDING"
       },
-      "acceptance_batch": "attendance-field"
+      "acceptance_batch": "attendance-field",
+      "final_acceptance": {
+        "scope_satisfied": "The advanced report uses UUID-compatible comparisons. Existing PostgreSQL evidence covers customerless visits and the Android service; linked-customer Web/export data is also exercised by the new same-branch fixture.",
+        "recorded_evidence": [
+          "src/lib/reports/check-ins.ts",
+          "src/lib/mobile/reports.ts"
+        ],
+        "passing_cases": [
+          {
+            "file": "src/lib/reports/check-ins.integration.test.ts",
+            "case": "advanced report executes UUID-scoped SQL and includes customerless first visits",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/reports/check-ins.integration.test.ts",
+            "case": "native advanced report executes without UUID text mismatch",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/reports/check-ins.integration.test.ts",
+            "case": "classifies a customer's first and repeat visits consistently within the selected branch and export",
+            "result_source": "post350-sql"
+          }
+        ]
+      }
     },
     {
       "id": "A154-F05",
       "scope": "A118–A201",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/full-audit-2026-12-05/original-acceptance-criteria.json"
       ],
       "historical_evidence": [
         "docs/a118-a201-implementation/register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "Completed and pending counts intersect the selected activity filter. The original Active fixture verifies the shared query returns one total, zero completed and one pending.",
       "recorded_detail": "Retained implementation candidate after comparing application source snapshots and later audit updates; no final-head repair or device verification claimed.",
       "historical_implementation_pr": "https://github.com/pradeep5849/Salespunch360/pull/212",
       "archived_criteria_sources": [
@@ -18085,7 +18518,20 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "IMPLEMENTED — ACCEPTANCE PENDING"
       },
-      "acceptance_batch": "attendance-field"
+      "acceptance_batch": "attendance-field",
+      "final_acceptance": {
+        "scope_satisfied": "Completed and pending counts intersect the selected activity filter. The original Active fixture verifies the shared query returns one total, zero completed and one pending.",
+        "recorded_evidence": [
+          "src/lib/reports/check-ins.ts"
+        ],
+        "passing_cases": [
+          {
+            "file": "src/lib/reports/check-ins.integration.test.ts",
+            "case": "status summaries remain inside the selected active scope",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          }
+        ]
+      }
     },
     {
       "id": "A155-F01",

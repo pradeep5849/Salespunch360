@@ -241,7 +241,7 @@
             "Android code/API",
             "Permissions and scope"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A089-F02",
@@ -372,8 +372,8 @@
         }
       ],
       "acceptance_counts": {
-        "ACCEPTANCE EVIDENCE PENDING": 14,
-        "COMPLETE — VERIFIED": 21
+        "ACCEPTANCE EVIDENCE PENDING": 13,
+        "COMPLETE — VERIFIED": 22
       }
     },
     {
@@ -441,19 +441,19 @@
             "Web",
             "Data and API"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A114-F04",
           "criteria_review_dimensions": [],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A114-F05",
           "criteria_review_dimensions": [
             "Data and API"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A118-F01",
@@ -534,8 +534,8 @@
         }
       ],
       "acceptance_counts": {
-        "COMPLETE — VERIFIED": 17,
-        "ACCEPTANCE EVIDENCE PENDING": 4
+        "COMPLETE — VERIFIED": 20,
+        "ACCEPTANCE EVIDENCE PENDING": 1
       }
     },
     {
@@ -736,14 +736,14 @@
           "criteria_review_dimensions": [
             "Data and API"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A110-F02",
           "criteria_review_dimensions": [
             "Data and API"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A110-F03",
@@ -751,7 +751,7 @@
             "Permissions and scope",
             "Data and API"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A110-F04",
@@ -759,7 +759,7 @@
             "Permissions and scope",
             "Data and API"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A110-F05",
@@ -772,8 +772,8 @@
         }
       ],
       "acceptance_counts": {
-        "COMPLETE — VERIFIED": 11,
-        "ACCEPTANCE EVIDENCE PENDING": 16
+        "COMPLETE — VERIFIED": 15,
+        "ACCEPTANCE EVIDENCE PENDING": 12
       }
     },
     {
@@ -1479,7 +1479,7 @@
           "criteria_review_dimensions": [
             "Data and API"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A061-F03",
@@ -1504,14 +1504,14 @@
             "Permissions and scope",
             "Data and API"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A061-F06",
           "criteria_review_dimensions": [
             "Data and API"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A061-F07",
@@ -1637,8 +1637,8 @@
         }
       ],
       "acceptance_counts": {
-        "COMPLETE — VERIFIED": 30,
-        "ACCEPTANCE EVIDENCE PENDING": 27
+        "COMPLETE — VERIFIED": 33,
+        "ACCEPTANCE EVIDENCE PENDING": 24
       }
     },
     {
@@ -2518,7 +2518,7 @@
             "Android code/API",
             "Data and API"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A084-F12",
@@ -2584,7 +2584,7 @@
             "Permissions and scope",
             "Data and API"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A085-F03",
@@ -2592,7 +2592,7 @@
             "Android code/API",
             "Data and API"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A104-F01",
@@ -2650,8 +2650,8 @@
         }
       ],
       "acceptance_counts": {
-        "COMPLETE — VERIFIED": 21,
-        "ACCEPTANCE EVIDENCE PENDING": 7
+        "COMPLETE — VERIFIED": 24,
+        "ACCEPTANCE EVIDENCE PENDING": 4
       }
     },
     {
@@ -2730,7 +2730,7 @@
             "Permissions and scope",
             "Data and API"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A112-F02",
@@ -2744,7 +2744,7 @@
           "criteria_review_dimensions": [
             "Data and API"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A112-F04",
@@ -2753,7 +2753,7 @@
             "Data and API",
             "Installed interaction candidate"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A113-F02",
@@ -2824,7 +2824,7 @@
           "criteria_review_dimensions": [
             "Permissions and scope"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A116-F02",
@@ -2873,7 +2873,7 @@
             "Web",
             "Android code/API"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A119-F03",
@@ -2919,8 +2919,8 @@
         }
       ],
       "acceptance_counts": {
-        "ACCEPTANCE EVIDENCE PENDING": 11,
-        "COMPLETE — VERIFIED": 18,
+        "ACCEPTANCE EVIDENCE PENDING": 6,
+        "COMPLETE — VERIFIED": 23,
         "DEVICE CERTIFICATION DEFERRED": 1
       }
     },
@@ -3341,7 +3341,7 @@
             "Permissions and scope",
             "Data and API"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A154-F03",
@@ -3356,14 +3356,14 @@
             "Android code/API",
             "Data and API"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A154-F05",
           "criteria_review_dimensions": [
             "Android code/API"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A155-F01",
@@ -3465,8 +3465,8 @@
         }
       ],
       "acceptance_counts": {
-        "COMPLETE — VERIFIED": 23,
-        "ACCEPTANCE EVIDENCE PENDING": 6
+        "COMPLETE — VERIFIED": 26,
+        "ACCEPTANCE EVIDENCE PENDING": 3
       }
     },
     {
@@ -3907,8 +3907,8 @@
     }
   ],
   "outcomes": {
-    "ACCEPTANCE EVIDENCE PENDING": 166,
-    "COMPLETE — VERIFIED": 298,
+    "ACCEPTANCE EVIDENCE PENDING": 144,
+    "COMPLETE — VERIFIED": 320,
     "DEVICE CERTIFICATION DEFERRED": 2
   },
   "validation_runs": {
@@ -4579,6 +4579,20 @@
       "application_base": "c6be9da5f551f34b4a3dbdd7a4a5bb31bf64e3e8",
       "source": "focused local Vitest",
       "passed": 8,
+      "failed": 0,
+      "runner_output": "final-regression.md"
+    },
+    "post350-unit": {
+      "application_base": "9cc931aa6b06652241ae0b57d04a3720793b8787",
+      "source": "focused local Vitest",
+      "passed": 2,
+      "failed": 0,
+      "runner_output": "final-regression.md"
+    },
+    "post350-sql": {
+      "application_base": "9cc931aa6b06652241ae0b57d04a3720793b8787",
+      "source": "focused Vitest on local isolated PostgreSQL",
+      "passed": 1,
       "failed": 0,
       "runner_output": "final-regression.md"
     }

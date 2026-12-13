@@ -63,3 +63,14 @@ This batch verifies 26 more findings using existing implementation, scoped SQL/b
 Eight export-access checks passed using the real module and item policy with mocked persistence. The two new cases verify discovery and authorization for enabled items, disabled items and unavailable Inventory. The changed test file passed ESLint. Older passing cases cover stable empty export headers and the scoped Sales workflows in this batch. The earlier PostgreSQL and browser results were reused.
 
 The Android recycle list now reports loading and successful empty results. Archive details and selected-record confirmation continue to use the saved record. Installed chooser and receiver checks for A113-F06 remain deferred.
+
+
+## Restore, scoped reports and recovery acceptance
+
+PR #350 passed the Android release job, including the restore pending and conflict case, alongside Web, migrations, GitGuardian and both Lighthouse checks. Its four focused API tests and existing isolated restore and cleanup evidence close A119-F02 without another test run. [Android release evidence](https://github.com/pradeep5849/Salespunch360/actions/runs/49015871005/job/150765725970)
+
+The follow-up reused passing report, import, document-list and close-books cases. Two new focused unit tests cover calendar boundary and serialized backup metadata. One new isolated PostgreSQL test covers linked visit row, aggregate and export classification by branch. No previous PostgreSQL cases were repeated.
+
+A001-F04 is tied to original reference A001-R01. The historical PDF records the image dimensions and approved layout on page 211, and explains on page 19 that the source chat screenshots were not included in the export. The original image is still required for comparison. [Historical report export](https://github.com/pradeep5849/Salespunch360/tree/41be5934/audit-export)
+
+A052-F01 retains its previous schema remediation and successful full ORM read. The live Expenses route redirected the current browser to sign-in. A read-only route check with the intended production Account Admin remains outstanding.
