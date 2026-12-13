@@ -4,8 +4,8 @@
   "original_pages": 242,
   "findings": 601,
   "authoritative_current_counts": {
-    "ACCEPTANCE EVIDENCE PENDING": 68,
-    "COMPLETE — VERIFIED": 513,
+    "ACCEPTANCE EVIDENCE PENDING": 64,
+    "COMPLETE — VERIFIED": 517,
     "DEVICE CERTIFICATION DEFERRED": 11,
     "IMPLEMENTATION INCOMPLETE": 1,
     "SUPERSEDED": 4,
@@ -4824,14 +4824,14 @@
       "id": "A051-F12",
       "scope": "A001–A103",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "Web and Android use the authorized expense entry types and projects from the shared service. On isolated PostgreSQL, Admin and Accountant receive all enabled entry types, while a Project Manager receives only project expense and reimbursement plus the assigned project. Direct office and income writes from that manager are rejected.",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -4841,7 +4841,21 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "NOT VERIFIED"
       },
-      "acceptance_batch": "expenses"
+      "acceptance_batch": "expenses",
+      "final_acceptance": {
+        "scope_satisfied": "Web and Android use the authorized expense entry types and projects from the shared service. On isolated PostgreSQL, Admin and Accountant receive all enabled entry types, while a Project Manager receives only project expense and reimbursement plus the assigned project. Direct office and income writes from that manager are rejected.",
+        "recorded_evidence": [
+          "src/lib/account/expenses.ts",
+          "src/lib/mobile/account-expenses.ts"
+        ],
+        "passing_cases": [
+          {
+            "file": "src/lib/account/implementation.integration.test.ts",
+            "case": "A051 and A053 enforce expense entry and recurrence project scope for each role",
+            "result_source": "post356-project-expense"
+          }
+        ]
+      }
     },
     {
       "id": "A051-F13",
@@ -5608,14 +5622,14 @@
       "id": "A053-F03",
       "scope": "A001–A103",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "The scoped recurrence service authorizes by role, project and module before allocating a number. The isolated case covers assigned and unassigned Project Manager, Admin and Accountant with Projects ON and OFF, an unchanged schedule/number for denial, and successful non-project generation with Projects OFF.",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -5625,7 +5639,20 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "NOT VERIFIED"
       },
-      "acceptance_batch": "expenses"
+      "acceptance_batch": "expenses",
+      "final_acceptance": {
+        "scope_satisfied": "The scoped recurrence service authorizes by role, project and module before allocating a number. The isolated case covers assigned and unassigned Project Manager, Admin and Accountant with Projects ON and OFF, an unchanged schedule/number for denial, and successful non-project generation with Projects OFF.",
+        "recorded_evidence": [
+          "src/lib/account/expenses.ts"
+        ],
+        "passing_cases": [
+          {
+            "file": "src/lib/account/implementation.integration.test.ts",
+            "case": "A051 and A053 enforce expense entry and recurrence project scope for each role",
+            "result_source": "post356-project-expense"
+          }
+        ]
+      }
     },
     {
       "id": "A053-F04",
@@ -5881,14 +5908,14 @@
       "id": "A053-F10",
       "scope": "A001–A103",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Recurring creation now records the actor and template with safe before and after metadata, with the request hash retained for replay. Isolated PostgreSQL verifies one audit record across concurrent requests. The source awaits the insert inside the schedule transaction. A dedicated injected audit-write failure demonstrating schedule rollback remains pending.",
+      "acceptance_note": "The schedule transaction attaches actor, template and safe before and after metadata. The original concurrent scenario verifies one audit event for the creation identity. An injected database audit failure now verifies that no schedule persists and that a valid replay saves the schedule and emits exactly one event.",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -5910,6 +5937,28 @@
               "mobile-chromium"
             ],
             "result_source": "post355-recurring"
+          }
+        ]
+      },
+      "final_acceptance": {
+        "scope_satisfied": "The schedule transaction attaches actor, template and safe before and after metadata. The original concurrent scenario verifies one audit event for the creation identity. An injected database audit failure now verifies that no schedule persists and that a valid replay saves the schedule and emits exactly one event.",
+        "recorded_evidence": [
+          "src/lib/account/expenses.ts"
+        ],
+        "passing_cases": [
+          {
+            "file": "e2e/a049-a051-expenses.spec.ts",
+            "case": "A053 concurrent schedules and occurrences reuse identity without posting payment",
+            "profiles": [
+              "desktop-chromium",
+              "mobile-chromium"
+            ],
+            "result_source": "post355-recurring"
+          },
+          {
+            "file": "src/lib/account/implementation.integration.test.ts",
+            "case": "A053 rolls back recurring schedule creation when the audit insert fails",
+            "result_source": "post356-rollback"
           }
         ]
       }
@@ -15251,7 +15300,7 @@
       "id": "A109-F04",
       "scope": "A104–A117",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/a109/audit-register.json"
       ],
@@ -15259,13 +15308,37 @@
         "docs/a104-a117-implementation/register.json",
         "docs/full-audit-2026-12-05/a104-a117-acceptance-review.json"
       ],
-      "acceptance_note": "Historical implementation retained. Associated current tests and original browser cases support bounded behavior only; no blanket upgrade of all UI/device/provider/role criteria.",
+      "acceptance_note": "Keyboard activation focuses the transaction chooser close control. Focus wraps in both directions, Escape dismisses the chooser and the launcher regains focus. Both Chromium profiles exercised these behaviors. The existing native chooser retains Compose modal sheet semantics.",
       "recorded_detail": "Individual acceptance still needs evidence against its original criteria.",
       "evidence_reconciliation": {
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "IMPLEMENTED_PENDING_FINAL_VALIDATION"
       },
-      "acceptance_batch": "account-home"
+      "acceptance_batch": "account-home",
+      "final_acceptance": {
+        "scope_satisfied": "Keyboard activation focuses the transaction chooser close control. Focus wraps in both directions, Escape dismisses the chooser and the launcher regains focus. Both Chromium profiles exercised these behaviors. The existing native chooser retains Compose modal sheet semantics.",
+        "recorded_evidence": [
+          "src/components/account/account-mobile-home.tsx",
+          "src/components/account/dialog-keyboard.ts",
+          "android/app/src/main/java/com/salespunch360/mobile/ui/account/NativeAccountApp.kt"
+        ],
+        "passing_cases": [
+          {
+            "file": "e2e/a049-a051-expenses.spec.ts",
+            "case": "A109 transaction chooser contains keyboard focus and returns it to the launcher",
+            "profiles": [
+              "desktop-chromium",
+              "mobile-chromium"
+            ],
+            "result_source": "post356-launcher"
+          },
+          {
+            "file": "src/lib/account/transaction-launcher.test.ts",
+            "case": "filters by current role and optional modules and keeps selected branch context",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          }
+        ]
+      }
     },
     {
       "id": "A109-F05",

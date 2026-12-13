@@ -28,6 +28,9 @@ import {
 } from "./assets";
 import {
   createExpenseForActor,
+  createRecurringTemplateForActor,
+  expenseOptionsForActor,
+  generateRecurringExpenseForActor,
   deactivateExpenseCategoryForActor,
   postExpenseForActor,
   reverseExpenseForActor,
@@ -202,6 +205,116 @@ describe.skipIf(!url)("A042/A045/A046 real PostgreSQL integrity", () => {
     await client.branch.deleteMany({ where: { companyId } });
     await client.company.deleteMany({ where: { id: companyId } });
     await client.$disconnect();
+  });
+  it("A053 rolls back recurring schedule creation when the audit insert fails", async () => {
+    const creationRequestKey = randomUUID();
+    const request = {
+      branchId: branchA,
+      categoryId,
+      frequency: "MONTHLY",
+      nextDueDate: "2026-05-30",
+      amount: "34.25",
+      creationRequestKey,
+    };
+    const identity = { companyId, creationRequestKey };
+    try {
+      await rejectAudit("RECURRING_TEMPLATE_CREATED", async () => {
+        await expect(createRecurringTemplateForActor(actor, request)).rejects.toThrow(
+          "integration audit failure",
+        );
+        expect(await client.recurringExpenseTemplate.count({ where: identity })).toBe(0);
+      });
+      const created = await createRecurringTemplateForActor(actor, request);
+      expect((await createRecurringTemplateForActor(actor, request)).id).toBe(created.id);
+      expect(await client.accountOperationalAudit.count({
+        where: { companyId, entityId: created.id, eventType: "RECURRING_TEMPLATE_CREATED" },
+      })).toBe(1);
+    } finally {
+      await client.recurringExpenseTemplate.deleteMany({ where: identity });
+    }
+  });
+  it("A051 and A053 enforce expense entry and recurrence project scope for each role", async () => {
+    const settings = await client.accountSettings.findUniqueOrThrow({ where: { companyId } });
+    const accountant = { ...actor, accountRole: "ACCOUNTANT" } as ProjectActor;
+    const manager = { ...actor, accountRole: "PROJECT_MANAGER" } as ProjectActor;
+    const customerId = randomUUID();
+    const projectIds = [randomUUID(), randomUUID()];
+    const templateIds: string[] = [];
+    const occurrenceIds: string[] = [];
+    const dueDate = "2026-06-15";
+    const request = { branchId: branchA, categoryId, frequency: "MONTHLY", nextDueDate: dueDate, amount: "25" };
+    const journalScope = { companyId, branchId: branchA, seriesKey: "EXPENSE" };
+    const readNumber = () => client.numberingSeries.findFirst({
+      where: journalScope,
+      select: { nextSequence: true },
+    });
+    try {
+      await client.accountSettings.update({
+        where: { companyId },
+        data: { enabledModules: [...new Set([...settings.enabledModules, "PROJECTS" as const])] },
+      });
+      await client.customer.create({ data: {
+        id: customerId, companyId, branchId: branchA, name: "Recurring scope customer",
+      } });
+      await client.project.createMany({ data: projectIds.map((id, index) => ({
+        id, companyId, branchId: branchA, customerId, createdById: userId,
+        projectNumber: `RECURRING-${id}`, name: index ? "Unassigned project" : "Assigned project",
+        projectManagerId: index ? null : userId,
+      })) });
+      const [adminOptions, accountantOptions, managerOptions] = await Promise.all(
+        [actor, accountant, manager].map(expenseOptionsForActor),
+      );
+      expect(adminOptions.allowedTypes).toEqual(["OFFICE_EXPENSE", "PROJECT_EXPENSE", "OTHER_INCOME", "REIMBURSEMENT"]);
+      expect(accountantOptions.allowedTypes).toEqual(adminOptions.allowedTypes);
+      expect(managerOptions.allowedTypes).toEqual(["PROJECT_EXPENSE", "REIMBURSEMENT"]);
+      expect(managerOptions.projects.map(({ id }) => id)).toEqual([projectIds[0]]);
+      for (const type of ["OFFICE_EXPENSE", "OTHER_INCOME"]) {
+        await expect(createExpenseForActor(manager, {
+          branchId: branchA, categoryId, moneyAccountId: moneyId, projectId: projectIds[0],
+          type, transactionDate: dueDate, taxableAmount: "25",
+        })).rejects.toThrow();
+      }
+      for (const projectId of [projectIds[0], projectIds[1], undefined]) {
+        const template = await createRecurringTemplateForActor(actor, {
+          ...request, projectId, creationRequestKey: randomUUID(),
+        });
+        templateIds.push(template.id);
+      }
+      const beforeDenied = await readNumber();
+      await expect(generateRecurringExpenseForActor(manager, templateIds[1], moneyId, dueDate)).rejects.toThrow();
+      expect(await readNumber()).toEqual(beforeDenied);
+      const assignedBill = await generateRecurringExpenseForActor(manager, templateIds[0], moneyId, dueDate);
+      occurrenceIds.push(assignedBill.id);
+      expect(assignedBill.projectId).toBe(projectIds[0]);
+      for (const privileged of [actor, accountant]) {
+        expect((await generateRecurringExpenseForActor(privileged, templateIds[0], moneyId, dueDate)).id)
+          .toBe(assignedBill.id);
+      }
+      await client.accountSettings.update({
+        where: { companyId },
+        data: { enabledModules: settings.enabledModules.filter((module) => module !== "PROJECTS") },
+      });
+      const beforeOff = await readNumber();
+      for (const caller of [actor, accountant, manager]) {
+        await expect(generateRecurringExpenseForActor(caller, templateIds[1], moneyId, dueDate))
+          .rejects.toThrow("MODULE_DISABLED:PROJECTS");
+      }
+      expect(await readNumber()).toEqual(beforeOff);
+      expect(await client.expenseTransaction.count({
+        where: { companyId, occurrenceKey: `${templateIds[1]}:${dueDate}` },
+      })).toBe(0);
+      expect((await client.recurringExpenseTemplate.findUniqueOrThrow({ where: { id: templateIds[1] } }))
+        .nextDueDate.toISOString().slice(0, 10)).toBe(dueDate);
+      const ordinaryBill = await generateRecurringExpenseForActor(accountant, templateIds[2], moneyId, dueDate);
+      occurrenceIds.push(ordinaryBill.id);
+      expect(ordinaryBill.projectId).toBeNull();
+    } finally {
+      await client.expenseTransaction.deleteMany({ where: { companyId, id: { in: occurrenceIds } } });
+      await client.recurringExpenseTemplate.deleteMany({ where: { companyId, id: { in: templateIds } } });
+      await client.project.deleteMany({ where: { companyId, id: { in: projectIds } } });
+      await client.customer.deleteMany({ where: { companyId, id: customerId } });
+      await client.accountSettings.update({ where: { companyId }, data: { enabledModules: settings.enabledModules } });
+    }
   });
   it("A084 expense reports reconcile posted costs, billed lines, historical reversals and tenant scope",async()=>{
     const request={branchId:branchA,categoryId,moneyAccountId:moneyId,type:"OFFICE_EXPENSE",transactionDate:"2026-10-08",taxableAmount:"25",billedItems:[{name:"Report item",quantity:"3",rate:"5"}],additionalCharges:"10",recordAsPaid:true,requestKey:randomUUID()};
