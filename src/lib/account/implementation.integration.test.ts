@@ -316,6 +316,28 @@ describe.skipIf(!url)("A042/A045/A046 real PostgreSQL integrity", () => {
       await client.accountSettings.update({ where: { companyId }, data: { enabledModules: settings.enabledModules } });
     }
   });
+  it("A053 rejects invalid recurring fields and unauthorized scope before creating a schedule", async () => {
+    const creationRequestKey = randomUUID();
+    const request = {
+      branchId: branchA,
+      categoryId,
+      frequency: "MONTHLY",
+      nextDueDate: "2026-06-15",
+      amount: "25.10",
+      creationRequestKey,
+    };
+    for (const amount of ["-1", "0", "10000000000000000"]) {
+      await expect(createRecurringTemplateForActor(actor, { ...request, amount }))
+        .rejects.toThrow("Enter a positive amount");
+    }
+    await expect(createRecurringTemplateForActor(actor, { ...request, nextDueDate: "2026-02-30" }))
+      .rejects.toThrow("Choose a valid first due date");
+    await expect(createRecurringTemplateForActor(actor, { ...request, categoryId: randomUUID() }))
+      .rejects.toThrow("INVALID_EXPENSE_CATEGORY");
+    const otherBranch = { ...actor, branchAccessScope: "SELECTED_BRANCHES", branchIds: [branchB] } as ProjectActor;
+    await expect(createRecurringTemplateForActor(otherBranch, request)).rejects.toThrow();
+    expect(await client.recurringExpenseTemplate.count({ where: { companyId, creationRequestKey } })).toBe(0);
+  });
   it("A084 expense reports reconcile posted costs, billed lines, historical reversals and tenant scope",async()=>{
     const request={branchId:branchA,categoryId,moneyAccountId:moneyId,type:"OFFICE_EXPENSE",transactionDate:"2026-10-08",taxableAmount:"25",billedItems:[{name:"Report item",quantity:"3",rate:"5"}],additionalCharges:"10",recordAsPaid:true,requestKey:randomUUID()};
     const expense=await createExpenseForActor(actor,request);

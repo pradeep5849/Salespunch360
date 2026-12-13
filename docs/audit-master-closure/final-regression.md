@@ -112,3 +112,10 @@ A new isolated PostgreSQL case reused the existing audit-failure fixture. The re
 Desktop and mobile Chromium exercised the shared transaction chooser. Both passed initial focus, forward and backward tab containment, Escape dismissal, and focus restoration. Source review retained the existing native modal behavior for A109-F04.
 
 A second targeted PostgreSQL case covered both expense entry eligibility and recurring generation. The permission matrix exercises Admin, Accountant and assigned/unassigned Project Manager behavior and validates that module denial leaves the schedule and next sequence intact.
+
+
+## Expense accessibility, validation and private downloads
+
+Five targeted Chromium profile runs passed for the recurring form and Expenses list. They cover empty and populated list landmarks, keyboard access and 320 CSS pixel reflow, and recurring form field descriptions with retained input during interrupted and retried submission. The first new keyboard scenario assumed the Branch selector was visible in a single-branch fixture. Corrected expectations cover the approved hidden selector and focus on the first visible field.
+
+The isolated PostgreSQL validation case rejected invalid amount/date/category and unauthorized branch inputs without a schedule write. Five focused Web and mobile route tests passed, covering original file bytes, Unicode filename encoding, private cache headers and controlled download errors. Historical browser upload, scope, audit and posted aggregate evidence was retained.
