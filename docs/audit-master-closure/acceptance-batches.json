@@ -833,7 +833,7 @@
         {
           "id": "A049-F09",
           "criteria_review_dimensions": [],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A049-F11",
@@ -849,7 +849,7 @@
             "Web",
             "Android code/API"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A049-F13",
@@ -1190,8 +1190,8 @@
         }
       ],
       "acceptance_counts": {
-        "COMPLETE — VERIFIED": 39,
-        "ACCEPTANCE EVIDENCE PENDING": 13
+        "COMPLETE — VERIFIED": 41,
+        "ACCEPTANCE EVIDENCE PENDING": 11
       }
     },
     {
@@ -3903,8 +3903,8 @@
     }
   ],
   "outcomes": {
-    "ACCEPTANCE EVIDENCE PENDING": 49,
-    "COMPLETE — VERIFIED": 415,
+    "ACCEPTANCE EVIDENCE PENDING": 47,
+    "COMPLETE — VERIFIED": 417,
     "DEVICE CERTIFICATION DEFERRED": 2
   },
   "validation_runs": {
@@ -4920,6 +4920,42 @@
           "file": "src/lib/account/implementation.integration.test.ts",
           "case": "A051 permits company-wide cash and uses BOTH categories without relaxing branch relations",
           "result_source": "post365-expense-relations"
+        }
+      ],
+      "runner_output": "final-regression.md"
+    },
+    "post366-expense-details": {
+      "application_base": "cc39764e4b175c0dfacf80c4dbc1baa722c244c1",
+      "source": "Chromium against isolated local PostgreSQL",
+      "passed": 2,
+      "failed": 0,
+      "passing_scenarios": [
+        {
+          "file": "e2e/a049-a051-expenses.spec.ts",
+          "case": "A049 expense details retain tax splits and related metadata across Web and Android API",
+          "profiles": [
+            "desktop-chromium",
+            "mobile-chromium"
+          ],
+          "result_source": "post366-expense-details"
+        }
+      ],
+      "runner_output": "final-regression.md"
+    },
+    "post366-expense-lifecycle": {
+      "application_base": "cc39764e4b175c0dfacf80c4dbc1baa722c244c1",
+      "source": "Chromium against isolated local PostgreSQL",
+      "passed": 2,
+      "failed": 0,
+      "passing_scenarios": [
+        {
+          "file": "e2e/a049-a051-expenses.spec.ts",
+          "case": "A049 draft cancellation and dated reversal keep Web and Android on the same ledger date",
+          "profiles": [
+            "desktop-chromium",
+            "mobile-chromium"
+          ],
+          "result_source": "post366-expense-lifecycle"
         }
       ],
       "runner_output": "final-regression.md"

@@ -164,3 +164,10 @@ Both desktop and mobile Chromium passed the purchase Transaction Settings shortc
 The shared service now intersects the selected project branch with the actor’s authorized project scope. Previously, a spread of the scope filter overwrote the requested branch constraint. The focused isolated PostgreSQL cases verified compatible category and company-wide cash behavior, same-branch project use, wrong-branch denial and the existing recurring permission matrix.
 
 The workspace has demo provisioning code, with no configured demo credential variables available to this session. The GitHub integration returned 403 for the Actions secrets listing. The production Expenses and Utilities to Period Locks checks remain pending authenticated demo access. No production data was changed.
+
+
+## Expense detail and lifecycle acceptance
+
+Four targeted desktop and mobile Chromium runs passed against isolated PostgreSQL. They covered the shared Android API and Web detail fields, same-branch scope, zero and absent fields, cancellation before posting, locked-date rejection and the same reversal date in both journal paths.
+
+PR #366 passed all mandatory checks, including Android release unit tests, lint, unsigned APK assembly and CI archive verification with SHA-256. The CI job retained the verification artifact. A separate workspace download of the artifact was blocked by the artifact server, so CI remains the source of APK integrity evidence. Native installation and rendered interactions are separate remaining verification.

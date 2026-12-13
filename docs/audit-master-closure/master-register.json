@@ -4,8 +4,8 @@
   "original_pages": 242,
   "findings": 601,
   "authoritative_current_counts": {
-    "ACCEPTANCE EVIDENCE PENDING": 49,
-    "COMPLETE — VERIFIED": 532,
+    "ACCEPTANCE EVIDENCE PENDING": 47,
+    "COMPLETE — VERIFIED": 534,
     "DEVICE CERTIFICATION DEFERRED": 11,
     "IMPLEMENTATION INCOMPLETE": 1,
     "SUPERSEDED": 4,
@@ -3887,14 +3887,14 @@
       "id": "A049-F09",
       "scope": "A001–A103",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "A retained detail fixture exercises CGST, SGST, IGST and cess in the desktop and mobile-Web detail and Android API. The case verifies category, payment and project context, inactive optional values, zero amounts, and read denial outside the assigned branch. Android reads and renders the same scoped fields.",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -3904,7 +3904,26 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "NOT VERIFIED"
       },
-      "acceptance_batch": "expenses"
+      "acceptance_batch": "expenses",
+      "final_acceptance": {
+        "scope_satisfied": "A retained detail fixture exercises CGST, SGST, IGST and cess in the desktop and mobile-Web detail and Android API. The case verifies category, payment and project context, inactive optional values, zero amounts, and read denial outside the assigned branch. Android reads and renders the same scoped fields.",
+        "recorded_evidence": [
+          "src/lib/account/expenses.ts",
+          "android/app/src/main/java/com/salespunch360/mobile/ui/account/expense/ExpenseScreen.kt",
+          "src/app/workspace/account/expenses/[id]/page.tsx"
+        ],
+        "passing_cases": [
+          {
+            "file": "e2e/a049-a051-expenses.spec.ts",
+            "case": "A049 expense details retain tax splits and related metadata across Web and Android API",
+            "profiles": [
+              "desktop-chromium",
+              "mobile-chromium"
+            ],
+            "result_source": "post366-expense-details"
+          }
+        ]
+      }
     },
     {
       "id": "A049-F10",
@@ -4141,14 +4160,14 @@
       "id": "A049-F12",
       "scope": "A001–A103",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "The Android detail exposes permitted draft cancellation and requires an explicit editable reversal date and reason. The targeted scenario exercises a draft cancellation without a journal, denial for invalid cancellation states and a locked reversal date, approved posted expenses and equivalent saved Web and Android API reversal dates. Existing PostgreSQL evidence verifies a repeated reversal cannot post again.",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -4158,7 +4177,31 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "NOT VERIFIED"
       },
-      "acceptance_batch": "expenses"
+      "acceptance_batch": "expenses",
+      "final_acceptance": {
+        "scope_satisfied": "The Android detail exposes permitted draft cancellation and requires an explicit editable reversal date and reason. The targeted scenario exercises a draft cancellation without a journal, denial for invalid cancellation states and a locked reversal date, approved posted expenses and equivalent saved Web and Android API reversal dates. Existing PostgreSQL evidence verifies a repeated reversal cannot post again.",
+        "recorded_evidence": [
+          "src/lib/account/expenses.ts",
+          "android/app/src/main/java/com/salespunch360/mobile/ui/account/expense/ExpenseScreen.kt",
+          "src/app/workspace/account/expenses/[id]/page.tsx"
+        ],
+        "passing_cases": [
+          {
+            "file": "e2e/a049-a051-expenses.spec.ts",
+            "case": "A049 draft cancellation and dated reversal keep Web and Android on the same ledger date",
+            "profiles": [
+              "desktop-chromium",
+              "mobile-chromium"
+            ],
+            "result_source": "post366-expense-lifecycle"
+          },
+          {
+            "file": "src/lib/account/implementation.integration.test.ts",
+            "case": "A042/A045/A046 real PostgreSQL integrity reverses expense and journal atomically and rejects repeated reversal",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          }
+        ]
+      }
     },
     {
       "id": "A049-F13",
