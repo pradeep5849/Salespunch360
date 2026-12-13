@@ -4,8 +4,8 @@
   "original_pages": 242,
   "findings": 601,
   "authoritative_current_counts": {
-    "ACCEPTANCE EVIDENCE PENDING": 55,
-    "COMPLETE — VERIFIED": 526,
+    "ACCEPTANCE EVIDENCE PENDING": 54,
+    "COMPLETE — VERIFIED": 527,
     "DEVICE CERTIFICATION DEFERRED": 11,
     "IMPLEMENTATION INCOMPLETE": 1,
     "SUPERSEDED": 4,
@@ -127,7 +127,7 @@
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "The original reference is A001-R01, a user-supplied 1080 × 2374 mobile-browser screenshot intended for responsive Web and Android. The archived export preserves the approved composition and explicitly omits chat screenshots. The original image or its source message is needed for the visual comparison.",
+      "acceptance_note": "The archived written reference criteria have been reconciled to Android source. The desktop and mobile Chromium checks passed at 320 CSS pixels with doubled root font size and exercise the visibility toggle, Remember me, registration link and keyboard focus. Native rendering, font scaling and IME behavior still require an Android runtime. The original screenshot is separately recorded as unavailable.",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -142,7 +142,10 @@
         "reference_id": "A001-R01",
         "export_commit": "41be5934",
         "source": "audit-export/SalesPunch360_A001-A051_Interim_Findings_Report.pdf",
-        "report_page": 211
+        "report_page": 211,
+        "original_image": "Unavailable. Historical export omits original chat image.",
+        "web_rendered": "Two Chromium profiles, 320 CSS pixels, doubled root font size",
+        "android_release": "https://github.com/pradeep5849/Salespunch360/actions/runs/49089195421/job/151001609268"
       }
     },
     {
@@ -2671,14 +2674,14 @@
       "id": "A047-F04",
       "scope": "A001–A103",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "The asset list is bounded and native search debounces, caches options and drops stale results. Initial editor options still load unbounded vendor, purchase/line, user and ledger datasets. The original large-tenant acceptance requires scoped discovery and a representative payload/query check without silently hiding eligible options.",
+      "acceptance_note": "Native search retains the existing debounce, cancellation and options reuse. PR #361 applies explicit limits to each growing picker dataset and pages purchase lines independently. The isolated 10,000-vendor test returned 50 rows at offsets 0, 5000 and 9950. Median complete service time was 13.34 ms, maximum 24.61 ms, and maximum measured payload 4,117 bytes. Five captured option SQL plans have a Limit root. Query-plan timing and payload measurements describe the local synthetic fixture. Release CI passed the Android page-merge and earlier stale-search cases.",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -2693,6 +2696,26 @@
         "bounded_list": "src/lib/account/asset-access.regression.test.ts",
         "open_editor_query": "src/lib/account/assets.ts",
         "android_cache_and_request_test": "android/app/src/test/java/com/salespunch360/mobile/AssetListStateTest.kt"
+      },
+      "final_acceptance": {
+        "scope_satisfied": "Native search retains the existing debounce, cancellation and options reuse. PR #361 applies explicit limits to each growing picker dataset and pages purchase lines independently. The isolated 10,000-vendor test returned 50 rows at offsets 0, 5000 and 9950. Median complete service time was 13.34 ms, maximum 24.61 ms, and maximum measured payload 4,117 bytes. Five captured option SQL plans have a Limit root. Query-plan timing and payload measurements describe the local synthetic fixture. Release CI passed the Android page-merge and earlier stale-search cases.",
+        "recorded_evidence": [
+          "src/lib/account/assets.ts",
+          "android/app/src/main/java/com/salespunch360/mobile/AccountAssetViewModel.kt"
+        ],
+        "passing_cases": [
+          {
+            "file": "src/lib/account/implementation.integration.test.ts",
+            "case": "A047 bounds Android asset options and preserves later authorized choices",
+            "result_source": "PR #361 focused isolated PostgreSQL"
+          },
+          {
+            "file": "android/app/src/test/java/com/salespunch360/mobile/AssetListStateTest.kt",
+            "case": "mergesPurchaseLinesAcrossPagesWithoutDroppingOtherOptions",
+            "result_source": "https://github.com/pradeep5849/Salespunch360/actions/runs/49089195421/job/151001609268"
+          }
+        ],
+        "merge_commit": "663fa34966beaa5053be80ee9e5dc4cb085b4241"
       }
     },
     {

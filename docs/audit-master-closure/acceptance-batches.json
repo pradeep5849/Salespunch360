@@ -217,7 +217,7 @@
             "Permissions and scope",
             "Data and API"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A047-F05",
@@ -372,8 +372,8 @@
         }
       ],
       "acceptance_counts": {
-        "ACCEPTANCE EVIDENCE PENDING": 2,
-        "COMPLETE — VERIFIED": 33
+        "ACCEPTANCE EVIDENCE PENDING": 1,
+        "COMPLETE — VERIFIED": 34
       }
     },
     {
@@ -3904,8 +3904,8 @@
     }
   ],
   "outcomes": {
-    "ACCEPTANCE EVIDENCE PENDING": 55,
-    "COMPLETE — VERIFIED": 409,
+    "ACCEPTANCE EVIDENCE PENDING": 54,
+    "COMPLETE — VERIFIED": 410,
     "DEVICE CERTIFICATION DEFERRED": 2
   },
   "validation_runs": {
