@@ -1,5 +1,9 @@
 pluginManagement {
-    repositories { google(); mavenCentral(); gradlePluginPortal() }
+    repositories {
+        google { content { excludeGroup("com.google.devtools.ksp") } }
+        mavenCentral()
+        gradlePluginPortal { content { excludeGroup("com.google.devtools.ksp") } }
+    }
     resolutionStrategy {
         eachPlugin {
             // Resolve the pinned KSP implementation directly from Maven Central.
@@ -10,6 +14,12 @@ pluginManagement {
         }
     }
 }
-dependencyResolutionManagement { repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS); repositories { google(); mavenCentral() } }
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google { content { excludeGroup("com.google.devtools.ksp") } }
+        mavenCentral()
+    }
+}
 rootProject.name = "SalesPunch360"
 include(":app")
