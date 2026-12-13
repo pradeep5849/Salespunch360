@@ -807,6 +807,141 @@ test("A053 recurring schedules retain inputs, reject premature bills and replay 
   expect((await replay.json()).id).toBe(generatedId);
 });
 
+test("A053 concurrent schedules and occurrences reuse identity without posting payment", async ({
+  page,
+}) => {
+  const user = await db.user.findUniqueOrThrow({ where: { id: userId } });
+  const actor = {
+    ...user,
+    companyId,
+    branchAccessScope: "ALL_BRANCHES" as const,
+    branchIds: [],
+  };
+  const create = {
+    branchId,
+    categoryId: expenseCategory,
+    frequency: "MONTHLY",
+    nextDueDate: "2026-05-30",
+    amount: "34.25",
+    creationRequestKey: randomUUID(),
+  };
+  const [first, retry] = await Promise.all([
+    createRecurringTemplateForActor(actor, create),
+    createRecurringTemplateForActor(actor, create),
+  ]);
+  expect(retry.id).toBe(first.id);
+  await expect(
+    createRecurringTemplateForActor(actor, { ...create, amount: "35" }),
+  ).rejects.toThrow("IDEMPOTENCY_CONFLICT");
+  const separate = await createRecurringTemplateForActor(actor, {
+    ...create,
+    creationRequestKey: randomUUID(),
+  });
+  expect(separate.id).not.toBe(first.id);
+  const events = await db.accountOperationalAudit.findMany({
+    where: {
+      companyId,
+      entityId: first.id,
+      eventType: "RECURRING_TEMPLATE_CREATED",
+    },
+  });
+  expect(events).toHaveLength(1);
+  expect(events[0]).toMatchObject({
+    actorUserId: userId,
+    metadata: {
+      before: null,
+      after: {
+        branchId,
+        categoryId: expenseCategory,
+        frequency: "MONTHLY",
+        nextDueDate: "2026-05-30",
+        amount: "34.25",
+      },
+    },
+  });
+
+  const journalsBefore = await db.journalEntry.count({ where: { companyId } });
+  const [bill, replay] = await Promise.all([
+    generateRecurringExpenseForActor(actor, first.id, moneyId, "2026-05-30"),
+    generateRecurringExpenseForActor(actor, first.id, moneyId, "2026-05-30"),
+  ]);
+  expect(replay.id).toBe(bill.id);
+  expect(bill.status).toBe("PENDING_APPROVAL");
+  const alternative = await db.moneyAccount.create({
+    data: {
+      companyId,
+      branchId,
+      type: "CASH",
+      name: "Alternative office cash",
+      ledgerAccountId: (
+        await db.ledgerAccount.create({
+          data: {
+            companyId,
+            code: "101",
+            name: "Alternative cash",
+            accountClass: "ASSET",
+            normalBalance: "DEBIT",
+          },
+        })
+      ).id,
+    },
+  });
+  await expect(
+    generateRecurringExpenseForActor(
+      actor,
+      first.id,
+      alternative.id,
+      "2026-05-30",
+    ),
+  ).rejects.toThrow("IDEMPOTENCY_CONFLICT");
+  await db.accountSettings.update({
+    where: { companyId },
+    data: { expenseApprovalThreshold: "50" },
+  });
+  const next = await generateRecurringExpenseForActor(
+    actor,
+    first.id,
+    moneyId,
+    "2026-06-30",
+  );
+  expect(next.id).not.toBe(bill.id);
+  expect(next.status).toBe("DRAFT");
+  await db.accountSettings.update({
+    where: { companyId },
+    data: { expenseApprovalRequired: false, expenseApprovalThreshold: "0" },
+  });
+  expect(
+    (
+      await generateRecurringExpenseForActor(
+        actor,
+        separate.id,
+        moneyId,
+        "2026-05-30",
+      )
+    ).status,
+  ).toBe("DRAFT");
+  expect(
+    await db.expenseTransaction.count({
+      where: { companyId, occurrenceKey: `${first.id}:2026-05-30` },
+    }),
+  ).toBe(1);
+  expect(await db.journalEntry.count({ where: { companyId } })).toBe(
+    journalsBefore,
+  );
+
+  await page.goto("/sign-in");
+  await page.getByLabel("Email", { exact: true }).fill(email);
+  await page.getByLabel("Password", { exact: true }).fill(password);
+  await page.getByRole("button", { name: "Sign In", exact: true }).click();
+  await expect(page).toHaveURL(/\/workspace\/account/);
+  await page.goto("/workspace/account/expenses/recurring");
+  await expect(
+    page.getByText("Each generated bill is a draft or awaits approval", {
+      exact: false,
+    }),
+  ).toBeVisible();
+});
+
 test("A055 active items sum every warehouse and support accessible bulk activation", async ({
   page,
   request,
