@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { endAttendanceAction, startAttendanceAction, uploadLocationPointAction } from "@/app/actions/attendance";
 import { LOCATION_CONFIG } from "@/lib/location/config";
+import { attendanceActionNeedsLocation } from "@/lib/attendance/role-policy";
 
 type LocationMeasurement = { latitude: number; longitude: number; accuracyMeters: number; capturedAt: string };
 
@@ -29,24 +30,40 @@ export function AttendanceControls({ initialOpen, startedAt, gpsEnabled, geofenc
       if (gpsEnabled && !("geolocation" in navigator)) queueMicrotask(() => setLocationState("GPS is unavailable in this browser"));
       return;
     }
+    let watching = true;
+    let uploading = false;
     const watchId = navigator.geolocation.watchPosition(({ coords, timestamp }) => {
       const now = Date.now();
-      if (now - lastSent.current < LOCATION_CONFIG.minimumAcceptedIntervalMs) return;
+      if (!watching || uploading || now - lastSent.current < LOCATION_CONFIG.minimumAcceptedIntervalMs) return;
+      uploading = true;
       lastSent.current = now;
-      setLocationState("GPS tracking active");
       void uploadLocationPointAction({ latitude: coords.latitude, longitude: coords.longitude, accuracyMeters: coords.accuracy, capturedAt: new Date(timestamp).toISOString() }).then((result) => {
+        if (!watching) return;
         if (!result.ok) {
           setLocationState(result.error ?? "GPS update failed");
           setTrackingStopped(true);
+        } else if (!result.ignored) {
+          setLocationState("GPS tracking active");
         }
-      }).catch(() => { setLocationState("GPS upload was not confirmed. Retry tracking when connected."); setTrackingStopped(true); });
+      }).catch(() => {
+        if (watching) {
+          setLocationState("GPS upload was not confirmed. Retry tracking when connected.");
+          setTrackingStopped(true);
+        }
+      }).finally(() => { uploading = false; });
     }, (error) => setLocationState(error.code === 1 ? "Location permission denied" : error.code === 3 ? "Location request timed out" : "Location unavailable"), { enableHighAccuracy: true, timeout: LOCATION_CONFIG.watchTimeoutMs, maximumAge: LOCATION_CONFIG.watchMaximumAgeMs });
-    return () => navigator.geolocation.clearWatch(watchId);
+    return () => {
+      watching = false;
+      navigator.geolocation.clearWatch(watchId);
+    };
   }, [gpsEnabled, initialOpen, trackingStopped]);
 
   const submit = (ending: boolean) => startTransition(async () => {
     if (!ending && branches.length > 1 && !branchId) { setMessage("Select a branch before starting attendance."); return; }
-    const needsLocation = gpsEnabled || geofenceEnabled;
+    const needsLocation = attendanceActionNeedsLocation(
+      { gpsTrackingEnabled: gpsEnabled, attendanceGeofenceEnabled: geofenceEnabled },
+      ending ? "END" : "START",
+    );
     setMessage(needsLocation ? "Requesting a fresh location…" : undefined);
     try {
       let location: LocationMeasurement | undefined;

@@ -48,7 +48,7 @@
           "criteria_review_dimensions": [
             "Data and API"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "PUB-F01",
@@ -66,14 +66,14 @@
             "Android code/API",
             "Data and API"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A040-F02",
           "criteria_review_dimensions": [
             "Android code/API"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A135-F01",
@@ -89,8 +89,8 @@
         }
       ],
       "acceptance_counts": {
-        "ACCEPTANCE EVIDENCE PENDING": 5,
-        "COMPLETE — VERIFIED": 3,
+        "ACCEPTANCE EVIDENCE PENDING": 2,
+        "COMPLETE — VERIFIED": 6,
         "DEVICE CERTIFICATION DEFERRED": 1
       }
     },
@@ -578,14 +578,14 @@
             "Permissions and scope",
             "Data and API"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A048-F05",
           "criteria_review_dimensions": [
             "Android code/API"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A048-F06",
@@ -670,7 +670,7 @@
             "Permissions and scope",
             "Data and API"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A071-F07",
@@ -772,8 +772,8 @@
         }
       ],
       "acceptance_counts": {
-        "COMPLETE — VERIFIED": 15,
-        "ACCEPTANCE EVIDENCE PENDING": 12
+        "COMPLETE — VERIFIED": 18,
+        "ACCEPTANCE EVIDENCE PENDING": 9
       }
     },
     {
@@ -2051,7 +2051,7 @@
             "Android code/API",
             "Permissions and scope"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A075-F01",
@@ -2060,7 +2060,7 @@
             "Android code/API",
             "Permissions and scope"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A076-F01",
@@ -2078,7 +2078,7 @@
             "Android code/API",
             "Permissions and scope"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A078-F01",
@@ -2108,8 +2108,7 @@
         }
       ],
       "acceptance_counts": {
-        "COMPLETE — VERIFIED": 7,
-        "ACCEPTANCE EVIDENCE PENDING": 3
+        "COMPLETE — VERIFIED": 10
       }
     },
     {
@@ -2678,7 +2677,7 @@
             "Permissions and scope",
             "Data and API"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A111-F01",
@@ -2687,7 +2686,7 @@
             "Android code/API",
             "Permissions and scope"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A111-F02",
@@ -2737,7 +2736,7 @@
           "criteria_review_dimensions": [
             "Web"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A112-F03",
@@ -2919,8 +2918,7 @@
         }
       ],
       "acceptance_counts": {
-        "ACCEPTANCE EVIDENCE PENDING": 3,
-        "COMPLETE — VERIFIED": 26,
+        "COMPLETE — VERIFIED": 29,
         "DEVICE CERTIFICATION DEFERRED": 1
       }
     },
@@ -3253,12 +3251,12 @@
             "Android code/API",
             "Permissions and scope"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A121-F04",
           "criteria_review_dimensions": [],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A121-F05",
@@ -3273,7 +3271,7 @@
           "criteria_review_dimensions": [
             "Permissions and scope"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A136-F01",
@@ -3465,8 +3463,7 @@
         }
       ],
       "acceptance_counts": {
-        "COMPLETE — VERIFIED": 26,
-        "ACCEPTANCE EVIDENCE PENDING": 3
+        "COMPLETE — VERIFIED": 29
       }
     },
     {
@@ -3907,8 +3904,8 @@
     }
   ],
   "outcomes": {
-    "ACCEPTANCE EVIDENCE PENDING": 127,
-    "COMPLETE — VERIFIED": 337,
+    "ACCEPTANCE EVIDENCE PENDING": 112,
+    "COMPLETE — VERIFIED": 352,
     "DEVICE CERTIFICATION DEFERRED": 2
   },
   "validation_runs": {
@@ -4607,6 +4604,20 @@
       "application_base": "f5311a3b9eee9cdc0930544157f348acb5bf4641",
       "source": "focused local Vitest",
       "passed": 5,
+      "failed": 0,
+      "runner_output": "final-regression.md"
+    },
+    "post352-public": {
+      "application_base": "28efcc4478991c83b88c1da20cd4314743e435ff",
+      "source": "focused local Vitest",
+      "passed": 2,
+      "failed": 0,
+      "runner_output": "final-regression.md"
+    },
+    "post352-attendance": {
+      "application_base": "28efcc4478991c83b88c1da20cd4314743e435ff",
+      "source": "focused local Vitest",
+      "passed": 6,
       "failed": 0,
       "runner_output": "final-regression.md"
     }

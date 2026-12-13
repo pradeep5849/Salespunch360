@@ -81,3 +81,10 @@ A052-F01 retains its previous schema remediation and successful full ORM read. T
 Eight focused tests passed across upload and confirmation, opening journal context and Expenses empty states. The upload cases compare Web and mobile at the exact limit and one byte over. The opening cases reject mismatched branch, year and date before any allocation or posting. The rendered Expenses cases distinguish and recover from empty scope and empty filters. Existing SQL and browser runs were reused for the remaining criteria in this batch.
 
 Web and Android now show an actionable oversized upload message. The import review also keeps a stale confirmation recoverable without marking it complete or consuming the original review. The mobile upload regression is included in the release workflow.
+
+
+## Public content, dashboard, recovery and attendance acceptance
+
+Eight new focused cases passed for public pagination, attendance location modes and successful-empty versus failed team snapshots. Existing Android, browser, recovery and scoped PostgreSQL evidence remains linked. The Web attendance change keeps the existing geofence authority, avoids requiring a new measurement to end tracking-only attendance, and reports GPS active after an accepted upload. The team overview now labels its last successful refresh. Native registration keeps distinct accessible password toggles and disables them while submitting.
+
+PRs #351 and #352 passed Web, Android, migrations, GitGuardian and both Lighthouse checks. The authenticated production Expenses route remains gated by sign-in. The A001-R01 original image remains requested.
