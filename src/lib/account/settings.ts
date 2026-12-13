@@ -13,6 +13,23 @@ const defaultsSchema = z.object({ defaultDueDays: z.coerce.number().int().min(0)
 const printProfileSchema = z.object({ displayName: z.string().max(160).optional(), bankName: z.string().max(120).optional(), accountName: z.string().max(120).optional(), accountNumber: z.string().regex(/^[0-9Xx* -]{4,30}$/).optional(), ifsc: z.string().regex(/^[A-Z]{4}0[A-Z0-9]{6}$/).optional(), upiId: z.string().regex(/^[\w.\-]{2,256}@[A-Za-z]{2,64}$/).optional(), upiPayeeName: z.string().max(120).optional(), authorizedSignatory: z.string().max(120).optional() }).strict();
 
 export async function getAccountSettings() { const actor = await requirePermission("ACCOUNT_SETTINGS"); return db.accountSettings.findUnique({ where: { companyId: actor.companyId! } }); }
+export function listDefaultItemUnits(companyId: string) {
+  return db.accountUnit.findMany({
+    where: { companyId, isActive: true },
+    orderBy: [{ name: "asc" }, { id: "asc" }],
+    select: { name: true, symbol: true },
+  });
+}
+
+export async function getItemSettingsData() {
+  const actor = await requirePermission("ACCOUNT_SETTINGS");
+  const companyId = actor.companyId!;
+  const [settings, units] = await Promise.all([
+    db.accountSettings.findUnique({ where: { companyId } }),
+    listDefaultItemUnits(companyId),
+  ]);
+  return { settings, units };
+}
 export async function getTransactionSettingsData() { const actor=await requirePermission("ACCOUNT_SETTINGS");const [settings,branches]=await Promise.all([db.accountSettings.findUnique({where:{companyId:actor.companyId!}}),db.branch.findMany({where:{companyId:actor.companyId!,isActive:true,...(actor.branchAccessScope==="SELECTED_BRANCHES"?{id:{in:actor.branchIds??[]}}:{})},orderBy:{name:"asc"},select:{id:true,name:true}})]);return{companyId:actor.companyId!,settings,branches}; }
 export async function updateAccountSettingsForActor(actor:{id:string;companyId:string|null;accountRole?:string|null},raw:unknown){
  if(!actor.companyId||actor.accountRole!=="ACCOUNT_ADMIN")throw new AuthorizationError();
@@ -29,14 +46,50 @@ export async function updateAccountSettingsForActor(actor:{id:string;companyId:s
 export async function updateAccountSettings(raw:unknown){return updateAccountSettingsForActor(await requirePermissionForMutation("ACCOUNT_SETTINGS"),raw)}
 
 
-export async function updateItemSettingsForActor(actor:{id:string;companyId:string|null;accountRole?:string|null},raw:unknown){
- if(!actor.companyId||actor.accountRole!=="ACCOUNT_ADMIN")throw new AuthorizationError();const input=resolveItemSettings(raw);assertItemSettings(input);
- return db.$transaction(async tx=>{
- await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${actor.companyId!+":account-settings"}))`;
- const current=await tx.accountSettings.findUnique({where:{companyId:actor.companyId!},select:{itemSettings:true}}),existing=(current?.itemSettings as Record<string,unknown>|null)??{},itemSettings={...existing,...input} as Prisma.InputJsonValue;
- const row=await tx.accountSettings.upsert({where:{companyId:actor.companyId!},create:{companyId:actor.companyId!,itemSettings},update:{itemSettings}});
- await tx.accountingAuditEvent.create({data:{companyId:actor.companyId!,actorUserId:actor.id,eventType:"SETTINGS_CHANGED",entityType:"ACCOUNT_SETTINGS",entityId:actor.companyId!,metadata:{sections:["ITEMS"],before:existing as Prisma.InputJsonValue,after:itemSettings}}});return row;
- });
+export async function updateItemSettingsForActor(
+  actor: { id: string; companyId: string | null; accountRole?: string | null },
+  raw: unknown,
+) {
+  const { companyId } = actor;
+  if (!companyId || actor.accountRole !== "ACCOUNT_ADMIN")
+    throw new AuthorizationError();
+  const input = resolveItemSettings(raw);
+  input.defaultUnit = input.defaultUnit.trim();
+  assertItemSettings(input);
+  return db.$transaction(async (tx) => {
+    await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${companyId + ":account-settings"}))`;
+    const current = await tx.accountSettings.findUnique({
+      where: { companyId },
+      select: { itemSettings: true },
+    });
+    const existing = (current?.itemSettings as Record<string, unknown> | null) ?? {};
+    // Existing legacy values can be preserved on an unrelated settings save.
+    if (input.defaultUnit && input.defaultUnit !== existing.defaultUnit) {
+      const match = { equals: input.defaultUnit, mode: "insensitive" as const };
+      const unit = await tx.accountUnit.findFirst({
+        where: { companyId, isActive: true, OR: [{ name: match }, { symbol: match }] },
+        select: { symbol: true },
+      });
+      if (!unit) throw new Error("INVALID_DEFAULT_UNIT");
+    }
+    const itemSettings = { ...existing, ...input } as Prisma.InputJsonValue;
+    const row = await tx.accountSettings.upsert({
+      where: { companyId },
+      create: { companyId, itemSettings },
+      update: { itemSettings },
+    });
+    await tx.accountingAuditEvent.create({
+      data: {
+        companyId,
+        actorUserId: actor.id,
+        eventType: "SETTINGS_CHANGED",
+        entityType: "ACCOUNT_SETTINGS",
+        entityId: companyId,
+        metadata: { sections: ["ITEMS"], before: existing as Prisma.InputJsonValue, after: itemSettings },
+      },
+    });
+    return row;
+  });
 }
 export async function updateItemSettings(raw:unknown){return updateItemSettingsForActor(await requirePermissionForMutation("ACCOUNT_SETTINGS"),raw)}
 

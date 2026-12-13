@@ -1327,7 +1327,7 @@
             "Android code/API",
             "Data and API"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A057-F03",
@@ -1369,7 +1369,7 @@
           "criteria_review_dimensions": [
             "Data and API"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A058-F03",
@@ -1636,8 +1636,8 @@
         }
       ],
       "acceptance_counts": {
-        "COMPLETE — VERIFIED": 44,
-        "ACCEPTANCE EVIDENCE PENDING": 13
+        "COMPLETE — VERIFIED": 46,
+        "ACCEPTANCE EVIDENCE PENDING": 11
       }
     },
     {
@@ -1787,7 +1787,7 @@
             "Permissions and scope",
             "Data and API"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A065-F05",
@@ -2000,8 +2000,8 @@
         }
       ],
       "acceptance_counts": {
-        "COMPLETE — VERIFIED": 41,
-        "ACCEPTANCE EVIDENCE PENDING": 4
+        "COMPLETE — VERIFIED": 42,
+        "ACCEPTANCE EVIDENCE PENDING": 3
       }
     },
     {
@@ -3903,8 +3903,8 @@
     }
   ],
   "outcomes": {
-    "ACCEPTANCE EVIDENCE PENDING": 44,
-    "COMPLETE — VERIFIED": 420,
+    "ACCEPTANCE EVIDENCE PENDING": 41,
+    "COMPLETE — VERIFIED": 423,
     "DEVICE CERTIFICATION DEFERRED": 2
   },
   "validation_runs": {
@@ -5074,6 +5074,87 @@
           "file": "src/lib/account/catalogue-recovery.test.tsx",
           "case": "rejects blank and excessive catalogue names and unit symbols",
           "result_source": "post368-catalogue-unit"
+        }
+      ],
+      "runner_output": "final-regression.md"
+    },
+    "post369-owner": {
+      "application_base": "0254d980a74e5de677a23b750f91024fd97d9486",
+      "source": "focused local Vitest",
+      "passed": 3,
+      "failed": 0,
+      "passing_scenarios": [
+        {
+          "file": "src/lib/account/reports/service-boundaries.test.ts",
+          "case": "separates opening capital, net period capital movement and profit drawings with combined totals",
+          "result_source": "post369-owner"
+        },
+        {
+          "file": "src/lib/account/reports/service-boundaries.test.ts",
+          "case": "rejects a missing or other-company owner before accessing journal totals",
+          "result_source": "post369-owner"
+        },
+        {
+          "file": "src/lib/account/reports/service-boundaries.test.ts",
+          "case": "accepts a company owner and restricts both rows and ledger totals to that owner",
+          "result_source": "post369-owner"
+        }
+      ],
+      "runner_output": "final-regression.md"
+    },
+    "post369-default-unit": {
+      "application_base": "0254d980a74e5de677a23b750f91024fd97d9486",
+      "source": "focused local Vitest",
+      "passed": 6,
+      "failed": 0,
+      "passing_scenarios": [
+        {
+          "file": "src/lib/account/item-settings-save.runtime.test.ts",
+          "case": "preserves conversion metadata and records before/after in the same transaction",
+          "result_source": "post369-default-unit"
+        },
+        {
+          "file": "src/lib/account/item-settings-save.runtime.test.ts",
+          "case": "denies a default unit when item units are disabled before any write",
+          "result_source": "post369-default-unit"
+        },
+        {
+          "file": "src/lib/account/item-settings-save.runtime.test.ts",
+          "case": "round-trips an active company unit and rejects a foreign or inactive choice before writes",
+          "result_source": "post369-default-unit"
+        },
+        {
+          "file": "src/lib/account/item-settings-save.runtime.test.ts",
+          "case": "preserves an unchanged legacy value without introducing a new one",
+          "result_source": "post369-default-unit"
+        },
+        {
+          "file": "src/lib/account/item-settings-save.runtime.test.ts",
+          "case": "denies non-admin settings mutation",
+          "result_source": "post369-default-unit"
+        },
+        {
+          "file": "src/lib/account/item-settings-save.runtime.test.ts",
+          "case": "propagates audit failure through the transaction",
+          "result_source": "post369-default-unit"
+        }
+      ],
+      "runner_output": "final-regression.md"
+    },
+    "post369-default-unit-e2e": {
+      "application_base": "0254d980a74e5de677a23b750f91024fd97d9486",
+      "source": "Chromium and mobile API on isolated local PostgreSQL",
+      "passed": 2,
+      "failed": 0,
+      "passing_scenarios": [
+        {
+          "file": "e2e/a049-a051-expenses.spec.ts",
+          "case": "A057 default unit settings use active company options on Web and Android API",
+          "result_source": "post369-default-unit-e2e",
+          "profiles": [
+            "mobile-chromium",
+            "desktop-chromium"
+          ]
         }
       ],
       "runner_output": "final-regression.md"

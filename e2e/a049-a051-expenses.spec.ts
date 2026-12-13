@@ -2260,6 +2260,100 @@ test("A057 no-op legacy settings save preserves effective defaults and conversio
   });
 });
 
+test("A057 default unit settings use active company options on Web and Android API", async ({
+  page,
+  request,
+}) => {
+  const active = await db.accountUnit.create({
+    data: { companyId, name: "Delivery carton", symbol: "A057BOX" },
+  });
+  const inactive = await db.accountUnit.create({
+    data: {
+      companyId,
+      name: "Retired carton",
+      symbol: "A057OLD",
+      isActive: false,
+    },
+  });
+  await page.goto("/sign-in");
+  await page.getByLabel("Email", { exact: true }).fill(email);
+  await page.getByLabel("Password", { exact: true }).fill(password);
+  await page.getByRole("button", { name: "Sign In", exact: true }).click();
+  await expect(page).toHaveURL(/\/workspace\/account/, { timeout: 20000 });
+
+  await page.goto("/workspace/account/inventory/item-settings");
+  const selector = page.getByLabel("Default Unit", { exact: true });
+  await expect(
+    selector.locator(`option[value="${inactive.symbol}"]`),
+  ).toHaveCount(0);
+  await selector.selectOption(active.symbol);
+  const save = page.getByRole("button", {
+    name: "Save Item Settings",
+    exact: true,
+  });
+  await save.click();
+  await expect(
+    page.getByText("Saved successfully", { exact: true }),
+  ).toBeVisible();
+  await page.reload();
+  await expect(selector).toHaveValue(active.symbol);
+  const unitsEnabled = page.getByRole("checkbox", { name: /Item Units/ });
+  await unitsEnabled.uncheck();
+  await save.click();
+  await expect(
+    page.getByText("Clear the default unit before turning off Item Units."),
+  ).toBeVisible();
+  await unitsEnabled.check();
+
+  const login = await request.post("/api/v1/mobile/auth/login", {
+    data: {
+      identifier: email,
+      password,
+      deviceId: randomUUID(),
+      deviceName: "Unit settings acceptance",
+    },
+  });
+  expect(login.status()).toBe(200);
+  const headers = {
+    authorization: `Bearer ${(await login.json()).accessToken}`,
+  };
+  const settingsResponse = await request.get(
+    "/api/v1/mobile/account/settings",
+    { headers },
+  );
+  expect(settingsResponse.status()).toBe(200);
+  const { settings, defaultItemUnits } = await settingsResponse.json();
+  expect(defaultItemUnits).toContainEqual({
+    name: active.name,
+    symbol: active.symbol,
+  });
+  expect(defaultItemUnits).not.toContainEqual({
+    name: inactive.name,
+    symbol: inactive.symbol,
+  });
+  const endpoint = "/api/v1/mobile/account/settings/item-settings";
+  const invalid = await request.post(endpoint, {
+    headers,
+    data: { ...settings.itemSettings, defaultUnit: inactive.symbol },
+  });
+  expect(invalid.status()).toBe(400);
+  expect((await invalid.json()).code).toBe("INVALID_DEFAULT_UNIT");
+  const disabled = await request.post(endpoint, {
+    headers,
+    data: { ...settings.itemSettings, itemUnits: false },
+  });
+  expect(disabled.status()).toBe(400);
+  expect((await disabled.json()).code).toBe("DEFAULT_UNIT_REQUIRES_ITEM_UNITS");
+  const clear = await request.post(endpoint, {
+    headers,
+    data: { ...settings.itemSettings, defaultUnit: "" },
+  });
+  expect(clear.status()).toBe(200);
+  const reloaded = await request.get("/api/v1/mobile/account/settings", { headers });
+  expect(reloaded.status()).toBe(200);
+  expect((await reloaded.json()).settings.itemSettings.defaultUnit).toBe("");
+});
+
 test("A052 expenses search older rows before pagination and respect selected branch", async ({
   page,
   request,

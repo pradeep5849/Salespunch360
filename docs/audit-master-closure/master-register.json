@@ -4,8 +4,8 @@
   "original_pages": 242,
   "findings": 601,
   "authoritative_current_counts": {
-    "ACCEPTANCE EVIDENCE PENDING": 44,
-    "COMPLETE — VERIFIED": 537,
+    "ACCEPTANCE EVIDENCE PENDING": 41,
+    "COMPLETE — VERIFIED": 540,
     "DEVICE CERTIFICATION DEFERRED": 11,
     "IMPLEMENTATION INCOMPLETE": 1,
     "SUPERSEDED": 4,
@@ -7032,14 +7032,14 @@
       "id": "A057-F02",
       "scope": "A001–A103",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "Web and Android settings use active company unit choices. The shared save rejects invalid new values and a default with Item Units off, while preserving an unchanged legacy value. Chromium, the Android settings API and focused tests verify round-trip and denial behavior.",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -7049,7 +7049,57 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "NOT VERIFIED"
       },
-      "acceptance_batch": "catalogue-stock"
+      "acceptance_batch": "catalogue-stock",
+      "final_acceptance": {
+        "scope_satisfied": "Web and Android settings use active company unit choices. The shared save rejects invalid new values and a default with Item Units off, while preserving an unchanged legacy value. Chromium, the Android settings API and focused tests verify round-trip and denial behavior.",
+        "recorded_evidence": [
+          "src/app/workspace/account/inventory/item-settings/page.tsx",
+          "src/lib/account/settings.ts",
+          "src/lib/mobile/account-administration.ts",
+          "android/app/src/main/java/com/salespunch360/mobile/ui/account/admin/AccountAdministrationScreen.kt"
+        ],
+        "passing_cases": [
+          {
+            "file": "src/lib/account/item-settings-save.runtime.test.ts",
+            "case": "preserves conversion metadata and records before/after in the same transaction",
+            "result_source": "post369-default-unit"
+          },
+          {
+            "file": "src/lib/account/item-settings-save.runtime.test.ts",
+            "case": "denies a default unit when item units are disabled before any write",
+            "result_source": "post369-default-unit"
+          },
+          {
+            "file": "src/lib/account/item-settings-save.runtime.test.ts",
+            "case": "round-trips an active company unit and rejects a foreign or inactive choice before writes",
+            "result_source": "post369-default-unit"
+          },
+          {
+            "file": "src/lib/account/item-settings-save.runtime.test.ts",
+            "case": "preserves an unchanged legacy value without introducing a new one",
+            "result_source": "post369-default-unit"
+          },
+          {
+            "file": "src/lib/account/item-settings-save.runtime.test.ts",
+            "case": "denies non-admin settings mutation",
+            "result_source": "post369-default-unit"
+          },
+          {
+            "file": "src/lib/account/item-settings-save.runtime.test.ts",
+            "case": "propagates audit failure through the transaction",
+            "result_source": "post369-default-unit"
+          },
+          {
+            "file": "e2e/a049-a051-expenses.spec.ts",
+            "case": "A057 default unit settings use active company options on Web and Android API",
+            "result_source": "post369-default-unit-e2e",
+            "profiles": [
+              "mobile-chromium",
+              "desktop-chromium"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "A057-F03",
@@ -7241,14 +7291,14 @@
       "id": "A058-F02",
       "scope": "A001–A103",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "Historical passing Web and mobile API scenarios verify entered inclusive prices, sale discounts, wholesale and saved Purchase pricing. Shared policy cases verify exclusive and inclusive normalization, discount limits, wholesale selection and invoice basis. Document snapshot cases preserve amounts and discounts through changes to item masters.",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -7258,7 +7308,77 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "NOT VERIFIED"
       },
-      "acceptance_batch": "catalogue-stock"
+      "acceptance_batch": "catalogue-stock",
+      "final_acceptance": {
+        "scope_satisfied": "Historical passing Web and mobile API scenarios verify entered inclusive prices, sale discounts, wholesale and saved Purchase pricing. Shared policy cases verify exclusive and inclusive normalization, discount limits, wholesale selection and invoice basis. Document snapshot cases preserve amounts and discounts through changes to item masters.",
+        "recorded_evidence": [
+          "src/lib/account/item-pricing.ts",
+          "src/lib/account/reports/category-trade.ts"
+        ],
+        "passing_cases": [
+          {
+            "file": "e2e/a049-a051-expenses.spec.ts",
+            "case": "A058 entered inclusive pricing and discounts persist through web and native APIs",
+            "profiles": [
+              "desktop-chromium",
+              "mobile-chromium"
+            ],
+            "result_source": "docs/a052-a103/final-test-evidence.json"
+          },
+          {
+            "file": "e2e/a090-settings.spec.ts",
+            "case": "A058 purchase preview resolves inclusive master cost and matches saved draft",
+            "profiles": [
+              "desktop-chromium",
+              "mobile-chromium"
+            ],
+            "result_source": "docs/a052-a103/final-test-evidence.json"
+          },
+          {
+            "file": "e2e/a090-settings.spec.ts",
+            "case": "A058 applied FIXED discount survives a master change and browser duplicate",
+            "profiles": [
+              "desktop-chromium",
+              "mobile-chromium"
+            ],
+            "result_source": "docs/a052-a103/final-test-evidence.json"
+          },
+          {
+            "file": "e2e/a090-settings.spec.ts",
+            "case": "A058 applied PERCENTAGE discount survives a master change and browser duplicate",
+            "profiles": [
+              "desktop-chromium",
+              "mobile-chromium"
+            ],
+            "result_source": "docs/a052-a103/final-test-evidence.json"
+          },
+          {
+            "file": "src/lib/account/item-pricing.test.ts",
+            "case": "normalizes inclusive master prices and retains entered modes and amounts",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/account/item-pricing.test.ts",
+            "case": "keeps exclusive prices and normalizes fixed discounts and wholesale in the entered sale mode",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/account/item-pricing.test.ts",
+            "case": "keeps percentage discounts as percentages",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/account/item-pricing.test.ts",
+            "case": "rejects out-of-bounds discounts and disabled controls",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/account/item-pricing.test.ts",
+            "case": "uses the manually selected wholesale rate and stacks the saved per-unit discount",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          }
+        ]
+      }
     },
     {
       "id": "A058-F03",
@@ -9394,14 +9514,14 @@
       "id": "A065-F04",
       "scope": "A001–A103",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "The two-owner fixture verifies period profit drawings of 5,000 and 3,000 with total 8,000, earlier drawings excluded from period activity, separate capital columns and selected branch predicates. Prior desktop/mobile scenarios verify the owner selector, drilldown, browser CSV, native report API and balanced correction.",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -9411,7 +9531,49 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "NOT VERIFIED"
       },
-      "acceptance_batch": "money-ledger"
+      "acceptance_batch": "money-ledger",
+      "final_acceptance": {
+        "scope_satisfied": "The two-owner fixture verifies period profit drawings of 5,000 and 3,000 with total 8,000, earlier drawings excluded from period activity, separate capital columns and selected branch predicates. Prior desktop/mobile scenarios verify the owner selector, drilldown, browser CSV, native report API and balanced correction.",
+        "recorded_evidence": [
+          "src/lib/account/reports/service.ts",
+          "src/lib/account/reports/service-boundaries.test.ts"
+        ],
+        "passing_cases": [
+          {
+            "file": "src/lib/account/reports/service-boundaries.test.ts",
+            "case": "separates opening capital, net period capital movement and profit drawings with combined totals",
+            "result_source": "post369-owner"
+          },
+          {
+            "file": "src/lib/account/reports/service-boundaries.test.ts",
+            "case": "rejects a missing or other-company owner before accessing journal totals",
+            "result_source": "post369-owner"
+          },
+          {
+            "file": "src/lib/account/reports/service-boundaries.test.ts",
+            "case": "accepts a company owner and restricts both rows and ledger totals to that owner",
+            "result_source": "post369-owner"
+          },
+          {
+            "file": "e2e/a049-a051-expenses.spec.ts",
+            "case": "A065 independent owner identity and capital/profit entries work without user promotion",
+            "profiles": [
+              "desktop-chromium",
+              "mobile-chromium"
+            ],
+            "result_source": "docs/a052-a103/final-test-evidence.json"
+          },
+          {
+            "file": "e2e/a090-settings.spec.ts",
+            "case": "A065 owner correction preserves failed inputs and posts one balanced reversal",
+            "profiles": [
+              "desktop-chromium",
+              "mobile-chromium"
+            ],
+            "result_source": "docs/a052-a103/final-test-evidence.json"
+          }
+        ]
+      }
     },
     {
       "id": "A065-F05",
@@ -11340,7 +11502,7 @@
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "Retained desktop and mobile Chromium results cover groups, count, navigation, empty state, enlarged font, long names and dates. Added the equivalent native viewport and font-scale case for grouped rows, click, balance, date and empty state. Native rendered result remains pending.",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -11350,7 +11512,21 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "NOT VERIFIED"
       },
-      "acceptance_batch": "account-home"
+      "acceptance_batch": "account-home",
+      "current_verification": {
+        "passing_cases": [
+          {
+            "file": "e2e/a090-settings.spec.ts",
+            "case": "A071 Party Home groups rows and preserves long names, dates, scope and empty state",
+            "profiles": [
+              "desktop-chromium",
+              "mobile-chromium"
+            ],
+            "result_source": "docs/a052-a103/final-test-evidence.json"
+          }
+        ],
+        "native_test": "android/app/src/androidTest/java/com/salespunch360/mobile/ui/PartyHomeRenderingTest.kt"
+      }
     },
     {
       "id": "A072-F01",

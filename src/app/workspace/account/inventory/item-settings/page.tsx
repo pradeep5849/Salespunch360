@@ -1,5 +1,5 @@
 import { resolveItemSettings } from "@/lib/account/item-settings-policy";
-import { getAccountSettings } from "@/lib/account/settings";
+import { getItemSettingsData } from "@/lib/account/settings";
 import { updateItemSettingsAction } from "@/app/actions/account-settings";
 import { AccountPageHeader } from "@/components/account/account-shell";
 import {
@@ -57,8 +57,11 @@ const toggles = [
   ],
 ] as const;
 export default async function Page() {
-  const row = await getAccountSettings();
-  const saved = resolveItemSettings(row?.itemSettings);
+  const { settings, units } = await getItemSettingsData();
+  const saved = resolveItemSettings(settings?.itemSettings);
+  const selectedUnit = units.find((unit) =>
+    [unit.symbol, unit.name].some((value) => value.toLowerCase() === saved.defaultUnit.toLowerCase()),
+  );
   return (
     <div className="account-inner-page">
       <AccountPageHeader
@@ -68,6 +71,10 @@ export default async function Page() {
       <SaveFeedbackForm
         action={updateItemSettingsAction}
         className="account-item-settings"
+        errorMessages={{
+          INVALID_DEFAULT_UNIT: "Select an active company unit.",
+          DEFAULT_UNIT_REQUIRES_ITEM_UNITS: "Clear the default unit before turning off Item Units.",
+        }}
       >
         <section>
           <h2>General Items</h2>
@@ -97,12 +104,15 @@ export default async function Page() {
           ))}
           <label>
             Default Unit{" "}
-            <input
-              name="defaultUnit"
-              maxLength={40}
-              defaultValue={String(saved.defaultUnit ?? "")}
-              placeholder="For example, PCS"
-            />
+            <select aria-label="Default Unit" name="defaultUnit" defaultValue={selectedUnit?.symbol ?? saved.defaultUnit}>
+              <option value="">No default unit</option>
+              {saved.defaultUnit && !selectedUnit ? (
+                <option value={saved.defaultUnit}>{saved.defaultUnit} (saved value)</option>
+              ) : null}
+              {units.map((unit) => (
+                <option key={unit.symbol} value={unit.symbol}>{unit.name} ({unit.symbol})</option>
+              ))}
+            </select>
           </label>
           <label>
             Quantity decimal places

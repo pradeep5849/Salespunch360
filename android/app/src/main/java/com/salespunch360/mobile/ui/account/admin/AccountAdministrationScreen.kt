@@ -129,7 +129,22 @@ private fun ItemSettingsView(data:JsonElement,vm:AccountAdministrationViewModel)
     var barcode by remember(saved){mutableStateOf(bool("barcodeScanning",false))}
     var stock by remember(saved){mutableStateOf(bool("stockMaintenance",true))}
     var units by remember(saved){mutableStateOf(bool("itemUnits",true))}
-    var defaultUnit by remember(saved){mutableStateOf(saved?.get("defaultUnit")?.jsonPrimitive?.content.orEmpty())}
+    val savedUnit = saved?.get("defaultUnit")?.jsonPrimitive?.content.orEmpty()
+    val companyUnits = (data.jsonObject["defaultItemUnits"] as? JsonArray).orEmpty().mapNotNull { option ->
+        val symbol = option.jsonObject["symbol"]?.jsonPrimitive?.contentOrNull ?: return@mapNotNull null
+        val name = option.jsonObject["name"]?.jsonPrimitive?.contentOrNull ?: symbol
+        symbol to name
+    }
+    val selectedUnit = companyUnits.firstOrNull { (symbol, name) ->
+        symbol.equals(savedUnit, ignoreCase = true) || name.equals(savedUnit, ignoreCase = true)
+    }?.first ?: savedUnit
+    val unitOptions = buildList {
+        add("" to "No default unit")
+        if (savedUnit.isNotBlank() && companyUnits.none { it.first == selectedUnit })
+            add(savedUnit to "$savedUnit (saved value)")
+        addAll(companyUnits.map { (symbol, name) -> symbol to "$name ($symbol)" })
+    }
+    var defaultUnit by remember(saved, selectedUnit) { mutableStateOf(selectedUnit) }
     var category by remember(saved){mutableStateOf(bool("itemCategory",true))}
     var partyRate by remember(saved){mutableStateOf(bool("partyWiseRate",true))}
     var wholesale by remember(saved){mutableStateOf(bool("wholesalePrice",true))}
@@ -167,7 +182,9 @@ private fun ItemSettingsView(data:JsonElement,vm:AccountAdministrationViewModel)
         item{SwitchRow("Manufacturing",false,enabled=false){}}
         item{SwitchRow("Item Units",units){units=it;if(!it)defaultUnit=""}}
         item{
-            OutlinedTextField(defaultUnit,{if(it.length<=40)defaultUnit=it},label={Text("Default Unit")},placeholder={Text("For example, PCS")},enabled=units,modifier=Modifier.fillMaxWidth(),singleLine=true)
+            if (units) {
+                SelectField("Default Unit", defaultUnit, unitOptions) { defaultUnit = it }
+            }
         }
         item{SwitchRow("Item Category",category){category=it}}
         item{SwitchRow("Party wise item rate",partyRate){partyRate=it}}

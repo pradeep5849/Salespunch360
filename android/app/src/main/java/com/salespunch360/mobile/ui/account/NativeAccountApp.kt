@@ -351,18 +351,8 @@ private fun AccountHomeScreen(
                 }
             }else{
                 item{
-                    val parties=home?.parties.orEmpty()
-                    Surface(Modifier.fillMaxWidth(),shape=RoundedCornerShape(12.dp),color=Color.White,border=androidx.compose.foundation.BorderStroke(1.dp,Color(0xFFD8DDE5))){
-                        Column{
-                            if(parties.isEmpty())Text("No parties found",Modifier.padding(20.dp))
-                            parties.forEachIndexed{index,party->
-                                Row(Modifier.fillMaxWidth().clickable{navigate("/workspace/account/customers?q=${Uri.encode(party.name)}")}.padding(16.dp),horizontalArrangement=Arrangement.spacedBy(12.dp),verticalAlignment=Alignment.CenterVertically){
-                                    Column(Modifier.weight(1f)){Text(party.name,fontWeight=FontWeight.SemiBold);Text("Last activity ${accountDate(party.lastActivity)}",style=MaterialTheme.typography.bodySmall,color=Color(0xFF596579))}
-                                    Text(formatMetric(party.balance,"MONEY"),Modifier.weight(.7f),fontWeight=FontWeight.Bold,textAlign=androidx.compose.ui.text.style.TextAlign.End)
-                                }
-                                if(index<parties.lastIndex)HorizontalDivider(color=Color(0xFFE2E8F0))
-                            }
-                        }
+                    AccountHomeParties(home?.parties.orEmpty()) { party ->
+                        navigate("/workspace/account/customers?q=${Uri.encode(party.name)}")
                     }
                 }
             }
@@ -380,6 +370,46 @@ private fun AccountHomeScreen(
     }
     if(addLauncherOpen) AddTransactionLauncher(launcher,onDismiss={addLauncherOpen=false}){path->addLauncherOpen=false;navigate(path)}
     moreContext?.let{kind->ModalBottomSheet(onDismissRequest={moreContext=null},dragHandle=null){Column(Modifier.fillMaxWidth().padding(bottom=24.dp)){Row(Modifier.fillMaxWidth().padding(16.dp),horizontalArrangement=Arrangement.SpaceBetween,verticalAlignment=Alignment.CenterVertically){Text("More Options",style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.Bold);IconButton(onClick={moreContext=null}){Icon(Icons.Default.Close,"Close")}};(if(kind=="transaction")transactionMore else partyMore).forEach{option->ListItem(headlineContent={Text(option.first)},leadingContent={Icon(Icons.Default.Apps,null)},modifier=Modifier.clickable(enabled=option.second.isNotBlank()){moreContext=null;navigate(option.second)});HorizontalDivider()}}}}
+}
+
+@Composable
+internal fun AccountHomeParties(
+    parties: List<com.salespunch360.mobile.data.AccountHomeParty>,
+    onPartyClick: (com.salespunch360.mobile.data.AccountHomeParty) -> Unit,
+) {
+    Surface(
+        Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(12.dp),
+        color = Color.White,
+        border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFFD8DDE5)),
+    ) {
+        Column {
+            if (parties.isEmpty()) Text("No parties found", Modifier.padding(20.dp))
+            parties.forEachIndexed { index, party ->
+                Row(
+                    Modifier.fillMaxWidth().clickable { onPartyClick(party) }.padding(16.dp),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Column(Modifier.weight(1f)) {
+                        Text(party.name, fontWeight = FontWeight.SemiBold)
+                        Text(
+                            "Last activity ${accountDate(party.lastActivity)}",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = Color(0xFF596579),
+                        )
+                    }
+                    Text(
+                        formatMetric(party.balance, "MONEY"),
+                        Modifier.weight(.7f),
+                        fontWeight = FontWeight.Bold,
+                        textAlign = androidx.compose.ui.text.style.TextAlign.End,
+                    )
+                }
+                if (index < parties.lastIndex) HorizontalDivider(color = Color(0xFFE2E8F0))
+            }
+        }
+    }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
