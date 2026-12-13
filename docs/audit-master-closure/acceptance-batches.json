@@ -820,7 +820,7 @@
             "Android code/API",
             "Data and API"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A049-F08",
@@ -1034,7 +1034,7 @@
           "criteria_review_dimensions": [
             "Web"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A052-F11",
@@ -1115,7 +1115,7 @@
           "criteria_review_dimensions": [
             "Web"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A053-F09",
@@ -1136,7 +1136,7 @@
           "criteria_review_dimensions": [
             "Web"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A053-F12",
@@ -1191,8 +1191,8 @@
         }
       ],
       "acceptance_counts": {
-        "COMPLETE — VERIFIED": 34,
-        "ACCEPTANCE EVIDENCE PENDING": 18
+        "COMPLETE — VERIFIED": 38,
+        "ACCEPTANCE EVIDENCE PENDING": 14
       }
     },
     {
@@ -3904,8 +3904,8 @@
     }
   ],
   "outcomes": {
-    "ACCEPTANCE EVIDENCE PENDING": 64,
-    "COMPLETE — VERIFIED": 400,
+    "ACCEPTANCE EVIDENCE PENDING": 60,
+    "COMPLETE — VERIFIED": 404,
     "DEVICE CERTIFICATION DEFERRED": 2
   },
   "validation_runs": {
@@ -4695,6 +4695,107 @@
           "file": "src/lib/account/implementation.integration.test.ts",
           "case": "A051 and A053 enforce expense entry and recurrence project scope for each role",
           "result_source": "post356-project-expense"
+        }
+      ],
+      "runner_output": "final-regression.md"
+    },
+    "post357-recurring-form": {
+      "application_base": "181659d9e7f3018c5ead41fa40f93af92b13a305",
+      "source": "Chromium against isolated local PostgreSQL",
+      "passed": 2,
+      "failed": 0,
+      "passing_scenarios": [
+        {
+          "file": "e2e/a049-a051-expenses.spec.ts",
+          "case": "A053 recurring form announces field errors and keeps the draft through retry",
+          "profiles": [
+            "desktop-chromium",
+            "mobile-chromium"
+          ],
+          "result_source": "post357-recurring-form"
+        }
+      ],
+      "runner_output": "final-regression.md"
+    },
+    "post357-recurring-reflow": {
+      "application_base": "181659d9e7f3018c5ead41fa40f93af92b13a305",
+      "source": "Chromium at 320 CSS pixels",
+      "passed": 1,
+      "failed": 0,
+      "passing_scenarios": [
+        {
+          "file": "e2e/a049-a051-expenses.spec.ts",
+          "case": "A053 keeps recurring form controls in reach at 320 CSS pixels",
+          "profiles": [
+            "desktop-chromium"
+          ],
+          "result_source": "post357-recurring-reflow"
+        }
+      ],
+      "runner_output": "final-regression.md"
+    },
+    "post357-expense-list": {
+      "application_base": "181659d9e7f3018c5ead41fa40f93af92b13a305",
+      "source": "Chromium against isolated local PostgreSQL",
+      "passed": 2,
+      "failed": 0,
+      "passing_scenarios": [
+        {
+          "file": "e2e/a049-a051-expenses.spec.ts",
+          "case": "A052 exposes the expense list and totals at keyboard and narrow layouts",
+          "profiles": [
+            "desktop-chromium",
+            "mobile-chromium"
+          ],
+          "result_source": "post357-expense-list"
+        }
+      ],
+      "runner_output": "final-regression.md"
+    },
+    "post357-validation": {
+      "application_base": "181659d9e7f3018c5ead41fa40f93af92b13a305",
+      "source": "Vitest against isolated local PostgreSQL",
+      "passed": 1,
+      "failed": 0,
+      "passing_scenarios": [
+        {
+          "file": "src/lib/account/implementation.integration.test.ts",
+          "case": "A053 rejects invalid recurring fields and unauthorized scope before creating a schedule",
+          "result_source": "post357-validation"
+        }
+      ],
+      "runner_output": "final-regression.md"
+    },
+    "post357-attachment": {
+      "application_base": "181659d9e7f3018c5ead41fa40f93af92b13a305",
+      "source": "Focused Vitest route cases",
+      "passed": 5,
+      "failed": 0,
+      "passing_scenarios": [
+        {
+          "file": "src/app/api/expense-attachments/[id]/route.test.ts",
+          "case": "returns a private protected attachment with a safe Unicode filename",
+          "result_source": "post357-attachment"
+        },
+        {
+          "file": "src/app/api/expense-attachments/[id]/route.test.ts",
+          "case": "denies foreign attachments without exposing storage keys",
+          "result_source": "post357-attachment"
+        },
+        {
+          "file": "src/app/api/expense-attachments/[id]/route.test.ts",
+          "case": "keeps storage failures recoverable and private",
+          "result_source": "post357-attachment"
+        },
+        {
+          "file": "src/app/api/v1/mobile/account/expense-attachments/[id]/route.test.ts",
+          "case": "downloads scoped Unicode expense evidence privately with bytes intact",
+          "result_source": "post357-attachment"
+        },
+        {
+          "file": "src/app/api/v1/mobile/account/expense-attachments/[id]/route.test.ts",
+          "case": "returns a private denial without revealing the attachment",
+          "result_source": "post357-attachment"
         }
       ],
       "runner_output": "final-regression.md"

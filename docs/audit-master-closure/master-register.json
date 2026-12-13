@@ -4,8 +4,8 @@
   "original_pages": 242,
   "findings": 601,
   "authoritative_current_counts": {
-    "ACCEPTANCE EVIDENCE PENDING": 64,
-    "COMPLETE — VERIFIED": 517,
+    "ACCEPTANCE EVIDENCE PENDING": 60,
+    "COMPLETE — VERIFIED": 521,
     "DEVICE CERTIFICATION DEFERRED": 11,
     "IMPLEMENTATION INCOMPLETE": 1,
     "SUPERSEDED": 4,
@@ -3695,14 +3695,14 @@
       "id": "A049-F07",
       "scope": "A001–A103",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "Authenticated desktop and mobile-Web browsers previously verified upload, exact download bytes and recorded expense history. Both endpoints now share a Unicode-safe and uncached response. Focused mobile tests cover private authorized bytes and controlled denial. Web and native render actor/date from the same consistently ordered scoped history, with retained PostgreSQL evidence for persisted actor and reason.",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -3712,7 +3712,56 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "NOT VERIFIED"
       },
-      "acceptance_batch": "expenses"
+      "acceptance_batch": "expenses",
+      "final_acceptance": {
+        "scope_satisfied": "Authenticated desktop and mobile-Web browsers previously verified upload, exact download bytes and recorded expense history. Both endpoints now share a Unicode-safe and uncached response. Focused mobile tests cover private authorized bytes and controlled denial. Web and native render actor/date from the same consistently ordered scoped history, with retained PostgreSQL evidence for persisted actor and reason.",
+        "recorded_evidence": [
+          "src/lib/account/expenses.ts",
+          "src/lib/account/expense-attachment-response.ts",
+          "android/app/src/main/java/com/salespunch360/mobile/ui/account/expense/ExpenseScreen.kt"
+        ],
+        "passing_cases": [
+          {
+            "file": "e2e/a049-a051-expenses.spec.ts",
+            "case": "expense inline category, paid Save & New, review rejection and detail work at this viewport",
+            "profiles": [
+              "desktop-chromium",
+              "mobile-chromium"
+            ],
+            "result_source": "docs/a052-a103/final-test-evidence.json"
+          },
+          {
+            "file": "src/lib/account/implementation.integration.test.ts",
+            "case": "A042/A045/A046 real PostgreSQL integrity retains rejection reason and actor/time and denies non-admin approval",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/app/api/expense-attachments/[id]/route.test.ts",
+            "case": "returns a private protected attachment with a safe Unicode filename",
+            "result_source": "post357-attachment"
+          },
+          {
+            "file": "src/app/api/expense-attachments/[id]/route.test.ts",
+            "case": "denies foreign attachments without exposing storage keys",
+            "result_source": "post357-attachment"
+          },
+          {
+            "file": "src/app/api/expense-attachments/[id]/route.test.ts",
+            "case": "keeps storage failures recoverable and private",
+            "result_source": "post357-attachment"
+          },
+          {
+            "file": "src/app/api/v1/mobile/account/expense-attachments/[id]/route.test.ts",
+            "case": "downloads scoped Unicode expense evidence privately with bytes intact",
+            "result_source": "post357-attachment"
+          },
+          {
+            "file": "src/app/api/v1/mobile/account/expense-attachments/[id]/route.test.ts",
+            "case": "returns a private denial without revealing the attachment",
+            "result_source": "post357-attachment"
+          }
+        ]
+      }
     },
     {
       "id": "A049-F08",
@@ -5292,14 +5341,14 @@
       "id": "A052-F08",
       "scope": "A001–A103",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "Desktop and mobile Chromium verified one main landmark, Axe checks for empty and populated lists, named amount and column semantics, keyboard entry into the scrollable region and activation order, and a 320 CSS pixel layout. Previous aggregate evidence establishes exact posted category totals available in the overview.",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -5309,7 +5358,30 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "NOT VERIFIED"
       },
-      "acceptance_batch": "expenses"
+      "acceptance_batch": "expenses",
+      "final_acceptance": {
+        "scope_satisfied": "Desktop and mobile Chromium verified one main landmark, Axe checks for empty and populated lists, named amount and column semantics, keyboard entry into the scrollable region and activation order, and a 320 CSS pixel layout. Previous aggregate evidence establishes exact posted category totals available in the overview.",
+        "recorded_evidence": [
+          "src/app/workspace/account/expenses/page.tsx",
+          "src/components/account/expense-overview.tsx"
+        ],
+        "passing_cases": [
+          {
+            "file": "e2e/a049-a051-expenses.spec.ts",
+            "case": "A052 exposes the expense list and totals at keyboard and narrow layouts",
+            "profiles": [
+              "desktop-chromium",
+              "mobile-chromium"
+            ],
+            "result_source": "post357-expense-list"
+          },
+          {
+            "file": "src/lib/account/expense-summary.integration.test.ts",
+            "case": "A052 posted expense/income aggregate on isolated PostgreSQL reconciles exact P&L including reversal while excluding draft, tax assets and loan principal",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          }
+        ]
+      }
     },
     {
       "id": "A052-F09",
@@ -5843,14 +5915,14 @@
       "id": "A053-F08",
       "scope": "A001–A103",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "New isolated PostgreSQL evidence covers nonpositive and oversized amounts, invalid calendar input, unavailable category, and branch denial without a schedule write. Desktop and mobile browser cases cover accessible error focus, preserved other input, connection interruption, retry, and one confirmed saved schedule.",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -5860,7 +5932,30 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "NOT VERIFIED"
       },
-      "acceptance_batch": "expenses"
+      "acceptance_batch": "expenses",
+      "final_acceptance": {
+        "scope_satisfied": "New isolated PostgreSQL evidence covers nonpositive and oversized amounts, invalid calendar input, unavailable category, and branch denial without a schedule write. Desktop and mobile browser cases cover accessible error focus, preserved other input, connection interruption, retry, and one confirmed saved schedule.",
+        "recorded_evidence": [
+          "src/lib/account/expenses.ts",
+          "src/components/account/recurring-expense-form.tsx"
+        ],
+        "passing_cases": [
+          {
+            "file": "e2e/a049-a051-expenses.spec.ts",
+            "case": "A053 recurring form announces field errors and keeps the draft through retry",
+            "profiles": [
+              "desktop-chromium",
+              "mobile-chromium"
+            ],
+            "result_source": "post357-recurring-form"
+          },
+          {
+            "file": "src/lib/account/implementation.integration.test.ts",
+            "case": "A053 rejects invalid recurring fields and unauthorized scope before creating a schedule",
+            "result_source": "post357-validation"
+          }
+        ]
+      }
     },
     {
       "id": "A053-F09",
@@ -5967,14 +6062,14 @@
       "id": "A053-F11",
       "scope": "A001–A103",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "Recurring controls have stable accessible names and associated invalid field descriptions under one landmark. Both Chromium profiles checked keyboard access, browser accessible descriptions and Axe results in empty and validation-error states. The archived populated schedule Axe result and a new 320 CSS pixel layout check cover populated and narrow presentation.",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -5984,7 +6079,42 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "NOT VERIFIED"
       },
-      "acceptance_batch": "expenses"
+      "acceptance_batch": "expenses",
+      "final_acceptance": {
+        "scope_satisfied": "Recurring controls have stable accessible names and associated invalid field descriptions under one landmark. Both Chromium profiles checked keyboard access, browser accessible descriptions and Axe results in empty and validation-error states. The archived populated schedule Axe result and a new 320 CSS pixel layout check cover populated and narrow presentation.",
+        "recorded_evidence": [
+          "src/components/account/recurring-expense-form.tsx",
+          "src/app/workspace/account/expenses/recurring/page.tsx"
+        ],
+        "passing_cases": [
+          {
+            "file": "e2e/a049-a051-expenses.spec.ts",
+            "case": "A053 recurring form announces field errors and keeps the draft through retry",
+            "profiles": [
+              "desktop-chromium",
+              "mobile-chromium"
+            ],
+            "result_source": "post357-recurring-form"
+          },
+          {
+            "file": "e2e/a049-a051-expenses.spec.ts",
+            "case": "A053 keeps recurring form controls in reach at 320 CSS pixels",
+            "profiles": [
+              "desktop-chromium"
+            ],
+            "result_source": "post357-recurring-reflow"
+          },
+          {
+            "file": "e2e/a049-a051-expenses.spec.ts",
+            "case": "A053 recurring schedules retain inputs, reject premature bills and replay the requested occurrence",
+            "profiles": [
+              "desktop-chromium",
+              "mobile-chromium"
+            ],
+            "result_source": "docs/a052-a103/final-test-evidence.json"
+          }
+        ]
+      }
     },
     {
       "id": "A053-F12",

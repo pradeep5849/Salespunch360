@@ -1471,8 +1471,18 @@ const templateInput = z
     categoryId: z.string().guid(),
     frequency: z.nativeEnum(RecurringFrequency),
     creationRequestKey: z.string().guid(),
-    nextDueDate: z.string().transform((value) => parseIndiaBusinessDate(value)),
-    amount: money.refine((v) => new D(v).gt(0), "Amount must be positive"),
+    nextDueDate: z.string().transform((value, context) => {
+      try {
+        return parseIndiaBusinessDate(value);
+      } catch {
+        context.addIssue({ code: "custom", message: "Choose a valid first due date." });
+        return z.NEVER;
+      }
+    }),
+    amount: z.string().refine(
+      (value) => money.safeParse(value).success && new D(value).gt(0),
+      "Enter a positive amount with up to 16 digits before and two digits after the decimal.",
+    ),
   })
   .strict();
 function recurringCreationHash(input: {

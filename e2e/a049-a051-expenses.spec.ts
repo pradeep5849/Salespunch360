@@ -968,6 +968,177 @@ test("A109 transaction chooser contains keyboard focus and returns it to the lau
   await expect(launcher).toBeFocused();
 });
 
+networkTest(
+  "A053 recurring form announces field errors and keeps the draft through retry",
+  async ({ page }) => {
+    await page.goto("/sign-in");
+    await page.getByLabel("Email", { exact: true }).fill(email);
+    await page.getByLabel("Password", { exact: true }).fill(password);
+    await page.getByRole("button", { name: "Sign In", exact: true }).click();
+    await expect(page).toHaveURL(/\/workspace\/account/);
+    await page.goto("/workspace/account/expenses/recurring");
+    await expect(page.getByRole("main")).toHaveCount(1);
+    await expect(page.getByText("No recurring schedules yet.")).toBeVisible();
+    expect(
+      (await new AxeBuilder({ page }).include("main").analyze()).violations,
+    ).toEqual([]);
+
+    const toggle = page.getByText("Create recurring schedule", { exact: true });
+    await toggle.focus();
+    await page.keyboard.press("Enter");
+    const form = page.locator("form").filter({
+      has: page.getByRole("button", { name: "Create schedule", exact: true }),
+    });
+    await expect(form.getByLabel("Branch", { exact: true })).toBeHidden();
+    const category = form.getByLabel("Expense category", { exact: true });
+    await expect(category).toBeEnabled();
+    await page.keyboard.press("Tab");
+    await expect(category).toBeFocused();
+    for (const label of [
+      "Expense category",
+      "Project",
+      "Frequency",
+      "First due date",
+      "Amount",
+    ]) {
+      await expect(form.getByLabel(label, { exact: true })).toBeVisible();
+    }
+    const date = form.getByLabel("First due date", { exact: true });
+    const amount = form.getByLabel("Amount", { exact: true });
+    const submit = form.getByRole("button", {
+      name: "Create schedule",
+      exact: true,
+    });
+    await date.fill("2026-06-15");
+    for (const blocked of ["-1", "0"]) {
+      await amount.fill(blocked);
+      expect(
+        await amount.evaluate(
+          (element: HTMLInputElement) => element.validity.rangeUnderflow,
+        ),
+      ).toBe(true);
+    }
+    await amount.fill("10000000000000000");
+    await submit.click();
+    await expect(amount).toHaveAttribute("aria-invalid", "true");
+    await expect(amount).toHaveAccessibleDescription(/up to 16 digits/);
+    await expect(amount).toBeFocused();
+    await expect(date).toHaveValue("2026-06-15");
+    expect(
+      (await new AxeBuilder({ page }).include("main").analyze()).violations,
+    ).toEqual([]);
+    await amount.fill("25.10");
+    const interrupt = async (route: import("@playwright/test").Route) => {
+      if (
+        route.request().method() === "POST" &&
+        route.request().headers()["next-action"]
+      ) {
+        await route.abort("internetdisconnected");
+        return;
+      }
+      await route.continue();
+    };
+    const recurringPath = "**/workspace/account/expenses/recurring";
+    await page.route(recurringPath, interrupt);
+    await submit.click();
+    await expect(form.getByRole("alert")).toHaveText(/Connection interrupted/);
+    await expect(amount).toHaveValue("25.10");
+    await expect(date).toHaveValue("2026-06-15");
+    await page.unroute(recurringPath, interrupt);
+    await submit.click();
+    await expect(form.getByRole("status")).toHaveText(
+      "Recurring schedule saved.",
+    );
+    await expect
+      .poll(() => db.recurringExpenseTemplate.count({ where: { companyId } }))
+      .toBe(1);
+  },
+);
+
+test("A053 keeps recurring form controls in reach at 320 CSS pixels", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 650 });
+  await page.goto("/sign-in");
+  await page.getByLabel("Email", { exact: true }).fill(email);
+  await page.getByLabel("Password", { exact: true }).fill(password);
+  await page.getByRole("button", { name: "Sign In", exact: true }).click();
+  await expect(page).toHaveURL(/\/workspace\/account/);
+  await page.goto("/workspace/account/expenses/recurring");
+  await page.getByText("Create recurring schedule", { exact: true }).click();
+  const create = page.getByRole("button", { name: "Create schedule", exact: true });
+  await create.scrollIntoViewIfNeeded();
+  const form = page.locator("form").filter({ has: create });
+  expect(await form.evaluate((element) => element.scrollWidth <= element.clientWidth + 1)).toBe(true);
+  await expect(create).toBeInViewport();
+});
+
+test("A052 exposes the expense list and totals at keyboard and narrow layouts", async ({
+  page,
+}) => {
+  await page.goto("/sign-in");
+  await page.getByLabel("Email", { exact: true }).fill(email);
+  await page.getByLabel("Password", { exact: true }).fill(password);
+  await page.getByRole("button", { name: "Sign In", exact: true }).click();
+  await expect(page).toHaveURL(/\/workspace\/account/);
+  const path = `/workspace/account/expenses?branchId=${branchId}`;
+  await page.goto(path);
+  await expect(page.getByRole("main")).toHaveCount(1);
+  await expect(page.getByRole("status")).toContainText(
+    "No expenses have been recorded",
+  );
+  expect(
+    (await new AxeBuilder({ page }).include("main").analyze()).violations,
+  ).toEqual([]);
+
+  await db.expenseTransaction.create({
+    data: {
+      companyId,
+      branchId,
+      categoryId: expenseCategory,
+      createdById: userId,
+      transactionNumber: "EXP-KEYBOARD",
+      type: "OFFICE_EXPENSE",
+      transactionDate: new Date("2026-06-15"),
+      taxableAmount: "25.10",
+      totalAmount: "25.10",
+    },
+  });
+  await page.reload();
+  const region = page.getByRole("region", {
+    name: "Expense transactions",
+    exact: true,
+  });
+  const link = region.getByRole("link", { name: "EXP-KEYBOARD", exact: true });
+  await expect(page.getByRole("main")).toHaveCount(1);
+  await expect(
+    region.getByRole("columnheader").filter({ visible: true }),
+  ).toHaveText(["Number", "Type", "Date", "Status", "Amount"]);
+  await expect(region.getByRole("cell", { name: /25\.10/ })).toBeVisible();
+  await expect(
+    page
+      .getByRole("region", { name: "Expense overview" })
+      .getByText("Total Expense"),
+  ).toBeVisible();
+  await page
+    .getByRole("button", { name: "Apply filters", exact: true })
+    .focus();
+  await page.keyboard.press("Tab");
+  await expect(region).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(link).toBeFocused();
+
+  await page.setViewportSize({ width: 320, height: 650 });
+  await expect(region).toBeVisible();
+  expect(
+    await region.evaluate(
+      (element) =>
+        element.getBoundingClientRect().right <= window.innerWidth + 1,
+    ),
+  ).toBe(true);
+  expect(
+    (await new AxeBuilder({ page }).include("main").analyze()).violations,
+  ).toEqual([]);
+});
+
 test("A055 active items sum every warehouse and support accessible bulk activation", async ({
   page,
   request,

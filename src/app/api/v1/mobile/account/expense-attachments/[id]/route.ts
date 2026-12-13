@@ -1,3 +1,4 @@
+import { expenseAttachmentResponse } from "@/lib/account/expense-attachment-response";
 import { authenticateMobileToken } from "@/lib/mobile/auth";
 import { mobileExpenseDownload } from "@/lib/mobile/account-expenses";
 import {
@@ -11,17 +12,13 @@ export async function GET(r: Request, c: { params: Promise<{ id: string }> }) {
       await authenticateMobileToken(r.headers.get("authorization")),
       (await c.params).id,
     );
-    return new Response(new Uint8Array(x.data), {
-      headers: {
-        "Content-Type": x.mimeType,
-        "Content-Disposition": `attachment; filename="${x.name.replace(/["\\]/g, "_")}"`,
-      },
-    });
+    return expenseAttachmentResponse(x);
   } catch (e) {
-    return (
+    const response =
       mobileUnauthorized(e) ??
       mobileAuthorizationFailure(e) ??
-      mobileUnexpected("MOBILE_EXPENSE_DOWNLOAD", e)
-    );
+      mobileUnexpected("MOBILE_EXPENSE_DOWNLOAD", e);
+    response.headers.set("Cache-Control", "private, no-store");
+    return response;
   }
 }

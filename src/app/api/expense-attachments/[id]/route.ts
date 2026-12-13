@@ -1,3 +1,4 @@
+import { expenseAttachmentResponse } from "@/lib/account/expense-attachment-response";
 import { downloadExpenseAttachment } from "@/lib/account/expenses";
 import { AuthorizationError } from "@/lib/auth/authorization";
 import { isRedirectError } from "next/dist/client/components/redirect-error";
@@ -7,14 +8,7 @@ export async function GET(
 ) {
   try {
     const row = await downloadExpenseAttachment((await params).id);
-    return new Response(new Uint8Array(row.data), {
-      headers: {
-        "Content-Type": row.mimeType,
-        "Content-Disposition": `attachment; filename*=UTF-8''${encodeURIComponent(row.name)}`,
-        "Cache-Control": "private, no-store",
-        "X-Content-Type-Options": "nosniff",
-      },
-    });
+    return expenseAttachmentResponse(row);
   } catch (error) {
     if (isRedirectError(error)) throw error;
     const forbidden =
