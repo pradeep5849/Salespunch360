@@ -10,9 +10,14 @@ import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.*
 import kotlinx.serialization.json.*
 
-data class AssetState(val capitalSummary:JsonObject?=null,val capitalLoading:Boolean=false,val capitalError:String?=null,val hasMore:Boolean=false,val loading:Boolean=false,val saving:Boolean=false,val query:String="",val status:String?=null,val rows:List<JsonObject> = emptyList(),val options:JsonObject=buildJsonObject{},val detail:JsonObject?=null,val editing:JsonObject?=null,val error:String?=null,val message:String?=null)
-class AccountAssetViewModel(app:Application):AndroidViewModel(app){
- private val api=ApiClient(SecureSession(app))
+data class AssetState(val capitalSummary:JsonObject?=null,val capitalLoading:Boolean=false,val capitalError:String?=null,val hasMore:Boolean=false,val loading:Boolean=false,val saving:Boolean=false,val query:String="",val status:String?=null,val rows:List<JsonObject> = emptyList(),val options:JsonObject=buildJsonObject{},val detail:JsonObject?=null,val editing:JsonObject?=null,val error:String?=null,val message:String?=null){
+ val canCreate: Boolean get() = options.isNotEmpty() && !saving
+ val showEmpty: Boolean get() = options.isNotEmpty() && !loading && error == null && rows.isEmpty()
+}
+class AccountAssetViewModel @JvmOverloads constructor(
+ app: Application,
+ private val api: ApiClient = ApiClient(SecureSession(app)),
+):AndroidViewModel(app){
  private val _state=MutableStateFlow(AssetState())
  val state:StateFlow<AssetState> = _state
  private var loadJob:Job?=null
@@ -29,18 +34,22 @@ class AccountAssetViewModel(app:Application):AndroidViewModel(app){
  private suspend fun fetch(){
   _state.value=_state.value.copy(loading=true,error=null)
   try{
-   val options=if(_state.value.options.isEmpty())api.assetOptions() else _state.value.options
+   if (_state.value.options.isEmpty()) {
+    val options = api.assetOptions()
+    currentCoroutineContext().ensureActive()
+    _state.value = _state.value.copy(options = options)
+   }
    val page=api.assetsPage(_state.value.query,_state.value.status)
    val rows=page.array("items").map{it.jsonObject}
    currentCoroutineContext().ensureActive()
-   _state.value=_state.value.copy(loading=false,options=options,rows=rows,hasMore=page["hasMore"]?.jsonPrimitive?.booleanOrNull==true)
-  }catch(e:CancellationException){throw e}catch(e:Exception){fail(e)}
+   _state.value=_state.value.copy(loading=false,rows=rows,hasMore=page["hasMore"]?.jsonPrimitive?.booleanOrNull==true)
+  }catch(e:CancellationException){throw e}catch(e:Exception){listFailed(e)}
  }
- fun more(){if(_state.value.loading||!_state.value.hasMore)return;loadJob?.cancel();loadJob=viewModelScope.launch{_state.value=_state.value.copy(loading=true);try{val page=api.assetsPage(_state.value.query,_state.value.status,_state.value.rows.size);currentCoroutineContext().ensureActive();_state.value=_state.value.copy(loading=false,rows=(_state.value.rows+page.array("items").map{it.jsonObject}).distinctBy{it.str("id")},hasMore=page["hasMore"]?.jsonPrimitive?.booleanOrNull==true)}catch(e:CancellationException){throw e}catch(e:Exception){fail(e)}}}
- fun search(q:String){_state.value=_state.value.copy(query=q);loadJob?.cancel();loadJob=viewModelScope.launch{delay(250);fetch()}}
+ fun more(){if(_state.value.loading||!_state.value.hasMore)return;loadJob?.cancel();loadJob=viewModelScope.launch{_state.value=_state.value.copy(loading=true,error=null);try{val page=api.assetsPage(_state.value.query,_state.value.status,_state.value.rows.size);currentCoroutineContext().ensureActive();_state.value=_state.value.copy(loading=false,rows=(_state.value.rows+page.array("items").map{it.jsonObject}).distinctBy{it.str("id")},hasMore=page["hasMore"]?.jsonPrimitive?.booleanOrNull==true)}catch(e:CancellationException){throw e}catch(e:Exception){listFailed(e)}}}
+ fun search(q:String){_state.value=_state.value.copy(query=q,loading=true);loadJob?.cancel();loadJob=viewModelScope.launch{delay(250);fetch()}}
  fun filter(s:String?){_state.value=_state.value.copy(status=s);load()}
  fun createForBranch(branch:String?){create();if(branch!=null&&_state.value.options.array("branches").any{it.str("id")==branch}){val entry=_state.value.editing?:return;_state.value=_state.value.copy(editing=JsonObject(entry+mapOf("branchId" to JsonPrimitive(branch))))}}
- fun create(){if(_state.value.saving)return;_state.value=_state.value.copy(detail=null,editing=buildJsonObject{put("requestKey",java.util.UUID.randomUUID().toString())},error=null)}
+ fun create(){if(!_state.value.canCreate)return;_state.value=_state.value.copy(detail=null,editing=buildJsonObject{put("requestKey",java.util.UUID.randomUUID().toString())},error=null)}
  fun edit(){if(!_state.value.saving)_state.value=_state.value.copy(editing=_state.value.detail?.get("asset")?.jsonObject?.let{asset->JsonObject(asset+mapOf("customValues" to (_state.value.detail?.get("customValues")?:buildJsonObject{})))},error=null)}
  fun close(){if(!_state.value.saving){detailJob?.cancel();_state.value=_state.value.copy(detail=null,editing=null)}}
  fun open(id:String){detailJob?.cancel();_state.value=_state.value.copy(detail=null,editing=null,error=null);detailJob=viewModelScope.launch{try{val detail=api.asset(id);currentCoroutineContext().ensureActive();_state.value=_state.value.copy(detail=detail)}catch(e:CancellationException){throw e}catch(e:Exception){fail(e)}}}
@@ -60,6 +69,12 @@ class AccountAssetViewModel(app:Application):AndroidViewModel(app){
   if(_state.value.saving)return@launch
   _state.value=_state.value.copy(saving=true,error=null)
   try{api.assetAction(id,p);_state.value=_state.value.copy(saving=false,message="Asset action confirmed.");open(id);load()}catch(e:CancellationException){throw e}catch(e:Exception){fail(e)}
+ }
+ private fun listFailed(e: Exception) {
+  if (e is ApiException && e.status == 403) {
+   _state.value = _state.value.copy(options = buildJsonObject {}, rows = emptyList(), hasMore = false)
+  }
+  fail(e)
  }
  private fun fail(e:Exception){_state.value=_state.value.copy(loading=false,saving=false,error=when{e is IOException->"Offline. Your inputs were kept. Reconnect and retry.";e is ApiException&&e.status==403->"Permission or module settings do not allow this action.";e is ApiException&&e.serverMessage!=null->e.serverMessage;else->"The server rejected the request. Check the asset status and entered details, then retry."})}
 }

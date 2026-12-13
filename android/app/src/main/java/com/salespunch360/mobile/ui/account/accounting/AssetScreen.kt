@@ -29,11 +29,11 @@ import kotlinx.serialization.json.*
   if(s.options.isNotEmpty()&&s.capitalLoading)Text("Loading owner capital…")
   if(s.options.isNotEmpty())s.capitalError?.let{Text(it,color=MaterialTheme.colorScheme.error)}
   if(s.options.isNotEmpty())s.capitalSummary?.let{summary->Card(Modifier.fillMaxWidth()){Column(Modifier.padding(12.dp)){Text("Owner capital",fontWeight=FontWeight.Bold);Text(accountMoney(summary.str("capital")));Text("Posted company assets",fontWeight=FontWeight.Bold);Text(accountMoney(summary.str("companyAssets")));Text("Book value across accessible branches. Unposted asset records are excluded.");TextButton(onClick={onNavigate("/workspace/account/money/capital")}){Text("View Capital & Drawings")}}}}
-  Row{OutlinedTextField(s.query,vm::search,label={Text("Search assets")},modifier=Modifier.weight(1f));IconButton(vm::refresh){Icon(Icons.Default.Refresh,"Refresh")};FilledIconButton(vm::create,enabled=!s.saving){Icon(Icons.Default.Add,"New asset")}}
+  Row{OutlinedTextField(s.query,vm::search,label={Text("Search assets")},modifier=Modifier.weight(1f));IconButton(vm::refresh){Icon(Icons.Default.Refresh,"Refresh")};FilledIconButton(vm::create,enabled=s.canCreate){Icon(Icons.Default.Add,"New asset")}}
   LazyRow{items(listOf<String?>(null,"ACTIVE","ASSIGNED","UNDER_MAINTENANCE","DISPOSED","RETIRED")){v->FilterChip(s.status==v,{vm.filter(v)},{Text(v?.replace('_',' ')?:"All")})}}
   if(s.loading||s.saving)LinearProgressIndicator(Modifier.fillMaxWidth())
   s.error?.let{Text(it,color=MaterialTheme.colorScheme.error)};s.message?.let{Text(it)}
-  if(!s.loading&&s.rows.isEmpty())Text(if(s.query.isBlank()&&s.status==null)"No assets yet. Add an asset to track its value, assignments, and history." else "No assets match these filters.")
+  if(s.showEmpty)Text(if(s.query.isBlank()&&s.status==null)"No assets yet. Add an asset to track its value, assignments, and history." else "No assets match these filters.")
   LazyColumn(modifier=Modifier.weight(1f)){items(s.rows,key={it.str("id")}){x->ListItem(headlineContent={Text("${x.str("assetNumber")} · ${x.str("name")}",fontWeight=FontWeight.Bold)},supportingContent={Text("${x.str("assetType")} · ${x.str("depreciationMethod")} · ${accountMoney(x.str("purchaseValue"))}")},trailingContent={Text(x.str("status"))},modifier=Modifier.clickable(enabled=!s.saving){vm.open(x.str("id"))})};if(s.hasMore)item{OutlinedButton(vm::more,enabled=!s.loading){Text("Load more assets")}}}
  }
  if(s.editing!=null)AssetEditor(s.editing,s.options,s.saving,s.error,vm::close,vm::save)
