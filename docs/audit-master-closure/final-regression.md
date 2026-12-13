@@ -103,3 +103,12 @@ Two newly targeted Web tests passed for saved and changed quotation dates under 
 ## Recurring expense acceptance
 
 The desktop and mobile Chromium profiles passed the same isolated PostgreSQL scenario. Concurrent schedule and occurrence requests replayed their original records. A different payload under the same identity remained a conflict, and independent schedule keys and due dates remained distinct. Approval-dependent guidance matched the generated state, and generation did not write a journal. The audit event retained one actor-linked record with before and after metadata across concurrent requests. A targeted audit-write rollback case is still pending for A053-F10.
+
+
+## Recurring audit rollback and transaction chooser
+
+A new isolated PostgreSQL case reused the existing audit-failure fixture. The rejected audit insert left no recurring schedule, and the next valid request and its replay retained one schedule and one operational audit event. This completes A053-F10 together with the previous metadata and concurrency evidence.
+
+Desktop and mobile Chromium exercised the shared transaction chooser. Both passed initial focus, forward and backward tab containment, Escape dismissal, and focus restoration. Source review retained the existing native modal behavior for A109-F04.
+
+A second targeted PostgreSQL case covered both expense entry eligibility and recurring generation. The permission matrix exercises Admin, Accountant and assigned/unassigned Project Manager behavior and validates that module denial leaves the schedule and next sequence intact.

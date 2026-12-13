@@ -942,6 +942,32 @@ test("A053 concurrent schedules and occurrences reuse identity without posting p
   ).toBeVisible();
 });
 
+test("A109 transaction chooser contains keyboard focus and returns it to the launcher", async ({
+  page,
+}) => {
+  await page.goto("/sign-in");
+  await page.getByLabel("Email", { exact: true }).fill(email);
+  await page.getByLabel("Password", { exact: true }).fill(password);
+  await page.getByRole("button", { name: "Sign In", exact: true }).click();
+  await expect(page).toHaveURL(/\/workspace\/account/);
+  await page.goto(`/workspace/account?branchId=${branchId}`);
+
+  const launcher = page.getByRole("button", { name: "Add Txn", exact: true });
+  await launcher.focus();
+  await page.keyboard.press("Enter");
+  const chooser = page.getByRole("dialog", { name: "Add Transaction" });
+  const close = chooser.getByRole("button", { name: "Close", exact: true });
+  const lastLink = chooser.getByRole("link").last();
+  await expect(close).toBeFocused();
+  await page.keyboard.press("Shift+Tab");
+  await expect(lastLink).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(close).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(chooser).toHaveCount(0);
+  await expect(launcher).toBeFocused();
+});
+
 test("A055 active items sum every warehouse and support accessible bulk activation", async ({
   page,
   request,

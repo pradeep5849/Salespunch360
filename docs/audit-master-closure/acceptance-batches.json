@@ -710,7 +710,7 @@
             "Android code/API",
             "Permissions and scope"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A109-F05",
@@ -772,8 +772,8 @@
         }
       ],
       "acceptance_counts": {
-        "COMPLETE — VERIFIED": 18,
-        "ACCEPTANCE EVIDENCE PENDING": 9
+        "COMPLETE — VERIFIED": 19,
+        "ACCEPTANCE EVIDENCE PENDING": 8
       }
     },
     {
@@ -961,7 +961,7 @@
           "criteria_review_dimensions": [
             "Permissions and scope"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A051-F13",
@@ -1086,7 +1086,7 @@
           "criteria_review_dimensions": [
             "Permissions and scope"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A053-F05",
@@ -1129,7 +1129,7 @@
           "criteria_review_dimensions": [
             "Data and API"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A053-F11",
@@ -1191,8 +1191,8 @@
         }
       ],
       "acceptance_counts": {
-        "COMPLETE — VERIFIED": 31,
-        "ACCEPTANCE EVIDENCE PENDING": 21
+        "COMPLETE — VERIFIED": 34,
+        "ACCEPTANCE EVIDENCE PENDING": 18
       }
     },
     {
@@ -3904,8 +3904,8 @@
     }
   ],
   "outcomes": {
-    "ACCEPTANCE EVIDENCE PENDING": 68,
-    "COMPLETE — VERIFIED": 396,
+    "ACCEPTANCE EVIDENCE PENDING": 64,
+    "COMPLETE — VERIFIED": 400,
     "DEVICE CERTIFICATION DEFERRED": 2
   },
   "validation_runs": {
@@ -4649,6 +4649,52 @@
             "mobile-chromium"
           ],
           "result_source": "post355-recurring"
+        }
+      ],
+      "runner_output": "final-regression.md"
+    },
+    "post356-launcher": {
+      "application_base": "4aaf046ac698ec4a14f3e241f0c647e550847a95",
+      "source": "Chromium against isolated local PostgreSQL",
+      "passed": 2,
+      "failed": 0,
+      "passing_scenarios": [
+        {
+          "file": "e2e/a049-a051-expenses.spec.ts",
+          "case": "A109 transaction chooser contains keyboard focus and returns it to the launcher",
+          "profiles": [
+            "desktop-chromium",
+            "mobile-chromium"
+          ],
+          "result_source": "post356-launcher"
+        }
+      ],
+      "runner_output": "final-regression.md"
+    },
+    "post356-rollback": {
+      "application_base": "4aaf046ac698ec4a14f3e241f0c647e550847a95",
+      "source": "Vitest against isolated local PostgreSQL",
+      "passed": 1,
+      "failed": 0,
+      "passing_scenarios": [
+        {
+          "file": "src/lib/account/implementation.integration.test.ts",
+          "case": "A053 rolls back recurring schedule creation when the audit insert fails",
+          "result_source": "post356-rollback"
+        }
+      ],
+      "runner_output": "final-regression.md"
+    },
+    "post356-project-expense": {
+      "application_base": "4aaf046ac698ec4a14f3e241f0c647e550847a95",
+      "source": "Vitest against isolated local PostgreSQL",
+      "passed": 1,
+      "failed": 0,
+      "passing_scenarios": [
+        {
+          "file": "src/lib/account/implementation.integration.test.ts",
+          "case": "A051 and A053 enforce expense entry and recurrence project scope for each role",
+          "result_source": "post356-project-expense"
         }
       ],
       "runner_output": "final-regression.md"

@@ -6,8 +6,8 @@ The [master register](master-register.json) records the disposition of all 601 f
 
 | Disposition | Count |
 | --- | ---: |
-| Complete — verified | 513 |
-| Implemented, acceptance evidence pending | 68 |
+| Complete — verified | 517 |
+| Implemented, acceptance evidence pending | 64 |
 | Implementation incomplete | 1 |
 | Confirmed defect or regression | 0 |
 | Physical-device certification deferred | 11 |
@@ -18,15 +18,15 @@ The [master register](master-register.json) records the disposition of all 601 f
 
 ## Consolidated acceptance batches
 
-The [batch index](acceptance-batches.json) assigns all 466 findings to 16 groups by shared behavior, APIs, permissions, platform and existing suites. The [regression record](final-regression.md) links the passing checks to the application revision. The consolidated passes verified 396 of the 466 findings. The remaining 68 retain their original criteria and implementation evidence. Two additional findings moved to installed Android certification.
+The [batch index](acceptance-batches.json) assigns all 466 findings to 16 groups by shared behavior, APIs, permissions, platform and existing suites. The [regression record](final-regression.md) links the passing checks to the application revision. The consolidated passes verified 400 of the 466 findings. The remaining 64 retain their original criteria and implementation evidence. Two additional findings moved to installed Android certification.
 
 | Module | Verified in these passes | Evidence pending | Physical-device only |
 | --- | ---: | ---: | ---: |
 | Identity, registration and public discovery | 6 | 2 | 1 |
 | Account masters, assets and custom fields | 33 | 2 | 0 |
 | Journals, financial years, and period locks | 20 | 1 | 0 |
-| Account dashboard, transaction discovery and launch | 18 | 9 | 0 |
-| Expenses, recurring schedules and reminders | 31 | 21 | 0 |
+| Account dashboard, transaction discovery and launch | 19 | 8 | 0 |
+| Expenses, recurring schedules and reminders | 34 | 18 | 0 |
 | Catalogue, units, warehouses and stock | 36 | 21 | 0 |
 | Money accounts, transfers, owner funds and loans | 41 | 4 | 0 |
 | Project access, costing and materials | 10 | 0 | 0 |
