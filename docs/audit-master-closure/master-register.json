@@ -4,8 +4,8 @@
   "original_pages": 242,
   "findings": 601,
   "authoritative_current_counts": {
-    "ACCEPTANCE EVIDENCE PENDING": 54,
-    "COMPLETE — VERIFIED": 527,
+    "ACCEPTANCE EVIDENCE PENDING": 52,
+    "COMPLETE — VERIFIED": 529,
     "DEVICE CERTIFICATION DEFERRED": 11,
     "IMPLEMENTATION INCOMPLETE": 1,
     "SUPERSEDED": 4,
@@ -6629,14 +6629,14 @@
       "id": "A055-F05",
       "scope": "A001–A103",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "Both Chromium profiles passed the active and inactive views for products and services. The rendered check verifies one main landmark, Back and Search names, keyboard selection and Axe. The same manager supplies both activation states.",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -6646,7 +6646,24 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "NOT VERIFIED"
       },
-      "acceptance_batch": "catalogue-stock"
+      "acceptance_batch": "catalogue-stock",
+      "final_acceptance": {
+        "scope_satisfied": "Both Chromium profiles passed the active and inactive views for products and services. The rendered check verifies one main landmark, Back and Search names, keyboard selection and Axe. The same manager supplies both activation states.",
+        "recorded_evidence": [
+          "src/components/account/active-items-manager.tsx"
+        ],
+        "passing_cases": [
+          {
+            "file": "e2e/a049-a051-expenses.spec.ts",
+            "case": "A055 product and service activation expose keyboard search and selection in both states",
+            "profiles": [
+              "desktop-chromium",
+              "mobile-chromium"
+            ],
+            "result_source": "post362-inventory-and-copy"
+          }
+        ]
+      }
     },
     {
       "id": "A056-F01",
@@ -10770,14 +10787,14 @@
       "id": "A071-F02",
       "scope": "A001–A103",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "The authorized copy launcher preloads the original draft without persisting a copy or mutating the original. Retained desktop and mobile Web evidence covers posted-source duplication without inherited payments, fresh identity on explicit save and missing-source rejection. Android release evidence covers independent draft identity and edits through the same source-scope policy.",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -10787,7 +10804,34 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "NOT VERIFIED"
       },
-      "acceptance_batch": "account-home"
+      "acceptance_batch": "account-home",
+      "final_acceptance": {
+        "scope_satisfied": "The authorized copy launcher preloads the original draft without persisting a copy or mutating the original. Retained desktop and mobile Web evidence covers posted-source duplication without inherited payments, fresh identity on explicit save and missing-source rejection. Android release evidence covers independent draft identity and edits through the same source-scope policy.",
+        "recorded_evidence": [
+          "src/app/workspace/account/transactions/new/page.tsx",
+          "android/app/src/test/java/com/salespunch360/mobile/account/SaleDuplicateTest.kt"
+        ],
+        "passing_cases": [
+          {
+            "file": "e2e/a090-settings.spec.ts",
+            "case": "A071 opening a duplicate of an authorized draft leaves its source unchanged",
+            "profiles": [
+              "desktop-chromium",
+              "mobile-chromium"
+            ],
+            "result_source": "post362-inventory-and-copy"
+          },
+          {
+            "file": "e2e/a090-settings.spec.ts",
+            "case": "A071 Duplicate opens an independent new Sale without copying its payment or posting on open",
+            "profiles": [
+              "desktop-chromium",
+              "mobile-chromium"
+            ],
+            "result_source": "docs/a052-a103/final-test-evidence.json"
+          }
+        ]
+      }
     },
     {
       "id": "A071-F03",

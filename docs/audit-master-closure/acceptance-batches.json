@@ -646,7 +646,7 @@
           "criteria_review_dimensions": [
             "Data and API"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A071-F03",
@@ -772,8 +772,8 @@
         }
       ],
       "acceptance_counts": {
-        "COMPLETE — VERIFIED": 19,
-        "ACCEPTANCE EVIDENCE PENDING": 8
+        "COMPLETE — VERIFIED": 20,
+        "ACCEPTANCE EVIDENCE PENDING": 7
       }
     },
     {
@@ -1284,7 +1284,7 @@
           "criteria_review_dimensions": [
             "Web"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A056-F01",
@@ -1637,8 +1637,8 @@
         }
       ],
       "acceptance_counts": {
-        "COMPLETE — VERIFIED": 41,
-        "ACCEPTANCE EVIDENCE PENDING": 16
+        "COMPLETE — VERIFIED": 42,
+        "ACCEPTANCE EVIDENCE PENDING": 15
       }
     },
     {
@@ -3904,8 +3904,8 @@
     }
   ],
   "outcomes": {
-    "ACCEPTANCE EVIDENCE PENDING": 54,
-    "COMPLETE — VERIFIED": 410,
+    "ACCEPTANCE EVIDENCE PENDING": 52,
+    "COMPLETE — VERIFIED": 412,
     "DEVICE CERTIFICATION DEFERRED": 2
   },
   "validation_runs": {
@@ -4813,6 +4813,33 @@
             "desktop-chromium"
           ],
           "result_source": "post358-catalogue"
+        }
+      ],
+      "runner_output": "final-regression.md"
+    },
+    "post362-inventory-and-copy": {
+      "application_base": "beccd781f9c99202b31d1a1fe433980b162a340f",
+      "source": "Chromium against isolated local PostgreSQL",
+      "passed": 4,
+      "failed": 0,
+      "passing_scenarios": [
+        {
+          "file": "e2e/a049-a051-expenses.spec.ts",
+          "case": "A055 product and service activation expose keyboard search and selection in both states",
+          "profiles": [
+            "desktop-chromium",
+            "mobile-chromium"
+          ],
+          "result_source": "post362-inventory-and-copy"
+        },
+        {
+          "file": "e2e/a090-settings.spec.ts",
+          "case": "A071 opening a duplicate of an authorized draft leaves its source unchanged",
+          "profiles": [
+            "desktop-chromium",
+            "mobile-chromium"
+          ],
+          "result_source": "post362-inventory-and-copy"
         }
       ],
       "runner_output": "final-regression.md"

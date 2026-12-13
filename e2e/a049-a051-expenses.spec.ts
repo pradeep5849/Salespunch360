@@ -1314,6 +1314,74 @@ test("A055 A056 A060 A062 retain late catalogue records, counts and company boun
   }
 });
 
+test("A055 product and service activation expose keyboard search and selection in both states", async ({
+  page,
+}) => {
+  for (const isActive of [true, false]) {
+    const state = isActive ? "active" : "inactive";
+    await db.accountProduct.create({
+      data: {
+        companyId,
+        isActive,
+        name: `Keyboard ${state} product`,
+        code: `P-${state}`,
+      },
+    });
+    await db.accountService.create({
+      data: {
+        companyId,
+        isActive,
+        name: `Keyboard ${state} service`,
+        code: `S-${state}`,
+      },
+    });
+  }
+  await page.goto("/sign-in");
+  await page.getByLabel("Email", { exact: true }).fill(email);
+  await page.getByLabel("Password", { exact: true }).fill(password);
+  await page.getByRole("button", { name: "Sign In", exact: true }).click();
+  await expect(page).toHaveURL(/\/workspace\/account/);
+  for (const state of ["active", "inactive"]) {
+    await page.goto(
+      `/workspace/account/inventory/active${state === "inactive" ? "?mode=activate" : ""}`,
+    );
+    await expect(page.getByRole("main")).toHaveCount(1);
+    await expect(
+      page.getByRole("link", { name: "Back to inventory" }),
+    ).toBeVisible();
+    const search = page.getByRole("textbox", {
+      name: "Search by name or code",
+    });
+    for (const kind of ["product", "service"]) {
+      const radio = page.getByRole("radio", {
+        name: kind === "product" ? "Products" : "Services",
+        exact: true,
+      });
+      await radio.focus();
+      await page.keyboard.press("Space");
+      await expect(radio).toBeChecked();
+      await search.focus();
+      await page.keyboard.type(`${kind[0].toUpperCase()}-${state}`);
+      const selected = page.getByRole("checkbox", {
+        name: new RegExp(`Keyboard ${state} ${kind}`),
+      });
+      await page.keyboard.press("Tab");
+      await expect(
+        page.getByRole("checkbox", { name: "Select All" }),
+      ).toBeFocused();
+      await page.keyboard.press("Tab");
+      await expect(selected).toBeFocused();
+      await page.keyboard.press("Space");
+      await expect(selected).toBeChecked();
+      await search.fill("");
+    }
+    expect(
+      (await new AxeBuilder({ page }).include(".active-items-page").analyze())
+        .violations,
+    ).toEqual([]);
+  }
+});
+
 test("A055 active items sum every warehouse and support accessible bulk activation", async ({
   page,
   request,
