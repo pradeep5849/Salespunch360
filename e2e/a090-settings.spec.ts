@@ -9701,6 +9701,63 @@ networkTest(
   },
 );
 
+test("A071 opening a duplicate of an authorized draft leaves its source unchanged", async ({
+  page,
+}) => {
+  await db.accountSettings.update({
+    where: { companyId },
+    data: { enabledModules: ["SALES", "CUSTOMER_RECEIPTS", "INVENTORY"] },
+  });
+  const user = await db.user.findUniqueOrThrow({ where: { id: userId } });
+  const actor = {
+    ...user,
+    companyId,
+    branchAccessScope: "ALL_BRANCHES" as const,
+    branchIds: [],
+  };
+  const source = await createCommercialDocumentForActor(actor, {
+    type: "SALES_INVOICE",
+    branchId,
+    partyId: customerId,
+    billingName: "Retained draft billing",
+    issueDate: "2026-10-11",
+    lines: [
+      {
+        lineType: "CUSTOM",
+        itemName: "Draft duplicate line",
+        quantity: "1",
+        rate: "100",
+        taxRate: "0",
+      },
+    ],
+  });
+  expect(source.status).toBe("DRAFT");
+  const before = await db.commercialDocument.findUniqueOrThrow({
+    where: { id: source.id },
+  });
+  const journals = await db.journalEntry.count({ where: { companyId } });
+  const documentCount = await db.commercialDocument.count({
+    where: { companyId },
+  });
+  await signInSettings(page);
+  await page.goto(
+    `/workspace/account/transactions/new?type=SALES_INVOICE&duplicateId=${source.id}`,
+  );
+  await expect(
+    page.getByText("Draft duplicate line", { exact: true }),
+  ).toBeVisible();
+  const billing = page.getByLabel(/Billing Name/);
+  await expect(billing).toHaveValue("Retained draft billing");
+  await billing.fill("Independent draft copy");
+  expect(
+    await db.commercialDocument.findUniqueOrThrow({ where: { id: source.id } }),
+  ).toEqual(before);
+  expect(await db.commercialDocument.count({ where: { companyId } })).toBe(
+    documentCount,
+  );
+  expect(await db.journalEntry.count({ where: { companyId } })).toBe(journals);
+});
+
 test("A071 Duplicate opens an independent new Sale without copying its payment or posting on open", async ({
   page,
 }) => {

@@ -138,3 +138,8 @@ The historical A001–A051 export at commit `41be5934` identifies A001-R01 on PD
 PR #361 passed every required check and merged. The local PostgreSQL performance fixture populated 10,000 vendors and sampled initial, middle and final picker pages. Each returned 50 vendors. Across 15 measured service calls after warm-up, median latency was 13.34 ms and maximum latency was 24.61 ms. Maximum serialized response was 4,117 bytes. Five captured option queries had a PostgreSQL Limit root. At the deepest measured vendor offset, the query returned 50 rows in 8.46 ms and incurred deeper offset scan work. The remaining catalogue tables were sparsely populated in this fixture. These timings are local rather than production measurements.
 
 Desktop and mobile Chromium passed a narrow 320 CSS pixel rendering of the sign-in page with a 200 percent root font size. Both checked keyboard order, the password toggle, Remember me, registration visibility and horizontal reflow. Android release checks compiled the native sign-in and its labels. Native rendered font and keyboard evidence remains pending. The missing original A001-R01 image is recorded separately from these checks.
+
+
+## Inventory keyboard and sales draft copy
+
+Desktop and mobile Chromium pass the active and inactive product and service keyboard and Axe scenario. They also pass the authorized draft copy scenario. Opening and editing the copy leaves the source, document count and journal count unchanged. Archived posted-copy evidence was reused.
