@@ -329,7 +329,6 @@ export function AddItemEditor({
   if(savedPhotoItem)return <section className="add-item-page" aria-label="Item photo recovery"><h1>Item saved</h1><p role={photoError?"alert":"status"}>{photoError||"Your item has been created."}</p><input aria-label="Replacement item photo" type="file" accept="image/*" disabled={pending} onChange={event=>selectPhoto(event.target.files?.[0])}/><SaveFeedback state={mutation.feedback}/><button type="button" disabled={pending||!photo} onClick={retryPhoto}>Retry photo upload</button>{onCreated?<button type="button" disabled={pending} onClick={continueCreated}>Return to quotation</button>:<Link href="/workspace/account/inventory">Continue without photo</Link>}</section>;
   return (
     <section ref={editorRoot} aria-label="Add Item editor" className="add-item-page">
-      <SaveFeedback state={mutation.feedback} />
       <header>
         {onCancel?<button type="button" aria-label="Cancel adding item" disabled={pending} onClick={onCancel}>‹</button>:<Link href="/workspace/account/inventory" aria-label="Back">‹</Link>}
         <h1>Add Item</h1>
@@ -709,6 +708,7 @@ export function AddItemEditor({
         )}
       </section>
       <footer>
+        {!drawer && <SaveFeedback state={mutation.feedback} />}
         <Link href="/workspace/account/inventory">Cancel</Link>
         <button disabled={!name.trim() || pending} onClick={save}>
           {pending ? "Saving…" : "Save"}

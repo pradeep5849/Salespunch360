@@ -188,3 +188,13 @@ Four focused unit cases and three Chromium profile runs passed. They cover categ
 ## Default unit, item pricing and owner drawings
 
 Both Chromium profiles and the mobile settings endpoint verified the default unit round trip and invalid options. Nine focused Vitest cases covered settings writes and owner reporting. Existing browser and shared pricing evidence establishes the separate sale and purchase price modes, discounts, wholesale and document snapshots. The Party Home Android test awaits emulator evidence.
+
+
+## Expense and inventory recovery follow-up
+
+The focused expense runs covered stale and denied financial operations, category pending state and one successful retry. The mobile error contract retained actionable errors and sanitized unexpected failures. The inventory Android release job passed its catalogue and activation recovery tests and APK validation. [Android release evidence](https://github.com/pradeep5849/Salespunch360/actions/runs/49116860591/job/151088999070)
+
+
+## Expense and inventory recovery follow-up
+
+The focused expense runs covered stale and denied financial operations, category pending state and one successful retry. Both Chromium profiles also verified item-editor recovery after the feedback moved above the footer actions. The mobile error contract retained actionable errors and sanitized unexpected failures. The inventory Android release job passed its catalogue and activation recovery tests and APK validation. [Android release evidence](https://github.com/pradeep5849/Salespunch360/actions/runs/49116860591/job/151088999070)

@@ -23,6 +23,25 @@ import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import kotlinx.serialization.json.contentOrNull
 
+private val inventoryManagementTabs = listOf(
+    "Products" to "/workspace/account/inventory/catalog?type=PRODUCT",
+    "Services" to "/workspace/account/inventory/catalog?type=SERVICE",
+    "Categories" to "/workspace/account/inventory/categories",
+    "Units" to "/workspace/account/inventory/units",
+)
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+internal fun InventoryManagementTabs(selected: Int, navigate: (String) -> Unit) {
+    ScrollableTabRow(selectedTabIndex = selected) {
+        inventoryManagementTabs.forEachIndexed { index, (title, path) ->
+            Tab(selected = index == selected, onClick = {
+                if (index != selected) navigate(path)
+            }, text = { Text(title) })
+        }
+    }
+}
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CategoriesManagementScreen(
@@ -47,9 +66,7 @@ fun CategoriesManagementScreen(
         floatingActionButton={ExtendedFloatingActionButton(onClick={add=true},icon={Icon(Icons.Default.Add,null)},text={Text("Add Category")})}
     ){padding->
         LazyColumn(Modifier.fillMaxSize().padding(padding),contentPadding=PaddingValues(bottom=96.dp)){
-            item{ScrollableTabRow(selectedTabIndex=2){
-                listOf("Products" to "/workspace/account/inventory/catalog?type=PRODUCT","Services" to "/workspace/account/inventory/catalog?type=SERVICE","Categories" to "/workspace/account/inventory/categories","Units" to "/workspace/account/inventory/units").forEachIndexed{index,(title,path)->Tab(selected=index==2,onClick={if(index!=2)navigate(path)},text={Text(title)})}
-            }}
+            item { InventoryManagementTabs(2, navigate) }
             if(s.loading)item{LinearProgressIndicator(Modifier.fillMaxWidth())}
             s.error?.let{message->item{Column(Modifier.padding(16.dp)){Text(message,color=MaterialTheme.colorScheme.error);TextButton(onClick={vm.refresh()},enabled=!s.loading&&!s.saving){Text("Retry")}}}}
             item{OutlinedTextField(q,{q=it},label={Text("Search Category")},leadingIcon={Icon(Icons.Default.Search,null)},singleLine=true,modifier=Modifier.fillMaxWidth().padding(16.dp))}
@@ -113,7 +130,7 @@ fun UnitsManagementScreen(
         floatingActionButton={ExtendedFloatingActionButton(onClick={edit=null;name="";symbol="";vm.clearError();add=true},icon={Icon(Icons.Default.Add,null)},text={Text("Add Unit")})}
     ){padding->
         LazyColumn(Modifier.fillMaxSize().padding(padding),contentPadding=PaddingValues(bottom=96.dp)){
-            item{TabRow(selectedTabIndex=3){listOf("Products" to "/workspace/account/inventory/catalog?type=PRODUCT","Services" to "/workspace/account/inventory/catalog?type=SERVICE","Categories" to "/workspace/account/inventory/categories","Units" to "/workspace/account/inventory/units").forEachIndexed{index,(title,path)->Tab(selected=index==3,onClick={if(index!=3)navigate(path)},text={Text(title)})}}}
+            item { InventoryManagementTabs(3, navigate) }
             s.message?.let{message->item{Text(message,Modifier.padding(16.dp))}}
             if(s.loading)item{LinearProgressIndicator(Modifier.fillMaxWidth())}
             s.error?.let{message->item{Column(Modifier.padding(16.dp)){Text(message,color=MaterialTheme.colorScheme.error);TextButton(onClick={vm.refreshUnits()}){Text("Retry")}}}}

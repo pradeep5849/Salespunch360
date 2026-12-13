@@ -53,3 +53,24 @@ it("returns safe Account domain failures as actionable 400/409 instead of server
   expect(stale.status).toBe(409);
   expect(await stale.json()).toMatchObject({ error: "RETURN_ASSET_FIRST" });
 });
+
+it("keeps expense category ledger and duplicate failures actionable", async () => {
+  const invalid = mobileUnexpected(
+    "MOBILE_EXPENSE_CATEGORY_CREATE",
+    new Error("INVALID_CATEGORY_LEDGER"),
+  );
+  const duplicate = mobileUnexpected(
+    "MOBILE_EXPENSE_CATEGORY_UPDATE",
+    new Error("EXPENSE_CATEGORY_NAME_EXISTS"),
+  );
+  expect(invalid.status).toBe(400);
+  expect(await invalid.json()).toMatchObject({
+    error: "INVALID_CATEGORY_LEDGER",
+    message: expect.stringMatching(/ledger/i),
+  });
+  expect(duplicate.status).toBe(409);
+  expect(await duplicate.json()).toMatchObject({
+    error: "EXPENSE_CATEGORY_NAME_EXISTS",
+    message: expect.stringMatching(/already exists/i),
+  });
+});

@@ -854,7 +854,7 @@
         {
           "id": "A049-F13",
           "criteria_review_dimensions": [],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A050-F02",
@@ -1190,8 +1190,8 @@
         }
       ],
       "acceptance_counts": {
-        "COMPLETE — VERIFIED": 42,
-        "ACCEPTANCE EVIDENCE PENDING": 10
+        "COMPLETE — VERIFIED": 43,
+        "ACCEPTANCE EVIDENCE PENDING": 9
       }
     },
     {
@@ -1271,7 +1271,7 @@
         {
           "id": "A055-F03",
           "criteria_review_dimensions": [],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A055-F04",
@@ -1417,7 +1417,7 @@
           "criteria_review_dimensions": [
             "Web"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A060-F01",
@@ -1636,8 +1636,8 @@
         }
       ],
       "acceptance_counts": {
-        "COMPLETE — VERIFIED": 46,
-        "ACCEPTANCE EVIDENCE PENDING": 11
+        "COMPLETE — VERIFIED": 48,
+        "ACCEPTANCE EVIDENCE PENDING": 9
       }
     },
     {
@@ -3903,8 +3903,8 @@
     }
   ],
   "outcomes": {
-    "ACCEPTANCE EVIDENCE PENDING": 41,
-    "COMPLETE — VERIFIED": 423,
+    "ACCEPTANCE EVIDENCE PENDING": 38,
+    "COMPLETE — VERIFIED": 426,
     "DEVICE CERTIFICATION DEFERRED": 2
   },
   "validation_runs": {
@@ -5155,6 +5155,73 @@
             "mobile-chromium",
             "desktop-chromium"
           ]
+        }
+      ],
+      "runner_output": "final-regression.md"
+    },
+    "post370-expense-guard": {
+      "application_base": "d94545907f518ce7f479737c25b6b57db425be22",
+      "source": "Chromium on isolated local PostgreSQL",
+      "passed": 1,
+      "failed": 0,
+      "passing_scenarios": [
+        {
+          "file": "e2e/a049-a051-expenses.spec.ts",
+          "case": "A049 stage and role guards reject stale expense actions before journal writes",
+          "profiles": [
+            "desktop-chromium"
+          ],
+          "result_source": "post370-expense-guard"
+        }
+      ],
+      "runner_output": "final-regression.md"
+    },
+    "post370-expense-category": {
+      "application_base": "d94545907f518ce7f479737c25b6b57db425be22",
+      "source": "Chromium on isolated local PostgreSQL",
+      "passed": 2,
+      "failed": 0,
+      "passing_scenarios": [
+        {
+          "file": "e2e/a049-a051-expenses.spec.ts",
+          "case": "A050 expense category boundaries and retries retain the draft without duplicate writes",
+          "profiles": [
+            "mobile-chromium",
+            "desktop-chromium"
+          ],
+          "result_source": "post370-expense-category"
+        }
+      ],
+      "runner_output": "final-regression.md"
+    },
+    "post370-expense-category-api": {
+      "application_base": "d94545907f518ce7f479737c25b6b57db425be22",
+      "source": "focused local Vitest",
+      "passed": 1,
+      "failed": 0,
+      "passing_scenarios": [
+        {
+          "file": "src/lib/mobile/r2-errors.test.ts",
+          "case": "keeps expense category ledger and duplicate failures actionable",
+          "result_source": "post370-expense-category-api"
+        }
+      ],
+      "runner_output": "final-regression.md"
+    },
+    "post370-item-draft": {
+      "application_base": "d94545907f518ce7f479737c25b6b57db425be22",
+      "source": "Chromium on isolated local PostgreSQL",
+      "passed": 2,
+      "failed": 0,
+      "passing_scenarios": [
+        {
+          "file": "e2e/a090-settings.spec.ts",
+          "case": "A058 item editor retains bounded fields after a failed save",
+          "profiles": [
+            "mobile-chromium",
+            "desktop-chromium"
+          ],
+          "result_source": "post370-item-draft"
         }
       ],
       "runner_output": "final-regression.md"

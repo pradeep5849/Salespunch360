@@ -4,8 +4,8 @@
   "original_pages": 242,
   "findings": 601,
   "authoritative_current_counts": {
-    "ACCEPTANCE EVIDENCE PENDING": 41,
-    "COMPLETE — VERIFIED": 540,
+    "ACCEPTANCE EVIDENCE PENDING": 38,
+    "COMPLETE — VERIFIED": 543,
     "DEVICE CERTIFICATION DEFERRED": 11,
     "IMPLEMENTATION INCOMPLETE": 1,
     "SUPERSEDED": 4,
@@ -4207,14 +4207,14 @@
       "id": "A049-F13",
       "scope": "A001–A103",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Web rejection and reversal freeze editable fields while saving. Isolated desktop and mobile Chromium show the interrupted rejection keeps its reason and status, suppresses a second submit while pending, and records one event on retry without posting a journal. The affected Web and Android API reversal scenarios also passed. Remaining stale-request and failure presentation cases stay open.",
+      "acceptance_note": "The interrupted rejection retained its reason while pending and succeeded on retry without duplicates. The dated reversal scenario verifies locked dates and a single reversal journal. The new lifecycle guard test verifies a denied approver, a stale transition and an unapproved post leave the expense and journal unchanged.",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -4224,7 +4224,42 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "NOT VERIFIED"
       },
-      "acceptance_batch": "expenses"
+      "acceptance_batch": "expenses",
+      "final_acceptance": {
+        "scope_satisfied": "The interrupted rejection retained its reason while pending and succeeded on retry without duplicates. The dated reversal scenario verifies locked dates and a single reversal journal. The new lifecycle guard test verifies a denied approver, a stale transition and an unapproved post leave the expense and journal unchanged.",
+        "recorded_evidence": [
+          "src/app/api/v1/mobile/account/expenses/[id]/action/route.ts",
+          "src/lib/account/expenses.ts"
+        ],
+        "passing_cases": [
+          {
+            "file": "e2e/a049-a051-expenses.spec.ts",
+            "case": "A049 stage and role guards reject stale expense actions before journal writes",
+            "profiles": [
+              "desktop-chromium"
+            ],
+            "result_source": "post370-expense-guard"
+          },
+          {
+            "file": "e2e/a049-a051-expenses.spec.ts",
+            "case": "A049 draft cancellation and dated reversal keep Web and Android on the same ledger date",
+            "profiles": [
+              "desktop-chromium",
+              "mobile-chromium"
+            ],
+            "result_source": "post366-expense-lifecycle"
+          },
+          {
+            "file": "e2e/a049-a051-expenses.spec.ts",
+            "case": "A049 interrupted rejection retains the reason and blocks a duplicate submit",
+            "profiles": [
+              "desktop-chromium",
+              "mobile-chromium"
+            ],
+            "result_source": "final-regression.md"
+          }
+        ]
+      }
     },
     {
       "id": "A050-F01",
@@ -4561,7 +4596,7 @@
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "Desktop and mobile Chromium cover blank and bounded names, duplicate, invalid ledger, pending duplicate prevention, denial, offline, and one successful retry. Mobile safe error mapping passed. Android category recovery is covered by a new release unit test whose job result remains pending.",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -4571,7 +4606,31 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "NOT VERIFIED"
       },
-      "acceptance_batch": "expenses"
+      "acceptance_batch": "expenses",
+      "current_verification": {
+        "passing_cases": [
+          {
+            "file": "e2e/a049-a051-expenses.spec.ts",
+            "case": "A050 expense category boundaries and retries retain the draft without duplicate writes",
+            "profiles": [
+              "mobile-chromium",
+              "desktop-chromium"
+            ],
+            "result_source": "post370-expense-category"
+          },
+          {
+            "file": "src/lib/mobile/r2-errors.test.ts",
+            "case": "keeps expense category ledger and duplicate failures actionable",
+            "result_source": "post370-expense-category-api"
+          },
+          {
+            "file": "src/lib/mobile/r2-errors.test.ts",
+            "case": "production-safe mobile failures returns a correlation reference without exposing unexpected details",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          }
+        ],
+        "android_release_regression": "android/app/src/test/java/com/salespunch360/mobile/ExpenseCategoryRecoveryTest.kt"
+      }
     },
     {
       "id": "A050-F10",
@@ -6669,14 +6728,14 @@
       "id": "A055-F03",
       "scope": "A001–A103",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Existing stock-read tests distinguish unavailable quantities from zero and preserve denial behavior. The new desktop and mobile Chromium scenario verifies interrupted save retains selection with an inline alert, leaves the database unchanged, and succeeds on retry. The full catalogue and mutation 403/500 matrix remains pending. An Android JVM regression now exercises list, stock and save failures and retry; passing release evidence is needed before closing.",
+      "acceptance_note": "The Android release run passed the list, stock and submit failure and retry matrix. Successful empty stock is distinct from unavailable stock, and loss of authority clears stale reads. Browser evidence verifies retained selection, visible recovery and one confirmed activation on retry.",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -6699,6 +6758,43 @@
           }
         ],
         "android_release_regression": "android/app/src/test/java/com/salespunch360/mobile/ItemManagementRecoveryTest.kt"
+      },
+      "final_acceptance": {
+        "scope_satisfied": "The Android release run passed the list, stock and submit failure and retry matrix. Successful empty stock is distinct from unavailable stock, and loss of authority clears stale reads. Browser evidence verifies retained selection, visible recovery and one confirmed activation on retry.",
+        "recorded_evidence": [
+          "android/app/src/test/java/com/salespunch360/mobile/ItemManagementRecoveryTest.kt",
+          "android/app/src/main/java/com/salespunch360/mobile/ItemManagementViewModel.kt"
+        ],
+        "passing_cases": [
+          {
+            "file": "e2e/a049-a051-expenses.spec.ts",
+            "case": "A055 interrupted activation preserves selection and retries without a false success",
+            "profiles": [
+              "desktop-chromium",
+              "mobile-chromium"
+            ]
+          },
+          {
+            "file": "android/app/src/test/java/com/salespunch360/mobile/ItemManagementRecoveryTest.kt",
+            "case": "preservesReadableCatalogueDuringStockFailureAndClearsItOnAccessLoss",
+            "result_source": "https://github.com/pradeep5849/Salespunch360/actions/runs/49116860591/job/151088999070"
+          },
+          {
+            "file": "android/app/src/test/java/com/salespunch360/mobile/ItemManagementRecoveryTest.kt",
+            "case": "failedActivationKeepsTheCallbackPendingUntilServerConfirmsRetry",
+            "result_source": "https://github.com/pradeep5849/Salespunch360/actions/runs/49116860591/job/151088999070"
+          },
+          {
+            "file": "src/lib/account/active-items-page.runtime.test.ts",
+            "case": "A055 stock-read recovery shows unknown quantities when the stock service fails while retaining the item list",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/account/active-items-page.runtime.test.ts",
+            "case": "A055 stock-read recovery keeps successful empty stock distinct from a failed stock load",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          }
+        ]
       }
     },
     {
@@ -6816,7 +6912,7 @@
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "A 320 CSS pixel Chromium scenario verifies the inventory tabs, selected category, Back, Settings, centered Add, and keyboard dismissal. Native rendered evidence remains open.",
+      "acceptance_note": "A 320 CSS pixel Chromium scenario verifies the inventory tabs, selected category, Back, Settings, centered Add, and keyboard dismissal. Native rendered evidence remains open. Categories and Units now use the same scrollable native tab control. Its large-text selection and navigation test is awaiting the instrumented result.",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -6838,7 +6934,8 @@
             "result_source": "post368-catalogue-navigation"
           }
         ],
-        "native_screen": "android/app/src/main/java/com/salespunch360/mobile/ui/account/inventory/ItemManagementScreens.kt"
+        "native_screen": "android/app/src/main/java/com/salespunch360/mobile/ui/account/inventory/ItemManagementScreens.kt",
+        "native_tabs_case": "android/app/src/androidTest/java/com/salespunch360/mobile/ui/InventoryTabsRenderingTest.kt"
       }
     },
     {
@@ -7638,14 +7735,14 @@
       "id": "A058-F08",
       "scope": "A001–A103",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "The error is now rendered with the footer controls and leaves Save reachable. Both browser profiles passed the name-length, server failure, draft retention and successful retry. Historical cases verify accessible dialog focus, Escape, narrow reflow, no nested landmarks, negative pricing and decimal limits.",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -7655,7 +7752,43 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "NOT VERIFIED"
       },
-      "acceptance_batch": "catalogue-stock"
+      "acceptance_batch": "catalogue-stock",
+      "final_acceptance": {
+        "scope_satisfied": "The error is now rendered with the footer controls and leaves Save reachable. Both browser profiles passed the name-length, server failure, draft retention and successful retry. Historical cases verify accessible dialog focus, Escape, narrow reflow, no nested landmarks, negative pricing and decimal limits.",
+        "recorded_evidence": [
+          "src/app/workspace/account/inventory/items/new/add-item-editor.tsx",
+          "src/app/globals.css"
+        ],
+        "passing_cases": [
+          {
+            "file": "e2e/a090-settings.spec.ts",
+            "case": "A058 item editor retains bounded fields after a failed save",
+            "profiles": [
+              "mobile-chromium",
+              "desktop-chromium"
+            ],
+            "result_source": "post370-item-draft"
+          },
+          {
+            "file": "e2e/a090-settings.spec.ts",
+            "case": "A058 item dialogs restore focus and reject invalid numeric saves without losing drafts",
+            "profiles": [
+              "desktop-chromium",
+              "mobile-chromium"
+            ],
+            "result_source": "docs/a052-a103/final-test-evidence.json"
+          },
+          {
+            "file": "e2e/a090-settings.spec.ts",
+            "case": "A058 item validation retains fields and unit dialog traps keyboard focus without nested landmarks",
+            "profiles": [
+              "desktop-chromium",
+              "mobile-chromium"
+            ],
+            "result_source": "docs/a052-a103/final-test-evidence.json"
+          }
+        ]
+      }
     },
     {
       "id": "A060-F01",
@@ -8593,7 +8726,7 @@
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "A 320 CSS pixel Chromium scenario verifies the inventory tabs, selected category, Back, Settings, centered Add, and keyboard dismissal. Native rendered evidence remains open.",
+      "acceptance_note": "A 320 CSS pixel Chromium scenario verifies the inventory tabs, selected category, Back, Settings, centered Add, and keyboard dismissal. Native rendered evidence remains open. Categories and Units now use the same scrollable native tab control. Its large-text selection and navigation test is awaiting the instrumented result.",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -8615,7 +8748,8 @@
             "result_source": "post368-catalogue-navigation"
           }
         ],
-        "native_screen": "android/app/src/main/java/com/salespunch360/mobile/ui/account/inventory/ItemManagementScreens.kt"
+        "native_screen": "android/app/src/main/java/com/salespunch360/mobile/ui/account/inventory/ItemManagementScreens.kt",
+        "native_tabs_case": "android/app/src/androidTest/java/com/salespunch360/mobile/ui/InventoryTabsRenderingTest.kt"
       }
     },
     {
