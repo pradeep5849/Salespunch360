@@ -6,8 +6,8 @@ The [master register](master-register.json) records the disposition of all 601 f
 
 | Disposition | Count |
 | --- | ---: |
-| Complete — verified | 529 |
-| Implemented, acceptance evidence pending | 52 |
+| Complete — verified | 530 |
+| Implemented, acceptance evidence pending | 51 |
 | Implementation incomplete | 1 |
 | Confirmed defect or regression | 0 |
 | Physical-device certification deferred | 11 |
@@ -18,12 +18,12 @@ The [master register](master-register.json) records the disposition of all 601 f
 
 ## Consolidated acceptance batches
 
-The [batch index](acceptance-batches.json) assigns all 466 findings to 16 groups by shared behavior, APIs, permissions, platform and existing suites. The [regression record](final-regression.md) links the passing checks to the application revision. The consolidated passes verified 412 of the 466 findings. The remaining 52 retain their original criteria and implementation evidence. Two additional findings moved to installed Android certification.
+The [batch index](acceptance-batches.json) assigns all 466 findings to 16 groups by shared behavior, APIs, permissions, platform and existing suites. The [regression record](final-regression.md) links the passing checks to the application revision. The consolidated passes verified 413 of the 466 findings. The remaining 51 retain their original criteria and implementation evidence. Two additional findings moved to installed Android certification.
 
 | Module | Verified in these passes | Evidence pending | Physical-device only |
 | --- | ---: | ---: | ---: |
 | Identity, registration and public discovery | 6 | 2 | 1 |
-| Account masters, assets and custom fields | 34 | 1 | 0 |
+| Account masters, assets and custom fields | 35 | 0 | 0 |
 | Journals, financial years, and period locks | 20 | 1 | 0 |
 | Account dashboard, transaction discovery and launch | 20 | 7 | 0 |
 | Expenses, recurring schedules and reminders | 38 | 14 | 0 |

@@ -111,7 +111,7 @@
         {
           "id": "A042-F03",
           "criteria_review_dimensions": [],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A042-F06",
@@ -372,8 +372,7 @@
         }
       ],
       "acceptance_counts": {
-        "ACCEPTANCE EVIDENCE PENDING": 1,
-        "COMPLETE — VERIFIED": 34
+        "COMPLETE — VERIFIED": 35
       }
     },
     {
@@ -3904,8 +3903,8 @@
     }
   ],
   "outcomes": {
-    "ACCEPTANCE EVIDENCE PENDING": 52,
-    "COMPLETE — VERIFIED": 412,
+    "ACCEPTANCE EVIDENCE PENDING": 51,
+    "COMPLETE — VERIFIED": 413,
     "DEVICE CERTIFICATION DEFERRED": 2
   },
   "validation_runs": {
@@ -4840,6 +4839,50 @@
             "mobile-chromium"
           ],
           "result_source": "post362-inventory-and-copy"
+        }
+      ],
+      "runner_output": "final-regression.md"
+    },
+    "post363-master-numeric": {
+      "application_base": "c49e9ee0121973f02f25e28f89db0a6638a77527",
+      "source": "focused Vitest",
+      "passed": 7,
+      "failed": 0,
+      "passing_scenarios": [
+        {
+          "file": "src/lib/account/master-numeric-validation.test.ts",
+          "case": "A042 shared numeric master controls accepts fractional rates, costs and tax for item and work package",
+          "result_source": "post363-master-numeric"
+        },
+        {
+          "file": "src/lib/account/master-numeric-validation.test.ts",
+          "case": "A042 shared numeric master controls rejects out-of-range inputs {\"sellingRate\":\"-0.01\"}",
+          "result_source": "post363-master-numeric"
+        },
+        {
+          "file": "src/lib/account/master-numeric-validation.test.ts",
+          "case": "A042 shared numeric master controls rejects out-of-range inputs {\"cost\":\"-0.01\"}",
+          "result_source": "post363-master-numeric"
+        },
+        {
+          "file": "src/lib/account/master-numeric-validation.test.ts",
+          "case": "A042 shared numeric master controls rejects out-of-range inputs {\"taxRate\":\"-0.01\"}",
+          "result_source": "post363-master-numeric"
+        },
+        {
+          "file": "src/lib/account/master-numeric-validation.test.ts",
+          "case": "A042 shared numeric master controls rejects out-of-range inputs {\"taxRate\":\"100.01\"}",
+          "result_source": "post363-master-numeric"
+        },
+        {
+          "file": "src/lib/account/master-numeric-validation.test.ts",
+          "case": "A042 shared numeric master controls rejects out-of-range inputs {\"sellingRate\":\"100000000000000000\"}",
+          "result_source": "post363-master-numeric"
+        },
+        {
+          "file": "src/lib/account/master-numeric-validation.test.ts",
+          "case": "A042 shared numeric master controls rejects out-of-range inputs {\"cost\":\"100000000000000000\"}",
+          "result_source": "post363-master-numeric"
         }
       ],
       "runner_output": "final-regression.md"
