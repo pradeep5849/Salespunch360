@@ -150,3 +150,10 @@ Desktop and mobile Chromium pass the active and inactive product and service key
 Desktop and mobile Chromium passed the interrupted activation followed by successful retry. The page announced the failure, retained the selection and left the record active until the successful retry. A055-F03 remains pending for the remaining catalogue and mutation failure matrix.
 
 Seven targeted schema checks passed for A042-F03. They preserve decimal rate, cost and tax for master items and work packages and reject the negative and out-of-range boundaries. The existing desktop and mobile rendered evidence was reused.
+
+
+## Historical inventory and account navigation
+
+The master JSON, historical JSON and CSV and the criteria register each contain the same 601 unique findings. The reconciliation documents the six page-level aliases and six unavailable source files with retained snapshots.
+
+Both desktop and mobile Chromium passed the purchase Transaction Settings shortcut, selected branch and return path. The same authenticated local scenario opened Period Locks through Utilities. It did not change a lock. The deployed Period Locks navigation verification remains pending.

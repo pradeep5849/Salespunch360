@@ -4,8 +4,8 @@
   "original_pages": 242,
   "findings": 601,
   "authoritative_current_counts": {
-    "ACCEPTANCE EVIDENCE PENDING": 51,
-    "COMPLETE — VERIFIED": 530,
+    "ACCEPTANCE EVIDENCE PENDING": 50,
+    "COMPLETE — VERIFIED": 531,
     "DEVICE CERTIFICATION DEFERRED": 11,
     "IMPLEMENTATION INCOMPLETE": 1,
     "SUPERSEDED": 4,
@@ -15199,7 +15199,7 @@
       "id": "A107-F05",
       "scope": "A104–A117",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/a107/audit-register.json"
       ],
@@ -15207,13 +15207,33 @@
         "docs/a104-a117-implementation/register.json",
         "docs/full-audit-2026-12-05/a104-a117-acceptance-review.json"
       ],
-      "acceptance_note": "Historical implementation retained. Associated current tests and original browser cases support bounded behavior only; no blanket upgrade of all UI/device/provider/role criteria.",
+      "acceptance_note": "The authorized purchase shortcut reuses A103 Transaction Settings, selects the purchase branch, and returns to the originating purchase document. Both Chromium profiles verify the complete Web path. Android retains the capability-gated shortcut and existing account back stack to the purchase screen.",
       "recorded_detail": "Individual acceptance still needs evidence against its original criteria.",
       "evidence_reconciliation": {
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "IMPLEMENTED_PENDING_FINAL_VALIDATION"
       },
-      "acceptance_batch": "quotation-commerce"
+      "acceptance_batch": "quotation-commerce",
+      "final_acceptance": {
+        "scope_satisfied": "The authorized purchase shortcut reuses A103 Transaction Settings, selects the purchase branch, and returns to the originating purchase document. Both Chromium profiles verify the complete Web path. Android retains the capability-gated shortcut and existing account back stack to the purchase screen.",
+        "recorded_evidence": [
+          "src/app/workspace/account/transactions/[id]/page.tsx",
+          "src/app/workspace/account/settings/transactions/page.tsx",
+          "android/app/src/main/java/com/salespunch360/mobile/ui/account/purchase/PurchaseDetail.kt",
+          "android/app/src/main/java/com/salespunch360/mobile/AccountViewModel.kt"
+        ],
+        "passing_cases": [
+          {
+            "file": "e2e/a090-settings.spec.ts",
+            "case": "A107 restores purchase context from Transaction Settings and A118 opens Period Locks in Utilities",
+            "profiles": [
+              "desktop-chromium",
+              "mobile-chromium"
+            ],
+            "result_source": "post364-navigation"
+          }
+        ]
+      }
     },
     {
       "id": "A107-F06",
@@ -17163,7 +17183,7 @@
       "historical_evidence": [
         "docs/a118-a201-implementation/register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "Retained role, uniqueness and ordering tests plus new desktop and mobile Chromium evidence verify that an Account Admin can open Menu, expand Utilities and navigate directly to Period Locks. The historical checkpoint requested an authenticated deployed UI check, which remains pending. The local navigation case performs no financial writes.",
       "recorded_detail": "Individual acceptance still needs evidence against its original criteria.",
       "historical_implementation_pr": "https://github.com/pradeep5849/Salespunch360/pull/210",
       "historical_implementation_merge": "60995dde3e3fc1da787ad74f385597bb7d0ac0cb",
@@ -17177,7 +17197,21 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "IMPLEMENTED — ACCEPTANCE PENDING"
       },
-      "acceptance_batch": "journal-close"
+      "acceptance_batch": "journal-close",
+      "current_verification": {
+        "passing_cases": [
+          {
+            "file": "e2e/a090-settings.spec.ts",
+            "case": "A107 restores purchase context from Transaction Settings and A118 opens Period Locks in Utilities",
+            "profiles": [
+              "desktop-chromium",
+              "mobile-chromium"
+            ],
+            "result_source": "post364-navigation"
+          }
+        ],
+        "deployed_ui": "Pending authenticated Account Admin session"
+      }
     },
     {
       "id": "A118-F02",
@@ -23966,5 +24000,43 @@
       "physical_device_only": "Code and non-device acceptance supported. The remaining criterion depends on an installed Android interaction."
     }
   },
-  "final_acceptance_batches": "docs/audit-master-closure/acceptance-batches.json"
+  "final_acceptance_batches": "docs/audit-master-closure/acceptance-batches.json",
+  "historical_inventory_reconciliation": {
+    "report": "docs/audit-master-closure/historical-inventory-reconciliation.md",
+    "canonical_findings": 601,
+    "original_pages": 242,
+    "available_sources": 337,
+    "page_aliases": {
+      "A209-F01": "A208-F01",
+      "A210-F01": "A208-F01",
+      "A211-F01": "A208-F01",
+      "A238-F01": "A237-F01",
+      "A239-F01": "A237-F01",
+      "A240-F01": "A237-F01"
+    },
+    "historical_sources_preserved_as_snapshots": {
+      "docs/runtime-native-followup-6/audit-register.json": [
+        "A199-F01"
+      ],
+      "docs/runtime-native-followup-7/audit-register.json": [
+        "A200-F01"
+      ],
+      "docs/runtime-native-followup/a150/audit-register.json": [
+        "A150-F04"
+      ],
+      "docs/runtime-native-followup/a154/audit-register.json": [
+        "A154-F04",
+        "A154-F05"
+      ],
+      "docs/runtime-native-followup/a155/audit-register.json": [
+        "A154-F05"
+      ],
+      "docs/runtime-native-followup/audit-register.json": [
+        "A150-F04",
+        "A154-F04",
+        "A154-F05"
+      ]
+    },
+    "unmapped_finding_ids": []
+  }
 }

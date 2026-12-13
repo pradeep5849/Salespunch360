@@ -2357,7 +2357,7 @@
           "criteria_review_dimensions": [
             "Data and API"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A107-F06",
@@ -2418,8 +2418,8 @@
         }
       ],
       "acceptance_counts": {
-        "COMPLETE — VERIFIED": 36,
-        "ACCEPTANCE EVIDENCE PENDING": 6
+        "COMPLETE — VERIFIED": 37,
+        "ACCEPTANCE EVIDENCE PENDING": 5
       }
     },
     {
@@ -3903,8 +3903,8 @@
     }
   ],
   "outcomes": {
-    "ACCEPTANCE EVIDENCE PENDING": 51,
-    "COMPLETE — VERIFIED": 413,
+    "ACCEPTANCE EVIDENCE PENDING": 50,
+    "COMPLETE — VERIFIED": 414,
     "DEVICE CERTIFICATION DEFERRED": 2
   },
   "validation_runs": {
@@ -4883,6 +4883,24 @@
           "file": "src/lib/account/master-numeric-validation.test.ts",
           "case": "A042 shared numeric master controls rejects out-of-range inputs {\"cost\":\"100000000000000000\"}",
           "result_source": "post363-master-numeric"
+        }
+      ],
+      "runner_output": "final-regression.md"
+    },
+    "post364-navigation": {
+      "application_base": "2d9de3ec4741963c989b717dc135491d23fbec87",
+      "source": "Chromium against isolated local PostgreSQL",
+      "passed": 2,
+      "failed": 0,
+      "passing_scenarios": [
+        {
+          "file": "e2e/a090-settings.spec.ts",
+          "case": "A107 restores purchase context from Transaction Settings and A118 opens Period Locks in Utilities",
+          "profiles": [
+            "desktop-chromium",
+            "mobile-chromium"
+          ],
+          "result_source": "post364-navigation"
         }
       ],
       "runner_output": "final-regression.md"

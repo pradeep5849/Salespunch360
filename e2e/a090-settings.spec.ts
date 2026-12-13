@@ -9701,6 +9701,82 @@ networkTest(
   },
 );
 
+test("A107 restores purchase context from Transaction Settings and A118 opens Period Locks in Utilities", async ({
+  page,
+}) => {
+  await db.accountSettings.update({
+    where: { companyId },
+    data: { enabledModules: ["PURCHASES", "INVENTORY"] },
+  });
+  await db.financialYear.create({
+    data: {
+      companyId,
+      name: "Navigation fixture year",
+      startDate: new Date("2026-01-01"),
+      endDate: new Date("2026-12-31"),
+    },
+  });
+  const user = await db.user.findUniqueOrThrow({ where: { id: userId } });
+  const actor = {
+    ...user,
+    companyId,
+    branchAccessScope: "ALL_BRANCHES" as const,
+    branchIds: [],
+  };
+  const vendor = await db.vendor.create({
+    data: { companyId, name: "Purchase navigation fixture" },
+  });
+  const purchase = await createCommercialDocumentForActor(actor, {
+    type: "PURCHASE_BILL",
+    branchId,
+    partyId: vendor.id,
+    issueDate: "2026-10-13",
+    vendorInvoiceNumber: "NAV-001",
+    vendorInvoiceDate: "2026-10-13",
+    purchasePurpose: "GENERAL_OFFICE",
+    lines: [
+      {
+        lineType: "CUSTOM",
+        itemName: "Navigation fixture item",
+        quantity: "1",
+        rate: "100",
+        taxRate: "0",
+      },
+    ],
+  });
+  await signInSettings(page);
+  const purchasePath = `/workspace/account/transactions/${purchase.id}`;
+  await page.goto(purchasePath);
+  await page
+    .getByRole("link", { name: "Transaction settings", exact: true })
+    .click();
+  await expect(
+    page.getByRole("heading", { name: "Transaction Settings", exact: true }),
+  ).toBeVisible();
+  expect(new URL(page.url()).searchParams.get("branchId")).toBe(branchId);
+  const back = page.getByRole("link", {
+    name: "Back from Transaction Settings",
+  });
+  await expect(back).toHaveAttribute("href", purchasePath);
+  await back.click();
+  await expect(page).toHaveURL(new RegExp(purchasePath + "$"));
+
+  await page.goto("/workspace/account/menu");
+  const utilities = page
+    .locator("details")
+    .filter({ has: page.locator("summary").filter({ hasText: "Utilities" }) });
+  await utilities.locator("summary").click();
+  const locks = utilities.getByRole("link", {
+    name: "Period Locks",
+    exact: true,
+  });
+  await expect(locks).toHaveCount(1);
+  await locks.click();
+  await expect(page).toHaveURL(
+    /\/workspace\/account\/utilities\/period-locks$/,
+  );
+});
+
 test("A071 opening a duplicate of an authorized draft leaves its source unchanged", async ({
   page,
 }) => {

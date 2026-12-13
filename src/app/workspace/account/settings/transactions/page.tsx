@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { z } from "zod";
 import {TransactionNumberingFields} from "@/components/account/transaction-numbering-fields";
 import { AccountPageHeader } from "@/components/account/account-shell";
 import { updateTransactionSettingsAction } from "@/app/actions/account-settings";
@@ -7,13 +8,17 @@ import { getTransactionSettingsData } from "@/lib/account/settings";
 import { DEFAULT_TRANSACTION_PREFERENCES, normalizeTransactionPreferences, PREFIX_TYPES, TRANSACTION_TOGGLES } from "@/lib/account/transaction-settings";
 import {SaveFeedbackForm,SaveSubmitButton,SavePendingFields} from "@/components/account/save-feedback";
 
-export default async function TransactionSettingsPage({searchParams}:{searchParams:Promise<{branchId?:string}>}) {
+export default async function TransactionSettingsPage({searchParams}:{searchParams:Promise<{branchId?:string;fromPurchase?:string}>}) {
   const [{settings,branches,companyId},params]=await Promise.all([getTransactionSettingsData(),searchParams]);
   const branch=branches.find(item=>item.id===params.branchId)??branches[0];
+  const purchaseId = z.string().guid().safeParse(params.fromPurchase);
+  const backHref = purchaseId.success
+    ? `/workspace/account/transactions/${purchaseId.data}`
+    : "/workspace/account/settings";
   const defaults=(settings?.transactionDefaults as Record<string,unknown>|null)??{};
   const preferences=normalizeTransactionPreferences(defaults.transactionPreferences??DEFAULT_TRANSACTION_PREFERENCES);
   const series=branch?await db.numberingSeries.findMany({where:{companyId,branchId:{in:branches.map(item=>item.id)},seriesKey:{in:PREFIX_TYPES.map(([key])=>key)}},select:{branchId:true,seriesKey:true,prefix:true}}):[];
-  return <><AccountPageHeader title="Transaction Settings" subtitle="Transaction entry preferences and numbering" backHref="/workspace/account/settings"/>
+  return <><AccountPageHeader title="Transaction Settings" subtitle="Transaction entry preferences and numbering" backHref={backHref}/>
     <SaveFeedbackForm action={updateTransactionSettingsAction} className="transaction-settings-page">
       {branch&&<><SavePendingFields><TransactionNumberingFields branches={branches} initialBranchId={branch.id} series={series}>
       {(["Transaction Header","Items Table","Taxes, Discount & Total"] as const).map(section=><SettingsSection key={section} title={section}>{TRANSACTION_TOGGLES[section].map(([key,label])=><Toggle key={key} name={key} label={label} checked={preferences[key] as boolean}/>)}{section==="Taxes, Discount & Total"&&<div className="rounding-config"><span>Rounding mode <strong>Nearest</strong></span><label>To <input name="roundingStep" type="number" min="0.01" max="100" step="0.01" defaultValue={preferences.roundingStep}/></label></div>}</SettingsSection>)}
