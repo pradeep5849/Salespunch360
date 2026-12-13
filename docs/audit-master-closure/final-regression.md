@@ -88,3 +88,8 @@ Web and Android now show an actionable oversized upload message. The import revi
 Eight new focused cases passed for public pagination, attendance location modes and successful-empty versus failed team snapshots. Existing Android, browser, recovery and scoped PostgreSQL evidence remains linked. The Web attendance change keeps the existing geofence authority, avoids requiring a new measurement to end tracking-only attendance, and reports GPS active after an accepted upload. The team overview now labels its last successful refresh. Native registration keeps distinct accessible password toggles and disables them while submitting.
 
 PRs #351 and #352 passed Web, Android, migrations, GitGuardian and both Lighthouse checks. The authenticated production Expenses route remains gated by sign-in. The A001-R01 original image remains requested.
+
+
+## Assets and financial workflow acceptance
+
+Ten new focused asset cases passed for persisted asset types and fractional values, distinct acquisition/depreciation dates, exact linked purchase value, ledger-class scoping and bounded list reads. The Android release gate runs the new asynchronous search and empty/access regressions. Earlier passing accounting, owner, cheque and Android cases were reused. The asset editor option catalogue query remains open under A047-F04. The current fix caches authorized editor options during list requests, but does not cap or remove eligible choices.

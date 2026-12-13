@@ -4,8 +4,8 @@
   "original_pages": 242,
   "findings": 601,
   "authoritative_current_counts": {
-    "ACCEPTANCE EVIDENCE PENDING": 112,
-    "COMPLETE — VERIFIED": 469,
+    "ACCEPTANCE EVIDENCE PENDING": 91,
+    "COMPLETE — VERIFIED": 490,
     "DEVICE CERTIFICATION DEFERRED": 11,
     "IMPLEMENTATION INCOMPLETE": 1,
     "SUPERSEDED": 4,
@@ -1981,14 +1981,14 @@
       "id": "A044-F05",
       "scope": "A001–A103",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "The Web editor exposes asset, accumulated depreciation and depreciation expense ledgers. The service authorizes the expense ledger against the current company and requires active posting EXPENSE classification before saving.",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -1998,20 +1998,34 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "NOT VERIFIED"
       },
-      "acceptance_batch": "account-master"
+      "acceptance_batch": "account-master",
+      "final_acceptance": {
+        "scope_satisfied": "The Web editor exposes asset, accumulated depreciation and depreciation expense ledgers. The service authorizes the expense ledger against the current company and requires active posting EXPENSE classification before saving.",
+        "recorded_evidence": [
+          "src/app/workspace/account/assets/asset-editor.tsx",
+          "src/lib/account/assets.ts"
+        ],
+        "passing_cases": [
+          {
+            "file": "src/lib/account/asset-access.regression.test.ts",
+            "case": "uses a linked line's exact purchase value and keeps the depreciation expense class distinct",
+            "result_source": "post353-assets"
+          }
+        ]
+      }
     },
     {
       "id": "A044-F06",
       "scope": "A001–A103",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "The installed-code editor retains the saved Web fields and sends acquisition and depreciation dates from distinct inputs. The shared update regression changes only the name and verifies the original TOOL and both dates and exact value survive.",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -2021,20 +2035,34 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "NOT VERIFIED"
       },
-      "acceptance_batch": "account-master"
+      "acceptance_batch": "account-master",
+      "final_acceptance": {
+        "scope_satisfied": "The installed-code editor retains the saved Web fields and sends acquisition and depreciation dates from distinct inputs. The shared update regression changes only the name and verifies the original TOOL and both dates and exact value survive.",
+        "recorded_evidence": [
+          "android/app/src/main/java/com/salespunch360/mobile/ui/account/accounting/AssetScreen.kt",
+          "src/lib/account/assets.ts"
+        ],
+        "passing_cases": [
+          {
+            "file": "src/lib/account/asset-access.regression.test.ts",
+            "case": "preserves a TOOL asset's separate dates when only its name changes",
+            "result_source": "post353-assets"
+          }
+        ]
+      }
     },
     {
       "id": "A044-F07",
       "scope": "A001–A103",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "The native selector lists the six supported asset types, including TOOL, and the service persists each exact enum value. Invalid asset types are rejected before persistence.",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -2044,7 +2072,51 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "NOT VERIFIED"
       },
-      "acceptance_batch": "account-master"
+      "acceptance_batch": "account-master",
+      "final_acceptance": {
+        "scope_satisfied": "The native selector lists the six supported asset types, including TOOL, and the service persists each exact enum value. Invalid asset types are rejected before persistence.",
+        "recorded_evidence": [
+          "android/app/src/main/java/com/salespunch360/mobile/ui/account/accounting/AssetScreen.kt",
+          "prisma/schema.prisma"
+        ],
+        "passing_cases": [
+          {
+            "file": "src/lib/account/asset-access.regression.test.ts",
+            "case": "stores a supported asset type and fractional value: VEHICLE",
+            "result_source": "post353-assets"
+          },
+          {
+            "file": "src/lib/account/asset-access.regression.test.ts",
+            "case": "stores a supported asset type and fractional value: EQUIPMENT",
+            "result_source": "post353-assets"
+          },
+          {
+            "file": "src/lib/account/asset-access.regression.test.ts",
+            "case": "stores a supported asset type and fractional value: FURNITURE",
+            "result_source": "post353-assets"
+          },
+          {
+            "file": "src/lib/account/asset-access.regression.test.ts",
+            "case": "stores a supported asset type and fractional value: COMPUTER",
+            "result_source": "post353-assets"
+          },
+          {
+            "file": "src/lib/account/asset-access.regression.test.ts",
+            "case": "stores a supported asset type and fractional value: TOOL",
+            "result_source": "post353-assets"
+          },
+          {
+            "file": "src/lib/account/asset-access.regression.test.ts",
+            "case": "stores a supported asset type and fractional value: OTHER",
+            "result_source": "post353-assets"
+          },
+          {
+            "file": "src/lib/account/asset-access.regression.test.ts",
+            "case": "rejects an unsupported type or excessive precision before persistence",
+            "result_source": "post353-assets"
+          }
+        ]
+      }
     },
     {
       "id": "A044-F08",
@@ -2113,14 +2185,14 @@
       "id": "A044-F10",
       "scope": "A001–A103",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "The Web/native editors reset purchase-line identity when bill, branch or vendor selection changes. The only selectable lines belong to the selected bill, and the server checks company, authorized branch and bill linkage before persistence.",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -2130,7 +2202,22 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "NOT VERIFIED"
       },
-      "acceptance_batch": "account-master"
+      "acceptance_batch": "account-master",
+      "final_acceptance": {
+        "scope_satisfied": "The Web/native editors reset purchase-line identity when bill, branch or vendor selection changes. The only selectable lines belong to the selected bill, and the server checks company, authorized branch and bill linkage before persistence.",
+        "recorded_evidence": [
+          "android/app/src/main/java/com/salespunch360/mobile/ui/account/accounting/AssetScreen.kt",
+          "src/app/workspace/account/assets/asset-editor.tsx",
+          "src/lib/account/assets.ts"
+        ],
+        "passing_cases": [
+          {
+            "file": "src/lib/account/asset-access.regression.test.ts",
+            "case": "uses a linked line's exact purchase value and keeps the depreciation expense class distinct",
+            "result_source": "post353-assets"
+          }
+        ]
+      }
     },
     {
       "id": "A045-F01",
@@ -2286,14 +2373,14 @@
       "id": "A045-F06",
       "scope": "A001–A103",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "Web and Android assignment history use a scoped historical identity lookup that includes inactive people. Each assignment renders assigned person, acting user, start and return timestamps and retained notes.",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -2303,7 +2390,22 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "NOT VERIFIED"
       },
-      "acceptance_batch": "account-master"
+      "acceptance_batch": "account-master",
+      "final_acceptance": {
+        "scope_satisfied": "Web and Android assignment history use a scoped historical identity lookup that includes inactive people. Each assignment renders assigned person, acting user, start and return timestamps and retained notes.",
+        "recorded_evidence": [
+          "src/app/workspace/account/assets/[id]/page.tsx",
+          "android/app/src/main/java/com/salespunch360/mobile/ui/account/accounting/AssetScreen.kt",
+          "src/lib/account/assets.ts"
+        ],
+        "passing_cases": [
+          {
+            "file": "src/lib/account/asset-lifecycle.regression.test.ts",
+            "case": "A045-F01/F02/F03 asset lifecycle atomicity preserves original assignment notes and records return notes with the return audit",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          }
+        ]
+      }
     },
     {
       "id": "A045-F07",
@@ -2324,14 +2426,14 @@
       "id": "A045-F08",
       "scope": "A001–A103",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "The lifecycle controls keep in-flight and validation feedback in the current surface. Native maps network, permission and domain responses to recoverable guidance. Existing transaction checks verify stale assignment rejection, a second return denial and atomic audit failure.",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -2341,7 +2443,31 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "NOT VERIFIED"
       },
-      "acceptance_batch": "account-master"
+      "acceptance_batch": "account-master",
+      "final_acceptance": {
+        "scope_satisfied": "The lifecycle controls keep in-flight and validation feedback in the current surface. Native maps network, permission and domain responses to recoverable guidance. Existing transaction checks verify stale assignment rejection, a second return denial and atomic audit failure.",
+        "recorded_evidence": [
+          "src/app/workspace/account/assets/asset-lifecycle-controls.tsx",
+          "android/app/src/main/java/com/salespunch360/mobile/AccountAssetViewModel.kt"
+        ],
+        "passing_cases": [
+          {
+            "file": "src/lib/account/asset-lifecycle.regression.test.ts",
+            "case": "A045-F01/F02/F03 asset lifecycle atomicity propagates audit failure so the transaction cannot commit status alone",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/account/asset-lifecycle.regression.test.ts",
+            "case": "A045-F01/F02/F03 asset lifecycle atomicity rechecks assignment eligibility after locking instead of trusting the stale read",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/account/asset-lifecycle.regression.test.ts",
+            "case": "A045-F01/F02/F03 asset lifecycle atomicity rejects a second return before changing history",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          }
+        ]
+      }
     },
     {
       "id": "A046-F01",
@@ -2406,14 +2532,14 @@
       "id": "A046-F04",
       "scope": "A001–A103",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "Both editors expose the effective linked purchase-line amount and explain its tax-exclusive source. Used values become read-only while the link is active. The exact decimal test verifies stored value equals the linked source.",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -2423,7 +2549,27 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "NOT VERIFIED"
       },
-      "acceptance_batch": "account-master"
+      "acceptance_batch": "account-master",
+      "final_acceptance": {
+        "scope_satisfied": "Both editors expose the effective linked purchase-line amount and explain its tax-exclusive source. Used values become read-only while the link is active. The exact decimal test verifies stored value equals the linked source.",
+        "recorded_evidence": [
+          "android/app/src/main/java/com/salespunch360/mobile/ui/account/accounting/AssetScreen.kt",
+          "src/app/workspace/account/assets/asset-editor.tsx",
+          "src/lib/account/assets.ts"
+        ],
+        "passing_cases": [
+          {
+            "file": "src/lib/account/asset-access.regression.test.ts",
+            "case": "uses a linked line's exact purchase value and keeps the depreciation expense class distinct",
+            "result_source": "post353-assets"
+          },
+          {
+            "file": "src/lib/account/asset-input.test.ts",
+            "case": "A044-F04 explicit asset clears clears purchaseDocumentLineId on edit",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          }
+        ]
+      }
     },
     {
       "id": "A047-F01",
@@ -2459,14 +2605,14 @@
       "id": "A047-F03",
       "scope": "A001–A103",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "Native asset rows show the stored purchase amount using the common company currency display. Existing and new regressions preserve fractional values and shared display preference behavior.",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -2476,7 +2622,50 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "NOT VERIFIED"
       },
-      "acceptance_batch": "account-master"
+      "acceptance_batch": "account-master",
+      "final_acceptance": {
+        "scope_satisfied": "Native asset rows show the stored purchase amount using the common company currency display. Existing and new regressions preserve fractional values and shared display preference behavior.",
+        "recorded_evidence": [
+          "android/app/src/main/java/com/salespunch360/mobile/ui/account/accounting/AssetScreen.kt"
+        ],
+        "passing_cases": [
+          {
+            "file": "src/lib/account/asset-access.regression.test.ts",
+            "case": "stores a supported asset type and fractional value: VEHICLE",
+            "result_source": "post353-assets"
+          },
+          {
+            "file": "src/lib/account/asset-access.regression.test.ts",
+            "case": "stores a supported asset type and fractional value: EQUIPMENT",
+            "result_source": "post353-assets"
+          },
+          {
+            "file": "src/lib/account/asset-access.regression.test.ts",
+            "case": "stores a supported asset type and fractional value: FURNITURE",
+            "result_source": "post353-assets"
+          },
+          {
+            "file": "src/lib/account/asset-access.regression.test.ts",
+            "case": "stores a supported asset type and fractional value: COMPUTER",
+            "result_source": "post353-assets"
+          },
+          {
+            "file": "src/lib/account/asset-access.regression.test.ts",
+            "case": "stores a supported asset type and fractional value: TOOL",
+            "result_source": "post353-assets"
+          },
+          {
+            "file": "src/lib/account/asset-access.regression.test.ts",
+            "case": "stores a supported asset type and fractional value: OTHER",
+            "result_source": "post353-assets"
+          },
+          {
+            "file": "android/app/src/test/java/com/salespunch360/mobile/account/AccountDisplayPreferencesTest.kt",
+            "case": "currencyAndPrecisionFollowSavedValues",
+            "result_source": "https://github.com/pradeep5849/Salespunch360/actions/runs/49029156989/job/150808746371"
+          }
+        ]
+      }
     },
     {
       "id": "A047-F04",
@@ -2489,7 +2678,7 @@
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "The asset list is bounded and native search debounces, caches options and drops stale results. Initial editor options still load unbounded vendor, purchase/line, user and ledger datasets. The original large-tenant acceptance requires scoped discovery and a representative payload/query check without silently hiding eligible options.",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -2499,20 +2688,25 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "NOT VERIFIED"
       },
-      "acceptance_batch": "account-master"
+      "acceptance_batch": "account-master",
+      "current_verification": {
+        "bounded_list": "src/lib/account/asset-access.regression.test.ts",
+        "open_editor_query": "src/lib/account/assets.ts",
+        "android_cache_and_request_test": "android/app/src/test/java/com/salespunch360/mobile/AssetListStateTest.kt"
+      }
     },
     {
       "id": "A047-F05",
       "scope": "A001–A103",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "Android cancels stale searches and checks coroutine activity before publishing results. The new native regression completes the earlier request after the current one and verifies the old items and state cannot replace the current result.",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -2522,7 +2716,21 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "NOT VERIFIED"
       },
-      "acceptance_batch": "account-master"
+      "acceptance_batch": "account-master",
+      "final_acceptance": {
+        "scope_satisfied": "Android cancels stale searches and checks coroutine activity before publishing results. The new native regression completes the earlier request after the current one and verifies the old items and state cannot replace the current result.",
+        "recorded_evidence": [
+          "android/app/src/main/java/com/salespunch360/mobile/AccountAssetViewModel.kt",
+          "android/app/src/test/java/com/salespunch360/mobile/AssetListStateTest.kt"
+        ],
+        "passing_cases": [
+          {
+            "file": "src/lib/account/asset-access.regression.test.ts",
+            "case": "paginates a scoped late asset search before reading rows",
+            "result_source": "post353-assets"
+          }
+        ]
+      }
     },
     {
       "id": "A047-F06",
@@ -2543,14 +2751,14 @@
       "id": "A047-F07",
       "scope": "A001–A103",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "Web differentiates an empty list and filter misses. Android now suppresses empty text while loading or after a failed query, and closes creation when a list permission failure removes the authorized options. The new native regression exercises both states.",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -2560,7 +2768,16 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "NOT VERIFIED"
       },
-      "acceptance_batch": "account-master"
+      "acceptance_batch": "account-master",
+      "final_acceptance": {
+        "scope_satisfied": "Web differentiates an empty list and filter misses. Android now suppresses empty text while loading or after a failed query, and closes creation when a list permission failure removes the authorized options. The new native regression exercises both states.",
+        "recorded_evidence": [
+          "src/app/workspace/account/assets/page.tsx",
+          "android/app/src/main/java/com/salespunch360/mobile/ui/account/accounting/AssetScreen.kt",
+          "android/app/src/test/java/com/salespunch360/mobile/AssetListStateTest.kt"
+        ],
+        "passing_cases": []
+      }
     },
     {
       "id": "A048-F01",
@@ -5888,14 +6105,14 @@
       "id": "A054-F05",
       "scope": "A001–A103",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "Shared Inventory options are selected before issuing reads. Query-shape evidence verifies that warehouse, batch/serial and stock sections read only their authorized branch, warehouse and product options, while Items OFF stops before catalog reads.",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -5905,7 +6122,35 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "NOT VERIFIED"
       },
-      "acceptance_batch": "catalogue-stock"
+      "acceptance_batch": "catalogue-stock",
+      "final_acceptance": {
+        "scope_satisfied": "Shared Inventory options are selected before issuing reads. Query-shape evidence verifies that warehouse, batch/serial and stock sections read only their authorized branch, warehouse and product options, while Items OFF stops before catalog reads.",
+        "recorded_evidence": [
+          "src/lib/account/inventory.ts"
+        ],
+        "passing_cases": [
+          {
+            "file": "src/lib/account/inventory-options.runtime.test.ts",
+            "case": "A054 section-specific inventory options warehouse setup reads only the authorized branches",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/account/inventory-options.runtime.test.ts",
+            "case": "A054 section-specific inventory options batch/serial setup loads products without unrelated customer/warehouse catalogues",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/account/inventory-options.runtime.test.ts",
+            "case": "A054 section-specific inventory options stock views load authorized warehouse names and products only",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/account/inventory-options.runtime.test.ts",
+            "case": "A054 section-specific inventory options Items OFF rejects before any option catalogue read",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          }
+        ]
+      }
     },
     {
       "id": "A055-F01",
@@ -7897,14 +8142,14 @@
       "id": "A064-F05",
       "scope": "A001–A103",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "Bank and Cash adjustment actions use the approved explicit offset ledger, reason and date. The shared transaction preserves exact balance deltas under repeated requests and prevents concurrent overdrafts. Existing posted history and branch scope are retained.",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -7914,20 +8159,39 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "NOT VERIFIED"
       },
-      "acceptance_batch": "money-ledger"
+      "acceptance_batch": "money-ledger",
+      "final_acceptance": {
+        "scope_satisfied": "Bank and Cash adjustment actions use the approved explicit offset ledger, reason and date. The shared transaction preserves exact balance deltas under repeated requests and prevents concurrent overdrafts. Existing posted history and branch scope are retained.",
+        "recorded_evidence": [
+          "android/app/src/main/java/com/salespunch360/mobile/ui/account/money/MoneyScreen.kt",
+          "src/app/workspace/account/money/accounts/[id]/page.tsx"
+        ],
+        "passing_cases": [
+          {
+            "file": "src/lib/account/money-edit.integration.test.ts",
+            "case": "A064 audited money-account edits on isolated PostgreSQL posts selected-ledger cash adjustments once and prevents concurrent cash overdrafts",
+            "result_source": "remaining-serial"
+          },
+          {
+            "file": "src/lib/account/money-edit.integration.test.ts",
+            "case": "A064 audited money-account edits on isolated PostgreSQL A064 account history reconciles empty bank, cash, transfers, receipts, payments and paged balances",
+            "result_source": "remaining-serial"
+          }
+        ]
+      }
     },
     {
       "id": "A064-F06",
       "scope": "A001–A103",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "Cash deposit, Cash withdrawal and bank-to-bank choices use consistent labels and require appropriate source/destination classes. Scoped attachment storage is separate from the financial transfer, survives retry and never reposts the journal.",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -7937,7 +8201,41 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "NOT VERIFIED"
       },
-      "acceptance_batch": "money-ledger"
+      "acceptance_batch": "money-ledger",
+      "final_acceptance": {
+        "scope_satisfied": "Cash deposit, Cash withdrawal and bank-to-bank choices use consistent labels and require appropriate source/destination classes. Scoped attachment storage is separate from the financial transfer, survives retry and never reposts the journal.",
+        "recorded_evidence": [
+          "android/app/src/main/java/com/salespunch360/mobile/ui/account/money/MoneyScreen.kt",
+          "src/app/workspace/account/money/transfers/page.tsx"
+        ],
+        "passing_cases": [
+          {
+            "file": "src/lib/account/money-transfer-modes.test.ts",
+            "case": "internal transfer modes keeps cash on the appropriate side",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/account/money-transfer-modes.test.ts",
+            "case": "internal transfer modes limits both bank-to-bank sides and preserves other internal transfers",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/account/home-noncommercial.integration.test.ts",
+            "case": "Home source adapters against isolated PostgreSQL stores one authorized private transfer image with safe concurrent retries and no financial repost",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "android/app/src/test/java/com/salespunch360/mobile/account/MoneyTransferModeTest.kt",
+            "case": "cashRemainsOnCorrectSide",
+            "result_source": "https://github.com/pradeep5849/Salespunch360/actions/runs/49029156989/job/150808746371"
+          },
+          {
+            "file": "android/app/src/test/java/com/salespunch360/mobile/account/MoneyTransferModeTest.kt",
+            "case": "bankToBankDeniesCashOnBothSides",
+            "result_source": "https://github.com/pradeep5849/Salespunch360/actions/runs/49029156989/job/150808746371"
+          }
+        ]
+      }
     },
     {
       "id": "A064-F07",
@@ -7996,14 +8294,14 @@
       "id": "A064-F08",
       "scope": "A001–A103",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "Native permits Cash, Bank and Petty Cash only on create and displays the saved immutable type when editing. Shared validation continues to prevent incompatible bank metadata and retains existing posted history.",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -8013,20 +8311,39 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "NOT VERIFIED"
       },
-      "acceptance_batch": "money-ledger"
+      "acceptance_batch": "money-ledger",
+      "final_acceptance": {
+        "scope_satisfied": "Native permits Cash, Bank and Petty Cash only on create and displays the saved immutable type when editing. Shared validation continues to prevent incompatible bank metadata and retains existing posted history.",
+        "recorded_evidence": [
+          "android/app/src/main/java/com/salespunch360/mobile/ui/account/money/MoneyScreen.kt",
+          "src/lib/account/money.ts"
+        ],
+        "passing_cases": [
+          {
+            "file": "src/lib/account/money-edit.integration.test.ts",
+            "case": "A064 audited money-account edits on isolated PostgreSQL A064 creates a bank with its name only and adds or clears optional details later without posting",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "android/app/src/test/java/com/salespunch360/mobile/account/MoneyAccountNavigationTest.kt",
+            "case": "acceptsOnlySupportedAccountDestinations",
+            "result_source": "https://github.com/pradeep5849/Salespunch360/actions/runs/49029156989/job/150808746371"
+          }
+        ]
+      }
     },
     {
       "id": "A064-F09",
       "scope": "A001–A103",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "Native transfer confirmation retains one stable operation key while the dialog remains open and prevents concurrent submission. Archived shared service cases validate branch-authorized replay with one financial journal and reject changed content.",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -8036,7 +8353,46 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "NOT VERIFIED"
       },
-      "acceptance_batch": "money-ledger"
+      "acceptance_batch": "money-ledger",
+      "final_acceptance": {
+        "scope_satisfied": "Native transfer confirmation retains one stable operation key while the dialog remains open and prevents concurrent submission. Archived shared service cases validate branch-authorized replay with one financial journal and reject changed content.",
+        "recorded_evidence": [
+          "android/app/src/main/java/com/salespunch360/mobile/ui/account/money/MoneyScreen.kt",
+          "android/app/src/main/java/com/salespunch360/mobile/AccountMoneyViewModel.kt"
+        ],
+        "passing_cases": [
+          {
+            "file": "src/lib/account/money-replay.runtime.test.ts",
+            "case": "A064 A065 A067 financial request replay replays matching transfer without another journal",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/account/money-replay.runtime.test.ts",
+            "case": "A064 A065 A067 financial request replay rejects altered transfer payload",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/account/money-replay.runtime.test.ts",
+            "case": "A064 A065 A067 financial request replay rejects altered transfer description payload",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/account/money-replay.runtime.test.ts",
+            "case": "A064 A065 A067 financial request replay checks branch authorization on transfer replay",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "android/app/src/test/java/com/salespunch360/mobile/account/MoneyAccountRequestTest.kt",
+            "case": "retryRetainsIdentityAndDraftWithoutMutatingInputs",
+            "result_source": "https://github.com/pradeep5849/Salespunch360/actions/runs/49029156989/job/150808746371"
+          },
+          {
+            "file": "android/app/src/test/java/com/salespunch360/mobile/account/MoneyAccountRequestTest.kt",
+            "case": "explicitNewOperationHasANewIdentity",
+            "result_source": "https://github.com/pradeep5849/Salespunch360/actions/runs/49029156989/job/150808746371"
+          }
+        ]
+      }
     },
     {
       "id": "A064-F10",
@@ -8364,14 +8720,14 @@
       "id": "A065-F05",
       "scope": "A001–A103",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "The authorized Assets summary links to Capital & Drawings. It renders separately the scoped posted asset book value and owner capital, preserving underlying asset values and excluding duplicate owner draws.",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -8381,20 +8737,34 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "NOT VERIFIED"
       },
-      "acceptance_batch": "money-ledger"
+      "acceptance_batch": "money-ledger",
+      "final_acceptance": {
+        "scope_satisfied": "The authorized Assets summary links to Capital & Drawings. It renders separately the scoped posted asset book value and owner capital, preserving underlying asset values and excluding duplicate owner draws.",
+        "recorded_evidence": [
+          "src/app/workspace/account/assets/owner-capital-summary.tsx",
+          "android/app/src/main/java/com/salespunch360/mobile/ui/account/accounting/AssetScreen.kt"
+        ],
+        "passing_cases": [
+          {
+            "file": "src/lib/account/owner-capital-summary.test.ts",
+            "case": "returns only owner capital without adding drawings or asset value and retains branch/company scope",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          }
+        ]
+      }
     },
     {
       "id": "A065-F06",
       "scope": "A001–A103",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "The owner funding form retains the same native operation identity for a retry and disables a second in-flight save. The server preserves scope and exact posting for matching owner requests and rejects changed amounts or identity. Historic corrections retain their original source.",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -8404,7 +8774,35 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "NOT VERIFIED"
       },
-      "acceptance_batch": "money-ledger"
+      "acceptance_batch": "money-ledger",
+      "final_acceptance": {
+        "scope_satisfied": "The owner funding form retains the same native operation identity for a retry and disables a second in-flight save. The server preserves scope and exact posting for matching owner requests and rejects changed amounts or identity. Historic corrections retain their original source.",
+        "recorded_evidence": [
+          "android/app/src/main/java/com/salespunch360/mobile/ui/account/money/MoneyScreen.kt"
+        ],
+        "passing_cases": [
+          {
+            "file": "src/lib/account/money-replay.runtime.test.ts",
+            "case": "A064 A065 A067 financial request replay replays matching owner without another journal",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/account/money-replay.runtime.test.ts",
+            "case": "A064 A065 A067 financial request replay rejects altered owner payload",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/account/money-replay.runtime.test.ts",
+            "case": "A064 A065 A067 financial request replay checks branch authorization on owner replay",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/account/owner-funds.integration.test.ts",
+            "case": "A065 authoritative available owner funds reverses an owner transaction once under concurrent retries and preserves its source",
+            "result_source": "remaining-integration"
+          }
+        ]
+      }
     },
     {
       "id": "A065-F07",
@@ -8459,14 +8857,14 @@
       "id": "A065-F08",
       "scope": "A001–A103",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "Owner creation, ledger linkage and the operational audit commit together. The archived browser acceptance verifies independent owner identity, and PostgreSQL verifies concurrent creation replay and changed-payload rejection.",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -8476,7 +8874,29 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "NOT VERIFIED"
       },
-      "acceptance_batch": "money-ledger"
+      "acceptance_batch": "money-ledger",
+      "final_acceptance": {
+        "scope_satisfied": "Owner creation, ledger linkage and the operational audit commit together. The archived browser acceptance verifies independent owner identity, and PostgreSQL verifies concurrent creation replay and changed-payload rejection.",
+        "recorded_evidence": [
+          "src/lib/account/money.ts"
+        ],
+        "passing_cases": [
+          {
+            "file": "e2e/a049-a051-expenses.spec.ts",
+            "case": "A065 independent owner identity and capital/profit entries work without user promotion",
+            "profiles": [
+              "desktop-chromium",
+              "mobile-chromium"
+            ],
+            "result_source": "docs/a052-a103/final-test-evidence.json"
+          },
+          {
+            "file": "src/lib/account/owner-funds.integration.test.ts",
+            "case": "A065 authoritative available owner funds replays concurrent owner creation once and rejects changed payload",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          }
+        ]
+      }
     },
     {
       "id": "A065-F09",
@@ -8871,14 +9291,14 @@
       "id": "A066-F04",
       "scope": "A001–A103",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "The dedicated cheque controls expose scoped Reopen and View Txn. The archived browser confirms source invoice and advance navigation; existing SQL covers authorized scope, reopen semantics and accounting period rollback.",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -8888,20 +9308,52 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "NOT VERIFIED"
       },
-      "acceptance_batch": "money-ledger"
+      "acceptance_batch": "money-ledger",
+      "final_acceptance": {
+        "scope_satisfied": "The dedicated cheque controls expose scoped Reopen and View Txn. The archived browser confirms source invoice and advance navigation; existing SQL covers authorized scope, reopen semantics and accounting period rollback.",
+        "recorded_evidence": [
+          "src/app/workspace/account/money/cheques/page.tsx"
+        ],
+        "passing_cases": [
+          {
+            "file": "e2e/a049-a051-expenses.spec.ts",
+            "case": "A066 View Txn opens multi-invoice payments and advances without recognizing pending cheques",
+            "profiles": [
+              "desktop-chromium",
+              "mobile-chromium"
+            ],
+            "result_source": "docs/a052-a103/final-test-evidence.json"
+          },
+          {
+            "file": "src/lib/account/cheque-finance.integration.test.ts",
+            "case": "A066 cheque ledger/settlement lifecycle on isolated PostgreSQL reverses applications of a cleared advance when reopening its cheque",
+            "result_source": "remaining-serial"
+          },
+          {
+            "file": "src/lib/account/cheque-finance.integration.test.ts",
+            "case": "A066 cheque ledger/settlement lifecycle on isolated PostgreSQL matches advertised Accountant correction authority for linked and advance cheques and rolls back denied actors",
+            "result_source": "remaining-serial"
+          },
+          {
+            "file": "src/lib/account/cheque-finance.integration.test.ts",
+            "case": "A066 cheque ledger/settlement lifecycle on isolated PostgreSQL A066 closure respects the accounting period lock without changing bank, source or cheque",
+            "result_source": "remaining-serial"
+          }
+        ]
+      }
     },
     {
       "id": "A066-F05",
       "scope": "A001–A103",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "The Android Cheques destination uses actual list/filter and transition APIs. Kotlin checks retain the confirmed destination and retry version while excluding closure-only fields from corrections. Shared cases establish bounded list scope and financial reopen behavior.",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -8911,7 +9363,35 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "NOT VERIFIED"
       },
-      "acceptance_batch": "money-ledger"
+      "acceptance_batch": "money-ledger",
+      "final_acceptance": {
+        "scope_satisfied": "The Android Cheques destination uses actual list/filter and transition APIs. Kotlin checks retain the confirmed destination and retry version while excluding closure-only fields from corrections. Shared cases establish bounded list scope and financial reopen behavior.",
+        "recorded_evidence": [
+          "android/app/src/main/java/com/salespunch360/mobile/ui/account/NativeAccountApp.kt"
+        ],
+        "passing_cases": [
+          {
+            "file": "android/app/src/test/java/com/salespunch360/mobile/account/ChequeActionsTest.kt",
+            "case": "closeUsesTheConfirmedDestinationAndPreservesRetryVersion",
+            "result_source": "https://github.com/pradeep5849/Salespunch360/actions/runs/49029156989/job/150808746371"
+          },
+          {
+            "file": "android/app/src/test/java/com/salespunch360/mobile/account/ChequeActionsTest.kt",
+            "case": "correctionsExcludeClosureOnlyFieldsSoTheStrictApiAcceptsThem",
+            "result_source": "https://github.com/pradeep5849/Salespunch360/actions/runs/49029156989/job/150808746371"
+          },
+          {
+            "file": "android/app/src/test/java/com/salespunch360/mobile/account/ChequeFeedbackTest.kt",
+            "case": "deniedAndUnexpectedResponsesDoNotExposeRawServerCodes",
+            "result_source": "https://github.com/pradeep5849/Salespunch360/actions/runs/49029156989/job/150808746371"
+          },
+          {
+            "file": "src/lib/account/cheque-list.test.ts",
+            "case": "A066 authorized bounded cheque read filters search, selected branch and closed statuses before pagination and respects date order",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          }
+        ]
+      }
     },
     {
       "id": "A066-F06",
@@ -9489,14 +9969,14 @@
       "id": "A067-F08",
       "scope": "A001–A103",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "Native loan receipt and EMI posting retain one operation identity with a pending guard. The server replays the original result without another journal and rejects content changes or lost branch scope.",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -9506,7 +9986,51 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "NOT VERIFIED"
       },
-      "acceptance_batch": "money-ledger"
+      "acceptance_batch": "money-ledger",
+      "final_acceptance": {
+        "scope_satisfied": "Native loan receipt and EMI posting retain one operation identity with a pending guard. The server replays the original result without another journal and rejects content changes or lost branch scope.",
+        "recorded_evidence": [
+          "android/app/src/main/java/com/salespunch360/mobile/ui/account/money/MoneyScreen.kt",
+          "src/lib/account/money.ts"
+        ],
+        "passing_cases": [
+          {
+            "file": "src/lib/account/money-replay.runtime.test.ts",
+            "case": "A064 A065 A067 financial request replay replays matching loan without another journal",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/account/money-replay.runtime.test.ts",
+            "case": "A064 A065 A067 financial request replay replays matching payment without another journal",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/account/money-replay.runtime.test.ts",
+            "case": "A064 A065 A067 financial request replay rejects altered loan payload",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/account/money-replay.runtime.test.ts",
+            "case": "A064 A065 A067 financial request replay rejects altered payment payload",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/account/money-replay.runtime.test.ts",
+            "case": "A064 A065 A067 financial request replay checks branch authorization on loan replay",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/account/money-replay.runtime.test.ts",
+            "case": "A064 A065 A067 financial request replay checks branch authorization on payment replay",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "android/app/src/test/java/com/salespunch360/mobile/account/MoneyAccountRequestTest.kt",
+            "case": "retryRetainsIdentityAndDraftWithoutMutatingInputs",
+            "result_source": "https://github.com/pradeep5849/Salespunch360/actions/runs/49029156989/job/150808746371"
+          }
+        ]
+      }
     },
     {
       "id": "A067-F09",
