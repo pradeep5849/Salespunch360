@@ -11,6 +11,7 @@ export async function GET(r: Request) {
     return mobileJson(
       await mobileAssetOptions(
         await authenticateMobileToken(r.headers.get("authorization")),
+        new URL(r.url).searchParams.get("offset") ?? undefined,
       ),
     );
   } catch (e) {

@@ -19,6 +19,7 @@ vi.mock("@/lib/db", () => ({
 }));
 import {
   assignAssetForActor,
+  assetOptionPageForActor,
   createAssetForActor,
   returnAssetForActor,
   setAssetStatusForActor,
@@ -205,6 +206,25 @@ describe.skipIf(!url)("A042/A045/A046 real PostgreSQL integrity", () => {
     await client.branch.deleteMany({ where: { companyId } });
     await client.company.deleteMany({ where: { id: companyId } });
     await client.$disconnect();
+  });
+  it("A047 bounds Android asset options and preserves later authorized choices", async () => {
+    const vendors = Array.from({ length: 53 }, (_, index) => ({
+      id: randomUUID(), companyId, name: `A047 vendor ${String(index).padStart(2, "0")}`,
+    }));
+    await client.vendor.createMany({ data: vendors });
+    try {
+      const scoped = { ...actor, branchAccessScope: "SELECTED_BRANCHES", branchIds: [branchA] } as ProjectActor;
+      const first = await assetOptionPageForActor(scoped, "0");
+      expect(first.branches.map(({ id }) => id)).toEqual([branchA]);
+      expect(first.vendors.map(({ id }) => id)).toEqual(vendors.slice(0, 50).map(({ id }) => id));
+      expect(first.nextOffset).toBe(50);
+      const later = await assetOptionPageForActor(scoped, String(first.nextOffset));
+      expect(later.vendors.map(({ id }) => id)).toEqual(vendors.slice(50).map(({ id }) => id));
+      expect(later.nextOffset).toBeNull();
+      await expect(assetOptionPageForActor(scoped, "-1")).rejects.toThrow();
+    } finally {
+      await client.vendor.deleteMany({ where: { companyId, id: { in: vendors.map(({ id }) => id) } } });
+    }
   });
   it("A053 rolls back recurring schedule creation when the audit insert fails", async () => {
     const creationRequestKey = randomUUID();

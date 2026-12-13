@@ -124,3 +124,10 @@ The isolated PostgreSQL validation case rejected invalid amount/date/category an
 ## Inventory catalogue paging and failure recovery
 
 One isolated PostgreSQL and Chromium scenario verified 205 products, services, categories and units, including active-only paging beyond 200, late record name/code and unit short-name search, activation via the Android API, other-company isolation, and exact active category totals. Existing Android page-boundary and partial-read cases were reused. The new Android release cases exercise stale branch completion, recoverable connection and server failures, authorization loss, and successful empty retry through the production view model.
+
+
+## Bounded Android asset options and historical login reference
+
+The Android asset editor requests the paged mobile response. Vendor, employee, ledger and purchase-line queries fetch at most 51 records each and return up to 50, with deterministic ordering and authorized branch scope. Purchase lines are paged independently of document size and merged by bill and line ID in Android. The existing mobile response remains available to installed versions that do not send an offset. TypeScript and a focused local PostgreSQL regression passed. Android compilation and the new page-merge test require the release gate. Representative asset query-plan and latency evidence is still open.
+
+The historical A001–A051 export at commit `41be5934` identifies A001-R01 on PDF page 211, records the ten original sign-in requirements, and describes the omitted source on page 19. The companion DOCX has no embedded media. The Android Compose source implements the page background, white card, centered logo and copy, labelled fields, visibility action, initially unchecked Remember me, full-width submit, registration prompt and footer. Matching placeholders were added to both native inputs. The source also shows IME actions, scrolling, loading state and error feedback. The original image is unavailable for direct visual comparison. Font scaling and rendered platform interaction remain open.

@@ -15,6 +15,7 @@ import {
 import {
   assertAssetAccess,
   assetOptionsForActor,
+  assetOptionPageForActor,
   listAssetsForActor,
   assignAssetForActor,
   createAssetForActor,
@@ -130,10 +131,9 @@ export async function mobileAssets(
     limit,
   });
 }
-export async function mobileAssetOptions(u: MobileAppPrincipal) {
+export async function mobileAssetOptions(u: MobileAppPrincipal, offset?: string) {
   const a = permit(u, "ACCOUNT_ACCOUNTS");
-  await assertAssetAccess(a);
-  return assetOptionsForActor(a);
+  return offset === undefined ? assetOptionsForActor(a) : assetOptionPageForActor(a, offset);
 }
 export async function mobileAssetDetail(u: MobileAppPrincipal, id: string) {
   const a = permit(u, "ACCOUNT_ACCOUNTS");

@@ -36,12 +36,12 @@ import kotlinx.serialization.json.*
   if(s.showEmpty)Text(if(s.query.isBlank()&&s.status==null)"No assets yet. Add an asset to track its value, assignments, and history." else "No assets match these filters.")
   LazyColumn(modifier=Modifier.weight(1f)){items(s.rows,key={it.str("id")}){x->ListItem(headlineContent={Text("${x.str("assetNumber")} · ${x.str("name")}",fontWeight=FontWeight.Bold)},supportingContent={Text("${x.str("assetType")} · ${x.str("depreciationMethod")} · ${accountMoney(x.str("purchaseValue"))}")},trailingContent={Text(x.str("status"))},modifier=Modifier.clickable(enabled=!s.saving){vm.open(x.str("id"))})};if(s.hasMore)item{OutlinedButton(vm::more,enabled=!s.loading){Text("Load more assets")}}}
  }
- if(s.editing!=null)AssetEditor(s.editing,s.options,s.saving,s.error,vm::close,vm::save)
- else s.detail?.let{AssetDetail(it,s.options,s.saving,s.error,vm::close,vm::edit,vm::action)}
+ if(s.editing!=null)AssetEditor(s.editing,s.options,s.saving,s.error,vm::close,vm::save,vm::moreOptions)
+ else s.detail?.let{AssetDetail(it,s.options,s.saving,s.error,vm::close,vm::edit,vm::action,vm::moreOptions)}
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
-@Composable private fun AssetEditor(x:JsonObject,o:JsonObject,saving:Boolean,error:String?,close:()->Unit,save:(JsonObject,Boolean)->Unit){
+@Composable private fun AssetEditor(x:JsonObject,o:JsonObject,saving:Boolean,error:String?,close:()->Unit,save:(JsonObject,Boolean)->Unit,moreOptions:()->Unit){
  val edit=x.containsKey("id")
  val customFields=o.array("customFields").map{it.jsonObject}
  val customValues=remember(x){mutableStateMapOf<String,String>().apply{if(edit)x["customValues"]?.jsonObject?.forEach{(key,value)->put(key,(value as? JsonPrimitive)?.contentOrNull.orEmpty())}}}
@@ -86,11 +86,12 @@ import kotlinx.serialization.json.*
     }
    }else OutlinedTextField(current,{customValues[key]=it},enabled=!saving,label={Text(if(field.str("dataType")=="DATE")"$label (YYYY-MM-DD)"else label)},singleLine=field.str("dataType")!="TEXTAREA",isError=field["isRequired"]?.jsonPrimitive?.booleanOrNull==true&&current.isBlank())
   }
+  if(o["nextOffset"]?.jsonPrimitive?.intOrNull != null)item{OutlinedButton(moreOptions,enabled=!saving){Text("Load more asset options")}}
   error?.let{item{Text(it,color=MaterialTheme.colorScheme.error)}}
  }},confirmButton={Column{Button(enabled=canSave,onClick={save(payload(),false)}){Text(if(saving)"Saving…" else "Save")};if(!edit)OutlinedButton(enabled=canSave,onClick={save(payload(),true)}){Text("Save & New")}}},dismissButton={TextButton(close,enabled=!saving){Text("Cancel")}})
 }
 
-@Composable private fun AssetDetail(d:JsonObject,o:JsonObject,saving:Boolean,error:String?,close:()->Unit,edit:()->Unit,action:(String,JsonObject)->Unit){
+@Composable private fun AssetDetail(d:JsonObject,o:JsonObject,saving:Boolean,error:String?,close:()->Unit,edit:()->Unit,action:(String,JsonObject)->Unit,moreOptions:()->Unit){
  val x=d["asset"]!!.jsonObject
  var user by remember(x){mutableStateOf("")};var notes by remember(x){mutableStateOf("")};var status by remember(x){mutableStateOf(x.str("status"))}
  val names=d.array("people").map{it.jsonObject}.associate{it.str("id") to it.str("name")}
@@ -109,6 +110,7 @@ import kotlinx.serialization.json.*
   if(x.str("status") !in listOf("ASSIGNED","DISPOSED"))item{TextOption("Change status",status,listOf("ACTIVE","UNDER_MAINTENANCE","RETIRED","DISPOSED")){status=it};if(status=="DISPOSED")Text("A disposed asset cannot be reactivated.");OutlinedButton(enabled=!saving,onClick={action(x.str("id"),buildJsonObject{put("action","STATUS");put("status",status)})}){Text("Update status")}}
   if(x.str("status") in listOf("ACTIVE","ASSIGNED"))item{OutlinedButton(enabled=!saving&&user.isNotBlank(),onClick={action(x.str("id"),buildJsonObject{put("action","ASSIGN");put("userId",user);put("notes",notes)})}){Text(if(x.str("status")=="ASSIGNED")"Reassign" else "Assign")}}
   if(x.str("status")=="ASSIGNED")item{OutlinedButton(enabled=!saving,onClick={action(x.str("id"),buildJsonObject{put("action","RETURN");put("notes",notes)})}){Text("Return asset")}}
+  if(o["nextOffset"]?.jsonPrimitive?.intOrNull != null)item{OutlinedButton(moreOptions,enabled=!saving){Text("Load more asset options")}}
   error?.let{item{Text(it,color=MaterialTheme.colorScheme.error)}}
  }},confirmButton={Button(edit,enabled=!saving){Text("Edit asset")}},dismissButton={TextButton(close,enabled=!saving){Text("Close")}})
 }
