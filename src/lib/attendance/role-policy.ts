@@ -11,3 +11,10 @@ export function attendanceLocationPolicy(user:AttendanceActor,settings:{gpsTrack
  const office=isOfficeAttendanceStaff(user);
  return {gpsTrackingEnabled:!office&&settings.gpsTrackingEnabled,attendanceGeofenceEnabled:office&&settings.attendanceGeofenceEnabled};
 }
+
+export function attendanceActionNeedsLocation(
+  settings: { gpsTrackingEnabled: boolean; attendanceGeofenceEnabled: boolean },
+  action: "START" | "END",
+) {
+  return settings.attendanceGeofenceEnabled || (action === "START" && settings.gpsTrackingEnabled);
+}
