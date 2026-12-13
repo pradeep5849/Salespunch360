@@ -217,6 +217,277 @@ test.afterEach(async () => {
   await db.branch.deleteMany({ where: { companyId } });
   await db.company.deleteMany({ where: { id: companyId } });
 });
+test("A049 expense details retain tax splits and related metadata across Web and Android API", async ({
+  page,
+  request,
+}) => {
+  const otherBranch = await db.branch.create({
+    data: { companyId, name: "Unassigned expense branch", code: "NO-ACCESS" },
+  });
+  await db.user.update({
+    where: { id: userId },
+    data: { branchAccessScope: "SELECTED_BRANCHES" },
+  });
+  await db.userBranchAccess.create({ data: { userId, branchId } });
+  const customer = await db.customer.create({
+    data: { companyId, branchId, name: "Expense detail fixture customer" },
+  });
+  const project = await db.project.create({
+    data: {
+      companyId,
+      branchId,
+      customerId: customer.id,
+      createdById: userId,
+      projectNumber: "A049-DETAIL",
+      name: "Expense detail fixture project",
+    },
+  });
+  const base = {
+    companyId,
+    branchId,
+    categoryId: expenseCategory,
+    createdById: userId,
+    transactionDate: new Date("2026-06-15"),
+    taxableAmount: "100",
+    totalAmount: "100",
+  };
+  try {
+    const intra = await db.expenseTransaction.create({
+      data: {
+        ...base,
+        projectId: project.id,
+        moneyAccountId: moneyId,
+        type: "PROJECT_EXPENSE",
+        transactionNumber: "EXP-METADATA",
+        paidDate: new Date("2026-06-20"),
+        taxRate: "18",
+        taxAmount: "20",
+        cgstAmount: "9",
+        sgstAmount: "9",
+        cessAmount: "2",
+        stateOfSupplyCode: "29",
+        totalAmount: "120",
+        reference: "Supplier reference",
+        notes: "Retained expense note",
+      },
+    });
+    const inter = await db.expenseTransaction.create({
+      data: {
+        ...base,
+        type: "OFFICE_EXPENSE",
+        transactionNumber: "EXP-INTERSTATE",
+        taxRate: "18",
+        taxAmount: "18",
+        igstAmount: "18",
+        totalAmount: "118",
+      },
+    });
+    const denied = await db.expenseTransaction.create({
+      data: {
+        ...base,
+        branchId: otherBranch.id,
+        type: "OFFICE_EXPENSE",
+        transactionNumber: "EXP-OUTSIDE-SCOPE",
+      },
+    });
+    const login = await request.post("/api/v1/mobile/auth/login", {
+      data: {
+        identifier: email,
+        password,
+        deviceId: randomUUID(),
+        deviceName: "Expense metadata fixture",
+      },
+    });
+    expect(login.status()).toBe(200);
+    const headers = {
+      authorization: `Bearer ${(await login.json()).accessToken}`,
+    };
+    const endpoint = "/api/v1/mobile/account/expenses";
+    const intraResponse = await request.get(`${endpoint}/${intra.id}`, {
+      headers,
+    });
+    expect(intraResponse.status()).toBe(200);
+    expect(await intraResponse.json()).toMatchObject({
+      category: { name: "Office expense" },
+      project: { name: project.name },
+      moneyAccount: { name: "Office cash" },
+      transactionDate: expect.stringMatching(/^2026-06-15/),
+      paidDate: expect.stringMatching(/^2026-06-20/),
+      cgstAmount: "9",
+      sgstAmount: "9",
+      igstAmount: "0",
+      cessAmount: "2",
+      reference: "Supplier reference",
+      notes: "Retained expense note",
+    });
+    const interResponse = await request.get(`${endpoint}/${inter.id}`, {
+      headers,
+    });
+    expect(interResponse.status()).toBe(200);
+    expect(await interResponse.json()).toMatchObject({
+      project: null,
+      moneyAccount: null,
+      paidDate: null,
+      cgstAmount: "0",
+      sgstAmount: "0",
+      igstAmount: "18",
+      cessAmount: "0",
+    });
+    const deniedResponse = await request.get(`${endpoint}/${denied.id}`, {
+      headers,
+    });
+    expect(deniedResponse.status()).toBe(403);
+    expect(await deniedResponse.text()).not.toContain("EXP-OUTSIDE-SCOPE");
+    await page.goto("/sign-in");
+    await page.getByLabel("Email", { exact: true }).fill(email);
+    await page.getByLabel("Password", { exact: true }).fill(password);
+    await page.getByRole("button", { name: "Sign In", exact: true }).click();
+    await expect(page).toHaveURL(/\/workspace\/account/);
+    const value = (label: string) =>
+      page
+        .locator("dl > div")
+        .filter({ has: page.getByText(label, { exact: true }) })
+        .locator("dd");
+    await page.goto(`/workspace/account/expenses/${intra.id}`);
+    for (const [label, expected] of [
+      ["Project", project.name],
+      ["Category", "Office expense"],
+      ["Cash / bank", "Office cash"],
+      ["CGST", "9.00"],
+      ["SGST", "9.00"],
+      ["IGST", "0.00"],
+      ["CESS", "2.00"],
+      ["Reference", "Supplier reference"],
+      ["Notes", "Retained expense note"],
+    ])
+      await expect(value(label)).toContainText(expected);
+    await expect(value("Date")).not.toHaveText(
+      await value("Payment date").innerText(),
+    );
+    await page.goto(`/workspace/account/expenses/${inter.id}`);
+    await expect(value("IGST")).toContainText("18.00");
+    await expect(value("Project")).toHaveText("No project");
+    await expect(value("Cash / bank")).toHaveText("Not recorded");
+    await expect(value("Payment date")).toHaveCount(0);
+  } finally {
+    await db.userBranchAccess.deleteMany({ where: { userId } });
+  }
+});
+
+test("A049 draft cancellation and dated reversal keep Web and Android on the same ledger date", async ({
+  page,
+  request,
+}) => {
+  const login = await request.post("/api/v1/mobile/auth/login", {
+    data: {
+      identifier: email,
+      password,
+      deviceId: randomUUID(),
+      deviceName: "Expense lifecycle fixture",
+    },
+  });
+  expect(login.status()).toBe(200);
+  const headers = {
+    authorization: `Bearer ${(await login.json()).accessToken}`,
+  };
+  const endpoint = "/api/v1/mobile/account/expenses";
+  const input = {
+    branchId,
+    categoryId: expenseCategory,
+    moneyAccountId: moneyId,
+    type: "OFFICE_EXPENSE",
+    transactionDate: "2026-10-09",
+    taxableAmount: "25",
+  };
+  const make = async (recordAsPaid: boolean) => {
+    const response = await request.post(endpoint, {
+      headers,
+      data: { ...input, recordAsPaid, requestKey: randomUUID() },
+    });
+    expect(response.status()).toBe(201);
+    return (await response.json()) as { id: string; status: string };
+  };
+  const act = (id: string, data: Record<string, string>) =>
+    request.post(`${endpoint}/${id}/action`, { headers, data });
+  const cancel = { action: "TRANSITION", status: "CANCELLED" };
+  const draft = await make(false);
+  expect(draft.status).toBe("DRAFT");
+  expect((await act(draft.id, cancel)).status()).toBe(200);
+  expect((await act(draft.id, cancel)).ok()).toBe(false);
+  expect(
+    await db.expenseTransaction.findUniqueOrThrow({ where: { id: draft.id } }),
+  ).toMatchObject({ status: "CANCELLED", journalEntryId: null });
+
+  const mobile = await make(true);
+  const web = await make(true);
+  for (const expense of [mobile, web]) {
+    expect((await act(expense.id, cancel)).ok()).toBe(false);
+    expect(
+      (
+        await act(expense.id, { action: "TRANSITION", status: "APPROVED" })
+      ).status(),
+    ).toBe(200);
+  }
+  const year = await db.financialYear.findFirstOrThrow({
+    where: { companyId },
+  });
+  const lock = await db.accountingPeriodLock.create({
+    data: {
+      companyId,
+      financialYearId: year.id,
+      lockedThrough: new Date("2026-10-10"),
+      updatedById: userId,
+    },
+  });
+  try {
+    const reason = "Fixture bookkeeping correction";
+    const reversal = (entryDate: string) => ({
+      action: "REVERSE",
+      entryDate,
+      reason,
+    });
+    expect((await act(mobile.id, reversal("2026-10-10"))).status()).toBe(400);
+    expect(
+      await db.expenseTransaction.findUniqueOrThrow({
+        where: { id: mobile.id },
+      }),
+    ).toMatchObject({ status: "POSTED", reversalJournalId: null });
+    const chosen = "2026-10-11";
+    expect((await act(mobile.id, reversal(chosen))).status()).toBe(200);
+    await page.goto("/sign-in");
+    await page.getByLabel("Email", { exact: true }).fill(email);
+    await page.getByLabel("Password", { exact: true }).fill(password);
+    await page.getByRole("button", { name: "Sign In", exact: true }).click();
+    await expect(page).toHaveURL(/\/workspace\/account/);
+    await page.goto(`/workspace/account/expenses/${web.id}`);
+    await page.getByLabel("Reversal date", { exact: true }).fill(chosen);
+    await page.getByLabel("Reversal reason", { exact: true }).fill(reason);
+    await page.getByRole("button", { name: "Reverse", exact: true }).click();
+    await expect
+      .poll(
+        async () =>
+          (
+            await db.expenseTransaction.findUniqueOrThrow({
+              where: { id: web.id },
+            })
+          ).status,
+      )
+      .toBe("REVERSED");
+    for (const id of [mobile.id, web.id]) {
+      const expense = await db.expenseTransaction.findUniqueOrThrow({
+        where: { id },
+      });
+      const journal = await db.journalEntry.findUniqueOrThrow({
+        where: { id: expense.reversalJournalId! },
+      });
+      expect(journal.entryDate.toISOString().slice(0, 10)).toBe(chosen);
+      expect(journal.reversalOfId).toBe(expense.journalEntryId);
+    }
+  } finally {
+    await db.accountingPeriodLock.delete({ where: { id: lock.id } });
+  }
+});
+
 test("expense inline category, paid Save & New, review rejection and detail work at this viewport", async ({
   page,
 }) => {
