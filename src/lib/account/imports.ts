@@ -2,6 +2,7 @@ import { assertTransferAvailable } from "./transfer-access";
 import { createHash } from "node:crypto";
 import * as XLSX from "@e965/xlsx";
 import { decodeCsvRecord } from "./tabular-transfer";
+import { ACCOUNT_IMPORT_MAX_BYTES } from "./import-file-policy";
 import { Prisma, type AccountImportStatus } from "@prisma/client";
 import { z } from "zod";
 import { db } from "@/lib/db";
@@ -77,7 +78,7 @@ export async function parseImportFile(fileName: string, bytes: Uint8Array) {
   const extension = fileName.toLowerCase().split(".").pop();
   if (!["csv", "xlsx", "xls"].includes(extension ?? ""))
     throw new Error("UNSUPPORTED_IMPORT_FORMAT");
-  if (!bytes.length || bytes.length > 10 * 1024 * 1024)
+  if (!bytes.length || bytes.length > ACCOUNT_IMPORT_MAX_BYTES)
     throw new Error("INVALID_IMPORT_FILE");
   let matrix: string[][];
   if (extension === "csv") matrix = parseCsv(new TextDecoder().decode(bytes));

@@ -2,12 +2,44 @@
 import { AuthorizationError, requirePermission } from "@/lib/auth/authorization";
 import { ZodError } from "zod";
 import {previewFinancialYearCloseForActor} from "@/lib/account/utilities";
+import {
+  ACCOUNT_IMPORT_FILE_REQUIRED,
+  ACCOUNT_IMPORT_FILE_TOO_LARGE,
+  ACCOUNT_IMPORT_MAX_BYTES,
+} from "@/lib/account/import-file-policy";
 export async function previewCloseYearAction(id:string){
   const actor=await requirePermission("ACCOUNT_PERIOD_LOCK");
   return previewFinancialYearCloseForActor({...actor,companyId:actor.companyId!},id);
 }
-import { redirect } from "next/navigation"; import { revalidatePath } from "next/cache"; import { archiveProject, closeFinancialYear, restoreMaster } from "@/lib/account/utilities"; import { previewAccountImport, saveImportPreview } from "@/lib/account/imports"; import { setPeriodLock } from "@/lib/accounting/service";
-export async function uploadAccountImport(fd: FormData) { const file = fd.get("file"); if (!(file instanceof File) || file.size === 0 || file.size > 10 * 1024 * 1024) throw new Error("INVALID_IMPORT_FILE"); const preview = await previewAccountImport({ type: String(fd.get("type")) as never, fileName: file.name, bytes: new Uint8Array(await file.arrayBuffer()), updateExisting: fd.get("updateExisting") === "on" }); const job = await saveImportPreview(preview); redirect(`/workspace/account/utilities/import/${job.id}`); }
+import { redirect } from "next/navigation"; import { revalidatePath } from "next/cache"; import { archiveProject, closeFinancialYear, restoreMaster } from "@/lib/account/utilities"; import { executeAccountImport, previewAccountImport, saveImportPreview } from "@/lib/account/imports"; import { setPeriodLock } from "@/lib/accounting/service";
+export async function uploadAccountImport(_previousError: string, fd: FormData): Promise<string> {
+  const file = fd.get("file");
+  if (!(file instanceof File) || file.size === 0) return ACCOUNT_IMPORT_FILE_REQUIRED;
+  if (file.size > ACCOUNT_IMPORT_MAX_BYTES) return ACCOUNT_IMPORT_FILE_TOO_LARGE;
+  const preview = await previewAccountImport({
+    type: String(fd.get("type")) as never,
+    fileName: file.name,
+    bytes: new Uint8Array(await file.arrayBuffer()),
+    updateExisting: fd.get("updateExisting") === "on",
+  });
+  const job = await saveImportPreview(preview);
+  redirect(`/workspace/account/utilities/import/${job.id}`);
+}
+
+export async function confirmAccountImport(id: string) {
+  try {
+    await executeAccountImport(id);
+  } catch (error) {
+    if (error instanceof AuthorizationError) return { saveError: "IMPORT_NOT_AUTHORIZED" };
+    const code = error instanceof Error ? error.message : "";
+    if (code === "IMPORT_TARGET_CHANGED" || code === "IMPORT_REFERENCE_CHANGED")
+      return { saveError: "IMPORT_REVIEW_CHANGED" };
+    if (code === "IMPORT_FILE_ALREADY_COMPLETED" || code === "IMPORT_NOT_READY")
+      return { saveError: "IMPORT_CONFIRMATION_UNAVAILABLE" };
+    throw error;
+  }
+  revalidatePath(`/workspace/account/utilities/import/${id}`);
+}
 export async function closeYearAction(fd: FormData) {
   if (fd.get("confirmed") !== "on")
     return { saveError: "CLOSE_CONFIRMATION_REQUIRED" };

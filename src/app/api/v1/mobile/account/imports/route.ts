@@ -1,6 +1,12 @@
 import { authenticateMobileToken } from "@/lib/mobile/auth";
 import { readBoundedMultipart, RequestBodyTooLarge } from "@/lib/security/request-body";
 import {
+  ACCOUNT_IMPORT_FILE_REQUIRED,
+  ACCOUNT_IMPORT_FILE_TOO_LARGE,
+  ACCOUNT_IMPORT_MAX_BYTES,
+  ACCOUNT_IMPORT_MULTIPART_MAX_BYTES,
+} from "@/lib/account/import-file-policy";
+import {
   mobileImportPreview,
   mobileUtilities,
 } from "@/lib/mobile/account-administration";
@@ -31,17 +37,17 @@ export async function POST(r: Request) {
     const actor = await authenticateMobileToken(r.headers.get("authorization"));
     let d: FormData;
     try {
-      d = await readBoundedMultipart(r, 11 * 1024 * 1024);
+      d = await readBoundedMultipart(r, ACCOUNT_IMPORT_MULTIPART_MAX_BYTES);
     } catch (error) {
-      return mobileJson({ error: "INVALID_IMPORT_FILE" }, error instanceof RequestBodyTooLarge ? 413 : 400);
+      if (error instanceof RequestBodyTooLarge)
+        return mobileJson({ error: "IMPORT_FILE_TOO_LARGE", message: ACCOUNT_IMPORT_FILE_TOO_LARGE }, 413);
+      return mobileJson({ error: "INVALID_IMPORT_FILE", message: ACCOUNT_IMPORT_FILE_REQUIRED }, 400);
     }
     const file = d.get("file");
-    if (
-      !(file instanceof File) ||
-      file.size === 0 ||
-      file.size > 10 * 1024 * 1024
-    )
-      return mobileJson({ error: "INVALID_IMPORT_FILE" }, 400);
+    if (!(file instanceof File) || file.size === 0)
+      return mobileJson({ error: "INVALID_IMPORT_FILE", message: ACCOUNT_IMPORT_FILE_REQUIRED }, 400);
+    if (file.size > ACCOUNT_IMPORT_MAX_BYTES)
+      return mobileJson({ error: "IMPORT_FILE_TOO_LARGE", message: ACCOUNT_IMPORT_FILE_TOO_LARGE }, 413);
     return mobileJson(
       await mobileImportPreview(
         actor,

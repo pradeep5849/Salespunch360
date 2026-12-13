@@ -9,6 +9,10 @@ export type AccountActionResult = {
   fieldErrors?: Record<string, string>;
 };
 const messages: Record<string, string> = {
+  IMPORT_TARGET_CHANGED: "A record changed after this preview. Validate the file again and review the latest values.",
+  IMPORT_REFERENCE_CHANGED: "A reference changed after this preview. Validate the file again and review the latest values.",
+  IMPORT_NOT_READY: "This preview can no longer be confirmed. Refresh to review its status.",
+  IMPORT_FILE_ALREADY_COMPLETED: "This file already has a completed import. Refresh to review its result.",
   INVALID_PAYMENT_ATTACHMENT:"Choose PDF, PNG or JPEG payment evidence, up to 50 files and 10 MB combined.",
   REPORT_RESULT_LIMIT_EXCEEDED:"This report contains too much data to generate at once. Narrow the date range or add filters, then try again.",
   PAYMENT_ATTACHMENT_LIMIT:"Payment evidence is limited to 50 files and 10 MB combined.",
