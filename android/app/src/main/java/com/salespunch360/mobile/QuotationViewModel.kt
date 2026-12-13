@@ -97,17 +97,21 @@ data class QuotationState(
     val canManageSettings:Boolean=false
 )
 
-class QuotationViewModel(app: Application) : AndroidViewModel(app) {
+class QuotationViewModel @JvmOverloads constructor(
+    app: Application,
+    private val api: ApiClient = ApiClient(SecureSession(app)),
+) : AndroidViewModel(app) {
     private var themePreviewJob:Job?=null
     private var partyBalanceJob:Job?=null
     private var itemReturnJob:Job?=null
 
-    private val api = ApiClient(SecureSession(app))
     private val _state = MutableStateFlow(QuotationState())
     val state: StateFlow<QuotationState> = _state
 
     private var detailTarget:String?=null
     private var listJob:Job?=null
+    private var detailJob: Job? = null
+    private var savedDetailId: String? = null
 
     init {
         refresh()
@@ -294,8 +298,13 @@ class QuotationViewModel(app: Application) : AndroidViewModel(app) {
                 // The write is confirmed. A failed detail reload must never retain
                 // this form as an unsaved revision that could be submitted again.
                 _state.value = _state.value.copy(creationAttachments=emptyList(),saving=false,draft=if(startNew) freshQuotationAfterSave(draft) else null,detail=null,preview=false,message="Quotation saved with server totals.")
-                if(!startNew) openDetail(savedId, draft.id == null)
-                refresh()
+                if (startNew) {
+                    refresh()
+                } else {
+                    listJob?.cancel()
+                    savedDetailId = savedId
+                    openDetail(savedId, draft.id == null)
+                }
             } catch(e:Exception) { fail(e) }
         }
     }
@@ -303,22 +312,40 @@ class QuotationViewModel(app: Application) : AndroidViewModel(app) {
     fun open(id:String) = openDetail(id, false)
     private fun openDetail(id:String, preview:Boolean) {
         cancelTheme()
+        detailJob?.cancel()
         detailTarget=id
         _state.value=_state.value.copy(preview=preview)
-        viewModelScope.launch {
+        detailJob = viewModelScope.launch {
             _state.value=_state.value.copy(loading=true,error=null)
             try {
                 val detail=api.quotation(id)
+                currentCoroutineContext().ensureActive()
                 if(detailTarget==id)_state.value=_state.value.copy(loading=false,detail=detail)
-            } catch(e:Exception) {if(detailTarget==id)fail(e)}
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                if (detailTarget == id) {
+                    if (savedDetailId == id) {
+                        _state.value = _state.value.copy(
+                            loading = false,
+                            error = "Quotation was saved. The latest details could not be loaded. Retry loading.",
+                        )
+                    } else fail(e)
+                }
+            }
         }
     }
     fun retry() {detailTarget?.let{openDetail(it,_state.value.preview)}?:refresh()}
 
     fun close() {
         cancelTheme()
+        detailJob?.cancel()
         detailTarget=null
-        _state.value = _state.value.copy(detail = null, preview = false)
+        _state.value = _state.value.copy(detail = null, preview = false, loading = false, error = null)
+        if (savedDetailId != null) {
+            savedDetailId = null
+            refresh()
+        }
     }
 
     fun transition(to: String, note: String = "") = viewModelScope.launch {

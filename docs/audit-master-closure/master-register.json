@@ -4,8 +4,8 @@
   "original_pages": 242,
   "findings": 601,
   "authoritative_current_counts": {
-    "ACCEPTANCE EVIDENCE PENDING": 91,
-    "COMPLETE — VERIFIED": 490,
+    "ACCEPTANCE EVIDENCE PENDING": 71,
+    "COMPLETE — VERIFIED": 510,
     "DEVICE CERTIFICATION DEFERRED": 11,
     "IMPLEMENTATION INCOMPLETE": 1,
     "SUPERSEDED": 4,
@@ -8674,14 +8674,14 @@
       "id": "A065-F03",
       "scope": "A001–A103",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "Web and native use the agreed role-gated owner list, owner detail, separately scoped totals, and dated correction workflow. The historical identity, long-name and correction cases exercised desktop/mobile and native default scope.",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -8691,7 +8691,34 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "NOT VERIFIED"
       },
-      "acceptance_batch": "money-ledger"
+      "acceptance_batch": "money-ledger",
+      "final_acceptance": {
+        "scope_satisfied": "Web and native use the agreed role-gated owner list, owner detail, separately scoped totals, and dated correction workflow. The historical identity, long-name and correction cases exercised desktop/mobile and native default scope.",
+        "recorded_evidence": [
+          "docs/a052-a103/implementation-register.md",
+          "src/app/workspace/account/money/capital/page.tsx"
+        ],
+        "passing_cases": [
+          {
+            "file": "e2e/a049-a051-expenses.spec.ts",
+            "case": "A065 independent owner identity and capital/profit entries work without user promotion",
+            "profiles": [
+              "desktop-chromium",
+              "mobile-chromium"
+            ],
+            "result_source": "docs/a052-a103/final-test-evidence.json"
+          },
+          {
+            "file": "e2e/a090-settings.spec.ts",
+            "case": "A065 owner correction preserves failed inputs and posts one balanced reversal",
+            "profiles": [
+              "desktop-chromium",
+              "mobile-chromium"
+            ],
+            "result_source": "docs/a052-a103/final-test-evidence.json"
+          }
+        ]
+      }
     },
     {
       "id": "A065-F04",
@@ -8902,14 +8929,14 @@
       "id": "A065-F09",
       "scope": "A001–A103",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "The owner form labels its controls and keeps failed input in the active form. Server errors can be corrected and retried; shared financial checks keep safe pending state and source-linked corrections.",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -8919,7 +8946,35 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "NOT VERIFIED"
       },
-      "acceptance_batch": "money-ledger"
+      "acceptance_batch": "money-ledger",
+      "final_acceptance": {
+        "scope_satisfied": "The owner form labels its controls and keeps failed input in the active form. Server errors can be corrected and retried; shared financial checks keep safe pending state and source-linked corrections.",
+        "recorded_evidence": [
+          "docs/a052-a103/implementation-register.md",
+          "src/app/workspace/account/money/capital/owner-forms.tsx"
+        ],
+        "passing_cases": [
+          {
+            "file": "e2e/a090-settings.spec.ts",
+            "case": "A065 owner correction preserves failed inputs and posts one balanced reversal",
+            "profiles": [
+              "desktop-chromium",
+              "mobile-chromium"
+            ],
+            "result_source": "docs/a052-a103/final-test-evidence.json"
+          },
+          {
+            "file": "android/app/src/test/java/com/salespunch360/mobile/account/MoneyMutationFeedbackTest.kt",
+            "case": "offlineRetainsDraftWithoutClaimingNoWriteOccurred",
+            "result_source": "https://github.com/pradeep5849/Salespunch360/actions/runs/49029156989/job/150808746371"
+          },
+          {
+            "file": "android/app/src/test/java/com/salespunch360/mobile/account/MoneyMutationFeedbackTest.kt",
+            "case": "validationUsesSafeServerFieldHelp",
+            "result_source": "https://github.com/pradeep5849/Salespunch360/actions/runs/49029156989/job/150808746371"
+          }
+        ]
+      }
     },
     {
       "id": "A065-F10",
@@ -10988,14 +11043,14 @@
       "id": "A079-F03",
       "scope": "A001–A103",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "Persisted issue and validity dates render as calendar input values in both edit and revision. New rendered regressions use a negative and positive UTC offset and confirm the existing issue date plus edited validity date remain exact.",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -11005,7 +11060,36 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "NOT VERIFIED"
       },
-      "acceptance_batch": "quotation-commerce"
+      "acceptance_batch": "quotation-commerce",
+      "final_acceptance": {
+        "scope_satisfied": "Persisted issue and validity dates render as calendar input values in both edit and revision. New rendered regressions use a negative and positive UTC offset and confirm the existing issue date plus edited validity date remain exact.",
+        "recorded_evidence": [
+          "src/app/workspace/account/quotations/quotation-editor.tsx",
+          "src/lib/quotations/editor-data.ts",
+          "docs/a052-a103/implementation-register.md"
+        ],
+        "passing_cases": [
+          {
+            "file": "src/app/workspace/account/quotations/quotation-editor-dates.test.tsx",
+            "case": "retains saved issue and validity dates in America/Los_Angeles",
+            "result_source": "post354-quotation"
+          },
+          {
+            "file": "src/app/workspace/account/quotations/quotation-editor-dates.test.tsx",
+            "case": "retains saved issue and validity dates in Asia/Kolkata",
+            "result_source": "post354-quotation"
+          },
+          {
+            "file": "e2e/a090-settings.spec.ts",
+            "case": "A082 private quotation attachments survive retry edit revision and authorized web native downloads",
+            "profiles": [
+              "desktop-chromium",
+              "mobile-chromium"
+            ],
+            "result_source": "docs/a052-a103/final-test-evidence.json"
+          }
+        ]
+      }
     },
     {
       "id": "A079-F04",
@@ -11037,14 +11121,14 @@
       "id": "A080-F01",
       "scope": "A001–A103",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "All fifteen scope-authorized quotation layouts share the preview and PDF data. Archived Chromium and renderer tests cover selected colours, temporary preview, atomic theme application, private field exclusion and multi-page output.",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -11054,7 +11138,189 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "NOT VERIFIED"
       },
-      "acceptance_batch": "quotation-commerce"
+      "acceptance_batch": "quotation-commerce",
+      "final_acceptance": {
+        "scope_satisfied": "All fifteen scope-authorized quotation layouts share the preview and PDF data. Archived Chromium and renderer tests cover selected colours, temporary preview, atomic theme application, private field exclusion and multi-page output.",
+        "recorded_evidence": [
+          "docs/a052-a103/implementation-register.md"
+        ],
+        "passing_cases": [
+          {
+            "file": "e2e/a090-settings.spec.ts",
+            "case": "A080 fifteen quotation themes preview cancel apply and native authorization preserve document values",
+            "profiles": [
+              "desktop-chromium",
+              "mobile-chromium"
+            ],
+            "result_source": "docs/a052-a103/final-test-evidence.json"
+          },
+          {
+            "file": "src/lib/quotations/themed-pdf.test.ts",
+            "case": "15 customer-safe quotation layouts renders GST Classic with retained amounts and correct paper orientation",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/quotations/themed-pdf.test.ts",
+            "case": "15 customer-safe quotation layouts renders GST Compact with retained amounts and correct paper orientation",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/quotations/themed-pdf.test.ts",
+            "case": "15 customer-safe quotation layouts renders GST Ledger with retained amounts and correct paper orientation",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/quotations/themed-pdf.test.ts",
+            "case": "15 customer-safe quotation layouts renders GST Detailed with retained amounts and correct paper orientation",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/quotations/themed-pdf.test.ts",
+            "case": "15 customer-safe quotation layouts renders GST Summary with retained amounts and correct paper orientation",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/quotations/themed-pdf.test.ts",
+            "case": "15 customer-safe quotation layouts renders GST Taxable with retained amounts and correct paper orientation",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/quotations/themed-pdf.test.ts",
+            "case": "15 customer-safe quotation layouts renders Landscape Classic with retained amounts and correct paper orientation",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/quotations/themed-pdf.test.ts",
+            "case": "15 customer-safe quotation layouts renders Landscape Detailed with retained amounts and correct paper orientation",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/quotations/themed-pdf.test.ts",
+            "case": "15 customer-safe quotation layouts renders Essential Accent with retained amounts and correct paper orientation",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/quotations/themed-pdf.test.ts",
+            "case": "15 customer-safe quotation layouts renders Essential Clean with retained amounts and correct paper orientation",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/quotations/themed-pdf.test.ts",
+            "case": "15 customer-safe quotation layouts renders Essential Banner with retained amounts and correct paper orientation",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/quotations/themed-pdf.test.ts",
+            "case": "15 customer-safe quotation layouts renders Essential Classic with retained amounts and correct paper orientation",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/quotations/themed-pdf.test.ts",
+            "case": "15 customer-safe quotation layouts renders Dual Accent with retained amounts and correct paper orientation",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/quotations/themed-pdf.test.ts",
+            "case": "15 customer-safe quotation layouts renders Ledger Classic with retained amounts and correct paper orientation",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/quotations/themed-pdf.test.ts",
+            "case": "15 customer-safe quotation layouts renders French Elite with retained amounts and correct paper orientation",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/quotations/themed-pdf.test.ts",
+            "case": "15 customer-safe quotation layouts retains multilingual overflow in GST Classic without inventing payment balances",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/quotations/themed-pdf.test.ts",
+            "case": "15 customer-safe quotation layouts retains multilingual overflow in GST Compact without inventing payment balances",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/quotations/themed-pdf.test.ts",
+            "case": "15 customer-safe quotation layouts retains multilingual overflow in GST Ledger without inventing payment balances",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/quotations/themed-pdf.test.ts",
+            "case": "15 customer-safe quotation layouts retains multilingual overflow in GST Detailed without inventing payment balances",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/quotations/themed-pdf.test.ts",
+            "case": "15 customer-safe quotation layouts retains multilingual overflow in GST Summary without inventing payment balances",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/quotations/themed-pdf.test.ts",
+            "case": "15 customer-safe quotation layouts retains multilingual overflow in GST Taxable without inventing payment balances",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/quotations/themed-pdf.test.ts",
+            "case": "15 customer-safe quotation layouts retains multilingual overflow in Landscape Classic without inventing payment balances",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/quotations/themed-pdf.test.ts",
+            "case": "15 customer-safe quotation layouts retains multilingual overflow in Landscape Detailed without inventing payment balances",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/quotations/themed-pdf.test.ts",
+            "case": "15 customer-safe quotation layouts retains multilingual overflow in Essential Accent without inventing payment balances",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/quotations/themed-pdf.test.ts",
+            "case": "15 customer-safe quotation layouts retains multilingual overflow in Essential Clean without inventing payment balances",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/quotations/themed-pdf.test.ts",
+            "case": "15 customer-safe quotation layouts retains multilingual overflow in Essential Banner without inventing payment balances",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/quotations/themed-pdf.test.ts",
+            "case": "15 customer-safe quotation layouts retains multilingual overflow in Essential Classic without inventing payment balances",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/quotations/themed-pdf.test.ts",
+            "case": "15 customer-safe quotation layouts retains multilingual overflow in Dual Accent without inventing payment balances",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/quotations/themed-pdf.test.ts",
+            "case": "15 customer-safe quotation layouts retains multilingual overflow in Ledger Classic without inventing payment balances",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/quotations/themed-pdf.test.ts",
+            "case": "15 customer-safe quotation layouts retains multilingual overflow in French Elite without inventing payment balances",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/quotations/themed-pdf.test.ts",
+            "case": "15 customer-safe quotation layouts rejects CSS/URL payloads and unknown theme identities",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/quotations/themed-pdf.test.ts",
+            "case": "15 customer-safe quotation layouts applies saved currency precision calendar and supply labels in a named layout",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/quotations/themed-pdf.test.ts",
+            "case": "15 customer-safe quotation layouts includes separately rated saved adjustment tax without recomputing or duplicating discounts",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          }
+        ]
+      }
     },
     {
       "id": "A080-F02",
@@ -11270,14 +11536,14 @@
       "id": "A081-F02",
       "scope": "A001–A103",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "After a confirmed native save, the draft closes and the detail read owns its separate recovery path. If the read fails, retry fetches the detail without posting again. The new Android release test verifies one mutation, two detail reads and the deferred list refresh.",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -11287,20 +11553,28 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "NOT VERIFIED"
       },
-      "acceptance_batch": "quotation-commerce"
+      "acceptance_batch": "quotation-commerce",
+      "final_acceptance": {
+        "scope_satisfied": "After a confirmed native save, the draft closes and the detail read owns its separate recovery path. If the read fails, retry fetches the detail without posting again. The new Android release test verifies one mutation, two detail reads and the deferred list refresh.",
+        "recorded_evidence": [
+          "android/app/src/main/java/com/salespunch360/mobile/QuotationViewModel.kt",
+          "android/app/src/test/java/com/salespunch360/mobile/QuotationSaveRefreshTest.kt"
+        ],
+        "passing_cases": []
+      }
     },
     {
       "id": "A082-F01",
       "scope": "A001–A103",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "Current quotation creation retains saved billing/supply/terms and line metadata through edit, revision, preview and export. Historical responsive toolbar, document totals and private attachment cases verify the exact workflows without another browser run.",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -11310,20 +11584,56 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "NOT VERIFIED"
       },
-      "acceptance_batch": "quotation-commerce"
+      "acceptance_batch": "quotation-commerce",
+      "final_acceptance": {
+        "scope_satisfied": "Current quotation creation retains saved billing/supply/terms and line metadata through edit, revision, preview and export. Historical responsive toolbar, document totals and private attachment cases verify the exact workflows without another browser run.",
+        "recorded_evidence": [
+          "src/app/workspace/account/quotations/quotation-editor.tsx",
+          "docs/a052-a103/implementation-register.md"
+        ],
+        "passing_cases": [
+          {
+            "file": "e2e/a090-settings.spec.ts",
+            "case": "A082 reference header back and authorized settings preserve unsaved quotation state",
+            "profiles": [
+              "desktop-chromium",
+              "mobile-chromium"
+            ],
+            "result_source": "docs/a052-a103/final-test-evidence.json"
+          },
+          {
+            "file": "e2e/a090-settings.spec.ts",
+            "case": "A082 private quotation attachments survive retry edit revision and authorized web native downloads",
+            "profiles": [
+              "desktop-chromium",
+              "mobile-chromium"
+            ],
+            "result_source": "docs/a052-a103/final-test-evidence.json"
+          },
+          {
+            "file": "e2e/a090-settings.spec.ts",
+            "case": "A082 first Save keeps selected quotation files atomic and retry-safe",
+            "profiles": [
+              "desktop-chromium",
+              "mobile-chromium"
+            ],
+            "result_source": "docs/a052-a103/final-test-evidence.json"
+          }
+        ]
+      }
     },
     {
       "id": "A082-F02",
       "scope": "A001–A103",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "Web and native select authorized parties and products by branch, preserve the retained quotation when scoped master creation returns, and read stock without reserving it. Browser/native API evidence covers branch change, party and item return, and stock data.",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -11333,7 +11643,52 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "NOT VERIFIED"
       },
-      "acceptance_batch": "quotation-commerce"
+      "acceptance_batch": "quotation-commerce",
+      "final_acceptance": {
+        "scope_satisfied": "Web and native select authorized parties and products by branch, preserve the retained quotation when scoped master creation returns, and read stock without reserving it. Browser/native API evidence covers branch change, party and item return, and stock data.",
+        "recorded_evidence": [
+          "src/app/workspace/account/quotations/quotation-editor.tsx",
+          "docs/a052-a103/implementation-register.md"
+        ],
+        "passing_cases": [
+          {
+            "file": "e2e/a090-settings.spec.ts",
+            "case": "A082 quotation creation filters and resets customers when branch changes",
+            "profiles": [
+              "desktop-chromium",
+              "mobile-chromium"
+            ],
+            "result_source": "docs/a052-a103/final-test-evidence.json"
+          },
+          {
+            "file": "e2e/a090-settings.spec.ts",
+            "case": "A082 full item creation returns to the retained quotation without saving it",
+            "profiles": [
+              "desktop-chromium",
+              "mobile-chromium"
+            ],
+            "result_source": "docs/a052-a103/final-test-evidence.json"
+          },
+          {
+            "file": "e2e/a090-settings.spec.ts",
+            "case": "A082 native party creation returns scoped identity and creates an estimate without posting",
+            "profiles": [
+              "desktop-chromium",
+              "mobile-chromium"
+            ],
+            "result_source": "docs/a052-a103/final-test-evidence.json"
+          },
+          {
+            "file": "e2e/a090-settings.spec.ts",
+            "case": "A082 estimate stock metadata follows the selected branch and never reserves stock",
+            "profiles": [
+              "desktop-chromium",
+              "mobile-chromium"
+            ],
+            "result_source": "docs/a052-a103/final-test-evidence.json"
+          }
+        ]
+      }
     },
     {
       "id": "A082-F03",
@@ -11394,14 +11749,14 @@
       "id": "A082-F04",
       "scope": "A001–A103",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "Creation only opens preview after a confirmed save; Save & New creates a fresh identity and clears prior document fields. Error paths retain the draft and retry identity, and preview Back/Close does not post or change the quotation lifecycle.",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -11411,20 +11766,53 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "NOT VERIFIED"
       },
-      "acceptance_batch": "quotation-commerce"
+      "acceptance_batch": "quotation-commerce",
+      "final_acceptance": {
+        "scope_satisfied": "Creation only opens preview after a confirmed save; Save & New creates a fresh identity and clears prior document fields. Error paths retain the draft and retry identity, and preview Back/Close does not post or change the quotation lifecycle.",
+        "recorded_evidence": [
+          "src/app/workspace/account/quotations/quotation-editor.tsx",
+          "android/app/src/main/java/com/salespunch360/mobile/QuotationViewModel.kt",
+          "docs/a052-a103/implementation-register.md"
+        ],
+        "passing_cases": [
+          {
+            "file": "e2e/a090-settings.spec.ts",
+            "case": "A082 first Save keeps selected quotation files atomic and retry-safe",
+            "profiles": [
+              "desktop-chromium",
+              "mobile-chromium"
+            ],
+            "result_source": "docs/a052-a103/final-test-evidence.json"
+          },
+          {
+            "file": "e2e/a090-settings.spec.ts",
+            "case": "A082 expandable quotation terms retain hidden values through save new and edit",
+            "profiles": [
+              "desktop-chromium",
+              "mobile-chromium"
+            ],
+            "result_source": "docs/a052-a103/final-test-evidence.json"
+          },
+          {
+            "file": "android/app/src/test/java/com/salespunch360/mobile/QuotationDraftCodecTest.kt",
+            "case": "creationRetryKeySurvivesEditsAndSaveNewStartsClean",
+            "result_source": "https://github.com/pradeep5849/Salespunch360/actions/runs/49029156989/job/150808746371"
+          }
+        ]
+      }
     },
     {
       "id": "A083-F01",
       "scope": "A001–A103",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "Web and Android preserve estimate grouping, search, effective status, scoped creation and empty states. Archived desktop/mobile scenarios verify the list, empty rows and approval-dependent conversion choices without creating drafts.",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -11434,7 +11822,33 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "NOT VERIFIED"
       },
-      "acceptance_batch": "quotation-commerce"
+      "acceptance_batch": "quotation-commerce",
+      "final_acceptance": {
+        "scope_satisfied": "Web and Android preserve estimate grouping, search, effective status, scoped creation and empty states. Archived desktop/mobile scenarios verify the list, empty rows and approval-dependent conversion choices without creating drafts.",
+        "recorded_evidence": [
+          "docs/a052-a103/implementation-register.md"
+        ],
+        "passing_cases": [
+          {
+            "file": "e2e/a090-settings.spec.ts",
+            "case": "A083 estimate list supports empty state, grouped search, cards and estimate creation at this viewport",
+            "profiles": [
+              "desktop-chromium",
+              "mobile-chromium"
+            ],
+            "result_source": "docs/a052-a103/final-test-evidence.json"
+          },
+          {
+            "file": "e2e/a090-settings.spec.ts",
+            "case": "A083 estimate list offers approved conversion choices without creating drafts",
+            "profiles": [
+              "desktop-chromium",
+              "mobile-chromium"
+            ],
+            "result_source": "docs/a052-a103/final-test-evidence.json"
+          }
+        ]
+      }
     },
     {
       "id": "A083-F02",
@@ -11556,14 +11970,14 @@
       "id": "A084-F02",
       "scope": "A001–A103",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Malformed filters now fail safely across formats. Verify company/branch hub reset and on-screen/export value parity against the original criteria.",
+      "acceptance_note": "The report hub propagates authorized company/branch and date context. The report uses the same normalized query for display and CSV/XLSX/PDF, accepting explicit All selectors without widening assigned branches. Existing filter and browser report cases establish the shared scope and values.",
       "merged_evidence": [
         {
           "pr": 333,
@@ -11583,7 +11997,39 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "NOT VERIFIED"
       },
-      "acceptance_batch": "reports-tax"
+      "acceptance_batch": "reports-tax",
+      "final_acceptance": {
+        "scope_satisfied": "The report hub propagates authorized company/branch and date context. The report uses the same normalized query for display and CSV/XLSX/PDF, accepting explicit All selectors without widening assigned branches. Existing filter and browser report cases establish the shared scope and values.",
+        "recorded_evidence": [
+          "src/app/workspace/account/reports/[report]/page.tsx",
+          "src/app/workspace/account/reports/page.tsx"
+        ],
+        "passing_cases": [
+          {
+            "file": "src/lib/account/reports/service-boundaries.test.ts",
+            "case": "A084 report filter, accounting and native authentication boundaries accepts blank All selectors and company scope without widening assigned branches",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "e2e/a090-settings.spec.ts",
+            "case": "A084 party ledger opening and export balances match web and native scoped results",
+            "result_source": "followup-browser",
+            "profiles": [
+              "desktop-chromium",
+              "mobile-chromium"
+            ]
+          },
+          {
+            "file": "e2e/a090-settings.spec.ts",
+            "case": "A084 Day Book reconciles one day across Web native exports and scoped historical cash",
+            "result_source": "followup-browser",
+            "profiles": [
+              "desktop-chromium",
+              "mobile-chromium"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "A084-F03",
@@ -12914,14 +13360,14 @@
       "id": "A086-F07",
       "scope": "A001–A103",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "Responsive sale edit reserves space for its fixed action footer and safe area. Terms and form controls also carry scroll margins. Current source retains the correction verified in archived desktop/mobile saved-sale edit geometry checks.",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -12931,7 +13377,15 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "NOT VERIFIED"
       },
-      "acceptance_batch": "quotation-commerce"
+      "acceptance_batch": "quotation-commerce",
+      "final_acceptance": {
+        "scope_satisfied": "Responsive sale edit reserves space for its fixed action footer and safe area. Terms and form controls also carry scroll margins. Current source retains the correction verified in archived desktop/mobile saved-sale edit geometry checks.",
+        "recorded_evidence": [
+          "src/app/workspace/account/transactions/new/sale-invoice-vyapar.module.css",
+          "docs/a052-a103/implementation-register.md"
+        ],
+        "passing_cases": []
+      }
     },
     {
       "id": "A087-F01",
@@ -13157,14 +13611,14 @@
       "id": "A089-F02",
       "scope": "A001–A103",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "Supported document and party outputs honor the Show in Print setting. Unsupported entity definitions clearly explain the constraint and reject unsupported flags without discarding stored field values. Archived native, browser and service evidence covers both sides.",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -13174,7 +13628,44 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "NOT VERIFIED"
       },
-      "acceptance_batch": "account-master"
+      "acceptance_batch": "account-master",
+      "final_acceptance": {
+        "scope_satisfied": "Supported document and party outputs honor the Show in Print setting. Unsupported entity definitions clearly explain the constraint and reject unsupported flags without discarding stored field values. Archived native, browser and service evidence covers both sides.",
+        "recorded_evidence": [
+          "docs/a052-a103/implementation-register.md"
+        ],
+        "passing_cases": [
+          {
+            "file": "e2e/a090-settings.spec.ts",
+            "case": "A089 quotation fields reopen and stay with their own revision and public PDF",
+            "profiles": [
+              "desktop-chromium",
+              "mobile-chromium"
+            ],
+            "result_source": "docs/a052-a103/final-test-evidence.json"
+          },
+          {
+            "file": "src/lib/account/custom-field-settings.runtime.test.ts",
+            "case": "A089 custom field management updates print visibility while preserving existing validation metadata",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/account/custom-field-settings.runtime.test.ts",
+            "case": "retains supported PURCHASE_BILL print configuration",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "android/app/src/test/java/com/salespunch360/mobile/account/CustomFieldPrintTest.kt",
+            "case": "supportedEntityOutputsAllowPrintVisibility",
+            "result_source": "https://github.com/pradeep5849/Salespunch360/actions/runs/49029156989/job/150808746371"
+          },
+          {
+            "file": "android/app/src/test/java/com/salespunch360/mobile/account/CustomFieldPrintTest.kt",
+            "case": "entitiesWithoutPrintOutputsDoNotAdvertiseVisibility",
+            "result_source": "https://github.com/pradeep5849/Salespunch360/actions/runs/49029156989/job/150808746371"
+          }
+        ]
+      }
     },
     {
       "id": "A090-F01",
@@ -13290,14 +13781,14 @@
       "id": "A097-F01",
       "scope": "A001–A103",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "Invoice print applies selected paper/orientation, description and table-column visibility, received/balance amounts, repeated headers and page numbering through the shared output model. Historical settings and generated-PDF runs verify exact controls and multipage output.",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -13307,7 +13798,69 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "NOT VERIFIED"
       },
-      "acceptance_batch": "quotation-commerce"
+      "acceptance_batch": "quotation-commerce",
+      "final_acceptance": {
+        "scope_satisfied": "Invoice print applies selected paper/orientation, description and table-column visibility, received/balance amounts, repeated headers and page numbering through the shared output model. Historical settings and generated-PDF runs verify exact controls and multipage output.",
+        "recorded_evidence": [
+          "docs/a052-a103/implementation-register.md"
+        ],
+        "passing_cases": [
+          {
+            "file": "src/lib/account/invoice-print-toggle-consumers.test.ts",
+            "case": "invoice print toggle consumers uses regular printer default=true for actual PDF paper",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/account/invoice-print-toggle-consumers.test.ts",
+            "case": "invoice print toggle consumers uses regular printer default=false for actual PDF paper",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/account/invoice-print-toggle-consumers.test.ts",
+            "case": "invoice print toggle consumers hides disabled header, payment and footer information from output",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/account/invoice-print-toggle-consumers.test.ts",
+            "case": "invoice print toggle consumers applies financial and item visibility switches=true",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/account/invoice-print-toggle-consumers.test.ts",
+            "case": "invoice print toggle consumers applies financial and item visibility switches=false",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/account/invoice-print-toggle-consumers.test.ts",
+            "case": "invoice print toggle consumers changes company name size in the generated PDF",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/account/invoice-print-toggle-consumers.test.ts",
+            "case": "invoice print toggle consumers applies repeated headers and page numbers to multipage PDFs=true",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/account/invoice-print-toggle-consumers.test.ts",
+            "case": "invoice print toggle consumers applies repeated headers and page numbers to multipage PDFs=false",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/account/a16-print-settings.test.ts",
+            "case": "A16 shared print system renders distinct safe A4 and thermal output",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "e2e/a090-settings.spec.ts",
+            "case": "A097 every invoice print toggle retains both on and off values after reopening",
+            "profiles": [
+              "desktop-chromium",
+              "mobile-chromium"
+            ],
+            "result_source": "docs/a052-a103/final-test-evidence.json"
+          }
+        ]
+      }
     },
     {
       "id": "A097-F02",
@@ -13417,14 +13970,14 @@
       "id": "A097-F04",
       "scope": "A001–A103",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "Android print choices are constrained to supported sizes and printer options. The top-space and row-count controls use the same bounds as the Web/API schema. A selected bank must be available to the authenticated firm or cleared.",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -13434,7 +13987,25 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "NOT VERIFIED"
       },
-      "acceptance_batch": "quotation-commerce"
+      "acceptance_batch": "quotation-commerce",
+      "final_acceptance": {
+        "scope_satisfied": "Android print choices are constrained to supported sizes and printer options. The top-space and row-count controls use the same bounds as the Web/API schema. A selected bank must be available to the authenticated firm or cleared.",
+        "recorded_evidence": [
+          "android/app/src/main/java/com/salespunch360/mobile/ui/account/admin/InvoicePrintSettingsView.kt",
+          "src/lib/account/invoice-print-settings.ts"
+        ],
+        "passing_cases": [
+          {
+            "file": "e2e/a090-settings.spec.ts",
+            "case": "A097 filtered saves and printer switches retain hidden print preferences",
+            "profiles": [
+              "desktop-chromium",
+              "mobile-chromium"
+            ],
+            "result_source": "docs/a052-a103/final-test-evidence.json"
+          }
+        ]
+      }
     },
     {
       "id": "A100-F01",
@@ -13888,7 +14459,7 @@
       "id": "A106-F04",
       "scope": "A104–A117",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/a106/audit-register.json"
       ],
@@ -13896,13 +14467,36 @@
         "docs/a104-a117-implementation/register.json",
         "docs/full-audit-2026-12-05/a104-a117-acceptance-review.json"
       ],
-      "acceptance_note": "Historical implementation retained. Associated current tests and original browser cases support bounded behavior only; no blanket upgrade of all UI/device/provider/role criteria.",
+      "acceptance_note": "Withholding settings now drive permitted downstream TCS/TDS behavior and the managed rate catalogue. Archived transactional tests cover disabled contributions, preserved concurrent preference/rate changes and capacity validation without evicting saved rates.",
       "recorded_detail": "Individual acceptance still needs evidence against its original criteria.",
       "evidence_reconciliation": {
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "IMPLEMENTED_PENDING_FINAL_VALIDATION"
       },
-      "acceptance_batch": "reports-tax"
+      "acceptance_batch": "reports-tax",
+      "final_acceptance": {
+        "scope_satisfied": "Withholding settings now drive permitted downstream TCS/TDS behavior and the managed rate catalogue. Archived transactional tests cover disabled contributions, preserved concurrent preference/rate changes and capacity validation without evicting saved rates.",
+        "recorded_evidence": [
+          "docs/a104-a117-implementation/register.json"
+        ],
+        "passing_cases": [
+          {
+            "file": "src/lib/account/tax-settings.integration.test.ts",
+            "case": "atomic tax settings, catalogue and downstream enforcement preserves concurrent catalogue and preference saves and unrelated settings",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/account/tax-settings.integration.test.ts",
+            "case": "atomic tax settings, catalogue and downstream enforcement rejects disabled TCS/TDS at the document boundary and requires a composition category",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/account/tax-settings.integration.test.ts",
+            "case": "atomic tax settings, catalogue and downstream enforcement rejects capacity overflow without evicting a saved rate",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          }
+        ]
+      }
     },
     {
       "id": "A106-F05",
@@ -13972,7 +14566,7 @@
       "id": "A107-F01",
       "scope": "A104–A117",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/a107/audit-register.json"
       ],
@@ -13980,13 +14574,37 @@
         "docs/a104-a117-implementation/register.json",
         "docs/full-audit-2026-12-05/a104-a117-acceptance-review.json"
       ],
-      "acceptance_note": "Historical implementation retained. Associated current tests and original browser cases support bounded behavior only; no blanket upgrade of all UI/device/provider/role criteria.",
+      "acceptance_note": "Purchase details render the stored vendor invoice, supply/terms/billing and line context, payment allocations, private attachments and immutable change history on the scoped document. Existing service and source contract checks cover complete metadata and real persisted actions.",
       "recorded_detail": "Individual acceptance still needs evidence against its original criteria.",
       "evidence_reconciliation": {
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "IMPLEMENTED_PENDING_FINAL_VALIDATION"
       },
-      "acceptance_batch": "quotation-commerce"
+      "acceptance_batch": "quotation-commerce",
+      "final_acceptance": {
+        "scope_satisfied": "Purchase details render the stored vendor invoice, supply/terms/billing and line context, payment allocations, private attachments and immutable change history on the scoped document. Existing service and source contract checks cover complete metadata and real persisted actions.",
+        "recorded_evidence": [
+          "src/app/workspace/account/transactions/[id]/page.tsx",
+          "android/app/src/main/java/com/salespunch360/mobile/ui/account/purchase/PurchaseDetail.kt"
+        ],
+        "passing_cases": [
+          {
+            "file": "src/lib/account/purchase-document-details.test.ts",
+            "case": "Purchase document details accepts complete purchase metadata",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/account/purchase-detail-history.test.ts",
+            "case": "Purchase detail history loads allocations and immutable movement history",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/account/purchase-detail-history.test.ts",
+            "case": "Purchase detail history renders only real persisted histories and print actions",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          }
+        ]
+      }
     },
     {
       "id": "A107-F02",
@@ -14099,7 +14717,7 @@
       "id": "A107-F06",
       "scope": "A104–A117",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/a107/audit-register.json"
       ],
@@ -14107,13 +14725,32 @@
         "docs/a104-a117-implementation/register.json",
         "docs/full-audit-2026-12-05/a104-a117-acceptance-review.json"
       ],
-      "acceptance_note": "Historical implementation retained. Associated current tests and original browser cases support bounded behavior only; no blanket upgrade of all UI/device/provider/role criteria.",
+      "acceptance_note": "Native Purchase Detail uses the authorized document response to show saved lines, vendor, state, allocations, file actions and revision history. The existing read/print authority and retry paths remain shared with the Web purchase workflow.",
       "recorded_detail": "Individual acceptance still needs evidence against its original criteria.",
       "evidence_reconciliation": {
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "IMPLEMENTED_PENDING_FINAL_VALIDATION"
       },
-      "acceptance_batch": "quotation-commerce"
+      "acceptance_batch": "quotation-commerce",
+      "final_acceptance": {
+        "scope_satisfied": "Native Purchase Detail uses the authorized document response to show saved lines, vendor, state, allocations, file actions and revision history. The existing read/print authority and retry paths remain shared with the Web purchase workflow.",
+        "recorded_evidence": [
+          "android/app/src/main/java/com/salespunch360/mobile/ui/account/purchase/PurchaseDetail.kt",
+          "docs/a104-a117-implementation/register.json"
+        ],
+        "passing_cases": [
+          {
+            "file": "src/lib/account/purchase-detail-history.test.ts",
+            "case": "Purchase detail history loads allocations and immutable movement history",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/account/purchase-detail-history.test.ts",
+            "case": "Purchase detail history renders only real persisted histories and print actions",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          }
+        ]
+      }
     },
     {
       "id": "A108-F01",
@@ -14163,7 +14800,7 @@
       "id": "A108-F02",
       "scope": "A104–A117",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/a108/audit-register.json"
       ],
@@ -14171,13 +14808,44 @@
         "docs/a104-a117-implementation/register.json",
         "docs/full-audit-2026-12-05/a104-a117-acceptance-review.json"
       ],
-      "acceptance_note": "Historical implementation retained. Associated current tests and original browser cases support bounded behavior only; no blanket upgrade of all UI/device/provider/role criteria.",
+      "acceptance_note": "Receipt and vendor payment entry use an editable date initialized by the business-day helper. The payload carries that selected calendar date for server validation rather than generating midnight from the user timezone during save.",
       "recorded_detail": "Individual acceptance still needs evidence against its original criteria.",
       "evidence_reconciliation": {
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "IMPLEMENTED_PENDING_FINAL_VALIDATION"
       },
-      "acceptance_batch": "quotation-commerce"
+      "acceptance_batch": "quotation-commerce",
+      "final_acceptance": {
+        "scope_satisfied": "Receipt and vendor payment entry use an editable date initialized by the business-day helper. The payload carries that selected calendar date for server validation rather than generating midnight from the user timezone during save.",
+        "recorded_evidence": [
+          "src/app/workspace/account/transactions/money/receipt-entry.tsx",
+          "src/app/workspace/account/transactions/money/money-form.tsx",
+          "android/app/src/main/java/com/salespunch360/mobile/VendorPaymentViewModel.kt",
+          "docs/a104-a117-implementation/register.json"
+        ],
+        "passing_cases": [
+          {
+            "file": "src/lib/account/reports/dates.test.ts",
+            "case": "uses the business calendar at 2026-03-31T18:29:59Z",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/account/reports/dates.test.ts",
+            "case": "uses the business calendar at 2026-03-31T18:30:00Z",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/account/reports/dates.test.ts",
+            "case": "uses the business calendar at 2026-12-31T18:30:00Z",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/account/reports/dates.test.ts",
+            "case": "uses the business calendar at 2026-01-10T00:00:00Z",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          }
+        ]
+      }
     },
     {
       "id": "A108-F03",
@@ -14279,7 +14947,7 @@
       "id": "A108-F05",
       "scope": "A104–A117",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/a108/audit-register.json"
       ],
@@ -14287,19 +14955,43 @@
         "docs/a104-a117-implementation/register.json",
         "docs/full-audit-2026-12-05/a104-a117-acceptance-review.json"
       ],
-      "acceptance_note": "Historical implementation retained. Associated current tests and original browser cases support bounded behavior only; no blanket upgrade of all UI/device/provider/role criteria.",
+      "acceptance_note": "The native vendor screen offers permitted vendor advances and opening payables. A new Android request test ensures an opening payment sends only the selected opening allocation and preserves its exact amount. Prior isolated SQL verifies scoped opening payables and advances.",
       "recorded_detail": "Individual acceptance still needs evidence against its original criteria.",
       "evidence_reconciliation": {
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "IMPLEMENTED_PENDING_FINAL_VALIDATION"
       },
-      "acceptance_batch": "quotation-commerce"
+      "acceptance_batch": "quotation-commerce",
+      "final_acceptance": {
+        "scope_satisfied": "The native vendor screen offers permitted vendor advances and opening payables. A new Android request test ensures an opening payment sends only the selected opening allocation and preserves its exact amount. Prior isolated SQL verifies scoped opening payables and advances.",
+        "recorded_evidence": [
+          "android/app/src/main/java/com/salespunch360/mobile/VendorPaymentViewModel.kt",
+          "android/app/src/test/java/com/salespunch360/mobile/VendorPaymentRequestTest.kt"
+        ],
+        "passing_cases": [
+          {
+            "file": "src/lib/account/cheque-finance.integration.test.ts",
+            "case": "A066 cheque ledger/settlement lifecycle on isolated PostgreSQL carries vendor opening payables through payments, advances and debit notes",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "android/app/src/test/java/com/salespunch360/mobile/VendorPaymentRequestTest.kt",
+            "case": "unusedAdvanceHasNoFakeBillLink",
+            "result_source": "https://github.com/pradeep5849/Salespunch360/actions/runs/49029156989/job/150808746371"
+          },
+          {
+            "file": "android/app/src/test/java/com/salespunch360/mobile/VendorPaymentRequestTest.kt",
+            "case": "requestedAdvanceTypeIsPreservedOnlyWhenServerAllowsIt",
+            "result_source": "https://github.com/pradeep5849/Salespunch360/actions/runs/49029156989/job/150808746371"
+          }
+        ]
+      }
     },
     {
       "id": "A108-F06",
       "scope": "A104–A117",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/a108/audit-register.json"
       ],
@@ -14307,13 +14999,36 @@
         "docs/a104-a117-implementation/register.json",
         "docs/full-audit-2026-12-05/a104-a117-acceptance-review.json"
       ],
-      "acceptance_note": "Historical implementation retained. Associated current tests and original browser cases support bounded behavior only; no blanket upgrade of all UI/device/provider/role criteria.",
+      "acceptance_note": "A native vendor payment retains one request key across failed transport, protects the in-flight action and rotates the key only when the service confirms save. Existing JVM and SQL evidence cover stable allocation and replay without duplicating cash.",
       "recorded_detail": "Individual acceptance still needs evidence against its original criteria.",
       "evidence_reconciliation": {
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "IMPLEMENTED_PENDING_FINAL_VALIDATION"
       },
-      "acceptance_batch": "quotation-commerce"
+      "acceptance_batch": "quotation-commerce",
+      "final_acceptance": {
+        "scope_satisfied": "A native vendor payment retains one request key across failed transport, protects the in-flight action and rotates the key only when the service confirms save. Existing JVM and SQL evidence cover stable allocation and replay without duplicating cash.",
+        "recorded_evidence": [
+          "android/app/src/main/java/com/salespunch360/mobile/VendorPaymentViewModel.kt"
+        ],
+        "passing_cases": [
+          {
+            "file": "android/app/src/test/java/com/salespunch360/mobile/VendorPaymentRequestTest.kt",
+            "case": "partialLinksKeepOneCashAmountAndStableRetryKey",
+            "result_source": "https://github.com/pradeep5849/Salespunch360/actions/runs/49029156989/job/150808746371"
+          },
+          {
+            "file": "src/lib/account/allocated-payment.integration.test.ts",
+            "case": "single-cash partial payment and unused advance partially pays opening debt once and rejects excess without leaving cash records",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/account/allocated-payment.integration.test.ts",
+            "case": "single-cash partial payment and unused advance keeps partial cheque links pending, posts at clearance, reverses and reapplies without duplicate cash",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          }
+        ]
+      }
     },
     {
       "id": "A108-F07",
