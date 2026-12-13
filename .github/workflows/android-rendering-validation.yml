@@ -38,7 +38,7 @@ jobs:
           "$emulator" -avd audit-render -port 5554 -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader -feature -Vulkan > "$RUNNER_TEMP/audit-emulator.log" 2>&1 &
           emulator_pid=$!
           cleanup() {
-            tail -n 80 "$RUNNER_TEMP/audit-emulator.log" || true
+            grep -E "ERROR|FATAL|Boot completed" "$RUNNER_TEMP/audit-emulator.log" || true
             kill "$emulator_pid" 2>/dev/null || true
           }
           trap cleanup EXIT
@@ -57,7 +57,13 @@ jobs:
           "$adb" shell settings put global window_animation_scale 0
           "$adb" shell settings put global transition_animation_scale 0
           "$adb" shell settings put global animator_duration_scale 0
-          ./gradlew --no-daemon --max-workers=1 "-Dorg.gradle.jvmargs=-Xmx3g -Dfile.encoding=UTF-8" -Pkotlin.compiler.execution.strategy=in-process connectedDebugAndroidTest
+          gradle_args=(--no-daemon --max-workers=1 "-Dorg.gradle.jvmargs=-Xmx3g -Dfile.encoding=UTF-8" -Pkotlin.compiler.execution.strategy=in-process connectedDebugAndroidTest)
+          if ! ./gradlew "${gradle_args[@]}" 2>&1 | tee "$RUNNER_TEMP/audit-android-test.log"; then
+            if ! grep -q 'com.google.devtools.ksp.*was not found' "$RUNNER_TEMP/audit-android-test.log"; then
+              exit 1
+            fi
+            ./gradlew --info --refresh-dependencies "${gradle_args[@]}"
+          fi
       - name: Retain instrumentation results
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
