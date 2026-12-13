@@ -2043,6 +2043,84 @@ test("A054 inventory forms accept React metadata and expose accessible adjustmen
   expect(row.warehouseId).toBe(warehouse.id);
 });
 
+networkTest("A056 and A062 catalogue editors retain names across denied, failed and offline saves", async ({ page }) => {
+  await page.goto("/sign-in");
+  await page.getByLabel("Email", { exact: true }).fill(email);
+  await page.getByLabel("Password", { exact: true }).fill(password);
+  await page.getByRole("button", { name: "Sign In", exact: true }).click();
+  await expect(page).toHaveURL(/\/workspace\/account/);
+  for (const config of [
+    { route: "categories", title: "Add Category", input: "Category name", submit: "Create", value: "Recovery category" },
+    { route: "units", title: "Add Unit", input: "Full Unit Name", submit: "Save", value: "Recovery unit" },
+  ]) {
+    const path = `/workspace/account/inventory/${config.route}`;
+    await page.goto(path);
+    await page.getByRole("button", { name: config.title }).click();
+    const dialog = page.getByRole("dialog", { name: config.title });
+    const input = dialog.getByLabel(config.input, { exact: true });
+    const submit = dialog.getByRole("button", { name: config.submit, exact: true });
+    await expect(submit).toBeDisabled();
+    await input.fill(config.value);
+    if (config.route === "units")
+      await dialog.getByLabel("Short Name", { exact: true }).fill("REC");
+    let fault: number | "offline" = 403;
+    const blocked = async (route: import("@playwright/test").Route) => {
+      if (route.request().method() !== "POST" || !route.request().headers()["next-action"]) {
+        await route.continue();
+        return;
+      }
+      if (fault === "offline") await route.abort("internetdisconnected");
+      else await route.fulfill({ status: fault, contentType: "text/plain", body: "Fixture save failure" });
+    };
+    await page.route(`**${path}`, blocked);
+    for (const failure of [403, 500, "offline"] as const) {
+      fault = failure;
+      await submit.click();
+      await expect(dialog.getByRole("alert")).toBeVisible();
+      await expect(submit).toBeEnabled();
+      await expect(input).toHaveValue(config.value);
+      expect(await db.accountCategory.count({ where: { companyId, name: config.value } })).toBe(0);
+      expect(await db.accountUnit.count({ where: { companyId, name: config.value } })).toBe(0);
+    }
+    await page.unroute(`**${path}`, blocked);
+    await submit.click();
+    await expect(dialog).not.toBeVisible();
+    await expect.poll(() => config.route === "units"
+      ? db.accountUnit.count({ where: { companyId, name: config.value } })
+      : db.accountCategory.count({ where: { companyId, name: config.value } })).toBe(1);
+  }
+});
+
+test("A056 and A062 inventory tabs, back links and dialogs remain usable at 320 CSS pixels", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto("/sign-in");
+  await page.getByLabel("Email", { exact: true }).fill(email);
+  await page.getByLabel("Password", { exact: true }).fill(password);
+  await page.getByRole("button", { name: "Sign In", exact: true }).click();
+  await expect(page).toHaveURL(/\/workspace\/account/);
+  await page.goto("/workspace/account/inventory/categories");
+  for (const current of ["Categories", "Units"]) {
+    const tabs = page.getByRole("navigation", { name: "Items sections" });
+    await expect(tabs.getByRole("link", { name: current, exact: true })).toHaveAttribute("aria-current", "page");
+    await expect(tabs.getByRole("link", { name: "Products", exact: true })).toHaveAttribute("href", /catalog\?type=PRODUCT$/);
+    await expect(tabs.getByRole("link", { name: "Services", exact: true })).toHaveAttribute("href", /catalog\?type=SERVICE$/);
+    await expect(page.getByRole("link", { name: /Back to items/i })).toHaveAttribute("href", "/workspace/account/inventory");
+    await expect(page.getByRole("link", { name: "Item settings", exact: true })).toHaveAttribute("href", "/workspace/account/inventory/item-settings");
+    const add = page.getByRole("button", { name: current === "Categories" ? /Add Category/ : /Add Unit/ });
+    await add.scrollIntoViewIfNeeded();
+    await expect(add).toBeInViewport();
+    await add.press("Enter");
+    const editor = page.getByRole("dialog", { name: current === "Categories" ? "Add Category" : "Add Unit" });
+    await expect(editor).toBeVisible();
+    const first = editor.getByLabel(current === "Categories" ? "Category name" : "Full Unit Name", { exact: true });
+    await expect(first).toBeFocused();
+    await page.keyboard.press("Escape");
+    await expect(editor).not.toBeVisible();
+    await expect(add).toBeFocused();
+    if (current === "Categories") await tabs.getByRole("link", { name: "Units", exact: true }).click();
+  }
+});
+
 test("A056 categories retain duplicate errors and provide modal keyboard navigation", async ({
   page,
 }) => {

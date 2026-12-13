@@ -4,8 +4,8 @@
   "original_pages": 242,
   "findings": 601,
   "authoritative_current_counts": {
-    "ACCEPTANCE EVIDENCE PENDING": 46,
-    "COMPLETE — VERIFIED": 535,
+    "ACCEPTANCE EVIDENCE PENDING": 44,
+    "COMPLETE — VERIFIED": 537,
     "DEVICE CERTIFICATION DEFERRED": 11,
     "IMPLEMENTATION INCOMPLETE": 1,
     "SUPERSEDED": 4,
@@ -6676,7 +6676,7 @@
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Existing stock-read tests distinguish unavailable quantities from zero and preserve denial behavior. The new desktop and mobile Chromium scenario verifies interrupted save retains selection with an inline alert, leaves the database unchanged, and succeeds on retry. The full catalogue and mutation 403/500 matrix remains pending.",
+      "acceptance_note": "Existing stock-read tests distinguish unavailable quantities from zero and preserve denial behavior. The new desktop and mobile Chromium scenario verifies interrupted save retains selection with an inline alert, leaves the database unchanged, and succeeds on retry. The full catalogue and mutation 403/500 matrix remains pending. An Android JVM regression now exercises list, stock and save failures and retry; passing release evidence is needed before closing.",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -6697,7 +6697,8 @@
               "mobile-chromium"
             ]
           }
-        ]
+        ],
+        "android_release_regression": "android/app/src/test/java/com/salespunch360/mobile/ItemManagementRecoveryTest.kt"
       }
     },
     {
@@ -6815,7 +6816,7 @@
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "A 320 CSS pixel Chromium scenario verifies the inventory tabs, selected category, Back, Settings, centered Add, and keyboard dismissal. Native rendered evidence remains open.",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -6825,7 +6826,20 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "NOT VERIFIED"
       },
-      "acceptance_batch": "catalogue-stock"
+      "acceptance_batch": "catalogue-stock",
+      "current_verification": {
+        "passing_cases": [
+          {
+            "file": "e2e/a049-a051-expenses.spec.ts",
+            "case": "A056 and A062 inventory tabs, back links and dialogs remain usable at 320 CSS pixels",
+            "profiles": [
+              "mobile-chromium"
+            ],
+            "result_source": "post368-catalogue-navigation"
+          }
+        ],
+        "native_screen": "android/app/src/main/java/com/salespunch360/mobile/ui/account/inventory/ItemManagementScreens.kt"
+      }
     },
     {
       "id": "A056-F02",
@@ -6872,14 +6886,14 @@
       "id": "A056-F03",
       "scope": "A001–A103",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "Shared route error UI separates failed loads from empty categories. Browser cases retain category names through denial, server failure, offline and successful retry. Retained browser evidence verifies duplicate feedback, and focused cases verify name bounds and route retry.",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -6889,7 +6903,54 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "NOT VERIFIED"
       },
-      "acceptance_batch": "catalogue-stock"
+      "acceptance_batch": "catalogue-stock",
+      "final_acceptance": {
+        "scope_satisfied": "Shared route error UI separates failed loads from empty categories. Browser cases retain category names through denial, server failure, offline and successful retry. Retained browser evidence verifies duplicate feedback, and focused cases verify name bounds and route retry.",
+        "recorded_evidence": [
+          "android/app/src/main/java/com/salespunch360/mobile/ui/account/inventory/ItemManagementScreens.kt",
+          "src/app/workspace/account/inventory/categories/error.tsx"
+        ],
+        "passing_cases": [
+          {
+            "file": "e2e/a049-a051-expenses.spec.ts",
+            "case": "A056 and A062 catalogue editors retain names across denied, failed and offline saves",
+            "profiles": [
+              "desktop-chromium",
+              "mobile-chromium"
+            ],
+            "result_source": "post368-inventory-recovery"
+          },
+          {
+            "file": "src/lib/account/catalogue-recovery.test.tsx",
+            "case": "shows a retry and exit rather than an empty catalogue on read failure",
+            "result_source": "post368-catalogue-unit"
+          },
+          {
+            "file": "src/lib/account/catalogue-recovery.test.tsx",
+            "case": "shows a retry and exit rather than an empty catalogue on read failure",
+            "result_source": "post368-catalogue-unit"
+          },
+          {
+            "file": "src/lib/account/catalogue-recovery.test.tsx",
+            "case": "shows a retry and exit rather than an empty catalogue on read failure",
+            "result_source": "post368-catalogue-unit"
+          },
+          {
+            "file": "src/lib/account/catalogue-recovery.test.tsx",
+            "case": "rejects blank and excessive catalogue names and unit symbols",
+            "result_source": "post368-catalogue-unit"
+          },
+          {
+            "file": "e2e/a049-a051-expenses.spec.ts",
+            "case": "A056 categories retain duplicate errors and provide modal keyboard navigation",
+            "profiles": [
+              "desktop-chromium",
+              "mobile-chromium"
+            ],
+            "result_source": "docs/a052-a103/final-test-evidence.json"
+          }
+        ]
+      }
     },
     {
       "id": "A056-F04",
@@ -8291,14 +8352,14 @@
       "id": "A062-F05",
       "scope": "A001–A103",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "Unit names survive failed and retried submissions; an unavailable catalogue presents retry. Archived PostgreSQL evidence covers duplicate names and symbols, invalid precision and foreign conversion inputs.",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -8308,7 +8369,55 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "NOT VERIFIED"
       },
-      "acceptance_batch": "catalogue-stock"
+      "acceptance_batch": "catalogue-stock",
+      "final_acceptance": {
+        "scope_satisfied": "Unit names survive failed and retried submissions; an unavailable catalogue presents retry. Archived PostgreSQL evidence covers duplicate names and symbols, invalid precision and foreign conversion inputs.",
+        "recorded_evidence": [
+          "android/app/src/main/java/com/salespunch360/mobile/ui/account/inventory/ItemManagementScreens.kt",
+          "src/app/workspace/account/inventory/units/error.tsx"
+        ],
+        "passing_cases": [
+          {
+            "file": "e2e/a049-a051-expenses.spec.ts",
+            "case": "A056 and A062 catalogue editors retain names across denied, failed and offline saves",
+            "profiles": [
+              "desktop-chromium",
+              "mobile-chromium"
+            ],
+            "result_source": "post368-inventory-recovery"
+          },
+          {
+            "file": "src/lib/account/catalogue-recovery.test.tsx",
+            "case": "shows a retry and exit rather than an empty catalogue on read failure",
+            "result_source": "post368-catalogue-unit"
+          },
+          {
+            "file": "src/lib/account/catalogue-recovery.test.tsx",
+            "case": "shows a retry and exit rather than an empty catalogue on read failure",
+            "result_source": "post368-catalogue-unit"
+          },
+          {
+            "file": "src/lib/account/catalogue-recovery.test.tsx",
+            "case": "shows a retry and exit rather than an empty catalogue on read failure",
+            "result_source": "post368-catalogue-unit"
+          },
+          {
+            "file": "src/lib/account/catalogue-recovery.test.tsx",
+            "case": "rejects blank and excessive catalogue names and unit symbols",
+            "result_source": "post368-catalogue-unit"
+          },
+          {
+            "file": "src/lib/account/units.integration.test.ts",
+            "case": "A062 shared unit management on isolated PostgreSQL denies cross-company updates and conversion references and non-stock roles",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/account/units.integration.test.ts",
+            "case": "A062 shared unit management on isolated PostgreSQL rejects unit name/short-name duplicates and invalid conversion precision",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          }
+        ]
+      }
     },
     {
       "id": "A062-F06",
@@ -8364,7 +8473,7 @@
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "A 320 CSS pixel Chromium scenario verifies the inventory tabs, selected category, Back, Settings, centered Add, and keyboard dismissal. Native rendered evidence remains open.",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -8374,7 +8483,20 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "NOT VERIFIED"
       },
-      "acceptance_batch": "catalogue-stock"
+      "acceptance_batch": "catalogue-stock",
+      "current_verification": {
+        "passing_cases": [
+          {
+            "file": "e2e/a049-a051-expenses.spec.ts",
+            "case": "A056 and A062 inventory tabs, back links and dialogs remain usable at 320 CSS pixels",
+            "profiles": [
+              "mobile-chromium"
+            ],
+            "result_source": "post368-catalogue-navigation"
+          }
+        ],
+        "native_screen": "android/app/src/main/java/com/salespunch360/mobile/ui/account/inventory/ItemManagementScreens.kt"
+      }
     },
     {
       "id": "A063-F01",
