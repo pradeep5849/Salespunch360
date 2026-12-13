@@ -30,15 +30,33 @@ jobs:
         shell: bash
         run: |
           sudo chown "$(id -u):$(id -g)" /dev/kvm
+          emulator="$ANDROID_HOME/emulator/emulator"
+          adb="$ANDROID_HOME/platform-tools/adb"
+          "$emulator" -accel-check
           printf 'no\n' | avdmanager create avd --force --name audit-render --package "system-images;android-35;google_apis;x86_64"
-          emulator -avd audit-render -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect > "$RUNNER_TEMP/audit-emulator.log" 2>&1 &
+          "$adb" start-server
+          "$emulator" -avd audit-render -port 5554 -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader -feature -Vulkan > "$RUNNER_TEMP/audit-emulator.log" 2>&1 &
           emulator_pid=$!
-          trap 'kill "$emulator_pid" 2>/dev/null || true' EXIT
-          timeout 240 adb wait-for-device
-          timeout 240 bash -c 'until [[ $(adb shell getprop sys.boot_completed | tr -d "\r") == 1 ]]; do sleep 2; done'
-          adb shell settings put global window_animation_scale 0
-          adb shell settings put global transition_animation_scale 0
-          adb shell settings put global animator_duration_scale 0
+          cleanup() {
+            tail -n 80 "$RUNNER_TEMP/audit-emulator.log" || true
+            kill "$emulator_pid" 2>/dev/null || true
+          }
+          trap cleanup EXIT
+          for attempt in {1..120}; do
+            kill -0 "$emulator_pid"
+            if [[ $(timeout 5 "$adb" -s emulator-5554 shell getprop sys.boot_completed 2>/dev/null | tr -d "\r") == 1 ]]; then
+              break
+            fi
+            if [[ "$attempt" == 120 ]]; then
+              "$adb" devices -l
+              exit 1
+            fi
+            sleep 3
+          done
+          export ANDROID_SERIAL=emulator-5554
+          "$adb" shell settings put global window_animation_scale 0
+          "$adb" shell settings put global transition_animation_scale 0
+          "$adb" shell settings put global animator_duration_scale 0
           ./gradlew --no-daemon --max-workers=1 "-Dorg.gradle.jvmargs=-Xmx3g -Dfile.encoding=UTF-8" -Pkotlin.compiler.execution.strategy=in-process connectedDebugAndroidTest
       - name: Retain instrumentation results
         if: always()
