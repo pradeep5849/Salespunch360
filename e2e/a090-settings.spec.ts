@@ -7820,6 +7820,43 @@ test("A063 menu and native bootstrap honor Items OFF and authorized branch choic
   }
 });
 
+test("A070 Account notification tabs retain the selected category and branch on reload", async ({
+  page,
+}) => {
+  await signInSettings(page);
+  await page.goto(`/workspace/account/notifications?branchId=${branchId}`);
+  await expect(
+    page.getByRole("heading", { name: "Notifications", exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: "Back from Notifications" }),
+  ).toHaveAttribute("href", "/workspace/account");
+  const app = page.getByRole("tab", { name: "App Notifications", exact: true });
+  const transactions = page.getByRole("tab", {
+    name: "All Transactions",
+    exact: true,
+  });
+  await expect(app).toHaveAttribute("aria-selected", "true");
+  await expect(
+    page.getByRole("heading", { name: "No notifications" }),
+  ).toBeVisible();
+  await app.press("ArrowRight");
+  await expect(transactions).toHaveAttribute("aria-selected", "true");
+  await expect(transactions).toBeFocused();
+  const selected = new URL(page.url());
+  expect(selected.searchParams.get("branchId")).toBe(branchId);
+  expect(selected.searchParams.get("tab")).toBe("TRANSACTIONS");
+  await page.reload();
+  await expect(transactions).toHaveAttribute("aria-selected", "true");
+  await expect(
+    page.getByRole("heading", { name: "No notifications" }),
+  ).toBeVisible();
+  await transactions.press("ArrowLeft");
+  await expect(app).toHaveAttribute("aria-selected", "true");
+  await page.reload();
+  await expect(app).toHaveAttribute("aria-selected", "true");
+});
+
 test("A070 expense alerts reconcile badge and paginated web/native branch scope without dashboard-only disclosure", async ({
   page,
 }) => {

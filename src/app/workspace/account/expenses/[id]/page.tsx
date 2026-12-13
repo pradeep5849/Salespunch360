@@ -11,7 +11,7 @@ import {
 import { getExpense, expenseOptions } from "@/lib/account/expenses";
 import { WorkspacePageHeader } from "@/components/workspace/workspace-page-header";
 import { ActionFeedbackForm } from "@/components/account/action-feedback-form";
-import { SaveSubmitButton } from "@/components/account/save-feedback";
+import { SavePendingFields, SaveSubmitButton } from "@/components/account/save-feedback";
 export default async function Page({
   params,
 }: {
@@ -153,10 +153,12 @@ export default async function Page({
           {c.reject && (
             <ActionFeedbackForm action={expenseLifecycleAction}>
               <input type="hidden" name="id" value={id} />
-              <label>
-                Rejection reason
-                <input name="reason" required maxLength={500} />
-              </label>
+              <SavePendingFields>
+                <label>
+                  Rejection reason
+                  <input name="reason" required maxLength={500} />
+                </label>
+              </SavePendingFields>
               <SaveSubmitButton name="operation" value="REJECTED">
                 Reject
               </SaveSubmitButton>
@@ -165,14 +167,16 @@ export default async function Page({
           {c.reverse && (
             <ActionFeedbackForm action={expenseLifecycleAction}>
               <input type="hidden" name="id" value={id} />
-              <label>
-                Reversal date
-                <input type="date" name="entryDate" required />
-              </label>
-              <label>
-                Reversal reason
-                <input name="reason" required maxLength={500} />
-              </label>
+              <SavePendingFields>
+                <label>
+                  Reversal date
+                  <input type="date" name="entryDate" required />
+                </label>
+                <label>
+                  Reversal reason
+                  <input name="reason" required maxLength={500} />
+                </label>
+              </SavePendingFields>
               <SaveSubmitButton name="operation" value="REVERSED">
                 Reverse
               </SaveSubmitButton>

@@ -171,3 +171,10 @@ The workspace has demo provisioning code, with no configured demo credential var
 Four targeted desktop and mobile Chromium runs passed against isolated PostgreSQL. They covered the shared Android API and Web detail fields, same-branch scope, zero and absent fields, cancellation before posting, locked-date rejection and the same reversal date in both journal paths.
 
 PR #366 passed all mandatory checks, including Android release unit tests, lint, unsigned APK assembly and CI archive verification with SHA-256. The CI job retained the verification artifact. A separate workspace download of the artifact was blocked by the artifact server, so CI remains the source of APK integrity evidence. Native installation and rendered interactions are separate remaining verification.
+
+
+## Account notification tabs and load states
+
+Both Chromium profiles passed tab selection, reload, branch preservation and empty state navigation. The affected populated desktop paging and scoped Android API regression also passed. Two focused route-state cases passed. Android now suppresses the empty caption when the load failed, while retaining the header retry and error feedback. The original native tab policy and current release gate provide code evidence. Native rendered verification remains open.
+
+Four targeted browser profile runs passed the changed expense detail controls. Interrupted rejection retains the reason and confirms exactly one retry event. Both Web and Android API reversal date cases also passed.

@@ -4,8 +4,8 @@
   "original_pages": 242,
   "findings": 601,
   "authoritative_current_counts": {
-    "ACCEPTANCE EVIDENCE PENDING": 47,
-    "COMPLETE — VERIFIED": 534,
+    "ACCEPTANCE EVIDENCE PENDING": 46,
+    "COMPLETE — VERIFIED": 535,
     "DEVICE CERTIFICATION DEFERRED": 11,
     "IMPLEMENTATION INCOMPLETE": 1,
     "SUPERSEDED": 4,
@@ -4214,7 +4214,7 @@
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "Web rejection and reversal freeze editable fields while saving. Isolated desktop and mobile Chromium show the interrupted rejection keeps its reason and status, suppresses a second submit while pending, and records one event on retry without posting a journal. The affected Web and Android API reversal scenarios also passed. Remaining stale-request and failure presentation cases stay open.",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -10779,14 +10779,14 @@
       "id": "A070-F02",
       "scope": "A001–A103",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "Notifications retains the selected category and branch through reload and pagination. Desktop and mobile Chromium verify keyboard order, Account Back and empty states. Related scoped populated paging passed on the changed browser route and retained evidence covers mobile API categories and role boundaries. Web loading and failure states are distinct. Android preserves its selected tab via rememberSaveable, displays its existing loading/error signals, and suppresses a false empty state on failure.",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -10796,7 +10796,54 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "NOT VERIFIED"
       },
-      "acceptance_batch": "expenses"
+      "acceptance_batch": "expenses",
+      "final_acceptance": {
+        "scope_satisfied": "Notifications retains the selected category and branch through reload and pagination. Desktop and mobile Chromium verify keyboard order, Account Back and empty states. Related scoped populated paging passed on the changed browser route and retained evidence covers mobile API categories and role boundaries. Web loading and failure states are distinct. Android preserves its selected tab via rememberSaveable, displays its existing loading/error signals, and suppresses a false empty state on failure.",
+        "recorded_evidence": [
+          "src/components/account/notification-tabs.tsx",
+          "src/app/workspace/account/notifications/page.tsx",
+          "android/app/src/main/java/com/salespunch360/mobile/ui/account/admin/AccountAdministrationScreen.kt",
+          "android/app/src/test/java/com/salespunch360/mobile/account/AccountNotificationCategoryTest.kt"
+        ],
+        "passing_cases": [
+          {
+            "file": "e2e/a090-settings.spec.ts",
+            "case": "A070 Account notification tabs retain the selected category and branch on reload",
+            "profiles": [
+              "desktop-chromium",
+              "mobile-chromium"
+            ],
+            "result_source": "post367-notification-tabs"
+          },
+          {
+            "file": "e2e/a090-settings.spec.ts",
+            "case": "A070 expense alerts reconcile badge and paginated web/native branch scope without dashboard-only disclosure",
+            "profiles": [
+              "desktop-chromium"
+            ],
+            "result_source": "post367-notification-scope"
+          },
+          {
+            "file": "src/app/workspace/account/notifications/route-states.test.tsx",
+            "case": "announces loading independently of an empty notification list",
+            "result_source": "post367-notification-states"
+          },
+          {
+            "file": "src/app/workspace/account/notifications/route-states.test.tsx",
+            "case": "offers a retry and Account return after a notification read failure",
+            "result_source": "post367-notification-states"
+          },
+          {
+            "file": "e2e/a090-settings.spec.ts",
+            "case": "A070 expense alerts reconcile badge and paginated web/native branch scope without dashboard-only disclosure",
+            "profiles": [
+              "desktop-chromium",
+              "mobile-chromium"
+            ],
+            "result_source": "docs/a052-a103/final-test-evidence.json"
+          }
+        ]
+      }
     },
     {
       "id": "A070-F03",

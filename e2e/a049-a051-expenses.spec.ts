@@ -488,6 +488,92 @@ test("A049 draft cancellation and dated reversal keep Web and Android on the sam
   }
 });
 
+networkTest(
+  "A049 interrupted rejection retains the reason and blocks a duplicate submit",
+  async ({ page }) => {
+    const expense = await db.expenseTransaction.create({
+      data: {
+        companyId,
+        branchId,
+        categoryId: expenseCategory,
+        createdById: userId,
+        type: "OFFICE_EXPENSE",
+        status: "PENDING_APPROVAL",
+        transactionNumber: "EXP-RETRY",
+        transactionDate: new Date("2026-06-15"),
+        taxableAmount: "100",
+        totalAmount: "100",
+      },
+    });
+    await page.goto("/sign-in");
+    await page.getByLabel("Email", { exact: true }).fill(email);
+    await page.getByLabel("Password", { exact: true }).fill(password);
+    await page.getByRole("button", { name: "Sign In", exact: true }).click();
+    await expect(page).toHaveURL(/\/workspace\/account/);
+    await page.goto(`/workspace/account/expenses/${expense.id}`);
+    const reason = page.getByLabel("Rejection reason", { exact: true });
+    const reject = page.getByRole("button", { name: "Reject", exact: true });
+    await reason.fill("Fixture receipt review");
+    const path = `**/workspace/account/expenses/${expense.id}`;
+    const delayed = Promise.withResolvers<void>();
+    let posts = 0;
+    const interrupt = async (route: import("@playwright/test").Route) => {
+      if (
+        route.request().method() === "POST" &&
+        route.request().headers()["next-action"]
+      ) {
+        posts++;
+        await delayed.promise;
+        await route.abort("internetdisconnected");
+      } else await route.continue();
+    };
+    await page.route(path, interrupt);
+    try {
+      await reject.click();
+      await expect(
+        page.getByRole("button", { name: "Saving…" }),
+      ).toBeDisabled();
+      await expect(reason).toBeDisabled();
+      await expect.poll(() => posts).toBe(1);
+    } finally {
+      delayed.resolve();
+    }
+    await expect(
+      page.getByRole("region", { name: "Expense actions" }).getByRole("alert"),
+    ).toContainText("Connection interrupted");
+    await expect(reason).toHaveValue("Fixture receipt review");
+    expect(
+      (
+        await db.expenseTransaction.findUniqueOrThrow({
+          where: { id: expense.id },
+        })
+      ).status,
+    ).toBe("PENDING_APPROVAL");
+    await page.unroute(path, interrupt);
+    await reject.click();
+    await expect
+      .poll(
+        async () =>
+          (
+            await db.expenseTransaction.findUniqueOrThrow({
+              where: { id: expense.id },
+            })
+          ).status,
+      )
+      .toBe("REJECTED");
+    expect(
+      await db.accountOperationalAudit.count({
+        where: {
+          companyId,
+          entityId: expense.id,
+          eventType: "EXPENSE_REJECTED",
+        },
+      }),
+    ).toBe(1);
+    expect(await db.journalEntry.count({ where: { companyId } })).toBe(0);
+  },
+);
+
 test("expense inline category, paid Save & New, review rejection and detail work at this viewport", async ({
   page,
 }) => {
