@@ -157,3 +157,10 @@ Seven targeted schema checks passed for A042-F03. They preserve decimal rate, co
 The master JSON, historical JSON and CSV and the criteria register each contain the same 601 unique findings. The reconciliation documents the six page-level aliases and six unavailable source files with retained snapshots.
 
 Both desktop and mobile Chromium passed the purchase Transaction Settings shortcut, selected branch and return path. The same authenticated local scenario opened Period Locks through Utilities. It did not change a lock. The deployed Period Locks navigation verification remains pending.
+
+
+## Expense relations and production demo authentication
+
+The shared service now intersects the selected project branch with the actor’s authorized project scope. Previously, a spread of the scope filter overwrote the requested branch constraint. The focused isolated PostgreSQL cases verified compatible category and company-wide cash behavior, same-branch project use, wrong-branch denial and the existing recurring permission matrix.
+
+The workspace has demo provisioning code, with no configured demo credential variables available to this session. The GitHub integration returned 403 for the Actions secrets listing. The production Expenses and Utilities to Period Locks checks remain pending authenticated demo access. No production data was changed.

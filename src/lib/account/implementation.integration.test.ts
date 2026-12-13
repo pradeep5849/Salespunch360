@@ -430,6 +430,70 @@ describe.skipIf(!url)("A042/A045/A046 real PostgreSQL integrity", () => {
       await client.accountSettings.update({where:{companyId},data:{expenseApprovalRequired:false}});
     }
   });
+  it("A051 permits company-wide cash and uses BOTH categories without relaxing branch relations", async () => {
+    const otherIncome = await client.expenseCategory.create({
+      data: { companyId, name: "A051 Income", scope: "INCOME", defaultLedgerAccountId: incomeId },
+    });
+    const both = await client.expenseCategory.create({
+      data: { companyId, name: "A051 Both", scope: "BOTH", defaultLedgerAccountId: expenseId, incomeLedgerAccountId: incomeId },
+    });
+    const sharedLedger = await client.ledgerAccount.create({
+      data: { companyId, code: "A051-CASH", name: "A051 Company cash", accountClass: "ASSET", normalBalance: "DEBIT" },
+    });
+    const sharedMoney = await client.moneyAccount.create({
+      data: { companyId, branchId: null, type: "CASH", name: "A051 Company cash", ledgerAccountId: sharedLedger.id },
+    });
+    const request = {
+      branchId: branchB, categoryId: both.id, moneyAccountId: sharedMoney.id,
+      transactionDate: "2026-10-09", taxableAmount: "25", recordAsPaid: false,
+    };
+    const ids: string[] = [];
+    const projectId = randomUUID();
+    const customerId = randomUUID();
+    const settings = await client.accountSettings.findUniqueOrThrow({ where: { companyId } });
+    try {
+      await client.accountSettings.update({ where: { companyId }, data: {
+        enabledModules: [...new Set([...settings.enabledModules, "PROJECTS" as const])],
+      } });
+      await client.customer.create({ data: { id: customerId, companyId, branchId: branchA, name: "A051 Local customer" } });
+      await client.project.create({ data: {
+        id: projectId, companyId, branchId: branchA, customerId, createdById: userId,
+        projectNumber: `A051-${projectId}`, name: "A051 Local project",
+      } });
+      const scoped = await createExpenseForActor(actor, {
+        ...request, branchId: branchA, projectId, type: "PROJECT_EXPENSE", requestKey: randomUUID(),
+      });
+      ids.push(scoped.id);
+      expect(scoped.projectId).toBe(projectId);
+      for (const type of ["OFFICE_EXPENSE", "OTHER_INCOME"] as const) {
+        const saved = await createExpenseForActor(actor, { ...request, type, requestKey: randomUUID() });
+        ids.push(saved.id);
+        expect(saved).toMatchObject({ companyId, branchId: branchB, categoryId: both.id, moneyAccountId: sharedMoney.id, type });
+      }
+      for (const invalid of [
+        { type: "OFFICE_EXPENSE", categoryId: otherIncome.id },
+        { type: "OTHER_INCOME", categoryId },
+        { type: "OFFICE_EXPENSE", moneyAccountId: moneyId },
+        { type: "PROJECT_EXPENSE", projectId },
+      ]) {
+        const requestKey = randomUUID();
+        await expect(createExpenseForActor(actor, { ...request, ...invalid, requestKey })).rejects.toThrow();
+        expect(await client.expenseTransaction.count({ where: { companyId, creationRequestKey: requestKey } })).toBe(0);
+      }
+      await expect(createRecurringTemplateForActor(actor, {
+        branchId: branchB, categoryId: both.id, projectId, frequency: "MONTHLY",
+        nextDueDate: "2026-06-15", amount: "25", creationRequestKey: randomUUID(),
+      })).rejects.toThrow();
+    } finally {
+      await client.expenseTransaction.deleteMany({ where: { companyId, OR: [{ id: { in: ids } }, { projectId }] } });
+      await client.recurringExpenseTemplate.deleteMany({ where: { companyId, projectId } });
+      await client.project.deleteMany({ where: { companyId, id: projectId } });
+      await client.customer.deleteMany({ where: { companyId, id: customerId } });
+      await client.accountSettings.update({ where: { companyId }, data: { enabledModules: settings.enabledModules } });
+      await client.expenseCategory.deleteMany({ where: { companyId, id: { in: [otherIncome.id, both.id] } } });
+      await client.moneyAccount.delete({ where: { id: sharedMoney.id } });
+    }
+  });
   it("A052 paid entry rolls back missing, inaccessible and wrong-branch payment accounts", async () => {
     const request={branchId:branchA,categoryId,moneyAccountId:moneyId,type:"OFFICE_EXPENSE",transactionDate:"2026-10-09",taxableAmount:"25",recordAsPaid:true};
     for(const override of [{moneyAccountId:undefined},{moneyAccountId:randomUUID()},{branchId:branchB}]) {

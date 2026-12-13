@@ -4,8 +4,8 @@
   "original_pages": 242,
   "findings": 601,
   "authoritative_current_counts": {
-    "ACCEPTANCE EVIDENCE PENDING": 50,
-    "COMPLETE — VERIFIED": 531,
+    "ACCEPTANCE EVIDENCE PENDING": 49,
+    "COMPLETE — VERIFIED": 532,
     "DEVICE CERTIFICATION DEFERRED": 11,
     "IMPLEMENTATION INCOMPLETE": 1,
     "SUPERSEDED": 4,
@@ -4701,14 +4701,14 @@
       "id": "A051-F05",
       "scope": "A001–A103",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "Web and Android filter compatible category and account choices. Isolated PostgreSQL verifies BOTH category use, company-wide cash, same-branch project use, and rejects incompatible categories and wrong-branch accounts and projects. The expense service now intersects the explicit project branch with the actor’s project scope for normal entries, schedule creation and occurrence generation.",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -4718,7 +4718,37 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "NOT VERIFIED"
       },
-      "acceptance_batch": "expenses"
+      "acceptance_batch": "expenses",
+      "final_acceptance": {
+        "scope_satisfied": "Web and Android filter compatible category and account choices. Isolated PostgreSQL verifies BOTH category use, company-wide cash, same-branch project use, and rejects incompatible categories and wrong-branch accounts and projects. The expense service now intersects the explicit project branch with the actor’s project scope for normal entries, schedule creation and occurrence generation.",
+        "recorded_evidence": [
+          "src/app/workspace/account/expenses/expense-form.tsx",
+          "android/app/src/main/java/com/salespunch360/mobile/ui/account/expense/ExpenseScreen.kt",
+          "src/lib/account/expenses.ts"
+        ],
+        "passing_cases": [
+          {
+            "file": "src/lib/account/implementation.integration.test.ts",
+            "case": "A051 and A053 enforce expense entry and recurrence project scope for each role",
+            "result_source": "post365-expense-relations"
+          },
+          {
+            "file": "src/lib/account/implementation.integration.test.ts",
+            "case": "A051 permits company-wide cash and uses BOTH categories without relaxing branch relations",
+            "result_source": "post365-expense-relations"
+          },
+          {
+            "file": "src/lib/account/implementation.integration.test.ts",
+            "case": "A042/A045/A046 real PostgreSQL integrity A052 paid entry rolls back missing, inaccessible and wrong-branch payment accounts",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "src/lib/account/implementation.integration.test.ts",
+            "case": "A042/A045/A046 real PostgreSQL integrity A052 paid entry excludes real foreign-company accounts, categories and branches without writes",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          }
+        ]
+      }
     },
     {
       "id": "A051-F06",
@@ -5040,7 +5070,7 @@
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "The previous migration and exact Expenses ORM read passed. On this review the deployed Expenses route redirected the browser to Sign in. Live rendering still requires the intended authenticated Account Admin session.",
+      "acceptance_note": "The previous migration and exact Expenses ORM read passed. On this review the deployed Expenses route redirected the browser to Sign in. Live rendering still requires the intended authenticated Account Admin session. The workspace has demo role provisioning definitions, but the required secure credential variables are not set and the GitHub integration cannot inspect Actions secrets. No existing authenticated demo session was available for this verification.",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -17183,7 +17213,7 @@
       "historical_evidence": [
         "docs/a118-a201-implementation/register.json"
       ],
-      "acceptance_note": "Retained role, uniqueness and ordering tests plus new desktop and mobile Chromium evidence verify that an Account Admin can open Menu, expand Utilities and navigate directly to Period Locks. The historical checkpoint requested an authenticated deployed UI check, which remains pending. The local navigation case performs no financial writes.",
+      "acceptance_note": "Retained role, uniqueness and ordering tests plus new desktop and mobile Chromium evidence verify that an Account Admin can open Menu, expand Utilities and navigate directly to Period Locks. The historical checkpoint requested an authenticated deployed UI check, which remains pending. The local navigation case performs no financial writes. The workspace has demo role provisioning definitions, but the required secure credential variables are not set and the GitHub integration cannot inspect Actions secrets. No existing authenticated demo session was available for this verification.",
       "recorded_detail": "Individual acceptance still needs evidence against its original criteria.",
       "historical_implementation_pr": "https://github.com/pradeep5849/Salespunch360/pull/210",
       "historical_implementation_merge": "60995dde3e3fc1da787ad74f385597bb7d0ac0cb",

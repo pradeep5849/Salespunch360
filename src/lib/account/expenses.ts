@@ -444,7 +444,7 @@ async function validateExpenseRelations(
           id: d.projectId,
           branchId: d.branchId,
           status: { notIn: ["CLOSED", "CANCELLED"] },
-          ...projectRecordScope(a, ids),
+          AND: [projectRecordScope(a, ids)],
         },
       });
     if (!project) throw new AuthorizationError();
@@ -1542,7 +1542,7 @@ export async function createRecurringTemplateForActor(a: Actor, raw: unknown) {
           id: d.projectId,
           branchId: d.branchId,
           status: { notIn: ["CLOSED", "CANCELLED"] },
-          ...projectRecordScope(a, ids),
+          AND: [projectRecordScope(a, ids)],
         },
       }))
     )
@@ -1670,7 +1670,7 @@ export async function generateRecurringExpenseForActor(
                 id: t.projectId,
                 branchId: t.branchId,
                 status: { notIn: ["CLOSED", "CANCELLED"] },
-                ...projectRecordScope(a, ids),
+                AND: [projectRecordScope(a, ids)],
               },
             }))
           )
