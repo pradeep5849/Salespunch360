@@ -256,7 +256,8 @@ class ApiClient(private val session:SecureSession,private val pinnedToken:String
  suspend fun assetFundingOptions(query:String="",search:String=""):JsonObject {val scope=com.salespunch360.mobile.account.moneyContextQuery(query);return json.parseToJsonElement(call("api/v1/mobile/account/money/asset-funding?"+listOf(scope,"q=${enc(search)}").filter{it.isNotBlank()}.joinToString("&"))).jsonObject}
  suspend fun mutateAssetFunding(payload:JsonObject)=json.parseToJsonElement(call("api/v1/mobile/account/money/asset-funding","POST",payload.toString())).jsonObject
  suspend fun ownerCapitalSummary()=json.parseToJsonElement(call("api/v1/mobile/account/money/owner-summary")).jsonObject
- suspend fun assetOptions()=json.parseToJsonElement(call("api/v1/mobile/account/assets/options")).jsonObject
+ suspend fun assetOptions()=json.parseToJsonElement(call("api/v1/mobile/account/assets/options?offset=0")).jsonObject
+ suspend fun assetOptionsPage(offset: Int) = json.parseToJsonElement(call("api/v1/mobile/account/assets/options?offset=$offset")).jsonObject
  suspend fun asset(id:String)=json.parseToJsonElement(call("api/v1/mobile/account/assets/${enc(id)}")).jsonObject
  suspend fun saveAsset(id:String?,payload:kotlinx.serialization.json.JsonObject)=json.parseToJsonElement(call("api/v1/mobile/account/assets${id?.let{"/${enc(it)}"}.orEmpty()}",if(id==null)"POST" else "PATCH",payload.toString())).jsonObject
  suspend fun assetAction(id:String,payload:kotlinx.serialization.json.JsonObject)=json.parseToJsonElement(call("api/v1/mobile/account/assets/${enc(id)}/action","POST",payload.toString())).jsonObject

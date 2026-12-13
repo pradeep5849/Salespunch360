@@ -11,6 +11,7 @@ import kotlinx.coroutines.flow.*
 import kotlinx.serialization.json.*
 
 data class AssetState(val capitalSummary:JsonObject?=null,val capitalLoading:Boolean=false,val capitalError:String?=null,val hasMore:Boolean=false,val loading:Boolean=false,val saving:Boolean=false,val query:String="",val status:String?=null,val rows:List<JsonObject> = emptyList(),val options:JsonObject=buildJsonObject{},val detail:JsonObject?=null,val editing:JsonObject?=null,val error:String?=null,val message:String?=null){
+ val optionsNext: Int? get() = options["nextOffset"]?.jsonPrimitive?.intOrNull
  val canCreate: Boolean get() = options.isNotEmpty() && !saving
  val showEmpty: Boolean get() = options.isNotEmpty() && !loading && error == null && rows.isEmpty()
 }
@@ -22,8 +23,9 @@ class AccountAssetViewModel @JvmOverloads constructor(
  val state:StateFlow<AssetState> = _state
  private var loadJob:Job?=null
  private var detailJob:Job?=null
+ private var optionsJob:Job?=null
  init{load();loadCapital()}
- fun refresh(){_state.value=_state.value.copy(options=buildJsonObject{});load();loadCapital()}
+ fun refresh(){optionsJob?.cancel();_state.value=_state.value.copy(options=buildJsonObject{});load();loadCapital()}
  private fun loadCapital()=viewModelScope.launch{
   _state.value=_state.value.copy(capitalLoading=true,capitalError=null)
   try{val summary=api.ownerCapitalSummary();_state.value=_state.value.copy(capitalLoading=false,capitalSummary=summary)}
@@ -46,6 +48,24 @@ class AccountAssetViewModel @JvmOverloads constructor(
   }catch(e:CancellationException){throw e}catch(e:Exception){listFailed(e)}
  }
  fun more(){if(_state.value.loading||!_state.value.hasMore)return;loadJob?.cancel();loadJob=viewModelScope.launch{_state.value=_state.value.copy(loading=true,error=null);try{val page=api.assetsPage(_state.value.query,_state.value.status,_state.value.rows.size);currentCoroutineContext().ensureActive();_state.value=_state.value.copy(loading=false,rows=(_state.value.rows+page.array("items").map{it.jsonObject}).distinctBy{it.str("id")},hasMore=page["hasMore"]?.jsonPrimitive?.booleanOrNull==true)}catch(e:CancellationException){throw e}catch(e:Exception){listFailed(e)}}}
+ fun moreOptions() {
+  val offset = _state.value.optionsNext ?: return
+  if (optionsJob?.isActive == true || _state.value.saving) return
+  optionsJob = viewModelScope.launch {
+   try {
+    val page = api.assetOptionsPage(offset)
+    currentCoroutineContext().ensureActive()
+    val state = _state.value
+    if (state.optionsNext == offset) {
+     _state.value = state.copy(options = mergeAssetOptions(state.options, page), error = null)
+    }
+   } catch (error: CancellationException) {
+    throw error
+   } catch (error: Exception) {
+    if (_state.value.optionsNext == offset) listFailed(error)
+   }
+  }
+ }
  fun search(q:String){_state.value=_state.value.copy(query=q,loading=true);loadJob?.cancel();loadJob=viewModelScope.launch{delay(250);fetch()}}
  fun filter(s:String?){_state.value=_state.value.copy(status=s);load()}
  fun createForBranch(branch:String?){create();if(branch!=null&&_state.value.options.array("branches").any{it.str("id")==branch}){val entry=_state.value.editing?:return;_state.value=_state.value.copy(editing=JsonObject(entry+mapOf("branchId" to JsonPrimitive(branch))))}}
@@ -77,4 +97,22 @@ class AccountAssetViewModel @JvmOverloads constructor(
   fail(e)
  }
  private fun fail(e:Exception){_state.value=_state.value.copy(loading=false,saving=false,error=when{e is IOException->"Offline. Your inputs were kept. Reconnect and retry.";e is ApiException&&e.status==403->"Permission or module settings do not allow this action.";e is ApiException&&e.serverMessage!=null->e.serverMessage;else->"The server rejected the request. Check the asset status and entered details, then retry."})}
+}
+
+
+internal fun mergeAssetOptions(current: JsonObject, page: JsonObject): JsonObject {
+ val result = current.toMutableMap()
+ for (key in listOf("vendors", "users", "ledgers")) {
+  result[key] = JsonArray((current.array(key) + page.array(key)).distinctBy { it.jsonObject.str("id") })
+ }
+ val bills = linkedMapOf<String, JsonObject>()
+ for (purchase in (current.array("purchases") + page.array("purchases")).map { it.jsonObject }) {
+  val id = purchase.str("id")
+  val lines = (bills[id]?.array("lines").orEmpty() + purchase.array("lines"))
+   .distinctBy { it.jsonObject.str("id") }
+  bills[id] = JsonObject(purchase + ("lines" to JsonArray(lines)))
+ }
+ result["purchases"] = JsonArray(bills.values.toList())
+ result["nextOffset"] = page["nextOffset"] ?: JsonNull
+ return JsonObject(result)
 }

@@ -271,6 +271,66 @@ export async function assetOptionsForActor(a: ProjectActor) {
     }),
   };
 }
+const assetOptionPageSize = 50;
+const assetOptionOffset = z.coerce.number().int().nonnegative().max(1_000_000);
+
+export async function assetOptionPageForActor(a: ProjectActor, rawOffset: string) {
+  await assertAssetAccess(a);
+  const offset = assetOptionOffset.parse(rawOffset);
+  const branchScope = {
+    companyId: a.companyId,
+    isActive: true,
+    ...(a.branchAccessScope === "SELECTED_BRANCHES" ? { id: { in: a.branchIds ?? [] } } : {}),
+  };
+  const page = { skip: offset, take: assetOptionPageSize + 1 };
+  const byName = [{ name: "asc" as const }, { id: "asc" as const }];
+  const [branches, vendors, lines, users, ledgers] = await Promise.all([
+    db.branch.findMany({ where: branchScope, select: { id: true, name: true }, orderBy: byName }),
+    db.vendor.findMany({
+      ...page, where: { companyId: a.companyId, isActive: true }, orderBy: byName,
+      select: { id: true, name: true },
+    }),
+    db.commercialDocumentLine.findMany({
+      ...page,
+      where: { companyId: a.companyId, document: { type: "PURCHASE_BILL", status: "POSTED", branch: branchScope } },
+      orderBy: [{ documentId: "asc" }, { position: "asc" }, { id: "asc" }],
+      select: {
+        id: true, itemName: true, taxableAmount: true,
+        document: { select: { id: true, branchId: true, vendorId: true, documentNumber: true, partyName: true } },
+      },
+    }),
+    db.user.findMany({
+      ...page, where: { companyId: a.companyId, isActive: true }, orderBy: byName,
+      select: { id: true, name: true, branchAccessScope: true, branchAccesses: {
+        where: { branch: branchScope }, select: { branchId: true },
+      } },
+    }),
+    db.ledgerAccount.findMany({
+      ...page, where: { companyId: a.companyId, isActive: true, allowPosting: true, accountClass: { in: ["ASSET", "EXPENSE"] } },
+      orderBy: byName, select: { id: true, name: true, accountClass: true },
+    }),
+  ]);
+  const purchases = new Map<string, { document: (typeof lines)[number]["document"]; lines: Omit<(typeof lines)[number], "document">[] }>();
+  for (const { document, ...line } of lines.slice(0, assetOptionPageSize)) {
+    const bill = purchases.get(document.id) ?? { document, lines: [] };
+    bill.lines.push(line);
+    purchases.set(document.id, bill);
+  }
+  const [customFields, hsn] = offset === 0 ? await Promise.all([
+    db.customFieldDefinition.findMany({ where: { companyId: a.companyId, entityType: "ASSET", isActive: true }, orderBy: { position: "asc" } }),
+    db.accountProduct.findMany({ where: { companyId: a.companyId, hsnCode: { not: null } }, select: { hsnCode: true }, distinct: ["hsnCode"], take: 500 }),
+  ]) : [[], []];
+  return {
+    branches,
+    customFields,
+    hsnCodes: hsn.flatMap(({ hsnCode }) => hsnCode && /^(?:\d{4}|\d{6}|\d{8})$/.test(hsnCode) ? [hsnCode] : []),
+    vendors: vendors.slice(0, assetOptionPageSize),
+    purchases: Array.from(purchases.values(), ({ document, lines: purchaseLines }) => ({ ...document, lines: purchaseLines })),
+    users: users.slice(0, assetOptionPageSize),
+    ledgers: ledgers.slice(0, assetOptionPageSize),
+    nextOffset: [vendors, lines, users, ledgers].some((rows) => rows.length > assetOptionPageSize) ? offset + assetOptionPageSize : null,
+  };
+}
 export async function createAssetForActor(a: ProjectActor, raw: unknown) {
   await assertAssetAccess(a);
   const d = createInput.parse(raw);

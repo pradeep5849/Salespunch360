@@ -77,6 +77,17 @@ class AssetListStateTest {
         }
     }
 
+    @Test
+    fun mergesPurchaseLinesAcrossPagesWithoutDroppingOtherOptions() {
+        val first = Json.parseToJsonElement("""{"purchases":[{"id":"bill","lines":[{"id":"first"}]}],"vendors":[{"id":"vendor"}],"nextOffset":50}""").jsonObject
+        val second = Json.parseToJsonElement("""{"purchases":[{"id":"bill","lines":[{"id":"first"},{"id":"second"}]}],"vendors":[],"nextOffset":null}""").jsonObject
+        val merged = mergeAssetOptions(first, second)
+        val purchase = merged.getValue("purchases").jsonArray.single().jsonObject
+        assertEquals(listOf("first", "second"), purchase.getValue("lines").jsonArray.map { it.jsonObject.getValue("id").jsonPrimitive.content })
+        assertEquals(first["vendors"], merged["vendors"])
+        assertEquals(JsonNull, merged["nextOffset"])
+    }
+
     private fun options() = buildJsonObject { putJsonArray("branches") {} }
 
     private fun page(id: String? = null) = buildJsonObject {
