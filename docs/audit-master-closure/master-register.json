@@ -6549,7 +6549,7 @@
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "Existing stock-read tests distinguish unavailable quantities from zero and preserve denial behavior. The new desktop and mobile Chromium scenario verifies interrupted save retains selection with an inline alert, leaves the database unchanged, and succeeds on retry. The full catalogue and mutation 403/500 matrix remains pending.",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -6559,7 +6559,19 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "NOT VERIFIED"
       },
-      "acceptance_batch": "catalogue-stock"
+      "acceptance_batch": "catalogue-stock",
+      "current_verification": {
+        "passing_cases": [
+          {
+            "file": "e2e/a049-a051-expenses.spec.ts",
+            "case": "A055 interrupted activation preserves selection and retries without a false success",
+            "profiles": [
+              "desktop-chromium",
+              "mobile-chromium"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "A055-F04",
