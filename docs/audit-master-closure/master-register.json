@@ -4,8 +4,8 @@
   "original_pages": 242,
   "findings": 601,
   "authoritative_current_counts": {
-    "ACCEPTANCE EVIDENCE PENDING": 52,
-    "COMPLETE — VERIFIED": 529,
+    "ACCEPTANCE EVIDENCE PENDING": 51,
+    "COMPLETE — VERIFIED": 530,
     "DEVICE CERTIFICATION DEFERRED": 11,
     "IMPLEMENTATION INCOMPLETE": 1,
     "SUPERSEDED": 4,
@@ -1009,14 +1009,14 @@
       "id": "A042-F03",
       "scope": "A001–A103",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "Shared Web master inputs use the supported decimal step. Archived desktop and mobile Chromium evidence exercises fractional rate, cost and tax. The shared item and work-package schema accepts all three fractional fields, and six focused cases establish rejection of negative and out-of-range values.",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -1026,7 +1026,61 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "NOT VERIFIED"
       },
-      "acceptance_batch": "account-master"
+      "acceptance_batch": "account-master",
+      "final_acceptance": {
+        "scope_satisfied": "Shared Web master inputs use the supported decimal step. Archived desktop and mobile Chromium evidence exercises fractional rate, cost and tax. The shared item and work-package schema accepts all three fractional fields, and six focused cases establish rejection of negative and out-of-range values.",
+        "recorded_evidence": [
+          "src/app/workspace/account/[master]/page.tsx",
+          "src/lib/account/validation.ts",
+          "src/lib/mobile/account-master-data.ts"
+        ],
+        "passing_cases": [
+          {
+            "file": "e2e/a042-master-fields.spec.ts",
+            "case": "shared master controls accept fractions and configured field types without partial writes",
+            "profiles": [
+              "desktop-chromium",
+              "mobile-chromium"
+            ],
+            "result_source": "docs/a052-a103/final-test-evidence.json"
+          },
+          {
+            "file": "src/lib/account/master-numeric-validation.test.ts",
+            "case": "A042 shared numeric master controls accepts fractional rates, costs and tax for item and work package",
+            "result_source": "post363-master-numeric"
+          },
+          {
+            "file": "src/lib/account/master-numeric-validation.test.ts",
+            "case": "A042 shared numeric master controls rejects out-of-range inputs {\"sellingRate\":\"-0.01\"}",
+            "result_source": "post363-master-numeric"
+          },
+          {
+            "file": "src/lib/account/master-numeric-validation.test.ts",
+            "case": "A042 shared numeric master controls rejects out-of-range inputs {\"cost\":\"-0.01\"}",
+            "result_source": "post363-master-numeric"
+          },
+          {
+            "file": "src/lib/account/master-numeric-validation.test.ts",
+            "case": "A042 shared numeric master controls rejects out-of-range inputs {\"taxRate\":\"-0.01\"}",
+            "result_source": "post363-master-numeric"
+          },
+          {
+            "file": "src/lib/account/master-numeric-validation.test.ts",
+            "case": "A042 shared numeric master controls rejects out-of-range inputs {\"taxRate\":\"100.01\"}",
+            "result_source": "post363-master-numeric"
+          },
+          {
+            "file": "src/lib/account/master-numeric-validation.test.ts",
+            "case": "A042 shared numeric master controls rejects out-of-range inputs {\"sellingRate\":\"100000000000000000\"}",
+            "result_source": "post363-master-numeric"
+          },
+          {
+            "file": "src/lib/account/master-numeric-validation.test.ts",
+            "case": "A042 shared numeric master controls rejects out-of-range inputs {\"cost\":\"100000000000000000\"}",
+            "result_source": "post363-master-numeric"
+          }
+        ]
+      }
     },
     {
       "id": "A042-F04",
@@ -6549,7 +6603,7 @@
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "Existing stock-read tests distinguish unavailable quantities from zero and preserve denial behavior. The new desktop and mobile Chromium scenario verifies interrupted save retains selection with an inline alert, leaves the database unchanged, and succeeds on retry. The full catalogue and mutation 403/500 matrix remains pending.",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -6559,7 +6613,19 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "NOT VERIFIED"
       },
-      "acceptance_batch": "catalogue-stock"
+      "acceptance_batch": "catalogue-stock",
+      "current_verification": {
+        "passing_cases": [
+          {
+            "file": "e2e/a049-a051-expenses.spec.ts",
+            "case": "A055 interrupted activation preserves selection and retries without a false success",
+            "profiles": [
+              "desktop-chromium",
+              "mobile-chromium"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "A055-F04",

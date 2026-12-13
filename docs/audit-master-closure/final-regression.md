@@ -143,3 +143,10 @@ Desktop and mobile Chromium passed a narrow 320 CSS pixel rendering of the sign-
 ## Inventory keyboard and sales draft copy
 
 Desktop and mobile Chromium pass the active and inactive product and service keyboard and Axe scenario. They also pass the authorized draft copy scenario. Opening and editing the copy leaves the source, document count and journal count unchanged. Archived posted-copy evidence was reused.
+
+
+## Activation recovery and shared numeric inputs
+
+Desktop and mobile Chromium passed the interrupted activation followed by successful retry. The page announced the failure, retained the selection and left the record active until the successful retry. A055-F03 remains pending for the remaining catalogue and mutation failure matrix.
+
+Seven targeted schema checks passed for A042-F03. They preserve decimal rate, cost and tax for master items and work packages and reject the negative and out-of-range boundaries. The existing desktop and mobile rendered evidence was reused.

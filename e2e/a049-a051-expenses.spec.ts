@@ -1382,6 +1382,52 @@ test("A055 product and service activation expose keyboard search and selection i
   }
 });
 
+networkTest(
+  "A055 interrupted activation preserves selection and retries without a false success",
+  async ({ page }) => {
+    const item = await db.accountProduct.create({
+      data: { companyId, name: "Recoverable activation", isActive: true },
+    });
+    await page.goto("/sign-in");
+    await page.getByLabel("Email", { exact: true }).fill(email);
+    await page.getByLabel("Password", { exact: true }).fill(password);
+    await page.getByRole("button", { name: "Sign In", exact: true }).click();
+    await expect(page).toHaveURL(/\/workspace\/account/);
+    await page.goto("/workspace/account/inventory/active");
+    const row = page.getByRole("checkbox", { name: /Recoverable activation/ });
+    const save = page.getByRole("button", { name: "Mark as Inactive" });
+    await row.check();
+    const path = "**/workspace/account/inventory/active";
+    const interrupt = async (route: import("@playwright/test").Route) => {
+      if (
+        route.request().method() === "POST" &&
+        route.request().headers()["next-action"]
+      ) {
+        await route.abort("internetdisconnected");
+        return;
+      }
+      await route.continue();
+    };
+    await page.route(path, interrupt);
+    await save.click();
+    await expect(
+      page.locator(".active-items-page").getByRole("alert"),
+    ).toContainText("Your selection was kept");
+    await expect(row).toBeChecked();
+    expect(
+      (await db.accountProduct.findUniqueOrThrow({ where: { id: item.id } }))
+        .isActive,
+    ).toBe(true);
+    await page.unroute(path, interrupt);
+    await save.click();
+    await expect(page).toHaveURL(/\/workspace\/account\/inventory$/);
+    expect(
+      (await db.accountProduct.findUniqueOrThrow({ where: { id: item.id } }))
+        .isActive,
+    ).toBe(false);
+  },
+);
+
 test("A055 active items sum every warehouse and support accessible bulk activation", async ({
   page,
   request,
