@@ -71,7 +71,7 @@ class Batch1AccountAcceptanceTest {
 
             `when`(api.saveExpense(null, firstPayload))
                 .thenThrow(IllegalStateException("offline"))
-                .thenThrow(ApiException(400, "Enter a valid expense date (YYYY-MM-DD)."))
+                .thenAnswer { throw ApiException(400, serverMessage = "Enter a valid expense date (YYYY-MM-DD).") }
                 .thenReturn(draftResponse)
 
             vm.save(payload, saveNew = true)
@@ -125,7 +125,7 @@ class Batch1AccountAcceptanceTest {
                 ),
             )
             `when`(api.saveQuickItemSetting("wholesalePrice", false))
-                .thenThrow(ApiException(403, "Administrator required"))
+                .thenAnswer { throw ApiException(403, serverMessage = "Administrator required") }
                 .thenReturn(buildJsonObject { put("wholesalePrice", false); put("hsnSac", true) })
 
             val vm = AccountAddItemViewModel(mock(Application::class.java), api)
