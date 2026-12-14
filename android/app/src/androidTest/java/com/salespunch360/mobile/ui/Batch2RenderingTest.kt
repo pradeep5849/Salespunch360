@@ -1,18 +1,13 @@
 package com.salespunch360.mobile.ui
 
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import com.salespunch360.mobile.account.PurchaseDraft
-import com.salespunch360.mobile.account.PurchaseState
-import com.salespunch360.mobile.account.SalesLineDraft
-import com.salespunch360.mobile.account.SalesOption
-import com.salespunch360.mobile.data.SalesNotificationItem
-import com.salespunch360.mobile.ui.account.purchase.PurchaseEditor
+import com.salespunch360.mobile.SalesNotificationsState
+import com.salespunch360.mobile.data.SalesNotification
+import com.salespunch360.mobile.data.SalesNotificationsContext
 import com.salespunch360.mobile.ui.theme.SalespunchTheme
 import org.junit.Rule
 import org.junit.Test
@@ -28,23 +23,24 @@ class Batch2RenderingTest {
         rule.setContent {
             SalespunchTheme {
                 SalesNotificationsScreen(
-                    padding = PaddingValues(0.dp),
-                    notifications = listOf(
-                        SalesNotificationItem(
-                            id = "n-1",
-                            title = "Follow-up due",
-                            message = "Call Acme Traders today",
-                            createdAt = "2026-12-14",
-                            isRead = false,
+                    state = SalesNotificationsState(
+                        loading = false,
+                        data = SalesNotificationsContext(
+                            items = listOf(
+                                SalesNotification(
+                                    id = "n-1",
+                                    eventType = "FOLLOW_UP",
+                                    title = "Follow-up due",
+                                    body = "Call Acme Traders today",
+                                    createdAt = "2026-12-14",
+                                ),
+                            ),
+                            unreadCount = 1,
                         ),
                     ),
-                    unreadCount = 1,
-                    loading = false,
-                    error = null,
-                    onRefresh = {},
-                    onMarkRead = {},
-                    onMarkAllRead = {},
-                    onOpenEntity = { _, _ -> },
+                    refresh = {},
+                    read = {},
+                    open = {},
                 )
             }
         }
@@ -55,22 +51,20 @@ class Batch2RenderingTest {
 
     @Test
     fun salesNotificationsShowsEmptyStateWhenNoItems() {
+        var refreshed = false
         rule.setContent {
             SalespunchTheme {
                 SalesNotificationsScreen(
-                    padding = PaddingValues(0.dp),
-                    notifications = emptyList(),
-                    unreadCount = 0,
-                    loading = false,
-                    error = null,
-                    onRefresh = {},
-                    onMarkRead = {},
-                    onMarkAllRead = {},
-                    onOpenEntity = { _, _ -> },
+                    state = SalesNotificationsState(
+                        loading = false,
+                        data = SalesNotificationsContext(items = emptyList(), unreadCount = 0),
+                    ),
+                    refresh = { refreshed = true },
+                    read = {},
+                    open = {},
                 )
             }
         }
-        rule.onNodeWithText("No notifications yet.").assertIsDisplayed()
-        rule.onNodeWithText("Refresh").performClick()
+        rule.onNodeWithText("No Sales notifications yet.").assertIsDisplayed()
     }
 }

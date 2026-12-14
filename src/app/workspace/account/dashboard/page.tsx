@@ -70,9 +70,9 @@ export default async function Page({
         </section>
       </>
     );
-  const modules = data.modules;
+  const modules = data.modules ?? [];
   const visible = dashboardCardVisibility(modules);
-  const itemsEnabled = data.itemsEnabled;
+  const itemsEnabled = data.itemsEnabled ?? false;
   const links = dashboardLinks(
     actor.accountRole,
     modules,

@@ -45,7 +45,7 @@ fun AccountReportsScreen(initial: String?, padding: PaddingValues, vm: AccountRe
     LaunchedEffect(state.export) {
         state.export?.let { export ->
             try {
-                val file = com.salespunch360.mobile.account.safeAttachmentFile(context.cacheDir, export.first)
+                val file = com.salespunch360.mobile.data.safeAttachmentFile(context.cacheDir, export.first)
                 file.writeBytes(export.second)
                 val uri = FileProvider.getUriForFile(context, "${context.packageName}.files", file)
                 val mime = when (export.first.substringAfterLast('.')) {

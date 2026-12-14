@@ -164,7 +164,7 @@ fun NativeAccountAuthenticatedApp(
         val vendorPaymentType=nativeVendorPaymentType(state.selectedPath)
         val customerPaymentType=nativeCustomerPaymentType(state.selectedPath)
         when{
-            state.selectedPath==ACCOUNT_HOME->AccountHomeScreen(navigation,state.home,state.homeQuery,state.homeTypes,padding,vm::select,vm::searchHome,vm::downloadDocumentPdf,launcher=account?.transactionLauncher.orEmpty(),initialPartyMode=state.homePartyMode,onPartyMode=vm::setHomePartyMode,initialQuery=com.salespunch360.mobile.account.accountBranchQuery(state.selectedPath,account?.branch?.branchId,account?.branch?.mode=="COMPANY"))
+            state.selectedPath==ACCOUNT_HOME->AccountHomeScreen(navigation,state.home,state.homeQuery,state.homeTypes,padding,vm::select,vm::searchHome,vm::downloadDocumentPdf,launcher=account?.transactionLauncher.orEmpty(),initialPartyMode=state.homePartyMode,onPartyMode=vm::setHomePartyMode,onSaveShareAsPreference={vm.saveShareAsPreference(it)},initialQuery=com.salespunch360.mobile.account.accountBranchQuery(state.selectedPath,account?.branch?.branchId,account?.branch?.mode=="COMPANY"))
             state.selectedPath==ACCOUNT_DASHBOARD->AccountDashboardScreen(state.dashboard,account?.branch?.branchName,state.refreshing,{vm.load(true)},padding,vm::select)
             (state.selectedPath==ACCOUNT_MENU||state.selectedPath=="/workspace/account/utilities")->AccountMenuScreen(navigation,padding,account,state.refreshing,{id,all->vm.selectBranch(id,all)}){href->openAccountPath(context,href,vm::select)}
             state.selectedPath.substringBefore("?")=="/workspace/account/expenses/categories"->ExpenseCategoryScreen(padding,initialQuery=com.salespunch360.mobile.account.accountBranchQuery(state.selectedPath,account?.branch?.branchId,account?.branch?.mode=="COMPANY"))
@@ -256,7 +256,7 @@ private fun AccountHomeScreen(
     navigate:(String)->Unit,
     search:(String,Set<String>)->Unit,
     pdf:(String,String,(ByteArray)->Unit,(String)->Unit)->Unit,
-    launcher:List<com.salespunch360.mobile.data.AccountLauncherGroup> = emptyList(),initialPartyMode:Boolean=false,onPartyMode:(Boolean)->Unit={},initialQuery:String=""
+    launcher:List<com.salespunch360.mobile.data.AccountLauncherGroup> = emptyList(),initialPartyMode:Boolean=false,onPartyMode:(Boolean)->Unit={},onSaveShareAsPreference:(String)->Unit={},initialQuery:String=""
 ){
     val context=LocalContext.current
     val all=groups.flatMap{it.items+it.children.flatMap{child->child.items}}
@@ -272,7 +272,7 @@ private fun AccountHomeScreen(
     }
     val canEditSharePref=all.any{it.href=="/workspace/account/settings/transactions"}
     var makeShareDefault by remember(shareChoice?.id){mutableStateOf(false)}
-    if(shareChoice!=null)ModalBottomSheet(onDismissRequest={shareChoice=null}){Column(Modifier.fillMaxWidth().padding(16.dp)){Text("Share transaction",style=MaterialTheme.typography.titleLarge);TextButton(onClick={if(makeShareDefault&&canEditSharePref)vm.saveShareAsPreference("IMAGE");shareChoice?.let{export(it,true)}}){Text("Share as Image")};TextButton(onClick={if(makeShareDefault&&canEditSharePref)vm.saveShareAsPreference("PDF");shareChoice?.let{export(it,false)}}){Text("Share as PDF")};if(canEditSharePref){Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically){Checkbox(checked=makeShareDefault,onCheckedChange={makeShareDefault=it});Text("Make this as default")};TextButton(onClick={shareChoice=null;navigate("/workspace/account/settings/transactions")}){Text("Transaction Settings")}}}}
+    if(shareChoice!=null)ModalBottomSheet(onDismissRequest={shareChoice=null}){Column(Modifier.fillMaxWidth().padding(16.dp)){Text("Share transaction",style=MaterialTheme.typography.titleLarge);TextButton(onClick={if(makeShareDefault&&canEditSharePref)onSaveShareAsPreference("IMAGE");shareChoice?.let{export(it,true)}}){Text("Share as Image")};TextButton(onClick={if(makeShareDefault&&canEditSharePref)onSaveShareAsPreference("PDF");shareChoice?.let{export(it,false)}}){Text("Share as PDF")};if(canEditSharePref){Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically){Checkbox(checked=makeShareDefault,onCheckedChange={makeShareDefault=it});Text("Make this as default")};TextButton(onClick={shareChoice=null;navigate("/workspace/account/settings/transactions")}){Text("Transaction Settings")}}}}
     transactionMenu?.let{tx->ModalBottomSheet(onDismissRequest={transactionMenu=null}){Column(Modifier.fillMaxWidth().padding(16.dp)){
         Text("${tx.documentNumber} · More",style=MaterialTheme.typography.titleLarge)
         if(tx.type=="SALES_INVOICE"&&all.any{it.href=="/workspace/account/transactions/new?type=SALES_INVOICE"})TextButton(onClick={transactionMenu=null;navigate("/workspace/account/transactions/new?type=SALES_INVOICE&duplicateId=${tx.id}")}){Text("Duplicate")}
