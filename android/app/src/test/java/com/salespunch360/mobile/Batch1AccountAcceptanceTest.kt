@@ -5,7 +5,6 @@ import com.salespunch360.mobile.data.AccountMasterOptions
 import com.salespunch360.mobile.data.AccountMasterRecord
 import com.salespunch360.mobile.data.ApiClient
 import com.salespunch360.mobile.data.ApiException
-import java.io.IOException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
@@ -71,7 +70,7 @@ class Batch1AccountAcceptanceTest {
             val firstPayload = JsonObject(payload + ("requestKey" to JsonPrimitive(firstKey)))
 
             `when`(api.saveExpense(null, firstPayload))
-                .thenThrow(IOException("offline"))
+                .thenThrow(IllegalStateException("offline"))
                 .thenThrow(ApiException(400, "Enter a valid expense date (YYYY-MM-DD)."))
                 .thenReturn(draftResponse)
 
@@ -144,7 +143,7 @@ class Batch1AccountAcceptanceTest {
             `when`(api.saveAccountMaster(eq("items"), isNull(), anyJsonObject()))
                 .thenReturn(AccountMasterRecord(id = "item-1", name = "Widget"))
             `when`(api.uploadItemPhoto("products", "item-1", "image/jpeg", photo))
-                .thenThrow(IOException("offline"))
+                .thenThrow(IllegalStateException("offline"))
                 .thenReturn("{}")
 
             var finished = 0
