@@ -198,3 +198,10 @@ The focused expense runs covered stale and denied financial operations, category
 ## Expense and inventory recovery follow-up
 
 The focused expense runs covered stale and denied financial operations, category pending state and one successful retry. Both Chromium profiles also verified item-editor recovery after the feedback moved above the footer actions. The mobile error contract retained actionable errors and sanitized unexpected failures. The inventory Android release job passed its catalogue and activation recovery tests and APK validation. [Android release evidence](https://github.com/pradeep5849/Salespunch360/actions/runs/49116860591/job/151088999070)
+
+
+## Android rendering and targeted final acceptance
+
+PRs #369 and #370 passed all six mandatory checks and their Android API 35 emulator jobs. The merged #370 head passed all five instrumentation cases, including narrow large-text login, inventory tabs and Party Home. Android release unit tests, lint, APK assembly, archive integrity and SHA-256 also passed. [Native rendering](https://github.com/pradeep5849/Salespunch360/actions/runs/49119188502/job/151096333531) [Release validation](https://github.com/pradeep5849/Salespunch360/actions/runs/49119188577/job/151096333709)
+
+The missing original A001-R01 screenshot remains recorded separately. The isolated inventory accessibility run passed after applying the existing warehouse assignment migration to the local fixture. The recurring test covered denial and rollback on a locked payment date before a successful late-payment replay.

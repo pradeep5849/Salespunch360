@@ -8,6 +8,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -28,6 +29,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -401,9 +403,18 @@ fun AddItemScreen(
             Text("Add Item Settings",style=MaterialTheme.typography.titleLarge)
             if(!s.canManageItemSettings)Text("Only a business administrator can change item settings.")
             listOf("customFields" to "Item Custom Fields","additionalFields" to "Additional Item Fields","wholesalePrice" to "Wholesale Price","barcodeScanning" to "Barcode Scan","itemCategory" to "Item Category","description" to "Description").forEach{(key,label)->
-                Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically){
-                    Text(label,Modifier.weight(1f))
-                    Switch(checked=enabled(key),enabled=s.canManageItemSettings&&!s.saving,onCheckedChange={vm.toggleItemSetting(key,it)})
+                val canChange = s.canManageItemSettings && !s.saving
+                Row(
+                    Modifier.fillMaxWidth().heightIn(min = 48.dp).toggleable(
+                        value = enabled(key),
+                        enabled = canChange,
+                        role = Role.Switch,
+                        onValueChange = { vm.toggleItemSetting(key, it) },
+                    ),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(label, Modifier.weight(1f))
+                    Switch(checked = enabled(key), enabled = canChange, onCheckedChange = null)
                 }
             }
             s.error?.let{Text(it,color=MaterialTheme.colorScheme.error)}

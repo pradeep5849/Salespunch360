@@ -29,8 +29,10 @@ data class AccountUiState(
     val error:String?=null
 )
 
-class AccountViewModel(app:Application):AndroidViewModel(app){
- private val api=ApiClient(SecureSession(app))
+class AccountViewModel @JvmOverloads constructor(
+    app: Application,
+    private val api: ApiClient = ApiClient(SecureSession(app)),
+) : AndroidViewModel(app) {
  private val _state=MutableStateFlow(AccountUiState())
  val state:StateFlow<AccountUiState> = _state
  private val history=mutableListOf<String>()
