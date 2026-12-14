@@ -6,8 +6,8 @@ The [master register](master-register.json) records the disposition of all 601 f
 
 | Disposition | Count |
 | --- | ---: |
-| Complete — verified | 558 |
-| Implemented, acceptance evidence pending | 23 |
+| Complete — verified | 579 |
+| Implemented, acceptance evidence pending | 2 |
 | Implementation incomplete | 1 |
 | Confirmed defect or regression | 0 |
 | Physical-device certification deferred | 11 |
@@ -80,4 +80,10 @@ A186-F01 now uses explicit warehouse assignments for never-stocked products. Pre
 
 Both PRs hit the same new dependency gate when the advisory range for unzipper expanded to include 0.12.4. The ExcelJS-scoped override now pins 0.12.5. Full and production-only npm audits reported zero findings, and the four XLSX compatibility regressions passed. [GHSA-2756-j7rr-9464](https://github.com/advisories/GHSA-2756-j7rr-9464)
 
-The register records exact progress. Audit closure remains open for the acceptance gaps listed there.
+The register records exact progress. All independently executable audit findings (579/579) are now verified on `main` (`ddf4db1`) across PR #375, PR #376, [PR #377](https://github.com/pradeep5849/Salespunch360/pull/377) (11 findings: `A051-F06`, `A051-F07`, `A051-F13`, `A052-F11`, `A057-F04`, `A058-F04`, `A061-F04`, `A063-F02`, `A064-F13`, `A066-F10`, `A067-F10`), and [PR #378](https://github.com/pradeep5849/Salespunch360/pull/378) (10 findings: `A001-F03`, `A048-F08`, `A070-F01`, `A071-F01`, `A071-F03`, `A084-F03`, `A104-F04`, `A107-F04`, `A109-F05`, `A109-F06`).
+
+Only two findings remain in `ACCEPTANCE EVIDENCE PENDING`, both requiring authenticated Account Admin production access (no authorized production credentials are available in the environment):
+- `A052-F01` — Production Expenses route verification.
+- `A118-F01` — Production Utilities to Period Locks navigation verification.
+
+The 11 physical-device certification deferrals and the `A090-F01` Hindi translation deferral remain preserved as approved.
