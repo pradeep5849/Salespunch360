@@ -31,6 +31,10 @@ export async function POST(
     if(section==="reminders"||section==="tax-preferences")return mobileJson(await mobileSaveReferenceSettings(user,section,raw));
     return mobileJson(await mobileSaveSettings(user,section,raw));
   } catch (e) {
+    if (e instanceof Error && e.message === "INVALID_DEFAULT_UNIT")
+      return mobileJson({ error: "Select an active company unit.", code: e.message }, 400);
+    if (e instanceof Error && e.message === "DEFAULT_UNIT_REQUIRES_ITEM_UNITS")
+      return mobileJson({ error: "Clear the default unit before turning off Item Units.", code: e.message }, 400);
     return (
       mobileUnauthorized(e) ??
       mobileAuthorizationFailure(e) ??

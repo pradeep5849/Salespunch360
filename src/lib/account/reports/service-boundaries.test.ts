@@ -221,12 +221,13 @@ describe("A065 owner report period, combined totals and scope", () => {
       .mockResolvedValueOnce([
         grouped("c1", "0", "100"),
         grouped("c2", "0", "200"),
-        grouped("d1", "5", "0"),
+        grouped("d1", "500", "0"),
       ])
       .mockResolvedValueOnce([
         grouped("c1", "10", "40"),
         grouped("c2", "20", "0"),
-        grouped("d1", "30", "10"),
+        grouped("d1", "5200", "200"),
+        grouped("d2", "3000", "0"),
         grouped("l1", "0", "50"),
       ]);
     const result = await runFinancialReportForActor(actor, "owner-capital", {
@@ -234,16 +235,16 @@ describe("A065 owner report period, combined totals and scope", () => {
       to: "2026-10-12",
     });
     expect(result.rows).toEqual([
-      ["Partner one", "100", "30", "130", "20", "25", "50"],
-      ["Partner two", "200", "-20", "180", "0", "0", "0"],
+      ["Partner one", "100", "30", "130", "5000", "5500", "50"],
+      ["Partner two", "200", "-20", "180", "3000", "3000", "0"],
     ]);
     expect(result.totals).toEqual([
       "Combined total",
       "300",
       "10",
       "310",
-      "20",
-      "25",
+      "8000",
+      "8500",
       "50",
     ]);
     for (const [query] of mocks.groups.mock.calls)

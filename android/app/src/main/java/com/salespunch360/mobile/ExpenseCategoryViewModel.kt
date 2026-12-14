@@ -12,8 +12,10 @@ import kotlinx.coroutines.launch
 import kotlinx.serialization.json.*
 
 data class ExpenseCategoryState(val itemTab:Boolean=false,val expenseItems:List<JsonObject> = emptyList(),val itemTotal:Int=0,val itemNextOffset:Int?=null,val canCreateExpense:Boolean=false,val summary:JsonObject?=null,val scopeLabel:String="Selected scope",val canManage:Boolean=false,val message:String?=null,val loading:Boolean=false,val saving:Boolean=false,val query:String="",val categories:List<JsonObject> = emptyList(),val ledgers:List<JsonObject> = emptyList(),val editing:JsonObject?=null,val error:String?=null)
-class ExpenseCategoryViewModel(app:Application):AndroidViewModel(app) {
-    private val api=ApiClient(SecureSession(app))
+class ExpenseCategoryViewModel @JvmOverloads constructor(
+    app: Application,
+    private val api: ApiClient = ApiClient(SecureSession(app)),
+) : AndroidViewModel(app) {
     private val _state=MutableStateFlow(ExpenseCategoryState())
     val state:StateFlow<ExpenseCategoryState> = _state
     private var contextQuery:String?=null

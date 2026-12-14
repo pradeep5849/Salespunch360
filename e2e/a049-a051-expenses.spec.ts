@@ -488,6 +488,78 @@ test("A049 draft cancellation and dated reversal keep Web and Android on the sam
   }
 });
 
+test("A049 stage and role guards reject stale expense actions before journal writes", async ({
+  request,
+}) => {
+  const login = await request.post("/api/v1/mobile/auth/login", {
+    data: {
+      identifier: email,
+      password,
+      deviceId: randomUUID(),
+      deviceName: "Expense guard fixture",
+    },
+  });
+  expect(login.status()).toBe(200);
+  const headers = {
+    authorization: `Bearer ${(await login.json()).accessToken}`,
+  };
+  const created = await request.post("/api/v1/mobile/account/expenses", {
+    headers,
+    data: {
+      requestKey: randomUUID(),
+      branchId,
+      categoryId: expenseCategory,
+      moneyAccountId: moneyId,
+      type: "OFFICE_EXPENSE",
+      transactionDate: "2026-10-09",
+      taxableAmount: "25",
+    },
+  });
+  expect(created.status()).toBe(201);
+  const expense = await created.json();
+  expect(expense.status).toBe("DRAFT");
+  const endpoint = `/api/v1/mobile/account/expenses/${expense.id}/action`;
+  const notApproved = await request.post(endpoint, {
+    headers,
+    data: { action: "POST" },
+  });
+  expect(notApproved.status()).toBe(400);
+  expect(await notApproved.json()).toMatchObject({
+    error: "EXPENSE_NOT_APPROVED",
+  });
+  const approve = { action: "TRANSITION", status: "APPROVED" };
+  const stale = await request.post(endpoint, { headers, data: approve });
+  expect(stale.status()).toBe(409);
+  expect(await stale.json()).toMatchObject({
+    error: "INVALID_EXPENSE_TRANSITION",
+  });
+
+  const submit = await request.post(endpoint, {
+    headers,
+    data: { action: "TRANSITION", status: "PENDING_APPROVAL" },
+  });
+  expect(submit.status()).toBe(200);
+  await db.user.update({
+    where: { id: userId },
+    data: { accountRole: "ACCOUNTANT" },
+  });
+  try {
+    const denied = await request.post(endpoint, { headers, data: approve });
+    expect(denied.status()).toBe(403);
+  } finally {
+    await db.user.update({
+      where: { id: userId },
+      data: { accountRole: "ACCOUNT_ADMIN" },
+    });
+  }
+  expect(
+    await db.expenseTransaction.findUniqueOrThrow({
+      where: { id: expense.id },
+    }),
+  ).toMatchObject({ status: "PENDING_APPROVAL", journalEntryId: null });
+  expect(await db.journalEntry.count({ where: { companyId } })).toBe(0);
+});
+
 networkTest(
   "A049 interrupted rejection retains the reason and blocks a duplicate submit",
   async ({ page }) => {
@@ -786,6 +858,97 @@ test("expense inline category, paid Save & New, review rejection and detail work
     ),
   ).toBe(true);
 });
+networkTest(
+  "A050 expense category boundaries and retries retain the draft without duplicate writes",
+  async ({ page }) => {
+    await page.goto("/sign-in");
+    await page.getByLabel("Email", { exact: true }).fill(email);
+    await page.getByLabel("Password", { exact: true }).fill(password);
+    await page.getByRole("button", { name: "Sign In", exact: true }).click();
+    await expect(page).toHaveURL(/\/workspace\/account/);
+    const path = "/workspace/account/expenses/categories";
+    await page.goto(`${path}?create=true`);
+    const form = page.locator("details > form").first();
+    const name = form.getByRole("textbox", { name: "Category name" });
+    const ledger = form.getByRole("combobox", { name: "Posting ledger" });
+    const save = form.getByRole("button", { name: "Create category" });
+    await ledger.selectOption(expenseLedger);
+    await name.fill("   ");
+    await save.click();
+    await expect(form.getByRole("alert")).toBeVisible();
+    await expect(name).toHaveValue("   ");
+    await name.fill("x".repeat(161));
+    await expect(name).toHaveValue("x".repeat(160));
+
+    const existing = await db.expenseCategory.findUniqueOrThrow({
+      where: { id: expenseCategory },
+    });
+    await name.fill(existing.name);
+    await save.click();
+    await expect(form.getByRole("alert")).toContainText("already exists");
+    await expect(name).toHaveValue(existing.name);
+
+    await name.fill("Recoverable expense category");
+    await ledger.evaluate((select, wrongLedger) => {
+      const option = new Option("invalid class fixture", wrongLedger);
+      (select as HTMLSelectElement).add(option);
+      (select as HTMLSelectElement).value = wrongLedger;
+    }, incomeLedger);
+    await save.click();
+    await expect(form.getByRole("alert")).toContainText(/ledger/i);
+    await expect(name).toHaveValue("Recoverable expense category");
+    await ledger.selectOption(expenseLedger);
+
+    let error: "denied" | "offline" | null = "denied";
+    let requests = 0;
+    let resume: (() => void) | undefined;
+    const gate = new Promise<void>((resolve) => {
+      resume = resolve;
+    });
+    await page.route("**/expenses/categories?create=true", async (route) => {
+      if (!route.request().headers()["next-action"]) return route.continue();
+      requests++;
+      if (error === "denied") {
+        await gate;
+        return route.fulfill({
+          status: 403,
+          body: "Synthetic denied response",
+        });
+      }
+      if (error === "offline") return route.abort("internetdisconnected");
+      return route.continue();
+    });
+    await save.click();
+    await expect.poll(() => requests).toBe(1);
+    await expect(form.getByRole("button", { name: "Saving…" })).toBeDisabled();
+    await form
+      .getByRole("button", { name: "Saving…" })
+      .evaluate((button) => (button as HTMLButtonElement).click());
+    expect(requests).toBe(1);
+    resume?.();
+    await expect(form.getByRole("alert")).toContainText(
+      "Connection interrupted",
+    );
+    await expect(name).toHaveValue("Recoverable expense category");
+    error = "offline";
+    await save.click();
+    await expect(form.getByRole("alert")).toContainText(
+      "Connection interrupted",
+    );
+    await expect(name).toHaveValue("Recoverable expense category");
+    error = null;
+    await save.click();
+    await expect(
+      page.getByText("Category saved.", { exact: true }),
+    ).toBeVisible();
+    expect(
+      await db.expenseCategory.count({
+        where: { companyId, name: "Recoverable expense category" },
+      }),
+    ).toBe(1);
+  },
+);
+
 test("Other Income category eligibility, posting, reversal and direct tax validation are consistent", async ({
   request,
   page,
@@ -2258,6 +2421,100 @@ test("A057 no-op legacy settings save preserves effective defaults and conversio
     before: legacy,
     after: { barcodeScanning: false, taxOnMrp: false, updateSalePrice: false },
   });
+});
+
+test("A057 default unit settings use active company options on Web and Android API", async ({
+  page,
+  request,
+}) => {
+  const active = await db.accountUnit.create({
+    data: { companyId, name: "Delivery carton", symbol: "A057BOX" },
+  });
+  const inactive = await db.accountUnit.create({
+    data: {
+      companyId,
+      name: "Retired carton",
+      symbol: "A057OLD",
+      isActive: false,
+    },
+  });
+  await page.goto("/sign-in");
+  await page.getByLabel("Email", { exact: true }).fill(email);
+  await page.getByLabel("Password", { exact: true }).fill(password);
+  await page.getByRole("button", { name: "Sign In", exact: true }).click();
+  await expect(page).toHaveURL(/\/workspace\/account/, { timeout: 20000 });
+
+  await page.goto("/workspace/account/inventory/item-settings");
+  const selector = page.getByLabel("Default Unit", { exact: true });
+  await expect(
+    selector.locator(`option[value="${inactive.symbol}"]`),
+  ).toHaveCount(0);
+  await selector.selectOption(active.symbol);
+  const save = page.getByRole("button", {
+    name: "Save Item Settings",
+    exact: true,
+  });
+  await save.click();
+  await expect(
+    page.getByText("Saved successfully", { exact: true }),
+  ).toBeVisible();
+  await page.reload();
+  await expect(selector).toHaveValue(active.symbol);
+  const unitsEnabled = page.getByRole("checkbox", { name: /Item Units/ });
+  await unitsEnabled.uncheck();
+  await save.click();
+  await expect(
+    page.getByText("Clear the default unit before turning off Item Units."),
+  ).toBeVisible();
+  await unitsEnabled.check();
+
+  const login = await request.post("/api/v1/mobile/auth/login", {
+    data: {
+      identifier: email,
+      password,
+      deviceId: randomUUID(),
+      deviceName: "Unit settings acceptance",
+    },
+  });
+  expect(login.status()).toBe(200);
+  const headers = {
+    authorization: `Bearer ${(await login.json()).accessToken}`,
+  };
+  const settingsResponse = await request.get(
+    "/api/v1/mobile/account/settings",
+    { headers },
+  );
+  expect(settingsResponse.status()).toBe(200);
+  const { settings, defaultItemUnits } = await settingsResponse.json();
+  expect(defaultItemUnits).toContainEqual({
+    name: active.name,
+    symbol: active.symbol,
+  });
+  expect(defaultItemUnits).not.toContainEqual({
+    name: inactive.name,
+    symbol: inactive.symbol,
+  });
+  const endpoint = "/api/v1/mobile/account/settings/item-settings";
+  const invalid = await request.post(endpoint, {
+    headers,
+    data: { ...settings.itemSettings, defaultUnit: inactive.symbol },
+  });
+  expect(invalid.status()).toBe(400);
+  expect((await invalid.json()).code).toBe("INVALID_DEFAULT_UNIT");
+  const disabled = await request.post(endpoint, {
+    headers,
+    data: { ...settings.itemSettings, itemUnits: false },
+  });
+  expect(disabled.status()).toBe(400);
+  expect((await disabled.json()).code).toBe("DEFAULT_UNIT_REQUIRES_ITEM_UNITS");
+  const clear = await request.post(endpoint, {
+    headers,
+    data: { ...settings.itemSettings, defaultUnit: "" },
+  });
+  expect(clear.status()).toBe(200);
+  const reloaded = await request.get("/api/v1/mobile/account/settings", { headers });
+  expect(reloaded.status()).toBe(200);
+  expect((await reloaded.json()).settings.itemSettings.defaultUnit).toBe("");
 });
 
 test("A052 expenses search older rows before pagination and respect selected branch", async ({

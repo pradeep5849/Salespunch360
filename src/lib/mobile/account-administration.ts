@@ -29,6 +29,7 @@ import {
 } from "@/lib/account/module-setup";
 import {
   updateAccountSettingsForActor,
+  listDefaultItemUnits,
   updateItemSettingsForActor,
   updateTransactionSettingsForActor,
   saveCustomFieldForActor,
@@ -59,7 +60,7 @@ const branchWhere = (a: ReturnType<typeof mobileAccountActor>) =>
     : {};
 export async function mobileSettings(u: MobileAppPrincipal) {
   const a = actor(u, "ACCOUNT_SETTINGS");
-  const [settings, fields, templates, modules, branches, numberingSeries,invoiceBanks] =
+  const [settings, fields, templates, modules, branches, numberingSeries, invoiceBanks, defaultItemUnits] =
     await Promise.all([
       db.accountSettings.findUnique({ where: { companyId: a.companyId } }),
       db.customFieldDefinition.findMany({
@@ -86,8 +87,10 @@ export async function mobileSettings(u: MobileAppPrincipal) {
         select: { branchId: true, seriesKey: true, prefix: true },
       }),
       db.moneyAccount.findMany({where:{companyId:a.companyId,type:"BANK",isActive:true,...(a.branchAccessScope==="SELECTED_BRANCHES"?{OR:[{branchId:null},{branchId:{in:a.branchIds??[]}}]}:{})},select:{id:true,name:true},orderBy:{name:"asc"}}),
+      listDefaultItemUnits(a.companyId),
     ]);
   return {
+    defaultItemUnits,
     googleBackup:a.accountRole==="ACCOUNT_ADMIN"?await googleBackupStatus(a.companyId):undefined,
     invoiceBanks,
     settings,

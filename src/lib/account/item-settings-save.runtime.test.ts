@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 const m = vi.hoisted(() => ({
   find: vi.fn(),
   upsert: vi.fn(),
+  findUnit: vi.fn(),
   audit: vi.fn(),
   transaction: vi.fn(),
   lock: vi.fn(),
@@ -31,6 +32,7 @@ describe("A057 shared item settings writes", () => {
     m.transaction.mockImplementation((fn) =>
       fn({
         accountSettings: { findUnique: m.find, upsert: m.upsert },
+        accountUnit: { findFirst: m.findUnit },
         accountingAuditEvent: { create: m.audit },
         $executeRaw: m.lock,
       }),
@@ -86,6 +88,35 @@ describe("A057 shared item settings writes", () => {
       }),
     ).rejects.toThrow("DEFAULT_UNIT_REQUIRES_ITEM_UNITS");
     expect(m.transaction).not.toHaveBeenCalled();
+  });
+  it("round-trips an active company unit and rejects a foreign or inactive choice before writes", async () => {
+    const defaults = resolveItemSettings(null);
+    m.findUnit.mockResolvedValueOnce({ symbol: "BOX" }).mockResolvedValueOnce(null);
+    await updateItemSettingsForActor(actor, { ...defaults, defaultUnit: "BOX" });
+    expect(m.findUnit).toHaveBeenCalledWith({
+      where: {
+        companyId: "tenant",
+        isActive: true,
+        OR: [
+          { name: { equals: "BOX", mode: "insensitive" } },
+          { symbol: { equals: "BOX", mode: "insensitive" } },
+        ],
+      },
+      select: { symbol: true },
+    });
+    expect(m.upsert.mock.calls[0][0].update.itemSettings.defaultUnit).toBe("BOX");
+    await expect(updateItemSettingsForActor(actor, { ...defaults, defaultUnit: "FOREIGN" }))
+      .rejects.toThrow("INVALID_DEFAULT_UNIT");
+    expect(m.upsert).toHaveBeenCalledTimes(1);
+    expect(m.audit).toHaveBeenCalledTimes(1);
+  });
+
+  it("preserves an unchanged legacy value without introducing a new one", async () => {
+    const defaults = resolveItemSettings(null);
+    m.find.mockResolvedValueOnce({ itemSettings: { defaultUnit: "Old box" } });
+    await updateItemSettingsForActor(actor, { ...defaults, defaultUnit: "Old box" });
+    expect(m.findUnit).not.toHaveBeenCalled();
+    expect(m.upsert.mock.calls[0][0].update.itemSettings.defaultUnit).toBe("Old box");
   });
   it("denies non-admin settings mutation", async () => {
     await expect(

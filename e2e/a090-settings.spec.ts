@@ -12637,6 +12637,53 @@ test("A057 saved sale prices require explicit consent and leave invoice journals
   }
 });
 
+networkTest(
+  "A058 item editor retains bounded fields after a failed save",
+  async ({ page }) => {
+    await signInSettings(page);
+    const path = "/workspace/account/inventory/items/new";
+    await page.goto(path);
+    const name = page.getByRole("textbox", {
+      name: "Item Name *",
+      exact: true,
+    });
+    const price = page.getByPlaceholder("Sale Price", { exact: true });
+    const itemName = `Recovery ${randomUUID()}`;
+    await name.fill("a".repeat(201));
+    await expect(name).toHaveValue("a".repeat(200));
+    await name.fill(itemName);
+    await price.fill("25");
+    const save = page.getByRole("button", { name: "Save", exact: true });
+    const fail = async (route: import("@playwright/test").Route) => {
+      if (
+        route.request().method() !== "POST" ||
+        !route.request().headers()["next-action"]
+      )
+        return route.continue();
+      await route.fulfill({ status: 500, body: "Synthetic save failure" });
+    };
+    await page.route(`**${path}`, fail);
+    await save.click();
+    await expect(
+      page.locator(".add-item-page").getByRole("alert"),
+    ).toBeVisible();
+    await expect(name).toHaveValue(itemName);
+    await expect(price).toHaveValue("25");
+    expect(
+      await db.accountProduct.count({ where: { companyId, name: itemName } }),
+    ).toBe(0);
+    await page.unroute(`**${path}`, fail);
+
+    await save.click();
+    await expect(page).toHaveURL(/\/workspace\/account\/inventory$/);
+    await expect
+      .poll(() =>
+        db.accountProduct.count({ where: { companyId, name: itemName } }),
+      )
+      .toBe(1);
+  },
+);
+
 test("A058 item validation retains fields and unit dialog traps keyboard focus without nested landmarks", async ({
   page,
 }) => {

@@ -45,27 +45,33 @@ export async function updateItemSettingsAction(fd: FormData) {
   "use server";
   const { updateItemSettings } = await import("@/lib/account/settings");
   const on = (key: string) => fd.get(key) === "on";
-  await updateItemSettings({
-    enabled: on("enabled"),
-    itemType: String(fd.get("itemType") || "BOTH"),
-    barcodeScanning: on("barcodeScanning"),
-    stockMaintenance: on("stockMaintenance"),
-    itemUnits: on("itemUnits"),
-    defaultUnit: String(fd.get("defaultUnit") || ""),
-    itemCategory: on("itemCategory"),
-    partyWiseRate: on("partyWiseRate"),
-    wholesalePrice: on("wholesalePrice"),
-    quantityDecimals: Number(fd.get("quantityDecimals") || 2),
-    itemWiseTax: on("itemWiseTax"),
-    taxOnMrp: on("taxOnMrp"),
-    itemWiseDiscount: on("itemWiseDiscount"),
-    updateSalePrice: on("updateSalePrice"),
-    additionalFields: on("additionalFields"),
-    customFields: on("customFields"),
-    description: on("description"),
-    hsnSac: on("hsnSac"),
-    additionalCess: on("additionalCess"),
-  });
+  try {
+    await updateItemSettings({
+      enabled: on("enabled"),
+      itemType: String(fd.get("itemType") || "BOTH"),
+      barcodeScanning: on("barcodeScanning"),
+      stockMaintenance: on("stockMaintenance"),
+      itemUnits: on("itemUnits"),
+      defaultUnit: String(fd.get("defaultUnit") || ""),
+      itemCategory: on("itemCategory"),
+      partyWiseRate: on("partyWiseRate"),
+      wholesalePrice: on("wholesalePrice"),
+      quantityDecimals: Number(fd.get("quantityDecimals") || 2),
+      itemWiseTax: on("itemWiseTax"),
+      taxOnMrp: on("taxOnMrp"),
+      itemWiseDiscount: on("itemWiseDiscount"),
+      updateSalePrice: on("updateSalePrice"),
+      additionalFields: on("additionalFields"),
+      customFields: on("customFields"),
+      description: on("description"),
+      hsnSac: on("hsnSac"),
+      additionalCess: on("additionalCess"),
+    });
+  } catch (error) {
+    if (error instanceof Error && ["INVALID_DEFAULT_UNIT", "DEFAULT_UNIT_REQUIRES_ITEM_UNITS"].includes(error.message))
+      return { saveError: error.message };
+    throw error;
+  }
   revalidatePath("/workspace/account/inventory/item-settings");
 }
 export async function updateGeneralSettingsAction(fd: FormData) {
