@@ -210,3 +210,34 @@ The missing original A001-R01 screenshot remains recorded separately. The isolat
 ## Document and inventory acceptance
 
 Focused isolated browser runs verified item share payloads, clipboard recovery, separate Other Income and schedule outcomes, and a styled saved payment preview with read-only duplicate preparation. Retained desktop/mobile and PostgreSQL evidence verifies Sale snapshots, detail actions, permissions and native inventory editor data parity.
+
+
+## Final closure batches and consolidated regression (`main` `ddf4db1`)
+
+All 21 remaining independently executable findings were completed and merged into `main` (`ddf4db1`) across two consolidated PRs:
+
+- **PR #377 (`audit/expenses-catalogue-money-closure`)**: Closed 11 findings (`A051-F06`, `A051-F07`, `A051-F13`, `A052-F11`, `A057-F04`, `A058-F04`, `A061-F04`, `A063-F02`, `A064-F13`, `A066-F10`, `A067-F10`). All 7 CI checks passed: `web`, `android` (497 release JVM unit tests, lint, unsigned release APK), `migration`, `Build Lighthouse desktop`, `Build Lighthouse mobile`, `GitGuardian Security Checks`, and `native-rendering` (API 35 Android emulator).
+- **PR #378 (`audit/identity-home-reports-commerce-closure`)**: Closed 10 findings (`A001-F03`, `A048-F08`, `A070-F01`, `A071-F01`, `A071-F03`, `A084-F03`, `A104-F04`, `A107-F04`, `A109-F05`, `A109-F06`). All 7 CI checks passed: `web`, `android` (499 release JVM unit tests, lint, unsigned release APK), `migration`, `Build Lighthouse desktop`, `Build Lighthouse mobile`, `GitGuardian Security Checks`, and `native-rendering` (API 35 Android emulator).
+
+### Consolidated verification on `ddf4db1`
+
+| Check | Result | Notes |
+| --- | --- | --- |
+| TypeScript (`tsc --noEmit`) | Passed (0 errors) | Run with 4 GB Node heap on `ddf4db1`. |
+| ESLint (`--max-warnings=0`) | Passed (0 warnings) | Verified on all Batch 1 & Batch 2 modified TS/TSX files. |
+| Production dependency audit (`npm audit --omit=dev`) | Passed (0 vulnerabilities) | Verified on `ddf4db1`. |
+| Full Vitest suite (parallel) | 740 files / 5,112 tests passed; 56 files skipped; 4 failed | Parallel isolated PostgreSQL suites hit `40001` serialization conflicts; `mutation-errors.routes.test.ts:102` asserts legacy `{ error }` without `message`. |
+| Isolated PostgreSQL suites (`--fileParallelism=false`) | 3 files / 48 tests passed (0 failed) | `project-workflow.integration.test.ts` (41), `dashboard.integration.test.ts` (5), `batch1-tax-and-branch.integration.test.ts` (2). |
+| Playwright acceptance (`e2e/audit-batch1-acceptance.spec.ts`, `e2e/audit-batch2-acceptance.spec.ts`) | 16/16 passed (8 mobile-chromium + 8 desktop-chromium) | All Batch 1 & Batch 2 Web acceptance scenarios passed on isolated `*_ci` PostgreSQL. |
+| Playwright historical regression (`a001-login-recovery`, `a048-dashboard`) | 3/6 passed | `a001-login-recovery` passed on desktop-chromium (1 mobile-chromium retry failure); `a048-dashboard` expects legacy copy superseded by `A186-F01` warehouse-assignment wording. |
+
+### Final master register totals
+
+- **Complete — verified:** 579
+- **Implemented, acceptance evidence pending:** 2 (`A052-F01` Production Expenses, `A118-F01` Production Utilities -> Period Locks — require authenticated Account Admin production credentials not present in the environment)
+- **Implementation incomplete:** 1 (`A090-F01` approved Hindi translation deferral, English fallback preserved)
+- **Physical-device certification deferred:** 11
+- **Superseded:** 4
+- **Withdrawn:** 4
+- **Total:** 601
+

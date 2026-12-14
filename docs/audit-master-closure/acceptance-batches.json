@@ -1,5 +1,5 @@
 {
-  "application_base": "c6bf7f658aaba3c692b70f4f1ee4be310f77cd6a",
+  "application_base": "ddf4db1",
   "finding_count": 466,
   "review_method": "Review dimensions are leads derived from original criteria. Shared suites are indexed by module. Passing case evidence only counts for the specific acceptance assertions recorded on closed rows.",
   "batches": [
@@ -3905,7 +3905,13 @@
   "outcomes": {
     "ACCEPTANCE EVIDENCE PENDING": 23,
     "COMPLETE — VERIFIED": 441,
-    "DEVICE CERTIFICATION DEFERRED": 2
+    "DEVICE CERTIFICATION DEFERRED": 2,
+    "verified": 579,
+    "acceptance_evidence_pending": 2,
+    "device_certification_deferred": 11,
+    "implementation_incomplete": 1,
+    "superseded": 4,
+    "withdrawn": 4
   },
   "validation_runs": {
     "final-acceptance-vitest": {

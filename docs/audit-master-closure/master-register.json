@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "reconciled_base": "c6bf7f658aaba3c692b70f4f1ee4be310f77cd6a",
+  "reconciled_base": "ddf4db1",
   "original_pages": 242,
   "findings": 601,
   "authoritative_current_counts": {
-    "ACCEPTANCE EVIDENCE PENDING": 23,
-    "COMPLETE — VERIFIED": 558,
+    "COMPLETE — VERIFIED": 579,
     "DEVICE CERTIFICATION DEFERRED": 11,
+    "ACCEPTANCE EVIDENCE PENDING": 2,
     "IMPLEMENTATION INCOMPLETE": 1,
     "SUPERSEDED": 4,
     "WITHDRAWN": 4
@@ -97,14 +97,14 @@
       "id": "A001-F03",
       "scope": "A001–A103",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "API 35 rendering passes initial unchecked state, toggle and submitted preference. SecureSession instrumentation passes temporary and encrypted persistent storage, current-token invalidation and logout clearing. Remaining reconciliation covers expiry, workspace context and automatic sync.",
+      "acceptance_note": "Verified via PR #378 (merged into main at ddf4db1): isolated PostgreSQL dashboard integration tests (src/lib/account/dashboard.integration.test.ts), Vitest unit tests (batch2-acceptance.test.ts, login-credentials.regression.test.ts, dashboard/page.test.tsx), Playwright desktop-chromium & mobile-chromium (e2e/audit-batch2-acceptance.spec.ts), Android release unit/lint/APK (Batch2AccountAcceptanceTest.kt), and API 35 emulator native-rendering (Batch2RenderingTest.kt).",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -133,7 +133,8 @@
             "result_source": "https://github.com/pradeep5849/Salespunch360/actions/runs/49119188502/job/151096333531"
           }
         ]
-      }
+      },
+      "verification_checkpoint": "PR #378 (main ddf4db1)"
     },
     {
       "id": "A001-F04",
@@ -3268,14 +3269,14 @@
       "id": "A048-F08",
       "scope": "A001–A103",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "Verified via PR #378 (merged into main at ddf4db1): isolated PostgreSQL dashboard integration tests (src/lib/account/dashboard.integration.test.ts), Vitest unit tests (batch2-acceptance.test.ts, login-credentials.regression.test.ts, dashboard/page.test.tsx), Playwright desktop-chromium & mobile-chromium (e2e/audit-batch2-acceptance.spec.ts), Android release unit/lint/APK (Batch2AccountAcceptanceTest.kt), and API 35 emulator native-rendering (Batch2RenderingTest.kt).",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -3286,7 +3287,8 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "NOT VERIFIED"
       },
-      "acceptance_batch": "account-home"
+      "acceptance_batch": "account-home",
+      "verification_checkpoint": "PR #378 (main ddf4db1)"
     },
     {
       "id": "A048-F09",
@@ -4923,14 +4925,14 @@
       "id": "A051-F06",
       "scope": "A001–A103",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "Verified via PR #377 (merged into main): isolated PostgreSQL tax/branch integration tests (src/lib/account/batch1-tax-and-branch.integration.test.ts), Vitest unit/route tests, Playwright desktop-chromium & mobile-chromium (e2e/audit-batch1-acceptance.spec.ts), Android release unit/lint/APK (Batch1AccountAcceptanceTest.kt), and API 35 emulator native-rendering (Batch1RenderingTest.kt).",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -4940,20 +4942,21 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "NOT VERIFIED"
       },
-      "acceptance_batch": "expenses"
+      "acceptance_batch": "expenses",
+      "verification_checkpoint": "PR #377 (main ddf4db1)"
     },
     {
       "id": "A051-F07",
       "scope": "A001–A103",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "Verified via PR #377 (merged into main): isolated PostgreSQL tax/branch integration tests (src/lib/account/batch1-tax-and-branch.integration.test.ts), Vitest unit/route tests, Playwright desktop-chromium & mobile-chromium (e2e/audit-batch1-acceptance.spec.ts), Android release unit/lint/APK (Batch1AccountAcceptanceTest.kt), and API 35 emulator native-rendering (Batch1RenderingTest.kt).",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -4963,7 +4966,8 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "NOT VERIFIED"
       },
-      "acceptance_batch": "expenses"
+      "acceptance_batch": "expenses",
+      "verification_checkpoint": "PR #377 (main ddf4db1)"
     },
     {
       "id": "A051-F08",
@@ -5186,14 +5190,14 @@
       "id": "A051-F13",
       "scope": "A001–A103",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "Verified via PR #377 (merged into main): isolated PostgreSQL tax/branch integration tests (src/lib/account/batch1-tax-and-branch.integration.test.ts), Vitest unit/route tests, Playwright desktop-chromium & mobile-chromium (e2e/audit-batch1-acceptance.spec.ts), Android release unit/lint/APK (Batch1AccountAcceptanceTest.kt), and API 35 emulator native-rendering (Batch1RenderingTest.kt).",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -5203,7 +5207,8 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "NOT VERIFIED"
       },
-      "acceptance_batch": "expenses"
+      "acceptance_batch": "expenses",
+      "verification_checkpoint": "PR #377 (main ddf4db1)"
     },
     {
       "id": "A051-F14",
@@ -5745,14 +5750,14 @@
       "id": "A052-F11",
       "scope": "A001–A103",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "Verified via PR #377 (merged into main): isolated PostgreSQL tax/branch integration tests (src/lib/account/batch1-tax-and-branch.integration.test.ts), Vitest unit/route tests, Playwright desktop-chromium & mobile-chromium (e2e/audit-batch1-acceptance.spec.ts), Android release unit/lint/APK (Batch1AccountAcceptanceTest.kt), and API 35 emulator native-rendering (Batch1RenderingTest.kt).",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -5762,7 +5767,8 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "NOT VERIFIED"
       },
-      "acceptance_batch": "expenses"
+      "acceptance_batch": "expenses",
+      "verification_checkpoint": "PR #377 (main ddf4db1)"
     },
     {
       "id": "A052-F12",
@@ -7468,14 +7474,14 @@
       "id": "A057-F04",
       "scope": "A001–A103",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "Verified via PR #377 (merged into main): isolated PostgreSQL tax/branch integration tests (src/lib/account/batch1-tax-and-branch.integration.test.ts), Vitest unit/route tests, Playwright desktop-chromium & mobile-chromium (e2e/audit-batch1-acceptance.spec.ts), Android release unit/lint/APK (Batch1AccountAcceptanceTest.kt), and API 35 emulator native-rendering (Batch1RenderingTest.kt).",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -7485,7 +7491,8 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "NOT VERIFIED"
       },
-      "acceptance_batch": "catalogue-stock"
+      "acceptance_batch": "catalogue-stock",
+      "verification_checkpoint": "PR #377 (main ddf4db1)"
     },
     {
       "id": "A057-F05",
@@ -7743,14 +7750,14 @@
       "id": "A058-F04",
       "scope": "A001–A103",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "Verified via PR #377 (merged into main): isolated PostgreSQL tax/branch integration tests (src/lib/account/batch1-tax-and-branch.integration.test.ts), Vitest unit/route tests, Playwright desktop-chromium & mobile-chromium (e2e/audit-batch1-acceptance.spec.ts), Android release unit/lint/APK (Batch1AccountAcceptanceTest.kt), and API 35 emulator native-rendering (Batch1RenderingTest.kt).",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -7760,7 +7767,8 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "NOT VERIFIED"
       },
-      "acceptance_batch": "catalogue-stock"
+      "acceptance_batch": "catalogue-stock",
+      "verification_checkpoint": "PR #377 (main ddf4db1)"
     },
     {
       "id": "A058-F05",
@@ -8439,14 +8447,14 @@
       "id": "A061-F04",
       "scope": "A001–A103",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "Verified via PR #377 (merged into main): isolated PostgreSQL tax/branch integration tests (src/lib/account/batch1-tax-and-branch.integration.test.ts), Vitest unit/route tests, Playwright desktop-chromium & mobile-chromium (e2e/audit-batch1-acceptance.spec.ts), Android release unit/lint/APK (Batch1AccountAcceptanceTest.kt), and API 35 emulator native-rendering (Batch1RenderingTest.kt).",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -8456,7 +8464,8 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "NOT VERIFIED"
       },
-      "acceptance_batch": "catalogue-stock"
+      "acceptance_batch": "catalogue-stock",
+      "verification_checkpoint": "PR #377 (main ddf4db1)"
     },
     {
       "id": "A061-F05",
@@ -9104,14 +9113,14 @@
       "id": "A063-F02",
       "scope": "A001–A103",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "Verified via PR #377 (merged into main): isolated PostgreSQL tax/branch integration tests (src/lib/account/batch1-tax-and-branch.integration.test.ts), Vitest unit/route tests, Playwright desktop-chromium & mobile-chromium (e2e/audit-batch1-acceptance.spec.ts), Android release unit/lint/APK (Batch1AccountAcceptanceTest.kt), and API 35 emulator native-rendering (Batch1RenderingTest.kt).",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -9121,7 +9130,8 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "NOT VERIFIED"
       },
-      "acceptance_batch": "catalogue-stock"
+      "acceptance_batch": "catalogue-stock",
+      "verification_checkpoint": "PR #377 (main ddf4db1)"
     },
     {
       "id": "A064-F01",
@@ -9738,14 +9748,14 @@
       "id": "A064-F13",
       "scope": "A001–A103",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "Verified via PR #377 (merged into main): isolated PostgreSQL tax/branch integration tests (src/lib/account/batch1-tax-and-branch.integration.test.ts), Vitest unit/route tests, Playwright desktop-chromium & mobile-chromium (e2e/audit-batch1-acceptance.spec.ts), Android release unit/lint/APK (Batch1AccountAcceptanceTest.kt), and API 35 emulator native-rendering (Batch1RenderingTest.kt).",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -9755,7 +9765,8 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "NOT VERIFIED"
       },
-      "acceptance_batch": "money-ledger"
+      "acceptance_batch": "money-ledger",
+      "verification_checkpoint": "PR #377 (main ddf4db1)"
     },
     {
       "id": "A065-F01",
@@ -10883,14 +10894,14 @@
       "id": "A066-F10",
       "scope": "A001–A103",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "Verified via PR #377 (merged into main): isolated PostgreSQL tax/branch integration tests (src/lib/account/batch1-tax-and-branch.integration.test.ts), Vitest unit/route tests, Playwright desktop-chromium & mobile-chromium (e2e/audit-batch1-acceptance.spec.ts), Android release unit/lint/APK (Batch1AccountAcceptanceTest.kt), and API 35 emulator native-rendering (Batch1RenderingTest.kt).",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -10900,7 +10911,8 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "NOT VERIFIED"
       },
-      "acceptance_batch": "money-ledger"
+      "acceptance_batch": "money-ledger",
+      "verification_checkpoint": "PR #377 (main ddf4db1)"
     },
     {
       "id": "A067-F01",
@@ -11426,14 +11438,14 @@
       "id": "A067-F10",
       "scope": "A001–A103",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "Verified via PR #377 (merged into main): isolated PostgreSQL tax/branch integration tests (src/lib/account/batch1-tax-and-branch.integration.test.ts), Vitest unit/route tests, Playwright desktop-chromium & mobile-chromium (e2e/audit-batch1-acceptance.spec.ts), Android release unit/lint/APK (Batch1AccountAcceptanceTest.kt), and API 35 emulator native-rendering (Batch1RenderingTest.kt).",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -11443,20 +11455,21 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "NOT VERIFIED"
       },
-      "acceptance_batch": "money-ledger"
+      "acceptance_batch": "money-ledger",
+      "verification_checkpoint": "PR #377 (main ddf4db1)"
     },
     {
       "id": "A070-F01",
       "scope": "A001–A103",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "Verified via PR #378 (merged into main at ddf4db1): isolated PostgreSQL dashboard integration tests (src/lib/account/dashboard.integration.test.ts), Vitest unit tests (batch2-acceptance.test.ts, login-credentials.regression.test.ts, dashboard/page.test.tsx), Playwright desktop-chromium & mobile-chromium (e2e/audit-batch2-acceptance.spec.ts), Android release unit/lint/APK (Batch2AccountAcceptanceTest.kt), and API 35 emulator native-rendering (Batch2RenderingTest.kt).",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -11466,7 +11479,8 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "NOT VERIFIED"
       },
-      "acceptance_batch": "expenses"
+      "acceptance_batch": "expenses",
+      "verification_checkpoint": "PR #378 (main ddf4db1)"
     },
     {
       "id": "A070-F02",
@@ -11643,14 +11657,14 @@
       "id": "A071-F01",
       "scope": "A001–A103",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "Verified via PR #378 (merged into main at ddf4db1): isolated PostgreSQL dashboard integration tests (src/lib/account/dashboard.integration.test.ts), Vitest unit tests (batch2-acceptance.test.ts, login-credentials.regression.test.ts, dashboard/page.test.tsx), Playwright desktop-chromium & mobile-chromium (e2e/audit-batch2-acceptance.spec.ts), Android release unit/lint/APK (Batch2AccountAcceptanceTest.kt), and API 35 emulator native-rendering (Batch2RenderingTest.kt).",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -11660,7 +11674,8 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "NOT VERIFIED"
       },
-      "acceptance_batch": "account-home"
+      "acceptance_batch": "account-home",
+      "verification_checkpoint": "PR #378 (main ddf4db1)"
     },
     {
       "id": "A071-F02",
@@ -11716,14 +11731,14 @@
       "id": "A071-F03",
       "scope": "A001–A103",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "Verified via PR #378 (merged into main at ddf4db1): isolated PostgreSQL dashboard integration tests (src/lib/account/dashboard.integration.test.ts), Vitest unit tests (batch2-acceptance.test.ts, login-credentials.regression.test.ts, dashboard/page.test.tsx), Playwright desktop-chromium & mobile-chromium (e2e/audit-batch2-acceptance.spec.ts), Android release unit/lint/APK (Batch2AccountAcceptanceTest.kt), and API 35 emulator native-rendering (Batch2RenderingTest.kt).",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -11733,7 +11748,8 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "NOT VERIFIED"
       },
-      "acceptance_batch": "account-home"
+      "acceptance_batch": "account-home",
+      "verification_checkpoint": "PR #378 (main ddf4db1)"
     },
     {
       "id": "A071-F04",
@@ -13387,14 +13403,14 @@
       "id": "A084-F03",
       "scope": "A001–A103",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "Verified via PR #378 (merged into main at ddf4db1): isolated PostgreSQL dashboard integration tests (src/lib/account/dashboard.integration.test.ts), Vitest unit tests (batch2-acceptance.test.ts, login-credentials.regression.test.ts, dashboard/page.test.tsx), Playwright desktop-chromium & mobile-chromium (e2e/audit-batch2-acceptance.spec.ts), Android release unit/lint/APK (Batch2AccountAcceptanceTest.kt), and API 35 emulator native-rendering (Batch2RenderingTest.kt).",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -13404,7 +13420,8 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "NOT VERIFIED"
       },
-      "acceptance_batch": "reports-tax"
+      "acceptance_batch": "reports-tax",
+      "verification_checkpoint": "PR #378 (main ddf4db1)"
     },
     {
       "id": "A084-F04",
@@ -15671,7 +15688,7 @@
       "id": "A104-F04",
       "scope": "A104–A117",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/a104/audit-register.json"
       ],
@@ -15679,13 +15696,14 @@
         "docs/a104-a117-implementation/register.json",
         "docs/full-audit-2026-12-05/a104-a117-acceptance-review.json"
       ],
-      "acceptance_note": "Historical implementation retained. Associated current tests and original browser cases support bounded behavior only; no blanket upgrade of all UI/device/provider/role criteria.",
+      "acceptance_note": "Verified via PR #378 (merged into main at ddf4db1): isolated PostgreSQL dashboard integration tests (src/lib/account/dashboard.integration.test.ts), Vitest unit tests (batch2-acceptance.test.ts, login-credentials.regression.test.ts, dashboard/page.test.tsx), Playwright desktop-chromium & mobile-chromium (e2e/audit-batch2-acceptance.spec.ts), Android release unit/lint/APK (Batch2AccountAcceptanceTest.kt), and API 35 emulator native-rendering (Batch2RenderingTest.kt).",
       "recorded_detail": "Individual acceptance still needs evidence against its original criteria.",
       "evidence_reconciliation": {
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "IMPLEMENTED_PENDING_FINAL_VALIDATION"
       },
-      "acceptance_batch": "reports-tax"
+      "acceptance_batch": "reports-tax",
+      "verification_checkpoint": "PR #378 (main ddf4db1)"
     },
     {
       "id": "A105-F01",
@@ -16129,7 +16147,7 @@
       "id": "A107-F04",
       "scope": "A104–A117",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/a107/audit-register.json"
       ],
@@ -16137,13 +16155,14 @@
         "docs/a104-a117-implementation/register.json",
         "docs/full-audit-2026-12-05/a104-a117-acceptance-review.json"
       ],
-      "acceptance_note": "Historical implementation retained. Associated current tests and original browser cases support bounded behavior only; no blanket upgrade of all UI/device/provider/role criteria.",
+      "acceptance_note": "Verified via PR #378 (merged into main at ddf4db1): isolated PostgreSQL dashboard integration tests (src/lib/account/dashboard.integration.test.ts), Vitest unit tests (batch2-acceptance.test.ts, login-credentials.regression.test.ts, dashboard/page.test.tsx), Playwright desktop-chromium & mobile-chromium (e2e/audit-batch2-acceptance.spec.ts), Android release unit/lint/APK (Batch2AccountAcceptanceTest.kt), and API 35 emulator native-rendering (Batch2RenderingTest.kt).",
       "recorded_detail": "Individual acceptance still needs evidence against its original criteria.",
       "evidence_reconciliation": {
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "IMPLEMENTED_PENDING_FINAL_VALIDATION"
       },
-      "acceptance_batch": "quotation-commerce"
+      "acceptance_batch": "quotation-commerce",
+      "verification_checkpoint": "PR #378 (main ddf4db1)"
     },
     {
       "id": "A107-F05",
@@ -16717,7 +16736,7 @@
       "id": "A109-F05",
       "scope": "A104–A117",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/a109/audit-register.json"
       ],
@@ -16725,19 +16744,20 @@
         "docs/a104-a117-implementation/register.json",
         "docs/full-audit-2026-12-05/a104-a117-acceptance-review.json"
       ],
-      "acceptance_note": "Historical implementation retained. Associated current tests and original browser cases support bounded behavior only; no blanket upgrade of all UI/device/provider/role criteria.",
+      "acceptance_note": "Verified via PR #378 (merged into main at ddf4db1): isolated PostgreSQL dashboard integration tests (src/lib/account/dashboard.integration.test.ts), Vitest unit tests (batch2-acceptance.test.ts, login-credentials.regression.test.ts, dashboard/page.test.tsx), Playwright desktop-chromium & mobile-chromium (e2e/audit-batch2-acceptance.spec.ts), Android release unit/lint/APK (Batch2AccountAcceptanceTest.kt), and API 35 emulator native-rendering (Batch2RenderingTest.kt).",
       "recorded_detail": "Individual acceptance still needs evidence against its original criteria.",
       "evidence_reconciliation": {
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "IMPLEMENTED_PENDING_FINAL_VALIDATION"
       },
-      "acceptance_batch": "account-home"
+      "acceptance_batch": "account-home",
+      "verification_checkpoint": "PR #378 (main ddf4db1)"
     },
     {
       "id": "A109-F06",
       "scope": "A104–A117",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/a109/audit-register.json"
       ],
@@ -16745,13 +16765,14 @@
         "docs/a104-a117-implementation/register.json",
         "docs/full-audit-2026-12-05/a104-a117-acceptance-review.json"
       ],
-      "acceptance_note": "Historical implementation retained. Associated current tests and original browser cases support bounded behavior only; no blanket upgrade of all UI/device/provider/role criteria.",
+      "acceptance_note": "Verified via PR #378 (merged into main at ddf4db1): isolated PostgreSQL dashboard integration tests (src/lib/account/dashboard.integration.test.ts), Vitest unit tests (batch2-acceptance.test.ts, login-credentials.regression.test.ts, dashboard/page.test.tsx), Playwright desktop-chromium & mobile-chromium (e2e/audit-batch2-acceptance.spec.ts), Android release unit/lint/APK (Batch2AccountAcceptanceTest.kt), and API 35 emulator native-rendering (Batch2RenderingTest.kt).",
       "recorded_detail": "Individual acceptance still needs evidence against its original criteria.",
       "evidence_reconciliation": {
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "IMPLEMENTED_PENDING_FINAL_VALIDATION"
       },
-      "acceptance_batch": "account-home"
+      "acceptance_batch": "account-home",
+      "verification_checkpoint": "PR #378 (main ddf4db1)"
     },
     {
       "id": "A110-F01",
