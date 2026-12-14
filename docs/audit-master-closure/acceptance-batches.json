@@ -767,12 +767,12 @@
             "Permissions and scope",
             "Data and API"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         }
       ],
       "acceptance_counts": {
-        "COMPLETE — VERIFIED": 21,
-        "ACCEPTANCE EVIDENCE PENDING": 6
+        "COMPLETE — VERIFIED": 22,
+        "ACCEPTANCE EVIDENCE PENDING": 5
       }
     },
     {
@@ -975,7 +975,7 @@
           "criteria_review_dimensions": [
             "Android code/API"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A052-F01",
@@ -1190,8 +1190,8 @@
         }
       ],
       "acceptance_counts": {
-        "COMPLETE — VERIFIED": 45,
-        "ACCEPTANCE EVIDENCE PENDING": 7
+        "COMPLETE — VERIFIED": 46,
+        "ACCEPTANCE EVIDENCE PENDING": 6
       }
     },
     {
@@ -1233,7 +1233,7 @@
             "Permissions and scope",
             "Data and API"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A054-F04",
@@ -1449,7 +1449,7 @@
             "Android code/API",
             "Permissions and scope"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A060-F05",
@@ -1636,8 +1636,8 @@
         }
       ],
       "acceptance_counts": {
-        "COMPLETE — VERIFIED": 51,
-        "ACCEPTANCE EVIDENCE PENDING": 6
+        "COMPLETE — VERIFIED": 53,
+        "ACCEPTANCE EVIDENCE PENDING": 4
       }
     },
     {
@@ -2273,7 +2273,7 @@
             "Android code/API",
             "Permissions and scope"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A086-F07",
@@ -2296,7 +2296,7 @@
             "Android code/API",
             "Permissions and scope"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A087-F03",
@@ -2409,17 +2409,17 @@
             "Web",
             "Android code/API"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A108-F08",
           "criteria_review_dimensions": [],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         }
       ],
       "acceptance_counts": {
-        "COMPLETE — VERIFIED": 37,
-        "ACCEPTANCE EVIDENCE PENDING": 5
+        "COMPLETE — VERIFIED": 41,
+        "ACCEPTANCE EVIDENCE PENDING": 1
       }
     },
     {
@@ -3903,8 +3903,8 @@
     }
   ],
   "outcomes": {
-    "ACCEPTANCE EVIDENCE PENDING": 31,
-    "COMPLETE — VERIFIED": 433,
+    "ACCEPTANCE EVIDENCE PENDING": 23,
+    "COMPLETE — VERIFIED": 441,
     "DEVICE CERTIFICATION DEFERRED": 2
   },
   "validation_runs": {
@@ -5256,6 +5256,67 @@
             "desktop-chromium"
           ],
           "result_source": "post370-recurring-lock"
+        }
+      ],
+      "runner_output": "final-regression.md"
+    },
+    "post375-targets": {
+      "application_base": "7c8138b0c2e95d740bd459595029e8eecec8d66e",
+      "source": "Chromium on isolated localhost PostgreSQL",
+      "passed": 2,
+      "failed": 0,
+      "passing_scenarios": [
+        {
+          "file": "e2e/a049-a051-expenses.spec.ts",
+          "case": "A051 Other Income and future expense schedules have separate authoritative outcomes",
+          "profiles": [
+            "mobile-chromium"
+          ],
+          "result_source": "post375-targets"
+        },
+        {
+          "file": "e2e/a049-a051-expenses.spec.ts",
+          "case": "A060 item share sends only the displayed item details and handles clipboard fallback",
+          "profiles": [
+            "mobile-chromium"
+          ],
+          "result_source": "post375-targets"
+        }
+      ],
+      "runner_output": "final-regression.md"
+    },
+    "post375-receipt": {
+      "application_base": "7c8138b0c2e95d740bd459595029e8eecec8d66e",
+      "source": "Chromium on isolated localhost PostgreSQL",
+      "passed": 2,
+      "failed": 0,
+      "passing_scenarios": [
+        {
+          "file": "e2e/a104-a117-review.spec.ts",
+          "case": "A108 payment evidence, styled preview and duplicate preparation preserve the saved receipt",
+          "profiles": [
+            "mobile-chromium",
+            "desktop-chromium"
+          ],
+          "result_source": "post375-receipt"
+        }
+      ],
+      "runner_output": "final-regression.md"
+    },
+    "post375-card": {
+      "application_base": "7c8138b0c2e95d740bd459595029e8eecec8d66e",
+      "source": "Chromium on isolated localhost PostgreSQL",
+      "passed": 2,
+      "failed": 0,
+      "passing_scenarios": [
+        {
+          "file": "e2e/a104-a117-review.spec.ts",
+          "case": "A110 dedicated card opens its document menu and shares the exact scoped PDF",
+          "profiles": [
+            "mobile-chromium",
+            "desktop-chromium"
+          ],
+          "result_source": "post375-card"
         }
       ],
       "runner_output": "final-regression.md"

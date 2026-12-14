@@ -205,3 +205,8 @@ The focused expense runs covered stale and denied financial operations, category
 PRs #369 and #370 passed all six mandatory checks and their Android API 35 emulator jobs. The merged #370 head passed all five instrumentation cases, including narrow large-text login, inventory tabs and Party Home. Android release unit tests, lint, APK assembly, archive integrity and SHA-256 also passed. [Native rendering](https://github.com/pradeep5849/Salespunch360/actions/runs/49119188502/job/151096333531) [Release validation](https://github.com/pradeep5849/Salespunch360/actions/runs/49119188577/job/151096333709)
 
 The missing original A001-R01 screenshot remains recorded separately. The isolated inventory accessibility run passed after applying the existing warehouse assignment migration to the local fixture. The recurring test covered denial and rollback on a locked payment date before a successful late-payment replay.
+
+
+## Document and inventory acceptance
+
+Focused isolated browser runs verified item share payloads, clipboard recovery, separate Other Income and schedule outcomes, and a styled saved payment preview with read-only duplicate preparation. Retained desktop/mobile and PostgreSQL evidence verifies Sale snapshots, detail actions, permissions and native inventory editor data parity.
