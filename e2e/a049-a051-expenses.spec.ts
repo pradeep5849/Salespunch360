@@ -2206,6 +2206,57 @@ test("A054 inventory forms accept React metadata and expose accessible adjustmen
   expect(row.warehouseId).toBe(warehouse.id);
 });
 
+test("A054 shared inventory sections expose named keyboard controls inside one main landmark", async ({
+  page,
+}) => {
+  test.setTimeout(120_000);
+  await db.accountProduct.create({
+    data: {
+      companyId,
+      name: "Accessible inventory fixture",
+      trackInventory: true,
+    },
+  });
+  await db.warehouse.create({
+    data: { companyId, branchId, name: "Accessible store", code: "ACCESSIBLE" },
+  });
+  await page.goto("/sign-in");
+  await page.getByLabel("Email", { exact: true }).fill(email);
+  await page.getByLabel("Password", { exact: true }).fill(password);
+  await page.getByRole("button", { name: "Sign In", exact: true }).click();
+  await expect(page).toHaveURL(/\/workspace\/account/);
+  for (const section of [
+    "warehouses",
+    "items",
+    "batches",
+    "stock",
+    "low-stock",
+    "opening",
+    "adjustments",
+    "transfers",
+  ]) {
+    await page.goto(`/workspace/account/inventory/${section}`);
+    await expect(page.locator("main")).toHaveCount(1);
+    await expect(page.locator("main main")).toHaveCount(0);
+    const content = page.locator(".employees-content");
+    await expect(content).toBeVisible();
+    const results = await new AxeBuilder({ page })
+      .include(".employees-content")
+      .withRules(["label", "select-name", "button-name", "link-name"])
+      .analyze();
+    expect(results.violations, section).toEqual([]);
+
+    const fields = content.locator(
+      "select:visible, textarea:visible, input:visible:not([type=hidden])",
+    );
+    if ((await fields.count()) > 1) {
+      await fields.first().focus();
+      await page.keyboard.press("Tab");
+      await expect(fields.nth(1)).toBeFocused();
+    }
+  }
+});
+
 networkTest("A056 and A062 catalogue editors retain names across denied, failed and offline saves", async ({ page }) => {
   await page.goto("/sign-in");
   await page.getByLabel("Email", { exact: true }).fill(email);
@@ -4696,6 +4747,25 @@ test("A053 late recurring payment preserves due date and posts once on actual pa
     moneyAccountId: moneyId,
     paymentDate: "2026-10-12",
   };
+  const year = await db.financialYear.findFirstOrThrow({ where: { companyId } });
+  const lock = await db.accountingPeriodLock.create({
+    data: {
+      companyId,
+      financialYearId: year.id,
+      lockedThrough: new Date("2026-10-11"),
+      updatedById: userId,
+    },
+  });
+  const locked = await request.post(
+    `/api/v1/mobile/account/expenses/${bill.id}/action`,
+    { headers, data: { ...payload, paymentDate: "2026-10-10" } },
+  );
+  expect(locked.status()).toBe(400);
+  expect(await locked.json()).toMatchObject({ error: "PERIOD_LOCKED" });
+  expect(
+    await db.expenseTransaction.findUniqueOrThrow({ where: { id: bill.id } }),
+  ).toMatchObject({ journalEntryId: null, paidDate: null });
+  expect(await db.journalEntry.count({ where: { companyId } })).toBe(0);
   const responses = await Promise.all(
     Array.from({ length: 4 }, () =>
       request.post(`/api/v1/mobile/account/expenses/${bill.id}/action`, {
@@ -4745,6 +4815,7 @@ test("A053 late recurring payment preserves due date and posts once on actual pa
   expect(matching.total).toBe(1);
   expect(matching.rows[0].id).toBe(bill.id);
   expect(matching.summary.expense).toBe("80.25");
+  await db.accountingPeriodLock.delete({ where: { id: lock.id } });
 });
 
 test("A052 accountant may record payment but cannot approve or reverse it; Data Entry remains denied", async ({

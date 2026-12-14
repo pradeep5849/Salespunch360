@@ -4,8 +4,8 @@
   "original_pages": 242,
   "findings": 601,
   "authoritative_current_counts": {
-    "ACCEPTANCE EVIDENCE PENDING": 38,
-    "COMPLETE — VERIFIED": 543,
+    "ACCEPTANCE EVIDENCE PENDING": 31,
+    "COMPLETE — VERIFIED": 550,
     "DEVICE CERTIFICATION DEFERRED": 11,
     "IMPLEMENTATION INCOMPLETE": 1,
     "SUPERSEDED": 4,
@@ -104,7 +104,7 @@
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "API 35 rendering passes initial unchecked state, toggle and submitted preference. SecureSession instrumentation passes temporary and encrypted persistent storage, current-token invalidation and logout clearing. Remaining reconciliation covers expiry, workspace context and automatic sync.",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -114,20 +114,39 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "NOT VERIFIED"
       },
-      "acceptance_batch": "identity-public"
+      "acceptance_batch": "identity-public",
+      "current_verification": {
+        "passing_cases": [
+          {
+            "file": "android/app/src/androidTest/java/com/salespunch360/mobile/ui/LoginRenderingTest.kt",
+            "case": "narrowLargeTextLoginSupportsKeyboardRevealAndRegistration",
+            "result_source": "https://github.com/pradeep5849/Salespunch360/actions/runs/49119188502/job/151096333531"
+          },
+          {
+            "file": "android/app/src/androidTest/java/com/salespunch360/mobile/data/SecureSessionPersistenceTest.kt",
+            "case": "uncheckedSessionStaysInMemoryAndRemovesPreviousPersistentToken",
+            "result_source": "https://github.com/pradeep5849/Salespunch360/actions/runs/49119188502/job/151096333531"
+          },
+          {
+            "file": "android/app/src/androidTest/java/com/salespunch360/mobile/data/SecureSessionPersistenceTest.kt",
+            "case": "checkedSessionUsesEncryptedPersistentStorageAndLogoutClearsIt",
+            "result_source": "https://github.com/pradeep5849/Salespunch360/actions/runs/49119188502/job/151096333531"
+          }
+        ]
+      }
     },
     {
       "id": "A001-F04",
       "scope": "A001–A103",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "The archived written reference criteria have been reconciled to Android source. The desktop and mobile Chromium checks passed at 320 CSS pixels with doubled root font size and exercise the visibility toggle, Remember me, registration link and keyboard focus. Native rendering, font scaling and IME behavior still require an Android runtime. The original screenshot is separately recorded as unavailable.",
+      "acceptance_note": "API 35 emulator passed login at 320 dp and 1.6× font scale, including keyboard Next, labels, password visibility, Remember me, submit, loading, error and registration. The written original requirements establish scope. The original A001-R01 screenshot remains unavailable for direct comparison.",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -145,7 +164,22 @@
         "report_page": 211,
         "original_image": "Unavailable. Historical export omits original chat image.",
         "web_rendered": "Two Chromium profiles, 320 CSS pixels, doubled root font size",
-        "android_release": "https://github.com/pradeep5849/Salespunch360/actions/runs/49089195421/job/151001609268"
+        "android_release": "https://github.com/pradeep5849/Salespunch360/actions/runs/49089195421/job/151001609268",
+        "android_rendering": "https://github.com/pradeep5849/Salespunch360/actions/runs/49119188502/job/151096333531"
+      },
+      "final_acceptance": {
+        "scope_satisfied": "API 35 emulator passed login at 320 dp and 1.6× font scale, including keyboard Next, labels, password visibility, Remember me, submit, loading, error and registration. The written original requirements establish scope. The original A001-R01 screenshot remains unavailable for direct comparison.",
+        "recorded_evidence": [
+          "android/app/src/androidTest/java/com/salespunch360/mobile/ui/LoginRenderingTest.kt"
+        ],
+        "passing_cases": [
+          {
+            "file": "android/app/src/androidTest/java/com/salespunch360/mobile/ui/LoginRenderingTest.kt",
+            "case": "narrowLargeTextLoginSupportsKeyboardRevealAndRegistration",
+            "result_source": "https://github.com/pradeep5849/Salespunch360/actions/runs/49119188502/job/151096333531"
+          }
+        ],
+        "merge_commit": "63eff088e188ee333eae072c6efb00622d04d878"
       }
     },
     {
@@ -4589,14 +4623,14 @@
       "id": "A050-F09",
       "scope": "A001–A103",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Desktop and mobile Chromium cover blank and bounded names, duplicate, invalid ledger, pending duplicate prevention, denial, offline, and one successful retry. Mobile safe error mapping passed. Android category recovery is covered by a new release unit test whose job result remains pending.",
+      "acceptance_note": "Desktop and mobile Chromium verify blank and bounded names, duplicate, invalid ledger, denial, offline, retained fields and one successful retry. Android release tests verify editor retention through denial, offline and conflict. Safe mobile domain messages and correlation references are recorded.",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -4630,6 +4664,39 @@
           }
         ],
         "android_release_regression": "android/app/src/test/java/com/salespunch360/mobile/ExpenseCategoryRecoveryTest.kt"
+      },
+      "final_acceptance": {
+        "scope_satisfied": "Desktop and mobile Chromium verify blank and bounded names, duplicate, invalid ledger, denial, offline, retained fields and one successful retry. Android release tests verify editor retention through denial, offline and conflict. Safe mobile domain messages and correlation references are recorded.",
+        "recorded_evidence": [
+          "android/app/src/test/java/com/salespunch360/mobile/ExpenseCategoryRecoveryTest.kt"
+        ],
+        "passing_cases": [
+          {
+            "file": "e2e/a049-a051-expenses.spec.ts",
+            "case": "A050 expense category boundaries and retries retain the draft without duplicate writes",
+            "profiles": [
+              "mobile-chromium",
+              "desktop-chromium"
+            ],
+            "result_source": "post370-expense-category"
+          },
+          {
+            "file": "src/lib/mobile/r2-errors.test.ts",
+            "case": "keeps expense category ledger and duplicate failures actionable",
+            "result_source": "post370-expense-category-api"
+          },
+          {
+            "file": "src/lib/mobile/r2-errors.test.ts",
+            "case": "production-safe mobile failures returns a correlation reference without exposing unexpected details",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          },
+          {
+            "file": "android/app/src/test/java/com/salespunch360/mobile/ExpenseCategoryRecoveryTest.kt",
+            "case": "keepsEditorOpenThroughDenialOfflineAndDomainFailureUntilRetrySucceeds",
+            "result_source": "https://github.com/pradeep5849/Salespunch360/actions/runs/49119188577/job/151096333709"
+          }
+        ],
+        "merge_commit": "63eff088e188ee333eae072c6efb00622d04d878"
       }
     },
     {
@@ -5880,14 +5947,14 @@
       "id": "A053-F02",
       "scope": "A001–A103",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "Retained desktop/mobile scenarios cover schedule creation, editing, pause and reactivation, manual generation, branch authority, review, payment and replay. The focused isolated case verifies a locked payment date leaves no journal or paid date, then four requests on a valid later date post once and preserve the original due date. Android uses the same guarded APIs for schedule and payment actions.",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -5897,7 +5964,51 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "NOT VERIFIED"
       },
-      "acceptance_batch": "expenses"
+      "acceptance_batch": "expenses",
+      "final_acceptance": {
+        "scope_satisfied": "Retained desktop/mobile scenarios cover schedule creation, editing, pause and reactivation, manual generation, branch authority, review, payment and replay. The focused isolated case verifies a locked payment date leaves no journal or paid date, then four requests on a valid later date post once and preserve the original due date. Android uses the same guarded APIs for schedule and payment actions.",
+        "recorded_evidence": [
+          "android/app/src/main/java/com/salespunch360/mobile/ui/account/expense/ExpenseScreen.kt",
+          "src/lib/account/expenses.ts"
+        ],
+        "passing_cases": [
+          {
+            "file": "e2e/a049-a051-expenses.spec.ts",
+            "case": "A053 late recurring payment preserves due date and posts once on actual payment date",
+            "profiles": [
+              "desktop-chromium"
+            ],
+            "result_source": "post370-recurring-lock"
+          },
+          {
+            "file": "e2e/a049-a051-expenses.spec.ts",
+            "case": "A053 recurring schedules retain inputs, reject premature bills and replay the requested occurrence",
+            "profiles": [
+              "desktop-chromium",
+              "mobile-chromium"
+            ],
+            "result_source": "docs/a052-a103/final-test-evidence.json"
+          },
+          {
+            "file": "e2e/a049-a051-expenses.spec.ts",
+            "case": "A053 schedule editing rejects stale changes and preserves original creation retry identity",
+            "profiles": [
+              "desktop-chromium",
+              "mobile-chromium"
+            ],
+            "result_source": "docs/a052-a103/final-test-evidence.json"
+          },
+          {
+            "file": "e2e/a049-a051-expenses.spec.ts",
+            "case": "A053 web payment control posts a late bill while retaining its original due date",
+            "profiles": [
+              "desktop-chromium",
+              "mobile-chromium"
+            ],
+            "result_source": "docs/a052-a103/final-test-evidence.json"
+          }
+        ]
+      }
     },
     {
       "id": "A053-F03",
@@ -6554,14 +6665,14 @@
       "id": "A054-F04",
       "scope": "A001–A103",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "Eight shared inventory routes passed named-control Axe rules, one main landmark and applicable keyboard navigation. The retained adjustment scenario covers named data entry and the resulting stock movement.",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -6571,7 +6682,32 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "NOT VERIFIED"
       },
-      "acceptance_batch": "catalogue-stock"
+      "acceptance_batch": "catalogue-stock",
+      "final_acceptance": {
+        "scope_satisfied": "Eight shared inventory routes passed named-control Axe rules, one main landmark and applicable keyboard navigation. The retained adjustment scenario covers named data entry and the resulting stock movement.",
+        "recorded_evidence": [
+          "src/app/workspace/account/inventory/[section]/page.tsx"
+        ],
+        "passing_cases": [
+          {
+            "file": "e2e/a049-a051-expenses.spec.ts",
+            "case": "A054 shared inventory sections expose named keyboard controls inside one main landmark",
+            "profiles": [
+              "mobile-chromium"
+            ],
+            "result_source": "post370-inventory-accessible"
+          },
+          {
+            "file": "e2e/a049-a051-expenses.spec.ts",
+            "case": "A054 inventory forms accept React metadata and expose accessible adjustment fields",
+            "profiles": [
+              "desktop-chromium",
+              "mobile-chromium"
+            ],
+            "result_source": "docs/a052-a103/final-test-evidence.json"
+          }
+        ]
+      }
     },
     {
       "id": "A054-F05",
@@ -6905,14 +7041,14 @@
       "id": "A056-F01",
       "scope": "A001–A103",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "A 320 CSS pixel Chromium scenario verifies the inventory tabs, selected category, Back, Settings, centered Add, and keyboard dismissal. Native rendered evidence remains open. Categories and Units now use the same scrollable native tab control. Its large-text selection and navigation test is awaiting the instrumented result.",
+      "acceptance_note": "Items tabs, active Categories state, Back, Settings and Add appear at narrow mobile Web width. Android passes its real shared tabs with Categories selected, including narrow large text and destinations. The Categories screen retains Back, Settings and centered Add.",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -6936,6 +7072,28 @@
         ],
         "native_screen": "android/app/src/main/java/com/salespunch360/mobile/ui/account/inventory/ItemManagementScreens.kt",
         "native_tabs_case": "android/app/src/androidTest/java/com/salespunch360/mobile/ui/InventoryTabsRenderingTest.kt"
+      },
+      "final_acceptance": {
+        "scope_satisfied": "Items tabs, active Categories state, Back, Settings and Add appear at narrow mobile Web width. Android passes its real shared tabs with Categories selected, including narrow large text and destinations. The Categories screen retains Back, Settings and centered Add.",
+        "recorded_evidence": [
+          "android/app/src/main/java/com/salespunch360/mobile/ui/account/inventory/ItemManagementScreens.kt"
+        ],
+        "passing_cases": [
+          {
+            "file": "e2e/a049-a051-expenses.spec.ts",
+            "case": "A056 and A062 inventory tabs, back links and dialogs remain usable at 320 CSS pixels",
+            "profiles": [
+              "mobile-chromium"
+            ],
+            "result_source": "post368-catalogue-navigation"
+          },
+          {
+            "file": "android/app/src/androidTest/java/com/salespunch360/mobile/ui/InventoryTabsRenderingTest.kt",
+            "case": "tabsExposeSelectedStateAndAllDestinationsAtNarrowLargeText",
+            "result_source": "https://github.com/pradeep5849/Salespunch360/actions/runs/49119188502/job/151096333531"
+          }
+        ],
+        "merge_commit": "63eff088e188ee333eae072c6efb00622d04d878"
       }
     },
     {
@@ -8719,14 +8877,14 @@
       "id": "A062-F07",
       "scope": "A001–A103",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "A 320 CSS pixel Chromium scenario verifies the inventory tabs, selected category, Back, Settings, centered Add, and keyboard dismissal. Native rendered evidence remains open. Categories and Units now use the same scrollable native tab control. Its large-text selection and navigation test is awaiting the instrumented result.",
+      "acceptance_note": "The shared Units tabs pass narrow large-text Android selection and navigation. Browser cases cover tab destinations, keyboard dismissal, named controls, accessible editing and long catalogue retrieval.",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -8750,6 +8908,36 @@
         ],
         "native_screen": "android/app/src/main/java/com/salespunch360/mobile/ui/account/inventory/ItemManagementScreens.kt",
         "native_tabs_case": "android/app/src/androidTest/java/com/salespunch360/mobile/ui/InventoryTabsRenderingTest.kt"
+      },
+      "final_acceptance": {
+        "scope_satisfied": "The shared Units tabs pass narrow large-text Android selection and navigation. Browser cases cover tab destinations, keyboard dismissal, named controls, accessible editing and long catalogue retrieval.",
+        "recorded_evidence": [
+          "android/app/src/main/java/com/salespunch360/mobile/ui/account/inventory/ItemManagementScreens.kt"
+        ],
+        "passing_cases": [
+          {
+            "file": "e2e/a049-a051-expenses.spec.ts",
+            "case": "A056 and A062 inventory tabs, back links and dialogs remain usable at 320 CSS pixels",
+            "profiles": [
+              "mobile-chromium"
+            ],
+            "result_source": "post368-catalogue-navigation"
+          },
+          {
+            "file": "android/app/src/androidTest/java/com/salespunch360/mobile/ui/InventoryTabsRenderingTest.kt",
+            "case": "tabsExposeSelectedStateAndAllDestinationsAtNarrowLargeText",
+            "result_source": "https://github.com/pradeep5849/Salespunch360/actions/runs/49119188502/job/151096333531"
+          },
+          {
+            "file": "e2e/a049-a051-expenses.spec.ts",
+            "case": "A055 A056 A060 A062 retain late catalogue records, counts and company boundaries",
+            "profiles": [
+              "desktop-chromium"
+            ],
+            "result_source": "post358-catalogue"
+          }
+        ],
+        "merge_commit": "63eff088e188ee333eae072c6efb00622d04d878"
       }
     },
     {
@@ -11629,14 +11817,14 @@
       "id": "A071-F07",
       "scope": "A001–A103",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Retained desktop and mobile Chromium results cover groups, count, navigation, empty state, enlarged font, long names and dates. Added the equivalent native viewport and font-scale case for grouped rows, click, balance, date and empty state. Native rendered result remains pending.",
+      "acceptance_note": "Native and browser results cover populated and empty grouped rows, long names, date and balance display, enlarged text and row navigation. The shared native panel passes rendering at 320 dp and 1.6× font scale.",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -11660,6 +11848,29 @@
           }
         ],
         "native_test": "android/app/src/androidTest/java/com/salespunch360/mobile/ui/PartyHomeRenderingTest.kt"
+      },
+      "final_acceptance": {
+        "scope_satisfied": "Native and browser results cover populated and empty grouped rows, long names, date and balance display, enlarged text and row navigation. The shared native panel passes rendering at 320 dp and 1.6× font scale.",
+        "recorded_evidence": [
+          "android/app/src/androidTest/java/com/salespunch360/mobile/ui/PartyHomeRenderingTest.kt"
+        ],
+        "passing_cases": [
+          {
+            "file": "e2e/a090-settings.spec.ts",
+            "case": "A071 Party Home groups rows and preserves long names, dates, scope and empty state",
+            "profiles": [
+              "desktop-chromium",
+              "mobile-chromium"
+            ],
+            "result_source": "docs/a052-a103/final-test-evidence.json"
+          },
+          {
+            "file": "android/app/src/androidTest/java/com/salespunch360/mobile/ui/PartyHomeRenderingTest.kt",
+            "case": "groupsPartyRowsWithLongNamesAndHandlesEmptyResults",
+            "result_source": "https://github.com/pradeep5849/Salespunch360/actions/runs/49119188502/job/151096333531"
+          }
+        ],
+        "merge_commit": "63eff088e188ee333eae072c6efb00622d04d878"
       }
     },
     {

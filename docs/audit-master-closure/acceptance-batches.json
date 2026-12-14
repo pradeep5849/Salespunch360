@@ -33,7 +33,7 @@
             "Android code/API",
             "Installed interaction candidate"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A001-F05",
@@ -89,8 +89,8 @@
         }
       ],
       "acceptance_counts": {
-        "ACCEPTANCE EVIDENCE PENDING": 2,
-        "COMPLETE — VERIFIED": 6,
+        "ACCEPTANCE EVIDENCE PENDING": 1,
+        "COMPLETE — VERIFIED": 7,
         "DEVICE CERTIFICATION DEFERRED": 1
       }
     },
@@ -674,7 +674,7 @@
         {
           "id": "A071-F07",
           "criteria_review_dimensions": [],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A109-F01",
@@ -771,8 +771,8 @@
         }
       ],
       "acceptance_counts": {
-        "COMPLETE — VERIFIED": 20,
-        "ACCEPTANCE EVIDENCE PENDING": 7
+        "COMPLETE — VERIFIED": 21,
+        "ACCEPTANCE EVIDENCE PENDING": 6
       }
     },
     {
@@ -901,7 +901,7 @@
           "criteria_review_dimensions": [
             "Data and API"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A050-F10",
@@ -1078,7 +1078,7 @@
             "Android code/API",
             "Permissions and scope"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A053-F03",
@@ -1190,8 +1190,8 @@
         }
       ],
       "acceptance_counts": {
-        "COMPLETE — VERIFIED": 43,
-        "ACCEPTANCE EVIDENCE PENDING": 9
+        "COMPLETE — VERIFIED": 45,
+        "ACCEPTANCE EVIDENCE PENDING": 7
       }
     },
     {
@@ -1240,7 +1240,7 @@
           "criteria_review_dimensions": [
             "Web"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A054-F05",
@@ -1291,7 +1291,7 @@
             "Web",
             "Android code/API"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A056-F02",
@@ -1575,7 +1575,7 @@
           "criteria_review_dimensions": [
             "Web"
           ],
-          "acceptance_status": "ACCEPTANCE EVIDENCE PENDING"
+          "acceptance_status": "COMPLETE — VERIFIED"
         },
         {
           "id": "A063-F01",
@@ -1636,8 +1636,8 @@
         }
       ],
       "acceptance_counts": {
-        "COMPLETE — VERIFIED": 48,
-        "ACCEPTANCE EVIDENCE PENDING": 9
+        "COMPLETE — VERIFIED": 51,
+        "ACCEPTANCE EVIDENCE PENDING": 6
       }
     },
     {
@@ -3903,8 +3903,8 @@
     }
   ],
   "outcomes": {
-    "ACCEPTANCE EVIDENCE PENDING": 38,
-    "COMPLETE — VERIFIED": 426,
+    "ACCEPTANCE EVIDENCE PENDING": 31,
+    "COMPLETE — VERIFIED": 433,
     "DEVICE CERTIFICATION DEFERRED": 2
   },
   "validation_runs": {
@@ -5222,6 +5222,40 @@
             "desktop-chromium"
           ],
           "result_source": "post370-item-draft"
+        }
+      ],
+      "runner_output": "final-regression.md"
+    },
+    "post370-inventory-accessible": {
+      "application_base": "63eff088e188ee333eae072c6efb00622d04d878",
+      "source": "Chromium with localhost PostgreSQL",
+      "passed": 1,
+      "failed": 0,
+      "passing_scenarios": [
+        {
+          "file": "e2e/a049-a051-expenses.spec.ts",
+          "case": "A054 shared inventory sections expose named keyboard controls inside one main landmark",
+          "profiles": [
+            "mobile-chromium"
+          ],
+          "result_source": "post370-inventory-accessible"
+        }
+      ],
+      "runner_output": "final-regression.md"
+    },
+    "post370-recurring-lock": {
+      "application_base": "63eff088e188ee333eae072c6efb00622d04d878",
+      "source": "Chromium with localhost PostgreSQL",
+      "passed": 1,
+      "failed": 0,
+      "passing_scenarios": [
+        {
+          "file": "e2e/a049-a051-expenses.spec.ts",
+          "case": "A053 late recurring payment preserves due date and posts once on actual payment date",
+          "profiles": [
+            "desktop-chromium"
+          ],
+          "result_source": "post370-recurring-lock"
         }
       ],
       "runner_output": "final-regression.md"
