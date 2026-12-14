@@ -20,11 +20,14 @@ class DocumentSharingTest {
     @Test
     fun preparesPrivateOriginalPdfAndRenderablePngForTheShareChooser() = runBlocking {
         val context = ApplicationProvider.getApplicationContext<Context>()
-        val bytes = PdfDocument().use { document ->
+        val document = PdfDocument()
+        val bytes = try {
             val page = document.startPage(PdfDocument.PageInfo.Builder(200, 120, 1).create())
             page.canvas.drawRect(10f, 10f, 100f, 50f, Paint().also { it.color = Color.BLACK })
             document.finishPage(page)
             ByteArrayOutputStream().also(document::writeTo).toByteArray()
+        } finally {
+            document.close()
         }
         val pdf = prepareDocumentShare(context, "INV-71", bytes, images = false).single()
         val image = prepareDocumentShare(context, "INV-71", bytes, images = true).single()
