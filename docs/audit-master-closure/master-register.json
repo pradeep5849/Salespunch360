@@ -4,8 +4,8 @@
   "original_pages": 242,
   "findings": 601,
   "authoritative_current_counts": {
-    "ACCEPTANCE EVIDENCE PENDING": 31,
-    "COMPLETE — VERIFIED": 550,
+    "ACCEPTANCE EVIDENCE PENDING": 23,
+    "COMPLETE — VERIFIED": 558,
     "DEVICE CERTIFICATION DEFERRED": 11,
     "IMPLEMENTATION INCOMPLETE": 1,
     "SUPERSEDED": 4,
@@ -5209,14 +5209,14 @@
       "id": "A051-F14",
       "scope": "A001–A103",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "Android restricts scheduling to saved office/project expenses. The mobile API fixture verifies expense failure does not create schedules, an income-category schedule is rejected without affecting the saved draft, and the corrected expense schedule replays without posting.",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -5226,7 +5226,33 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "NOT VERIFIED"
       },
-      "acceptance_batch": "expenses"
+      "acceptance_batch": "expenses",
+      "final_acceptance": {
+        "scope_satisfied": "Android restricts scheduling to saved office/project expenses. The mobile API fixture verifies expense failure does not create schedules, an income-category schedule is rejected without affecting the saved draft, and the corrected expense schedule replays without posting.",
+        "recorded_evidence": [
+          "android/app/src/main/java/com/salespunch360/mobile/ui/account/expense/ExpenseScreen.kt",
+          "src/lib/account/expenses.ts"
+        ],
+        "passing_cases": [
+          {
+            "file": "e2e/a049-a051-expenses.spec.ts",
+            "case": "A051 Other Income and future expense schedules have separate authoritative outcomes",
+            "profiles": [
+              "mobile-chromium"
+            ],
+            "result_source": "post375-targets"
+          },
+          {
+            "file": "e2e/a049-a051-expenses.spec.ts",
+            "case": "A053 recurring schedules retain inputs, reject premature bills and replay the requested occurrence",
+            "profiles": [
+              "desktop-chromium",
+              "mobile-chromium"
+            ],
+            "result_source": "docs/a052-a103/final-test-evidence.json"
+          }
+        ]
+      }
     },
     {
       "id": "A052-F01",
@@ -6642,14 +6668,14 @@
       "id": "A054-F03",
       "scope": "A001–A103",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "Retained Web and mobile API cases cover warehouse setup/deactivation, batch manufacture/expiry, serial expiry, tracked products and denial. Customer price cases cover effective dates, direct API persistence and assignment scope. Android editors supply the same fields to the guarded shared services.",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -6659,7 +6685,42 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "NOT VERIFIED"
       },
-      "acceptance_batch": "catalogue-stock"
+      "acceptance_batch": "catalogue-stock",
+      "final_acceptance": {
+        "scope_satisfied": "Retained Web and mobile API cases cover warehouse setup/deactivation, batch manufacture/expiry, serial expiry, tracked products and denial. Customer price cases cover effective dates, direct API persistence and assignment scope. Android editors supply the same fields to the guarded shared services.",
+        "recorded_evidence": [
+          "android/app/src/main/java/com/salespunch360/mobile/ui/account/inventory/InventoryScreen.kt"
+        ],
+        "passing_cases": [
+          {
+            "file": "e2e/a049-a051-expenses.spec.ts",
+            "case": "A054 native warehouse and product editors persist tracking metadata and deny unauthorized writes",
+            "profiles": [
+              "desktop-chromium",
+              "mobile-chromium"
+            ],
+            "result_source": "docs/a052-a103/final-test-evidence.json"
+          },
+          {
+            "file": "e2e/a049-a051-expenses.spec.ts",
+            "case": "A057 price switches enforce web controls, direct API and assigned customer scope",
+            "profiles": [
+              "desktop-chromium",
+              "mobile-chromium"
+            ],
+            "result_source": "docs/a052-a103/final-test-evidence.json"
+          },
+          {
+            "file": "e2e/a090-settings.spec.ts",
+            "case": "A057 Customer Price is separate from Retail and respects active dates",
+            "profiles": [
+              "desktop-chromium",
+              "mobile-chromium"
+            ],
+            "result_source": "docs/a052-a103/final-test-evidence.json"
+          }
+        ]
+      }
     },
     {
       "id": "A054-F04",
@@ -8075,14 +8136,14 @@
       "id": "A060-F04",
       "scope": "A001–A103",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "Existing browser evidence covers cancel and failed share. A focused mobile browser case verifies the exact name, code and formatted price, successful share, copy fallback, denied clipboard and an unchanged item. The Android chooser uses the same displayed fields and handles a failed handoff.",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -8092,7 +8153,33 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "NOT VERIFIED"
       },
-      "acceptance_batch": "catalogue-stock"
+      "acceptance_batch": "catalogue-stock",
+      "final_acceptance": {
+        "scope_satisfied": "Existing browser evidence covers cancel and failed share. A focused mobile browser case verifies the exact name, code and formatted price, successful share, copy fallback, denied clipboard and an unchanged item. The Android chooser uses the same displayed fields and handles a failed handoff.",
+        "recorded_evidence": [
+          "src/components/account/items-screen.tsx",
+          "android/app/src/main/java/com/salespunch360/mobile/ui/account/inventory/AccountItemsScreen.kt"
+        ],
+        "passing_cases": [
+          {
+            "file": "e2e/a049-a051-expenses.spec.ts",
+            "case": "A060 item share sends only the displayed item details and handles clipboard fallback",
+            "profiles": [
+              "mobile-chromium"
+            ],
+            "result_source": "post375-targets"
+          },
+          {
+            "file": "e2e/a049-a051-expenses.spec.ts",
+            "case": "A060 item sheets contain keyboard focus and recover from share failures",
+            "profiles": [
+              "desktop-chromium",
+              "mobile-chromium"
+            ],
+            "result_source": "docs/a052-a103/final-test-evidence.json"
+          }
+        ]
+      }
     },
     {
       "id": "A060-F05",
@@ -14602,14 +14689,14 @@
       "id": "A086-F06",
       "scope": "A001–A103",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "Retained desktop/mobile cases verify the shared editor restores the selected invoice snapshots, safely corrects/deletes the saved transaction, and preserves shipping, cash references and source identity through Android API and retry. Isolated service tests cover role, company and branch authority.",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -14619,7 +14706,57 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "NOT VERIFIED"
       },
-      "acceptance_batch": "quotation-commerce"
+      "acceptance_batch": "quotation-commerce",
+      "final_acceptance": {
+        "scope_satisfied": "Retained desktop/mobile cases verify the shared editor restores the selected invoice snapshots, safely corrects/deletes the saved transaction, and preserves shipping, cash references and source identity through Android API and retry. Isolated service tests cover role, company and branch authority.",
+        "recorded_evidence": [
+          "src/app/workspace/account/sales/[id]/edit/page.tsx",
+          "android/app/src/main/java/com/salespunch360/mobile/AccountSalesViewModel.kt"
+        ],
+        "passing_cases": [
+          {
+            "file": "e2e/a090-settings.spec.ts",
+            "case": "A086 shared Add Sale form restores invoice snapshots and saves edits or deletes atomically",
+            "profiles": [
+              "desktop-chromium",
+              "mobile-chromium"
+            ],
+            "result_source": "docs/a052-a103/final-test-evidence.json"
+          },
+          {
+            "file": "e2e/a090-settings.spec.ts",
+            "case": "A086 shipping address snapshots survive party changes native edits and print settings",
+            "profiles": [
+              "desktop-chromium",
+              "mobile-chromium"
+            ],
+            "result_source": "docs/a052-a103/final-test-evidence.json"
+          },
+          {
+            "file": "e2e/a090-settings.spec.ts",
+            "case": "A086 A087 private Sale files save once after lost response and remain available on Web and native APIs",
+            "profiles": [
+              "desktop-chromium",
+              "mobile-chromium"
+            ],
+            "result_source": "docs/a052-a103/final-test-evidence.json"
+          },
+          {
+            "file": "e2e/a090-settings.spec.ts",
+            "case": "A086 A087 payment references survive Cash Sale save detail edit and native retries",
+            "profiles": [
+              "desktop-chromium",
+              "mobile-chromium"
+            ],
+            "result_source": "docs/a052-a103/final-test-evidence.json"
+          },
+          {
+            "file": "src/lib/account/sale-attachments.integration.test.ts",
+            "case": "A086/A087 private Sale attachments commit boundary denies foreign company, unassigned branch and missing permissions before storage",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          }
+        ]
+      }
     },
     {
       "id": "A086-F07",
@@ -14699,14 +14836,14 @@
       "id": "A087-F02",
       "scope": "A001–A103",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
       "historical_evidence": [
         "docs/production-readiness/a001-a103-verification-register.json"
       ],
-      "acceptance_note": "Compare exact original criteria with current source and named case evidence; execute missing cases or record a specific capability/authorization blocker.",
+      "acceptance_note": "Retained desktop/mobile cases verify Sale details, edit navigation, authorized PDF/image sharing, denied sharing, cancelled display and retained payment and attachment detail via Web and native APIs. The native detail and edit routing retain scoped server authority.",
       "recorded_detail": "Current automated and source evidence retained. Full original device/reference/production acceptance not established.",
       "retained_evidence_limits": [
         "Source and merged work are traceable, but this read-only review does not independently establish every original acceptance requirement across all applicable runtime platforms.",
@@ -14716,7 +14853,57 @@
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "NOT VERIFIED"
       },
-      "acceptance_batch": "quotation-commerce"
+      "acceptance_batch": "quotation-commerce",
+      "final_acceptance": {
+        "scope_satisfied": "Retained desktop/mobile cases verify Sale details, edit navigation, authorized PDF/image sharing, denied sharing, cancelled display and retained payment and attachment detail via Web and native APIs. The native detail and edit routing retain scoped server authority.",
+        "recorded_evidence": [
+          "src/app/workspace/account/sales/[id]/sale-detail-toolbar.tsx",
+          "android/app/src/main/java/com/salespunch360/mobile/ui/account/sales/SalesDocumentDetail.kt"
+        ],
+        "passing_cases": [
+          {
+            "file": "e2e/a090-settings.spec.ts",
+            "case": "A087 cancelled Sale Details shows status instead of an unpaid invoice balance",
+            "profiles": [
+              "desktop-chromium",
+              "mobile-chromium"
+            ],
+            "result_source": "docs/a052-a103/final-test-evidence.json"
+          },
+          {
+            "file": "e2e/a090-settings.spec.ts",
+            "case": "A086 shared Add Sale form restores invoice snapshots and saves edits or deletes atomically",
+            "profiles": [
+              "desktop-chromium",
+              "mobile-chromium"
+            ],
+            "result_source": "docs/a052-a103/final-test-evidence.json"
+          },
+          {
+            "file": "e2e/a090-settings.spec.ts",
+            "case": "A086 A087 private Sale files save once after lost response and remain available on Web and native APIs",
+            "profiles": [
+              "desktop-chromium",
+              "mobile-chromium"
+            ],
+            "result_source": "docs/a052-a103/final-test-evidence.json"
+          },
+          {
+            "file": "e2e/a090-settings.spec.ts",
+            "case": "A086 A087 payment references survive Cash Sale save detail edit and native retries",
+            "profiles": [
+              "desktop-chromium",
+              "mobile-chromium"
+            ],
+            "result_source": "docs/a052-a103/final-test-evidence.json"
+          },
+          {
+            "file": "src/lib/account/sale-attachments.integration.test.ts",
+            "case": "A086/A087 private Sale attachments commit boundary denies foreign company, unassigned branch and missing permissions before storage",
+            "result_source": "docs/full-inventory-sql-followup/case-evidence-register.json"
+          }
+        ]
+      }
     },
     {
       "id": "A087-F03",
@@ -16319,7 +16506,7 @@
       "id": "A108-F07",
       "scope": "A104–A117",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/a108/audit-register.json"
       ],
@@ -16327,19 +16514,36 @@
         "docs/a104-a117-implementation/register.json",
         "docs/full-audit-2026-12-05/a104-a117-acceptance-review.json"
       ],
-      "acceptance_note": "Historical implementation retained. Associated current tests and original browser cases support bounded behavior only; no blanket upgrade of all UI/device/provider/role criteria.",
+      "acceptance_note": "Two browser profiles prepared an independent payment without copying evidence or posting another settlement. The saved receipt PDF is downloadable through the scoped print path. The app uses the shared private document preparation and share flow.",
       "recorded_detail": "Individual acceptance still needs evidence against its original criteria.",
       "evidence_reconciliation": {
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "IMPLEMENTED_PENDING_FINAL_VALIDATION"
       },
-      "acceptance_batch": "quotation-commerce"
+      "acceptance_batch": "quotation-commerce",
+      "final_acceptance": {
+        "scope_satisfied": "Two browser profiles prepared an independent payment without copying evidence or posting another settlement. The saved receipt PDF is downloadable through the scoped print path. The app uses the shared private document preparation and share flow.",
+        "recorded_evidence": [
+          "src/app/workspace/account/settlements/[id]/page.tsx"
+        ],
+        "passing_cases": [
+          {
+            "file": "e2e/a104-a117-review.spec.ts",
+            "case": "A108 payment evidence, styled preview and duplicate preparation preserve the saved receipt",
+            "profiles": [
+              "mobile-chromium",
+              "desktop-chromium"
+            ],
+            "result_source": "post375-receipt"
+          }
+        ]
+      }
     },
     {
       "id": "A108-F08",
       "scope": "A104–A117",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/a108/audit-register.json"
       ],
@@ -16347,13 +16551,30 @@
         "docs/a104-a117-implementation/register.json",
         "docs/full-audit-2026-12-05/a104-a117-acceptance-review.json"
       ],
-      "acceptance_note": "Historical implementation retained. Associated current tests and original browser cases support bounded behavior only; no blanket upgrade of all UI/device/provider/role criteria.",
+      "acceptance_note": "The saved receipt preview applies temporary theme and colour, resets company defaults, produces the authorized PDF and returns to the prior payment. Both profiles verify unchanged settlement and journal counts. Native payment details use the shared print actions.",
       "recorded_detail": "Individual acceptance still needs evidence against its original criteria.",
       "evidence_reconciliation": {
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "IMPLEMENTED_PENDING_FINAL_VALIDATION"
       },
-      "acceptance_batch": "quotation-commerce"
+      "acceptance_batch": "quotation-commerce",
+      "final_acceptance": {
+        "scope_satisfied": "The saved receipt preview applies temporary theme and colour, resets company defaults, produces the authorized PDF and returns to the prior payment. Both profiles verify unchanged settlement and journal counts. Native payment details use the shared print actions.",
+        "recorded_evidence": [
+          "src/components/account/payment-preview.tsx"
+        ],
+        "passing_cases": [
+          {
+            "file": "e2e/a104-a117-review.spec.ts",
+            "case": "A108 payment evidence, styled preview and duplicate preparation preserve the saved receipt",
+            "profiles": [
+              "mobile-chromium",
+              "desktop-chromium"
+            ],
+            "result_source": "post375-receipt"
+          }
+        ]
+      }
     },
     {
       "id": "A109-F01",
@@ -16691,7 +16912,7 @@
       "id": "A110-F05",
       "scope": "A104–A117",
       "original_disposition": "ACCEPTANCE_PENDING",
-      "status": "ACCEPTANCE EVIDENCE PENDING",
+      "status": "COMPLETE — VERIFIED",
       "criteria_sources": [
         "docs/a110/audit-register.json"
       ],
@@ -16699,13 +16920,30 @@
         "docs/a104-a117-implementation/register.json",
         "docs/full-audit-2026-12-05/a104-a117-acceptance-review.json"
       ],
-      "acceptance_note": "Historical implementation retained. Associated current tests and original browser cases support bounded behavior only; no blanket upgrade of all UI/device/provider/role criteria.",
+      "acceptance_note": "The dedicated transaction card opens a keyboard-accessible menu with details, print preview and the shared scoped PDF handoff. Both profiles pass Escape and focus restoration, cancelled sharing and download fallback.",
       "recorded_detail": "Individual acceptance still needs evidence against its original criteria.",
       "evidence_reconciliation": {
         "category": "implemented_missing_evidence",
         "prior_recorded_status": "IMPLEMENTED_PENDING_FINAL_VALIDATION"
       },
-      "acceptance_batch": "account-home"
+      "acceptance_batch": "account-home",
+      "final_acceptance": {
+        "scope_satisfied": "The dedicated transaction card opens a keyboard-accessible menu with details, print preview and the shared scoped PDF handoff. Both profiles pass Escape and focus restoration, cancelled sharing and download fallback.",
+        "recorded_evidence": [
+          "src/app/workspace/account/transactions/transaction-card-actions.tsx"
+        ],
+        "passing_cases": [
+          {
+            "file": "e2e/a104-a117-review.spec.ts",
+            "case": "A110 dedicated card opens its document menu and shares the exact scoped PDF",
+            "profiles": [
+              "mobile-chromium",
+              "desktop-chromium"
+            ],
+            "result_source": "post375-card"
+          }
+        ]
+      }
     },
     {
       "id": "A111-F01",

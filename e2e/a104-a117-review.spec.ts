@@ -343,7 +343,7 @@ test("creating a party preserves the draft and selects its saved identity", asyn
     page.getByText("Party Balance: ₹0.00", { exact: true }),
   ).toBeVisible();
 });
-test("payment billing and private evidence save once and download through scoped authorization", async ({
+test("A108 payment evidence, styled preview and duplicate preparation preserve the saved receipt", async ({
   page,
 }) => {
   await page.goto(
@@ -399,6 +399,50 @@ test("payment billing and private evidence save once and download through scoped
   expect((await response.body()).toString()).toBe("%PDF-1.7\nbrowser evidence");
   expect(await db.accountSettlement.count({ where: { companyId } })).toBe(1);
   expect(await db.paymentAttachment.count({ where: { companyId } })).toBe(1);
+
+  const sourcePath = new URL(page.url()).pathname;
+  const journalCount = await db.journalEntry.count({ where: { companyId } });
+  await page
+    .getByRole("link", { name: "Print / Preview / Share", exact: true })
+    .click();
+  const preview = page.getByRole("region", { name: "Payment receipt preview" });
+  await expect(preview).toBeVisible();
+  await preview.getByLabel("Theme").selectOption("MODERN");
+  await preview.getByLabel("Colour").fill("#3478ab");
+  await expect(preview.locator("iframe")).toHaveAttribute(
+    "src",
+    /theme=MODERN.*color=%233478ab/i,
+  );
+  await preview
+    .getByRole("button", { name: "Use company appearance defaults" })
+    .click();
+  await expect(preview.getByLabel("Theme")).toHaveValue("");
+  const file = await page.request.get(
+    (await preview
+      .getByRole("link", { name: "Save PDF" })
+      .getAttribute("href"))!,
+  );
+  expect(file.status()).toBe(200);
+  expect((await file.body()).subarray(0, 4).toString()).toBe("%PDF");
+  await preview
+    .getByRole("link", { name: "Close preview", exact: true })
+    .click();
+  await expect(page).toHaveURL(new RegExp(sourcePath + "$"));
+
+  await page
+    .getByRole("link", { name: "Duplicate payment", exact: true })
+    .click();
+  await expect(page).toHaveURL(/duplicateId=/);
+  await expect(page.getByLabel("Received", { exact: true })).toHaveValue(
+    /100(?:\.00)?/,
+  );
+  await expect(
+    page.getByLabel("Attachment", { exact: false }),
+  ).toHaveJSProperty("value", "");
+  expect(await db.accountSettlement.count({ where: { companyId } })).toBe(1);
+  expect(await db.journalEntry.count({ where: { companyId } })).toBe(
+    journalCount,
+  );
 });
 
 test("an interrupted receipt response retries the same cash movement and evidence", async ({
@@ -508,5 +552,64 @@ test("Save and New clears receipt and files only after one confirmed posting", a
   ).toBe(0);
   expect(await db.accountSettlement.count({ where: { companyId } })).toBe(
     before + 1,
+  );
+});
+
+test("A110 dedicated card opens its document menu and shares the exact scoped PDF", async ({
+  page,
+}) => {
+  const invoice = await db.commercialDocument.findFirstOrThrow({
+    where: { companyId, type: "SALES_INVOICE", status: "POSTED" },
+  });
+  await page.goto("/workspace/account/transactions?type=SALES_INVOICE");
+  const card = page
+    .getByRole("article")
+    .filter({ hasText: invoice.documentNumber });
+  const more = card.getByRole("button", { name: "More", exact: true });
+  const menu = page.getByRole("dialog", { name: "More transaction actions" });
+  await more.focus();
+  await page.keyboard.press("Enter");
+  await expect(menu).toBeVisible();
+  await expect(
+    menu.getByRole("link", { name: "View details" }),
+  ).toHaveAttribute("href", `/workspace/account/transactions/${invoice.id}`);
+  await expect(
+    menu.getByRole("link", { name: "Print / Preview" }),
+  ).toHaveAttribute(
+    "href",
+    `/workspace/account/transactions/${invoice.id}/preview`,
+  );
+  await page.keyboard.press("Escape");
+  await expect(menu).not.toBeVisible();
+  await expect(more).toBeFocused();
+
+  await page.evaluate(() => {
+    Object.defineProperty(navigator, "canShare", {
+      configurable: true,
+      value: () => true,
+    });
+    Object.defineProperty(navigator, "share", {
+      configurable: true,
+      value: async () => {
+        throw new DOMException("Fixture cancellation", "AbortError");
+      },
+    });
+  });
+  await more.click();
+  await menu.getByRole("button", { name: "Share as PDF" }).click();
+  await expect(card.getByRole("status")).toContainText("Sharing cancelled.");
+  await page.evaluate(() => {
+    Object.defineProperty(navigator, "canShare", {
+      configurable: true,
+      value: () => false,
+    });
+  });
+  const downloaded = page.waitForEvent("download");
+  await card.getByRole("button", { name: "Share PDF", exact: true }).click();
+  expect((await downloaded).suggestedFilename()).toBe(
+    `${invoice.documentNumber.replace(/[^A-Za-z0-9._ -]/g, "_")}.pdf`,
+  );
+  await expect(card.getByRole("status")).toContainText(
+    "PDF downloaded for sharing.",
   );
 });

@@ -1110,6 +1110,90 @@ test("Other Income category eligibility, posting, reversal and direct tax valida
   ).toContainText("0.00");
 });
 
+test("A051 Other Income and future expense schedules have separate authoritative outcomes", async ({
+  request,
+}) => {
+  const login = await request.post("/api/v1/mobile/auth/login", {
+    data: {
+      identifier: email,
+      password,
+      deviceId: randomUUID(),
+      deviceName: "Recurrence separation fixture",
+    },
+  });
+  expect(login.status()).toBe(200);
+  const headers = {
+    authorization: `Bearer ${(await login.json()).accessToken}`,
+  };
+  const payload = {
+    requestKey: randomUUID(),
+    branchId,
+    categoryId: incomeCategory,
+    moneyAccountId: moneyId,
+    type: "OTHER_INCOME",
+    transactionDate: "2026-10-09",
+    taxableAmount: "25",
+  };
+  const failedIncome = await request.post("/api/v1/mobile/account/expenses", {
+    headers,
+    data: { ...payload, taxableAmount: "0" },
+  });
+  expect(failedIncome.status()).toBe(400);
+  expect(await db.expenseTransaction.count({ where: { companyId } })).toBe(0);
+  expect(
+    await db.recurringExpenseTemplate.count({ where: { companyId } }),
+  ).toBe(0);
+
+  const income = await request.post("/api/v1/mobile/account/expenses", {
+    headers,
+    data: payload,
+  });
+  expect(income.status()).toBe(201);
+  const saved = await income.json();
+  expect(saved.status).toBe("DRAFT");
+  const schedule = {
+    branchId,
+    categoryId: incomeCategory,
+    creationRequestKey: randomUUID(),
+    frequency: "MONTHLY",
+    nextDueDate: "2026-11-09",
+    amount: "25",
+  };
+  const endpoint = "/api/v1/mobile/account/expenses/recurring";
+  const deniedSchedule = await request.post(endpoint, {
+    headers,
+    data: schedule,
+  });
+  expect(deniedSchedule.status()).toBe(400);
+  expect(await deniedSchedule.json()).toMatchObject({
+    error: "EXPENSE_CATEGORY_CLASS_MISMATCH",
+  });
+  expect(
+    await db.recurringExpenseTemplate.count({ where: { companyId } }),
+  ).toBe(0);
+  expect(
+    await db.expenseTransaction.findUniqueOrThrow({ where: { id: saved.id } }),
+  ).toMatchObject({ status: "DRAFT", journalEntryId: null });
+
+  const correctedSchedule = { ...schedule, categoryId: expenseCategory };
+  const valid = await request.post(endpoint, {
+    headers,
+    data: correctedSchedule,
+  });
+  expect(valid.status()).toBe(201);
+  const replay = await request.post(endpoint, {
+    headers,
+    data: correctedSchedule,
+  });
+  expect(replay.status()).toBe(201);
+  expect((await replay.json()).id).toBe((await valid.json()).id);
+  expect(
+    await db.recurringExpenseTemplate.count({ where: { companyId } }),
+  ).toBe(1);
+  expect(await db.expenseTransaction.count({ where: { companyId } })).toBe(1);
+  expect(await db.journalEntry.count({ where: { companyId } })).toBe(0);
+});
+
 test("A053 recurring schedules retain inputs, reject premature bills and replay the requested occurrence", async ({
   page,
   request,
@@ -2871,6 +2955,87 @@ test("A060 item sheets contain keyboard focus and recover from share failures", 
   ).toEqual([]);
   await page.keyboard.press("Escape");
   await expect(more).toBeFocused();
+});
+
+test("A060 item share sends only the displayed item details and handles clipboard fallback", async ({
+  page,
+}) => {
+  const item = await db.accountProduct.create({
+    data: {
+      companyId,
+      name: "Share fixture item",
+      code: "SHARE-FIXTURE",
+      salePrice: "12.50",
+    },
+  });
+  await page.goto("/sign-in");
+  await page.getByLabel("Email", { exact: true }).fill(email);
+  await page.getByLabel("Password", { exact: true }).fill(password);
+  await page.getByRole("button", { name: "Sign In", exact: true }).click();
+  await expect(page).toHaveURL(/\/workspace\/account/);
+  await page.goto("/workspace/account/inventory");
+  const before = await db.accountProduct.findUniqueOrThrow({
+    where: { id: item.id },
+  });
+  const share = page.getByRole("button", {
+    name: "Share Share fixture item",
+    exact: true,
+  });
+  const captured: ShareData[] = [];
+  await page.exposeFunction("captureItemShare", (payload: ShareData) => {
+    captured.push(payload);
+  });
+  await page.evaluate(() => {
+    const capture = (
+      window as unknown as {
+        captureItemShare: (payload: ShareData) => Promise<void>;
+      }
+    ).captureItemShare;
+    Object.defineProperty(navigator, "share", {
+      configurable: true,
+      value: capture,
+    });
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: {
+        writeText: (text: string) => capture({ text }),
+      },
+    });
+  });
+  await share.click();
+  await expect.poll(() => captured.length).toBe(1);
+  expect(captured[0]).toEqual({
+    title: item.name,
+    text: expect.stringMatching(
+      /^Share fixture item \(SHARE-FIXTURE\) · .*12\.50$/,
+    ),
+  });
+  await page.evaluate(() =>
+    Object.defineProperty(navigator, "share", {
+      configurable: true,
+      value: undefined,
+    }),
+  );
+  await share.click();
+  await expect(page.getByRole("status")).toContainText("Item details copied.");
+  expect(captured[1]).toEqual({ text: captured[0].text });
+  await page.evaluate(() =>
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: {
+        writeText: async () => {
+          throw new DOMException("Denied", "NotAllowedError");
+        },
+      },
+    }),
+  );
+  await share.click();
+  await expect(page.getByRole("status")).toContainText(
+    "Unable to share item details.",
+  );
+  expect(
+    await db.accountProduct.findUniqueOrThrow({ where: { id: item.id } }),
+  ).toEqual(before);
 });
 
 test("A060 Show All opens scoped Products and Services catalogue with matching add controls", async ({
