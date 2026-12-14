@@ -1,8 +1,30 @@
 "use client";
-import { useRef, useState } from "react";
+import { useId, useRef, useState } from "react";
 import { saveChequeAction, searchChequeParties } from "@/app/actions/money";
-import { ActionFeedbackForm, AccountFieldError } from "./action-feedback-form";
+import { ActionFeedbackForm, AccountFieldError, useAccountFieldError } from "./action-feedback-form";
 import { SaveSubmitButton,SavePendingFields } from "./save-feedback";
+function RecordFieldWrap({
+  name,
+  children,
+}: {
+  name: string;
+  children: (props: {
+    "aria-invalid": boolean;
+    "aria-describedby"?: string;
+  }) => React.ReactNode;
+}) {
+  const error = useAccountFieldError(name);
+  const errorId = useId();
+  return (
+    <>
+      {children({
+        "aria-invalid": Boolean(error),
+        "aria-describedby": error ? errorId : undefined,
+      })}
+      <AccountFieldError name={name} id={errorId} />
+    </>
+  );
+}
 export function ChequeRecordForm({
   branches,
   accounts,
@@ -71,31 +93,41 @@ export function ChequeRecordForm({
       </label>
       <label>
         Bank account
-        <select
-          aria-label="Bank account"
-          name="moneyAccountId"
-          required
-          key={branch}
-          defaultValue=""
-        >
-          <option value="">Select bank account</option>
-          {compatible.map((row) => (
-            <option key={row.id} value={row.id}>
-              {row.name}
-            </option>
-          ))}
-        </select>
-        <AccountFieldError name="moneyAccountId" />
+        <RecordFieldWrap name="moneyAccountId">
+          {(a11y) => (
+            <select
+              aria-label="Bank account"
+              name="moneyAccountId"
+              required
+              key={branch}
+              defaultValue=""
+              {...a11y}
+            >
+              <option value="">Select bank account</option>
+              {compatible.map((row) => (
+                <option key={row.id} value={row.id}>
+                  {row.name}
+                </option>
+              ))}
+            </select>
+          )}
+        </RecordFieldWrap>
       </label>
       <label>
         Cheque number
-        <input name="chequeNumber" value={number} onChange={event=>setNumber(event.target.value)} required maxLength={80} />
-        <AccountFieldError name="chequeNumber" />
+        <RecordFieldWrap name="chequeNumber">
+          {(a11y) => (
+            <input name="chequeNumber" value={number} onChange={event=>setNumber(event.target.value)} required maxLength={80} {...a11y} />
+          )}
+        </RecordFieldWrap>
       </label>
       <label>
         Cheque date
-        <input type="date" name="chequeDate" value={date} onChange={event=>setDate(event.target.value)} required />
-        <AccountFieldError name="chequeDate" />
+        <RecordFieldWrap name="chequeDate">
+          {(a11y) => (
+            <input type="date" name="chequeDate" value={date} onChange={event=>setDate(event.target.value)} required {...a11y} />
+          )}
+        </RecordFieldWrap>
       </label>
       <label>
         Direction
@@ -127,20 +159,25 @@ export function ChequeRecordForm({
       {searchError && <p role="alert">{searchError}</p>}
       <label>
         Party
-        <select
-          aria-label="Party"
-          name="partyId"
-          required
-          key={`${branch}:${direction}:${requestKey}`}
-          defaultValue=""
-        >
-          <option value="">Select party</option>
-          {parties.map((row) => (
-            <option key={row.id} value={row.id}>
-              {row.name}
-            </option>
-          ))}
-        </select>
+        <RecordFieldWrap name="partyId">
+          {(a11y) => (
+            <select
+              aria-label="Party"
+              name="partyId"
+              required
+              key={`${branch}:${direction}:${requestKey}`}
+              defaultValue=""
+              {...a11y}
+            >
+              <option value="">Select party</option>
+              {parties.map((row) => (
+                <option key={row.id} value={row.id}>
+                  {row.name}
+                </option>
+              ))}
+            </select>
+          )}
+        </RecordFieldWrap>
       </label>
       {offset > 0 && (
         <button
@@ -158,14 +195,18 @@ export function ChequeRecordForm({
       )}
       <label>
         Amount
-        <input
-          value={amount} onChange={event=>setAmount(event.target.value)}
-          name="amount"
-          inputMode="decimal"
-          required
-          pattern="[0-9]+([.][0-9]{1,2})?"
-        />
-        <AccountFieldError name="amount" />
+        <RecordFieldWrap name="amount">
+          {(a11y) => (
+            <input
+              value={amount} onChange={event=>setAmount(event.target.value)}
+              name="amount"
+              inputMode="decimal"
+              required
+              pattern="[0-9]+([.][0-9]{1,2})?"
+              {...a11y}
+            />
+          )}
+        </RecordFieldWrap>
       </label>
       <p>
         This cheque becomes an advance when closed. Invoice-linked cheques can

@@ -9,6 +9,7 @@ import { ClientMoney, useDisplayPreferences } from "./display-preferences";
 import { useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { AccountIcon } from "./account-icons";
+import { trapDialogFocus } from "./dialog-keyboard";
 type Row = {
   id: string;
   name: string;
@@ -17,6 +18,17 @@ type Row = {
   threshold: string;
   quantity: string;
   value: string;
+};
+
+const LEVEL_LABELS: Record<string, string> = {
+  available: "Available",
+  low: "Low stock",
+  negative: "Negative",
+};
+
+const STATUS_LABELS: Record<string, string> = {
+  true: "Active",
+  false: "Inactive",
 };
 
 export function StockSummary({
@@ -42,9 +54,11 @@ export function StockSummary({
   const [level, setLevel] = useState(initialFilters.level ?? "");
   const [active, setActive] = useState(initialFilters.status ?? "");
   const dialog = useRef<HTMLDialogElement>(null);
+  const filterTrigger = useRef<HTMLButtonElement>(null);
   const [draft, setDraft] = useState({ category: "", level: "", active: "" });
   const [sharing, setSharing] = useState(false),
     [shareMessage, setShareMessage] = useState("");
+  const [moreOpen, setMoreOpen] = useState(false);
   const filtered = useMemo(
     () =>
       rows.filter(
@@ -70,8 +84,13 @@ export function StockSummary({
       ...(active ? { status: active } : {}),
       ...(asOf ? { asOf } : {}),
     }).toString();
-  async function shareReport() {
+  function closeFilterDialog() {
+    dialog.current?.close();
+    filterTrigger.current?.focus();
+  }
+  async function shareReport(channel: "system" | "whatsapp" = "system") {
     if (sharing) return;
+    setMoreOpen(false);
     setSharing(true);
     setShareMessage("");
     try {
@@ -84,7 +103,11 @@ export function StockSummary({
       });
       if (navigator.share && navigator.canShare?.({ files: [file] })) {
         await navigator.share({ files: [file], title: "Stock Summary" });
-        setShareMessage("Report handed to the sharing app.");
+        setShareMessage(
+          channel === "whatsapp"
+            ? "Report handed to the sharing app. Select WhatsApp and confirm sending there."
+            : "Report handed to the sharing app.",
+        );
       } else {
         const url = URL.createObjectURL(file),
           link = document.createElement("a");
@@ -92,7 +115,11 @@ export function StockSummary({
         link.download = file.name;
         link.click();
         setTimeout(() => URL.revokeObjectURL(url), 30000);
-        setShareMessage("PDF downloaded. Attach it to your message manually.");
+        setShareMessage(
+          channel === "whatsapp"
+            ? "PDF downloaded. WhatsApp direct file sharing is unavailable in this browser; attach the downloaded PDF in WhatsApp manually."
+            : "PDF downloaded. Attach it to your message manually.",
+        );
       }
     } catch (error) {
       setShareMessage(
@@ -104,6 +131,30 @@ export function StockSummary({
       setSharing(false);
     }
   }
+  const activeChips: Array<{ key: string; label: string; clear: () => void }> =
+    [
+      ...(category
+        ? [{ key: "category", label: category, clear: () => setCategory("") }]
+        : []),
+      ...(level
+        ? [
+            {
+              key: "level",
+              label: LEVEL_LABELS[level] ?? level,
+              clear: () => setLevel(""),
+            },
+          ]
+        : []),
+      ...(active
+        ? [
+            {
+              key: "status",
+              label: STATUS_LABELS[active] ?? active,
+              clear: () => setActive(""),
+            },
+          ]
+        : []),
+    ];
   return (
     <div className="account-stock-summary">
       <header className="account-stock-header">
@@ -123,9 +174,33 @@ export function StockSummary({
         >
           Excel
         </a>
-        <button type="button" disabled={sharing} onClick={shareReport}>
+        <button type="button" disabled={sharing} onClick={() => void shareReport("system")}>
           {sharing ? "Preparing…" : "Share report"}
         </button>
+        <div className="account-more-menu">
+          <button
+            type="button"
+            aria-label="More stock summary actions"
+            aria-expanded={moreOpen}
+            aria-haspopup="menu"
+            disabled={sharing}
+            onClick={() => setMoreOpen((open) => !open)}
+          >
+            ⋮
+          </button>
+          {moreOpen && (
+            <div role="menu" aria-label="Stock summary share menu">
+              <button
+                type="button"
+                role="menuitem"
+                disabled={sharing}
+                onClick={() => void shareReport("whatsapp")}
+              >
+                Share on WhatsApp
+              </button>
+            </div>
+          )}
+        </div>
       </header>
       {shareMessage && <p role="status">{shareMessage}</p>}
       <div className="account-compact-search">
@@ -164,6 +239,7 @@ export function StockSummary({
         <button>Apply</button>
       </form>
       <button
+        ref={filterTrigger}
         type="button"
         onClick={() => {
           setDraft({ category, level, active });
@@ -176,6 +252,8 @@ export function StockSummary({
         ref={dialog}
         className="items-modal"
         aria-labelledby="stock-filter-title"
+        onKeyDown={trapDialogFocus}
+        onClose={() => filterTrigger.current?.focus()}
       >
         <section className="items-filter-sheet">
           <header>
@@ -183,7 +261,7 @@ export function StockSummary({
             <button
               type="button"
               aria-label="Close stock filters"
-              onClick={() => dialog.current?.close()}
+              onClick={closeFilterDialog}
             >
               ×
             </button>
@@ -201,7 +279,9 @@ export function StockSummary({
             >
               <option value="">All categories</option>
               {categories.map((x) => (
-                <option key={x}>{x}</option>
+                <option key={x} value={x}>
+                  {x}
+                </option>
               ))}
             </select>
             <select
@@ -244,7 +324,7 @@ export function StockSummary({
                 setCategory(draft.category);
                 setLevel(draft.level);
                 setActive(draft.active);
-                dialog.current?.close();
+                closeFilterDialog();
               }}
             >
               Apply filters
@@ -252,21 +332,21 @@ export function StockSummary({
           </footer>
         </section>
       </dialog>
-      <div className="account-filter-chips">
-        {[
-          [category, setCategory],
-          [level, setLevel],
-          [active, setActive],
-        ]
-          .filter((x) => x[0])
-          .map(([value, set], i) => (
+      <div className="account-filter-chips" aria-label="Applied stock filters">
+        {activeChips.length === 0 ? (
+          <span>All categories · All stock levels · All statuses</span>
+        ) : (
+          activeChips.map((chip) => (
             <button
-              key={i}
-              onClick={() => typeof set === "function" && set("")}
+              key={chip.key}
+              type="button"
+              aria-label={`Remove ${chip.label} filter`}
+              onClick={chip.clear}
             >
-              {String(value)} ×
+              {chip.label} ×
             </button>
-          ))}
+          ))
+        )}
       </div>
       <section className="account-stat-grid">
         <article className="account-card">

@@ -1,11 +1,16 @@
 package com.salespunch360.mobile.ui.account.expense
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -16,10 +21,16 @@ import com.salespunch360.mobile.ui.account.accountMoney
 import kotlinx.serialization.json.*
 
 @Composable
-fun ExpenseOverviewScreen(padding:PaddingValues,initialQuery:String,onNavigate:(String)->Unit,vm:ExpenseCategoryViewModel=viewModel()){
+fun ExpenseOverviewScreen(padding:PaddingValues,initialQuery:String,onNavigate:(String)->Unit,onBack:(()->Unit)?=null,vm:ExpenseCategoryViewModel=viewModel()){
  LaunchedEffect(initialQuery){vm.context(initialQuery)}
  val s=vm.state.collectAsStateWithLifecycle().value
  Column(Modifier.fillMaxSize().padding(padding).padding(16.dp),verticalArrangement=Arrangement.spacedBy(10.dp)){
+  if(onBack!=null){
+   Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically){
+    IconButton(onClick=onBack){Icon(Icons.Default.ArrowBack,"Back from expenses")}
+    Text("Expenses",style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.Bold)
+   }
+  }
   Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(12.dp)){
    FilterChip(selected=!s.itemTab,onClick={vm.showItems(false)},label={Text("Categories")})
    FilterChip(selected=s.itemTab,onClick={vm.showItems(true)},label={Text("Items")})
@@ -37,7 +48,16 @@ fun ExpenseOverviewScreen(padding:PaddingValues,initialQuery:String,onNavigate:(
     if(s.itemNextOffset!=null)item{TextButton(vm::loadMoreItems,enabled=!s.loading){Text("Load more items")}}
    }else{
     if(!s.loading&&s.error==null&&s.categories.isEmpty())item{Text("No categories found.")}
-    items(s.categories,key={it.str("id")}){row->val amount=s.summary?.array("categories")?.firstOrNull{it.str("categoryId")==row.str("id")};ListItem(headlineContent={Text(row.str("name"))},supportingContent={if(row["isActive"]?.jsonPrimitive?.booleanOrNull==false)Text("Inactive")},trailingContent={Text(accountMoney(amount?.str("expense")?:"0.00"))})}
+    items(s.categories,key={it.str("id")}){row->
+     val amount=s.summary?.array("categories")?.firstOrNull{it.str("categoryId")==row.str("id")}
+     val querySuffix=if(initialQuery.isBlank())"" else "&$initialQuery"
+     ListItem(
+      headlineContent={Text(row.str("name"))},
+      supportingContent={if(row["isActive"]?.jsonPrimitive?.booleanOrNull==false)Text("Inactive")},
+      trailingContent={Text(accountMoney(amount?.str("expense")?:"0.00"))},
+      modifier=Modifier.clickable{onNavigate("/workspace/account/expenses?view=transactions&categoryId=${row.str("id")}$querySuffix")}
+     )
+    }
    }
   }
   if(!s.loading&&s.error==null&&!s.itemTab)s.summary?.let{totals->
@@ -46,7 +66,11 @@ fun ExpenseOverviewScreen(padding:PaddingValues,initialQuery:String,onNavigate:(
    Text("Posted totals · all history")
    if(totals.str("income").toBigDecimalOrNull()?.signum()?.let{it!=0}==true)Text("Other Income: ${accountMoney(totals.str("income"))}")
   }
-  if(s.canManage&&!s.itemTab)TextButton({onNavigate("/workspace/account/expenses/categories?create=true&$initialQuery")}){Text("＋ Add Expense / Income Category")}
+  if(s.canManage&&!s.itemTab)OutlinedButton(
+   onClick={onNavigate("/workspace/account/expenses/categories?create=true&$initialQuery")},
+   colors=ButtonDefaults.outlinedButtonColors(contentColor=Color(0xFFA43D00)),
+   modifier=Modifier.fillMaxWidth().heightIn(min=48.dp)
+  ){Text("＋ Add Expense / Income Category")}
   if(s.canCreateExpense)Button({onNavigate("/workspace/account/expenses/new?$initialQuery")},modifier=Modifier.fillMaxWidth().heightIn(min=48.dp)){Text("＋ Add Expenses")}
  }
 }

@@ -153,11 +153,12 @@ fun AddItemScreen(
     val expanded=name.isNotBlank()
     if(hsnSearch)AlertDialog(
         onDismissRequest={hsnSearch=false},
-        title={Text("Saved HSN/SAC Codes")},
+        title={Text(if(service)"Saved SAC Codes" else "Saved HSN Codes")},
         text={Column{
             OutlinedTextField(hsnQuery,{hsnQuery=it},label={Text("Search saved codes")})
-            val matches=s.hsnCodes.filter{it.contains(hsnQuery,ignoreCase=true)}
-            if(matches.isEmpty())Text("No saved codes found. You can enter a code manually.")
+            val scopedCodes=(if(service)s.serviceSacCodes else s.productHsnCodes).ifEmpty{s.hsnCodes}
+            val matches=scopedCodes.filter{it.contains(hsnQuery,ignoreCase=true)}
+            if(matches.isEmpty())Text("No saved ${if(service)"SAC" else "HSN"} codes found. You can enter a code manually.")
             LazyColumn(Modifier.heightIn(max=300.dp)){
                 items(matches){code->TextButton(onClick={hsn=code;hsnSearch=false}){Text(code)}}
             }

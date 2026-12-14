@@ -33,6 +33,8 @@ type Props = {
   settings: Record<string, unknown>;
   customFields?: CustomFieldDefinition[];
   hsnCodes?: string[];
+  productHsnCodes?: string[];
+  serviceSacCodes?: string[];
   canManageSettings?: boolean;
 };
 type HelpKey = "OPENING" | "PRICE" | "MIN" | null;
@@ -76,6 +78,8 @@ export function AddItemEditor({
   canManageSettings = false,
   customFields = [],
   hsnCodes = [],
+  productHsnCodes,
+  serviceSacCodes,
   initialKind = "products",
   initialName = "",
 }: Props) {
@@ -132,6 +136,8 @@ export function AddItemEditor({
   const [code, setCode] = useState(""),
     [description, setDescription] = useState(""),
     [hsn, setHsn] = useState(""),
+    [hsnLookupOpen, setHsnLookupOpen] = useState(false),
+    [hsnQuery, setHsnQuery] = useState(""),
     [tab, setTab] = useState<"PRICING" | "STOCK">("PRICING"),
     [salePrice, setSalePrice] = useState(""),
     [mrp, setMrp] = useState(""),
@@ -155,6 +161,15 @@ export function AddItemEditor({
     [minStock, setMinStock] = useState(""),
     [itemLocation, setItemLocation] = useState(""),
     [help, setHelp] = useState<HelpKey>(null);
+  const scopedHsnCodes = useMemo(() => {
+    const base =
+      kind === "services"
+        ? (serviceSacCodes ?? hsnCodes)
+        : (productHsnCodes ?? hsnCodes);
+    return base.filter((entry) =>
+      entry.toLowerCase().includes(hsnQuery.trim().toLowerCase()),
+    );
+  }, [kind, productHsnCodes, serviceSacCodes, hsnCodes, hsnQuery]);
   useEffect(() => {
     if (!drawer) return;
     settingsDialog.current?.showModal();
@@ -457,9 +472,21 @@ export function AddItemEditor({
                       <option key={code} value={code} />
                     ))}
                   </datalist>
-                  <span className="field-icon" aria-hidden>
+                  <button
+                    type="button"
+                    className="field-icon"
+                    aria-label={
+                      kind === "services"
+                        ? "Search saved SAC codes"
+                        : "Search saved HSN codes"
+                    }
+                    onClick={() => {
+                      setHsnQuery("");
+                      setHsnLookupOpen(true);
+                    }}
+                  >
                     ⌕
-                  </span>
+                  </button>
                 </div>
               </label>
             )}
@@ -958,11 +985,77 @@ export function AddItemEditor({
           onClose={() => setHelp(null)}
         />
       )}
+      {hsnLookupOpen && (
+        <ItemEditorDialog
+          label={
+            kind === "services" ? "Saved SAC Codes" : "Saved HSN Codes"
+          }
+          className="sale-overlay"
+          onClose={() => setHsnLookupOpen(false)}
+        >
+          <section className="sale-dialog">
+            <header>
+              <h2>
+                {kind === "services" ? "Saved SAC Codes" : "Saved HSN Codes"}
+              </h2>
+              <button
+                type="button"
+                aria-label="Close HSN/SAC lookup"
+                onClick={() => setHsnLookupOpen(false)}
+              >
+                ×
+              </button>
+            </header>
+            <label>
+              Search saved codes
+              <input
+                value={hsnQuery}
+                onChange={(e) => setHsnQuery(e.target.value)}
+                placeholder={
+                  kind === "services"
+                    ? "Filter saved SAC codes"
+                    : "Filter saved HSN codes"
+                }
+              />
+            </label>
+            {scopedHsnCodes.length === 0 ? (
+              <p role="status">
+                No saved {kind === "services" ? "SAC" : "HSN"} codes match. You
+                can enter any code manually.
+              </p>
+            ) : (
+              <div className="stack">
+                {scopedHsnCodes.map((entry) => (
+                  <button
+                    key={entry}
+                    type="button"
+                    onClick={() => {
+                      setHsn(entry);
+                      setHsnLookupOpen(false);
+                    }}
+                  >
+                    {entry}
+                  </button>
+                ))}
+              </div>
+            )}
+            <div className="dialog-actions">
+              <button
+                type="button"
+                onClick={() => setHsnLookupOpen(false)}
+              >
+                Close
+              </button>
+            </div>
+          </section>
+        </ItemEditorDialog>
+      )}
       {drawer && (
         <dialog
           ref={settingsDialog}
           className="sale-settings add-item-settings-dialog"
           aria-labelledby="item-settings-title"
+          onKeyDown={trapDialogFocus}
           onClose={() => setDrawer(false)}
         >
           <header>
