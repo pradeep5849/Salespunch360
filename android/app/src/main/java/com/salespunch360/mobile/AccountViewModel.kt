@@ -111,6 +111,18 @@ class AccountViewModel @JvmOverloads constructor(
   }
  }
 
+ fun saveShareAsPreference(shareAs:String,onDone:(Boolean,String)->Unit={_,_->})=viewModelScope.launch{
+  try{
+   api.saveShareAsPreference(shareAs)
+   _state.value=_state.value.copy(home=_state.value.home?.copy(shareAs=shareAs))
+   onDone(true,"Saved default share format.")
+  }catch(error:Exception){
+   val msg=if(error is ApiException)(error.serverMessage?:message(error)) else message(error)
+   _state.value=_state.value.copy(error=msg)
+   onDone(false,msg)
+  }
+ }
+
  private fun message(error:Exception)=when{
   error is IOException->"You're offline. Reconnect and try again."
   error is ApiException&&error.status==403->"Your Account access has changed."

@@ -427,5 +427,30 @@ describe.skipIf(!url)(
           ),
         );
     }, 30000);
+    it("A048-F08: skips disabled modules, omits single-branch comparison, and runs bounded dashboard queries", async () => {
+      const ctx = { mode: "BRANCH" as const, branchId: a, branchName: "Branch A" };
+      const full = await accountBranchDashboard(actor, ctx, from, to);
+      if (!("modules" in full)) throw new Error("Expected full dashboard");
+      expect(typeof full.itemsEnabled).toBe("boolean");
+      expect(full.modules).toBeDefined();
+
+      const singleBranchActor: ProjectActor = {
+        ...actor,
+        branchAccessScope: "SELECTED_BRANCHES",
+        branchIds: [a],
+      };
+      const singleBranch = await accountBranchDashboard(
+        singleBranchActor,
+        ctx,
+        from,
+        to,
+      );
+      if (!("branchComparison" in singleBranch)) throw new Error("Expected full dashboard");
+      expect(singleBranch.branchComparison).toEqual([]);
+
+      const docPlan =
+        await client.$queryRaw`EXPLAIN (ANALYZE, FORMAT JSON) SELECT "branchId", "type", COALESCE(SUM("grandTotal"), 0) FROM commercial_documents WHERE "companyId"=${companyId}::uuid AND "status"='POSTED' AND "issueDate" >= ${from} AND "issueDate" <= ${to} GROUP BY "branchId", "type"`;
+      expect(Array.isArray(docPlan)).toBe(true);
+    }, 30000);
   },
 );

@@ -242,29 +242,35 @@ export async function accountBranchDashboard(
     cashBank = sum(
       moneyLines.map((x) => new D(x._sum.debit ?? 0).sub(x._sum.credit ?? 0)),
     );
+  const salesEnabled = modules.includes("SALES");
+  const expensesEnabled = modules.includes("EXPENSES");
   const cmp =
-    context.mode === "COMPANY"
+    context.mode === "COMPANY" && branches.length > 1
       ? await Promise.all([
-          db.commercialDocument.groupBy({
-            by: ["branchId", "type"],
-            where: {
-              companyId: actor.companyId,
-              status: "POSTED",
-              type: { in: ["SALES_INVOICE", "CREDIT_NOTE"] },
-              ...period,
-            },
-            _sum: { taxableTotal: true },
-          }),
-          db.expenseTransaction.groupBy({
-            by: ["branchId"],
-            where: {
-              companyId: actor.companyId,
-              status: "POSTED",
-              type: { in: [...DASHBOARD_EXPENSE_TYPES] },
-              transactionDate: { gte: from, lte: to },
-            },
-            _sum: { taxableAmount: true },
-          }),
+          salesEnabled
+            ? db.commercialDocument.groupBy({
+                by: ["branchId", "type"],
+                where: {
+                  companyId: actor.companyId,
+                  status: "POSTED",
+                  type: { in: ["SALES_INVOICE", "CREDIT_NOTE"] },
+                  ...period,
+                },
+                _sum: { taxableTotal: true },
+              })
+            : Promise.resolve([]),
+          expensesEnabled
+            ? db.expenseTransaction.groupBy({
+                by: ["branchId"],
+                where: {
+                  companyId: actor.companyId,
+                  status: "POSTED",
+                  type: { in: [...DASHBOARD_EXPENSE_TYPES] },
+                  transactionDate: { gte: from, lte: to },
+                },
+                _sum: { taxableAmount: true },
+              })
+            : Promise.resolve([]),
         ])
       : null;
   const monthStart = new Date(
@@ -278,30 +284,33 @@ export async function accountBranchDashboard(
     );
   const [
     trendRows,
-    products,
+    productCount,
     inventoryPositions,
     monthlyExpense,
     expenseGroups,
   ] = await Promise.all([
-    db.commercialDocument.groupBy({
-      by: ["issueDate", "type"],
-      where: {
-        companyId: actor.companyId,
-        status: "POSTED",
-        type: { in: ["SALES_INVOICE", "CREDIT_NOTE"] },
-        issueDate: { gte: trendStart, lte: to },
-        ...branch,
-      },
-      _sum: { taxableTotal: true },
-    }),
-    db.accountProduct.findMany({
-      where: {
-        companyId: actor.companyId,
-        isActive: true,
-        trackInventory: true,
-      },
-      select: { id: true, lowStockThreshold: true },
-    }),
+    salesEnabled
+      ? db.commercialDocument.groupBy({
+          by: ["issueDate", "type"],
+          where: {
+            companyId: actor.companyId,
+            status: "POSTED",
+            type: { in: ["SALES_INVOICE", "CREDIT_NOTE"] },
+            issueDate: { gte: trendStart, lte: to },
+            ...branch,
+          },
+          _sum: { taxableTotal: true },
+        })
+      : Promise.resolve([]),
+    inventoryEnabled
+      ? db.accountProduct.count({
+          where: {
+            companyId: actor.companyId,
+            isActive: true,
+            trackInventory: true,
+          },
+        })
+      : Promise.resolve(0),
     inventoryEnabled
       ? inventorySnapshotForActor(
           {
@@ -313,29 +322,33 @@ export async function accountBranchDashboard(
           to,
         )
       : Promise.resolve([]),
-    db.expenseTransaction.aggregate({
-      where: {
-        companyId: actor.companyId,
-        status: "POSTED",
-        type: { in: [...DASHBOARD_EXPENSE_TYPES] },
-        transactionDate: { gte: monthStart, lte: to },
-        ...branch,
-      },
-      _sum: { taxableAmount: true },
-    }),
-    db.expenseTransaction.groupBy({
-      by: ["categoryId"],
-      where: {
-        companyId: actor.companyId,
-        status: "POSTED",
-        type: { in: [...DASHBOARD_EXPENSE_TYPES] },
-        transactionDate: { gte: monthStart, lte: to },
-        ...branch,
-      },
-      _sum: { taxableAmount: true },
-      orderBy: { _sum: { taxableAmount: "desc" } },
-      take: 5,
-    }),
+    expensesEnabled
+      ? db.expenseTransaction.aggregate({
+          where: {
+            companyId: actor.companyId,
+            status: "POSTED",
+            type: { in: [...DASHBOARD_EXPENSE_TYPES] },
+            transactionDate: { gte: monthStart, lte: to },
+            ...branch,
+          },
+          _sum: { taxableAmount: true },
+        })
+      : Promise.resolve({ _sum: { taxableAmount: Z } }),
+    expensesEnabled
+      ? db.expenseTransaction.groupBy({
+          by: ["categoryId"],
+          where: {
+            companyId: actor.companyId,
+            status: "POSTED",
+            type: { in: [...DASHBOARD_EXPENSE_TYPES] },
+            transactionDate: { gte: monthStart, lte: to },
+            ...branch,
+          },
+          _sum: { taxableAmount: true },
+          orderBy: { _sum: { taxableAmount: "desc" } },
+          take: 5,
+        })
+      : Promise.resolve([]),
   ]);
   const monthKeys = Array.from({ length: 6 }, (_, i) => {
       const date = new Date(
@@ -376,13 +389,17 @@ export async function accountBranchDashboard(
         inventoryPositions,
       )
     : [];
-  const categories = await db.expenseCategory.findMany({
-    where: {
-      companyId: actor.companyId,
-      id: { in: expenseGroups.map((row) => row.categoryId) },
-    },
-    select: { id: true, name: true },
-  });
+  const categoryIds = expenseGroups.map((row) => row.categoryId);
+  const categories =
+    expensesEnabled && categoryIds.length > 0
+      ? await db.expenseCategory.findMany({
+          where: {
+            companyId: actor.companyId,
+            id: { in: categoryIds },
+          },
+          select: { id: true, name: true },
+        })
+      : [];
   const stockValue = inventoryEnabled
     ? sum(inventoryPositions.map((row) => row.stockValue))
     : Z;
@@ -410,6 +427,8 @@ export async function accountBranchDashboard(
   );
   return {
     projectOnly: false as const,
+    modules,
+    itemsEnabled: inventoryEnabled,
     context,
     from,
     to,
@@ -434,7 +453,7 @@ export async function accountBranchDashboard(
       month,
       total: trendMap.get(month) ?? Z,
     })),
-    itemCount: products.length,
+    itemCount: productCount,
     lowStockItems: lowStockPositions.length,
     lowStockPreview: lowStockPositions.slice(0, 3).map((row) => ({
       productId: row.productId,

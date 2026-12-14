@@ -11,14 +11,18 @@ export function PaymentPreview({
   backHref,
   preferredShareAs="ASK",
   canEditPrintSettings=false,
+  partyName,
+  total,
 }: {
   id: string;
   type: string;
   number: string;
   label?: string;
   backHref?: string;
-  preferredShareAs?:"ASK"|"PDF";
+  preferredShareAs?: "ASK" | "PDF" | "IMAGE";
   canEditPrintSettings?:boolean;
+  partyName?: string;
+  total?: string;
 }) {
   const [theme, setTheme] = useState(""),
     [color, setColor] = useState(""),
@@ -64,7 +68,13 @@ export function PaymentPreview({
     try {
       const prepared=await preparePrintPdf(`${src}&format=pdf`, number);
       setFile(prepared);
-      if(preferredShareAs==="PDF")await shareFiles([prepared]);
+      if (preferredShareAs === "PDF") {
+        await shareFiles([prepared]);
+      } else if (preferredShareAs === "IMAGE") {
+        const pageImages = await printPdfPageImages(prepared);
+        setImages(pageImages);
+        await shareFiles(pageImages);
+      }
     } catch (error) {
       setMessage(
         error instanceof Error ? error.message : "Could not prepare PDF.",
@@ -127,7 +137,13 @@ export function PaymentPreview({
         document never posts another transaction.
       </p>
       <button type="button" disabled={busy} onClick={() => void prepare()}>
-        {busy ? "Preparing…" : preferredShareAs==="PDF"?"Share document (PDF default)":"Prepare PDF / image sharing"}
+        {busy
+          ? "Preparing…"
+          : preferredShareAs === "PDF"
+            ? "Share document (PDF default)"
+            : preferredShareAs === "IMAGE"
+              ? "Share document (Image default)"
+              : "Prepare PDF / image sharing"}
       </button>
       {file && (
         <>
@@ -163,7 +179,19 @@ export function PaymentPreview({
         </button>
       )}
 
-      <a href={`sms:?body=${encodeURIComponent(`${type.replaceAll("_"," ")} ${number}`)}`}>Compose SMS summary</a>
+      <a
+        href={`sms:?body=${encodeURIComponent(
+          [
+            `${type.replaceAll("_", " ")} ${number}`,
+            partyName ? `Party: ${partyName}` : "",
+            total ? `Amount: ${total}` : "",
+          ]
+            .filter(Boolean)
+            .join(" · "),
+        )}`}
+      >
+        Compose SMS summary
+      </a>
       <a href={`${src}&format=pdf`} download>
         Save PDF
       </a>

@@ -128,6 +128,46 @@ export async function updateTransactionSettingsForActor(actor:ProjectActor,raw: 
 
 export async function updateTransactionSettings(raw:unknown){return updateTransactionSettingsForActor(await requirePermissionForMutation("ACCOUNT_SETTINGS") as ProjectActor,raw)}
 
+export async function updateShareAsPreferenceForActor(actor: ProjectActor, raw: unknown) {
+  if (actor.accountRole !== "ACCOUNT_ADMIN" || !actor.companyId) throw new AuthorizationError();
+  const input = z.object({ shareAs: z.enum(["ASK", "PDF", "IMAGE"]) }).strict().parse(raw);
+  return db.$transaction(async (tx) => {
+    await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${actor.companyId! + ":account-settings"}))`;
+    const current = await tx.accountSettings.findUnique({
+      where: { companyId: actor.companyId! },
+      select: { transactionDefaults: true },
+    });
+    const defaults = (current?.transactionDefaults as Record<string, unknown> | null) ?? {};
+    const preferences = normalizeTransactionPreferences({
+      ...(defaults.transactionPreferences && typeof defaults.transactionPreferences === "object"
+        ? defaults.transactionPreferences
+        : {}),
+      shareAs: input.shareAs,
+    });
+    await tx.accountSettings.upsert({
+      where: { companyId: actor.companyId! },
+      create: {
+        companyId: actor.companyId!,
+        transactionDefaults: { ...defaults, transactionPreferences: preferences },
+      },
+      update: {
+        transactionDefaults: { ...defaults, transactionPreferences: preferences },
+      },
+    });
+    await tx.accountingAuditEvent.create({
+      data: {
+        companyId: actor.companyId!,
+        actorUserId: actor.id,
+        eventType: "SETTINGS_CHANGED",
+        entityType: "ACCOUNT_SETTINGS",
+        entityId: actor.companyId!,
+        metadata: { sections: ["SHARE_PREFERENCE"], shareAs: input.shareAs },
+      },
+    });
+    return { shareAs: preferences.shareAs };
+  });
+}
+
 /** Updates the existing canonical sale series; allocation remains save-time only. */
 export async function updateSalesInvoicePrefix(branchId:string,prefix:string){
  const actor=await requirePermissionForMutation("ACCOUNT_SETTINGS");if(actor.accountRole!=="ACCOUNT_ADMIN")throw new AuthorizationError();const value=z.string().trim().max(30).parse(prefix);

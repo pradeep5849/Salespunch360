@@ -270,7 +270,9 @@ private fun AccountHomeScreen(
         sharePending=true;shareError=null;shareChoice=null
         pdf(tx.printType?:tx.type,tx.id,{bytes->shareScope.launch{try{val files=prepareDocumentShare(context,tx.documentNumber,bytes,images);launchDocumentShare(context,files,images)}catch(error:kotlinx.coroutines.CancellationException){throw error}catch(error:Exception){shareError=error.message?:"Sharing failed. Please try again."}finally{sharePending=false}}},{error->sharePending=false;shareError=error})
     }
-    if(shareChoice!=null)ModalBottomSheet(onDismissRequest={shareChoice=null}){Column(Modifier.fillMaxWidth().padding(16.dp)){Text("Share transaction",style=MaterialTheme.typography.titleLarge);TextButton(onClick={shareChoice?.let{export(it,true)}}){Text("Share as Image")};TextButton(onClick={shareChoice?.let{export(it,false)}}){Text("Share as PDF")}}}
+    val canEditSharePref=all.any{it.href=="/workspace/account/settings/transactions"}
+    var makeShareDefault by remember(shareChoice?.id){mutableStateOf(false)}
+    if(shareChoice!=null)ModalBottomSheet(onDismissRequest={shareChoice=null}){Column(Modifier.fillMaxWidth().padding(16.dp)){Text("Share transaction",style=MaterialTheme.typography.titleLarge);TextButton(onClick={if(makeShareDefault&&canEditSharePref)vm.saveShareAsPreference("IMAGE");shareChoice?.let{export(it,true)}}){Text("Share as Image")};TextButton(onClick={if(makeShareDefault&&canEditSharePref)vm.saveShareAsPreference("PDF");shareChoice?.let{export(it,false)}}){Text("Share as PDF")};if(canEditSharePref){Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically){Checkbox(checked=makeShareDefault,onCheckedChange={makeShareDefault=it});Text("Make this as default")};TextButton(onClick={shareChoice=null;navigate("/workspace/account/settings/transactions")}){Text("Transaction Settings")}}}}
     transactionMenu?.let{tx->ModalBottomSheet(onDismissRequest={transactionMenu=null}){Column(Modifier.fillMaxWidth().padding(16.dp)){
         Text("${tx.documentNumber} · More",style=MaterialTheme.typography.titleLarge)
         if(tx.type=="SALES_INVOICE"&&all.any{it.href=="/workspace/account/transactions/new?type=SALES_INVOICE"})TextButton(onClick={transactionMenu=null;navigate("/workspace/account/transactions/new?type=SALES_INVOICE&duplicateId=${tx.id}")}){Text("Duplicate")}
@@ -338,14 +340,14 @@ private fun AccountHomeScreen(
                             Row(Modifier.fillMaxWidth().clickable{navigate(tx.detailHref?.let{if(tx.sourceKind=="SETTLEMENT")"$it?type=${tx.printType?:tx.type}" else it}?:if(tx.type=="SALES_INVOICE")"/workspace/account/sales/${tx.id}" else "/workspace/account/transactions/${tx.id}")},horizontalArrangement=Arrangement.spacedBy(8.dp)){
                                 Column(Modifier.weight(1f),verticalArrangement=Arrangement.spacedBy(6.dp)){
                                     Text(tx.partyName,fontWeight=FontWeight.SemiBold)
-                                    val paid=tx.type=="SALES_INVOICE"&&tx.paymentStatus=="PAID"
+                                    val paid=tx.type=="SALES_INVOICE"&&tx.status=="POSTED"&&tx.paymentStatus=="PAID"
                                     Surface(shape=RoundedCornerShape(4.dp),color=if(paid)Color(0xFFDCFCE7)else Color(0xFFFFEDD5)){Text(com.salespunch360.mobile.account.homePaymentLabel(tx.type,tx.status,tx.paymentStatus),Modifier.padding(horizontal=6.dp,vertical=3.dp),color=if(paid)Color(0xFF166534)else Color(0xFF9A3412),style=MaterialTheme.typography.labelSmall)}
                                 }
                                 Column(Modifier.weight(1f),horizontalAlignment=Alignment.End){Text("#${tx.documentNumber}",fontWeight=FontWeight.SemiBold);Text(accountDate(tx.issueDate),style=MaterialTheme.typography.bodySmall)}
                             }
                             Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween){Column{Text("Amount",style=MaterialTheme.typography.labelSmall);Text(formatMetric(tx.grandTotal,"MONEY"))};if(tx.showBalance)Column(horizontalAlignment=Alignment.End){Text(tx.balanceLabel,style=MaterialTheme.typography.labelSmall);Text(formatMetric(tx.balanceDue,"MONEY"))}}
                             HorizontalDivider()
-                            Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceEvenly){IconButton(enabled=!sharePending&&(tx.sourceKind=="COMMERCIAL"||tx.printType!=null),onClick={export(tx,false)}){Icon(Icons.Default.Print,"Print ${tx.documentNumber}")};IconButton(enabled=!sharePending&&(tx.sourceKind=="COMMERCIAL"||tx.printType!=null),onClick={if(home?.shareAs=="PDF")export(tx,false)else shareChoice=tx}){Icon(Icons.Default.Share,"Share ${tx.documentNumber}")};IconButton(onClick={transactionMenu=tx}){Icon(Icons.Default.MoreVert,"More ${tx.documentNumber}")}}
+                            Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceEvenly){IconButton(enabled=!sharePending&&(tx.sourceKind=="COMMERCIAL"||tx.printType!=null),onClick={export(tx,false)}){Icon(Icons.Default.Print,"Print ${tx.documentNumber}")};IconButton(enabled=!sharePending&&(tx.sourceKind=="COMMERCIAL"||tx.printType!=null),onClick={when(home?.shareAs){"PDF"->export(tx,false);"IMAGE"->export(tx,true);else->shareChoice=tx}}){Icon(Icons.Default.Share,"Share ${tx.documentNumber}")};IconButton(onClick={transactionMenu=tx}){Icon(Icons.Default.MoreVert,"More ${tx.documentNumber}")}}
                         }
                     }
                 }

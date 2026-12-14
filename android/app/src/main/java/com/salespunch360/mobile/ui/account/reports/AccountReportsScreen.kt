@@ -40,19 +40,42 @@ fun AccountReportsScreen(initial: String?, padding: PaddingValues, vm: AccountRe
     val state = vm.state.collectAsStateWithLifecycle().value
     val context = LocalContext.current
     LaunchedEffect(initial,initialQuery) { vm.choose(initial); vm.context(initialQuery) }
+    var shareMessage by remember { mutableStateOf<String?>(null) }
+    var shareChannel by remember { mutableStateOf("share") }
     LaunchedEffect(state.export) {
         state.export?.let { export ->
-            val file = File(context.cacheDir, export.first)
-            file.writeBytes(export.second)
-            val uri = FileProvider.getUriForFile(context, "${context.packageName}.files", file)
-            val mime = when (export.first.substringAfterLast('.')) {
-                "pdf" -> "application/pdf"
-                "xlsx" -> "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
-                else -> "text/csv"
+            try {
+                val file = com.salespunch360.mobile.account.safeAttachmentFile(context.cacheDir, export.first)
+                file.writeBytes(export.second)
+                val uri = FileProvider.getUriForFile(context, "${context.packageName}.files", file)
+                val mime = when (export.first.substringAfterLast('.')) {
+                    "pdf" -> "application/pdf"
+                    "xlsx" -> "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+                    else -> "text/csv"
+                }
+                val send = Intent(Intent.ACTION_SEND)
+                    .setType(mime)
+                    .putExtra(Intent.EXTRA_STREAM, uri)
+                    .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                    .apply { clipData = android.content.ClipData.newRawUri("report", uri) }
+                if (shareChannel == "whatsapp") {
+                    try {
+                        context.startActivity(Intent(send).setPackage("com.whatsapp"))
+                        shareMessage = "Report handed to WhatsApp. Confirm sending inside WhatsApp."
+                    } catch (_: android.content.ActivityNotFoundException) {
+                        context.startActivity(Intent.createChooser(send, "Share report"))
+                        shareMessage = "WhatsApp is not installed; opened the system share sheet instead."
+                    }
+                } else {
+                    context.startActivity(Intent.createChooser(send, "Share report"))
+                    shareMessage = "Sharing opens your selected app; sending and delivery are not confirmed here."
+                }
+            } catch (_: Exception) {
+                shareMessage = "Could not share this report. Please retry."
+            } finally {
+                shareChannel = "share"
+                vm.consumed()
             }
-            val send = Intent(Intent.ACTION_SEND).setType(mime).putExtra(Intent.EXTRA_STREAM, uri).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-            context.startActivity(Intent.createChooser(send, "Share report"))
-            vm.consumed()
         }
     }
 
@@ -160,18 +183,58 @@ fun AccountReportsScreen(initial: String?, padding: PaddingValues, vm: AccountRe
                 FilterChip(selected=state.accountType==value,onClick={vm.filter("accountType",value)},label={Text(label)})
             } }
         }
-        Row {
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Button(onClick = vm::run,enabled=!state.loading) { Text("Generate Report") }
             TextButton(onClick=vm::reset){Text("Reset")}
-            listOf("csv", "xlsx", "pdf").forEach { format -> TextButton(onClick = { vm.export(format) },enabled=state.data!=null&&!state.loading) { Text(format.uppercase()) } }
+            listOf("csv", "xlsx", "pdf").forEach { format -> TextButton(onClick = { shareChannel = "share"; vm.export(format) },enabled=state.data!=null&&!state.loading) { Text(format.uppercase()) } }
         }
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            TextButton(onClick = { shareChannel = "whatsapp"; vm.export("pdf") }, enabled = state.data != null && !state.loading) {
+                Text("Share on WhatsApp")
+            }
+        }
+        shareMessage?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
         if (state.loading) LinearProgressIndicator(Modifier.fillMaxWidth())
         state.error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
         state.data?.let { data ->
+            val activeFilters = listOfNotNull(
+                state.branchId.takeIf { it.isNotBlank() }?.let { "branch" to "Branch filtered" },
+                state.projectId.takeIf { it.isNotBlank() }?.let { "project" to "Project filtered" },
+                state.customerId.takeIf { it.isNotBlank() }?.let { "customer" to "Customer filtered" },
+                state.vendorId.takeIf { it.isNotBlank() }?.let { "vendor" to "Vendor filtered" },
+                state.productId.takeIf { it.isNotBlank() }?.let { "product" to "Product filtered" },
+                state.itemSearch.takeIf { it.isNotBlank() }?.let { "itemSearch" to "Search: $it" },
+                state.stockLevel.takeIf { it.isNotBlank() }?.let { "stockLevel" to "Stock: $it" },
+                state.itemStatus.takeIf { it.isNotBlank() }?.let { "itemStatus" to "Status: $it" },
+                state.orderStatus.takeIf { it.isNotBlank() }?.let { "orderStatus" to "Order: $it" },
+                state.accountType.takeIf { it.isNotBlank() }?.let { "accountType" to "Account: $it" },
+            )
+            if (activeFilters.isNotEmpty()) {
+                LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    items(activeFilters, key = { it.first }) { (key, label) ->
+                        FilterChip(selected = true, onClick = { vm.filter(key, "") }, label = { Text("$label ×") })
+                    }
+                }
+            }
             LazyRow(horizontalArrangement=Arrangement.spacedBy(8.dp)){items(data.array("summary")){summary->Card{Column(Modifier.padding(12.dp)){Text(summary.str("label"));Text(summary.str("displayValue").ifBlank{summary.str("value")},fontWeight=FontWeight.Bold)}}}}
             Text(data.str("title"), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
             data.str("note").takeIf { it.isNotBlank() }?.let { Text(it) }
             state.appliedFilters["from"]?.let { Text("Showing $it to ${state.appliedFilters["to"].orEmpty()}", style = MaterialTheme.typography.bodySmall) }
+            var hideZeroBalances by remember(state.report) { mutableStateOf(false) }
+            if (state.report == "all-parties") {
+                Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+                    Checkbox(checked = hideZeroBalances, onCheckedChange = { hideZeroBalances = it })
+                    Text("Hide zero-balance parties")
+                }
+            }
+            var balanceSheetTab by remember(state.report) { mutableStateOf(0) }
+            if (state.report == "balance-sheet" && data.array("breakdown").isNotEmpty()) {
+                TabRow(selectedTabIndex = balanceSheetTab) {
+                    listOf("All", "Assets", "Liabilities & Equity").forEachIndexed { index, label ->
+                        Tab(selected = balanceSheetTab == index, onClick = { balanceSheetTab = index }, text = { Text(label) })
+                    }
+                }
+            }
             if(state.report=="stock-detail") {
                 val rows=accountReportRows(data)
                 if(rows.isEmpty()) Text("No stock items match the selected filters.")
@@ -264,11 +327,23 @@ fun AccountReportsScreen(initial: String?, padding: PaddingValues, vm: AccountRe
                     } } }
                 }
             } else LazyRow {
+                val allRows = accountReportRows(data)
+                val visibleRows = if (state.report == "all-parties" && hideZeroBalances) {
+                    allRows.filter { row ->
+                        val nums = row.drop(1).mapNotNull { it.replace(",", "").toDoubleOrNull() }
+                        nums.isEmpty() || nums.any { kotlin.math.abs(it) > 0.0001 }
+                    }
+                } else allRows
                 item { Column { accountReportColumns(data).forEach { Text(it, fontWeight = FontWeight.Bold) } } }
-                itemsIndexed(accountReportRows(data)) { index, row -> val link=accountReportLinks(data).getOrNull(index)?.let{com.salespunch360.mobile.account.accountReportDestination(it)};Column(Modifier.clickable(enabled=link!=null){link?.let(onNavigate)}) { row.forEach { Text(it) } } }
+                itemsIndexed(visibleRows) { index, row -> val link=accountReportLinks(data).getOrNull(index)?.let{com.salespunch360.mobile.account.accountReportDestination(it)};Column(Modifier.clickable(enabled=link!=null){link?.let(onNavigate)}) { row.forEach { Text(it) } } }
                 data["totals"]?.jsonArray?.let { totals -> item { Column { totals.forEach { Text(it.jsonPrimitive.content, fontWeight = FontWeight.Bold) } } } }
             }
-            data.array("breakdown").forEach { group -> ReportLedgerGroup(group) }
+            val breakdown = data.array("breakdown").filter { group ->
+                if (state.report != "balance-sheet" || balanceSheetTab == 0) true
+                else if (balanceSheetTab == 1) group.str("title").contains("Asset", ignoreCase = true)
+                else !group.str("title").contains("Asset", ignoreCase = true)
+            }
+            breakdown.forEach { group -> ReportLedgerGroup(group) }
         }
     }
 }

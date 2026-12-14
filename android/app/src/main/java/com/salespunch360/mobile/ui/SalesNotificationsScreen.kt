@@ -10,9 +10,10 @@ import androidx.compose.ui.unit.dp
 import com.salespunch360.mobile.SalesNotificationsState
 import com.salespunch360.mobile.data.SalesNotification
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable fun SalesNotificationsScreen(state:SalesNotificationsState,refresh:()->Unit,read:(String?)->Unit,open:(SalesNotification)->Unit,loadMore:()->Unit={}){
  LazyColumn(Modifier.fillMaxSize().padding(horizontal=12.dp,vertical=8.dp),verticalArrangement=Arrangement.spacedBy(6.dp)){
-  item{Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween){Column(Modifier.weight(1f)){Text("Notifications",style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.Bold);Text("${state.data.unreadCount} unread",style=MaterialTheme.typography.bodySmall,color=SalesMuted)};if(state.data.unreadCount>0)TextButton({read(null)},enabled=!state.loading&&!state.updating&&!state.loadingMore){Text("Mark all read")}}}
+  item{FlowRow(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween,verticalArrangement=androidx.compose.ui.Alignment.CenterVertically){Column{Text("Notifications",style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.Bold);Text("${state.data.unreadCount} unread",style=MaterialTheme.typography.bodySmall,color=SalesMuted)};if(state.data.unreadCount>0)TextButton({read(null)},enabled=!state.loading&&!state.updating&&!state.loadingMore){Text("Mark all read")}}}
   if(state.loading)item{LinearProgressIndicator(Modifier.fillMaxWidth())}
   state.error?.let{item{Text(it,color=MaterialTheme.colorScheme.error);TextButton(refresh){Text("Try again")}}}
   if(!state.loading&&state.error==null&&state.data.items.isEmpty())item{ContentCard("You’re all caught up","No Sales notifications yet.") {}}
@@ -23,7 +24,7 @@ import com.salespunch360.mobile.data.SalesNotification
      if(n.readAt==null)Text("Unread",style=MaterialTheme.typography.labelSmall,color=MaterialTheme.colorScheme.primary)
      Text(n.body,style=MaterialTheme.typography.bodyMedium)
      Text(salesNotificationTime(n.createdAt),style=MaterialTheme.typography.bodySmall,color=SalesMuted)
-     Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.End){
+     FlowRow(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.End){
       if(n.readAt==null)TextButton({read(n.id)},enabled=!state.loading&&!state.updating&&!state.loadingMore){Text("Mark read")}
       if(n.relatedEntityType in listOf("LEAD","FOLLOW_UP"))TextButton({open(n)},enabled=!state.loading&&!state.updating&&!state.loadingMore){Text("Open")}
      }
