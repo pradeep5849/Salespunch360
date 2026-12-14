@@ -3,7 +3,7 @@ import Link from "next/link";
 import {transferModeChoices,type MoneyTransferMode} from "@/lib/account/money-transfer-modes";
 import { useState,useRef } from "react";
 import { saveMoneyTransferAction } from "@/app/actions/money";
-import { ActionFeedbackForm, AccountFieldError } from "./action-feedback-form";
+import { ActionFeedbackForm, AccountFieldError, useAccountFieldError } from "./action-feedback-form";
 import { SavePendingFields, SaveSubmitButton } from "./save-feedback";
 type Account = {
   id: string;
@@ -12,6 +12,27 @@ type Account = {
   isActive: boolean;
   type: string;
 };
+function TransferFieldWrap({
+  name,
+  children,
+}: {
+  name: string;
+  children: (props: {
+    "aria-invalid": boolean;
+    "aria-describedby"?: string;
+  }) => React.ReactNode;
+}) {
+  const error = useAccountFieldError(name);
+  return (
+    <>
+      {children({
+        "aria-invalid": Boolean(error),
+        "aria-describedby": error ? `${name}-error` : undefined,
+      })}
+      <AccountFieldError name={name} />
+    </>
+  );
+}
 export function MoneyTransferForm({
   branches,
   accounts,
@@ -60,95 +81,125 @@ export function MoneyTransferForm({
         <details><summary>Adjust Bank Balance</summary><p>Select the bank account to add or reduce its balance with an offset ledger and reason.</p>{choices.filter(row=>row.type==="BANK").map(row=><p key={row.id}><Link href={`/workspace/account/money/accounts/${row.id}?branchId=${encodeURIComponent(branch)}`}>{row.name}</Link></p>)}</details>
         <label data-branch-ui>
           Branch
-          <select
-            name="branchId"
-            aria-label="Branch"
-            value={branch}
-            onChange={(event) => {
-              setBranch(event.target.value);
-              setSource("");
-              setDestination("");
-            }}
-            required
-          >
-            {branches.map((row) => (
-              <option key={row.id} value={row.id}>
-                {row.name}
-              </option>
-            ))}
-          </select>
-          <AccountFieldError name="branchId" />
+          <TransferFieldWrap name="branchId">
+            {(a11y) => (
+              <select
+                name="branchId"
+                aria-label="Branch"
+                value={branch}
+                onChange={(event) => {
+                  setBranch(event.target.value);
+                  setSource("");
+                  setDestination("");
+                }}
+                required
+                {...a11y}
+              >
+                {branches.map((row) => (
+                  <option key={row.id} value={row.id}>
+                    {row.name}
+                  </option>
+                ))}
+              </select>
+            )}
+          </TransferFieldWrap>
         </label>
         <label>
           From account
-          <select
-            name="sourceAccountId"
-            aria-label="From account"
-            value={source}
-            onChange={(event) => setSource(event.target.value)}
-            required
-          >
-            <option value="">Select account</option>
-            {sources.map((row) => (
-              <option
-                key={row.id}
-                value={row.id}
-                disabled={row.id === destination}
+          <TransferFieldWrap name="sourceAccountId">
+            {(a11y) => (
+              <select
+                name="sourceAccountId"
+                aria-label="From account"
+                value={source}
+                onChange={(event) => setSource(event.target.value)}
+                required
+                {...a11y}
               >
-                {row.name}
-              </option>
-            ))}
-          </select>
-          <AccountFieldError name="sourceAccountId" />
+                <option value="">Select account</option>
+                {sources.map((row) => (
+                  <option
+                    key={row.id}
+                    value={row.id}
+                    disabled={row.id === destination}
+                  >
+                    {row.name}
+                  </option>
+                ))}
+              </select>
+            )}
+          </TransferFieldWrap>
         </label>
         <label>
           To account
-          <select
-            name="destinationAccountId"
-            aria-label="To account"
-            value={destination}
-            onChange={(event) => setDestination(event.target.value)}
-            required
-          >
-            <option value="">Select account</option>
-            {destinations.map((row) => (
-              <option key={row.id} value={row.id} disabled={row.id === source}>
-                {row.name}
-              </option>
-            ))}
-          </select>
-          <AccountFieldError name="destinationAccountId" />
+          <TransferFieldWrap name="destinationAccountId">
+            {(a11y) => (
+              <select
+                name="destinationAccountId"
+                aria-label="To account"
+                value={destination}
+                onChange={(event) => setDestination(event.target.value)}
+                required
+                {...a11y}
+              >
+                <option value="">Select account</option>
+                {destinations.map((row) => (
+                  <option key={row.id} value={row.id} disabled={row.id === source}>
+                    {row.name}
+                  </option>
+                ))}
+              </select>
+            )}
+          </TransferFieldWrap>
         </label>
         <label>
           Amount
-          <input
-            name="amount"
-            aria-label="Amount"
-            inputMode="decimal"
-            pattern="[0-9]{1,16}(\.[0-9]{1,2})?"
-            value={amount}
-            onChange={(event) => setAmount(event.target.value)}
-            required
-          />
-          <AccountFieldError name="amount" />
+          <TransferFieldWrap name="amount">
+            {(a11y) => (
+              <input
+                name="amount"
+                aria-label="Amount"
+                inputMode="decimal"
+                pattern="[0-9]{1,16}(\.[0-9]{1,2})?"
+                value={amount}
+                onChange={(event) => setAmount(event.target.value)}
+                required
+                {...a11y}
+              />
+            )}
+          </TransferFieldWrap>
         </label>
         <label>
           Transfer date
-          <input
-            name="transferDate"
-            aria-label="Transfer date"
-            type="date"
-            defaultValue={today}
-            required
-          />
-          <AccountFieldError name="transferDate" />
+          <TransferFieldWrap name="transferDate">
+            {(a11y) => (
+              <input
+                name="transferDate"
+                aria-label="Transfer date"
+                type="date"
+                defaultValue={today}
+                required
+                {...a11y}
+              />
+            )}
+          </TransferFieldWrap>
         </label>
         <label>
           Reference
-          <input name="reference" aria-label="Reference" maxLength={160} />
-          <AccountFieldError name="reference" />
+          <TransferFieldWrap name="reference">
+            {(a11y) => (
+              <input name="reference" aria-label="Reference" maxLength={160} {...a11y} />
+            )}
+          </TransferFieldWrap>
         </label>
-        <label>Description<textarea name="description" aria-label="Description" maxLength={2000}/><AccountFieldError name="description"/></label>
+        <label>
+          Description
+          <TransferFieldWrap name="description">
+            {(a11y) => (
+              <textarea name="description" aria-label="Description" maxLength={2000} {...a11y} />
+            )}
+          </TransferFieldWrap>
+        </label>
         <label>Image (optional)<input ref={imageInput} type="file" name="image" accept="image/png,image/jpeg,image/webp"/><small>PNG, JPEG or WebP, up to 5 MB. One image per transfer.</small></label>
         {choices.length < 2 && (
           <p role="status">

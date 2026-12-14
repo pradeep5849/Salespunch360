@@ -14,7 +14,7 @@ import {
   validateItemOpeningScopeInTx,
 } from "@/lib/account/item-opening";
 import { rethrowItemIdentifierConflict } from "@/lib/account/item-identifiers";
-import { savedHsnCodes } from "@/lib/account/saved-hsn-codes";
+import { savedScopedHsnCodes } from "@/lib/account/saved-hsn-codes";
 import { saveCustomFieldValuesInTx } from "@/lib/account/custom-field-values";
 import { Prisma } from "@prisma/client";
 import { z } from "zod";
@@ -827,11 +827,10 @@ export async function mobileMasterOptions(
         : [],
     categories,
     canManageItemSettings: user.accountRole === "ACCOUNT_ADMIN",
-    hsnCodes:
-      ["items", "services"].includes(kind) &&
-      resolveItemSettings(settings?.itemSettings).hsnSac
-        ? await savedHsnCodes(user.companyId)
-        : [],
+    ...(["items", "services"].includes(kind) &&
+    resolveItemSettings(settings?.itemSettings).hsnSac
+      ? await savedScopedHsnCodes(user.companyId)
+      : { hsnCodes: [], productHsnCodes: [], serviceSacCodes: [] }),
     partySettings: resolvePartySettings(settings?.transactionDefaults),
     itemSettings: ["items", "services"].includes(kind)
       ? resolveItemSettings(settings?.itemSettings)

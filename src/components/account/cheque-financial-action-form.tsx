@@ -4,8 +4,31 @@ import { useFormStatus } from "react-dom";
 import { saveChequeFinancialAction } from "@/app/actions/money";
 import {useChequeSuccess} from "./cheque-feedback-provider";
 import {trapDialogFocus} from "./dialog-keyboard";
-import { ActionFeedbackForm, useAccountActionFeedback } from "./action-feedback-form";
+import { ActionFeedbackForm, AccountFieldError, useAccountActionFeedback, useAccountFieldError } from "./action-feedback-form";
 import { SavePendingFields, SaveSubmitButton } from "./save-feedback";
+
+function ChequeFieldWrap({
+  name,
+  children,
+}: {
+  name: string;
+  children: (props: {
+    "aria-invalid": boolean;
+    "aria-describedby"?: string;
+  }) => React.ReactNode;
+}) {
+  const error = useAccountFieldError(name);
+  const errorId = useId();
+  return (
+    <>
+      {children({
+        "aria-invalid": Boolean(error),
+        "aria-describedby": error ? errorId : undefined,
+      })}
+      <AccountFieldError name={name} id={errorId} />
+    </>
+  );
+}
 
 function ReopenFeedback(){
  const state=useAccountActionFeedback(),ref=useRef<HTMLParagraphElement>(null);
@@ -111,11 +134,15 @@ export function ChequeFinancialActionForm({
             <SavePendingFields>
               <label>
                 Action date
-                <input name="actionDate" type="date" required />
+                <ChequeFieldWrap name="actionDate">
+                  {(a11y) => <input name="actionDate" type="date" required {...a11y} />}
+                </ChequeFieldWrap>
               </label>
               <label>
                 Reason
-                <textarea name="reason" required maxLength={500} />
+                <ChequeFieldWrap name="reason">
+                  {(a11y) => <textarea name="reason" required maxLength={500} {...a11y} />}
+                </ChequeFieldWrap>
               </label>
             </SavePendingFields>
             <ReopenButtons close={close} />
@@ -125,25 +152,32 @@ export function ChequeFinancialActionForm({
         <>
           <label>
             Action date
-            <input name="actionDate" type="date" required />
+            <ChequeFieldWrap name="actionDate">
+              {(a11y) => <input name="actionDate" type="date" required {...a11y} />}
+            </ChequeFieldWrap>
           </label>
           {action === "CLOSE" ? (
             <>
               <label>
                 Payment account
-                <select
-                  aria-label="Payment account"
-                  name="moneyAccountId"
-                  required
-                  defaultValue=""
-                >
-                  <option value="">Select account</option>
-                  {accounts.map((row) => (
-                    <option key={row.id} value={row.id}>
-                      {row.name}
-                    </option>
-                  ))}
-                </select>
+                <ChequeFieldWrap name="moneyAccountId">
+                  {(a11y) => (
+                    <select
+                      aria-label="Payment account"
+                      name="moneyAccountId"
+                      required
+                      defaultValue=""
+                      {...a11y}
+                    >
+                      <option value="">Select account</option>
+                      {accounts.map((row) => (
+                        <option key={row.id} value={row.id}>
+                          {row.name}
+                        </option>
+                      ))}
+                    </select>
+                  )}
+                </ChequeFieldWrap>
               </label>
               <label>
                 Description
@@ -157,7 +191,9 @@ export function ChequeFinancialActionForm({
             <>
               <label>
                 Reason
-                <textarea name="reason" required maxLength={500} />
+                <ChequeFieldWrap name="reason">
+                  {(a11y) => <textarea name="reason" required maxLength={500} {...a11y} />}
+                </ChequeFieldWrap>
               </label>
               <p>
                 Any closure payment is reversed and the invoice balance is

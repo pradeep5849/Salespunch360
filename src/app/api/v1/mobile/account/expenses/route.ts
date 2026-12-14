@@ -10,6 +10,7 @@ import {
   mobileUnauthorized,
   mobileUnexpected,
 } from "@/lib/mobile/http";
+import { moneyValidationFeedback } from "@/lib/mobile/money-validation-feedback";
 export async function GET(r: Request) {
   try {
     const u = new URL(r.url);
@@ -61,7 +62,7 @@ export async function POST(r: Request) {
       mobileUnauthorized(e) ??
       mobileAuthorizationFailure(e) ??
       (e instanceof z.ZodError
-        ? mobileJson({ error: "INVALID_INPUT" }, 400)
+        ? mobileJson(moneyValidationFeedback(e), 400)
         : null) ??
       mobileUnexpected("MOBILE_EXPENSE_CREATE", e)
     );

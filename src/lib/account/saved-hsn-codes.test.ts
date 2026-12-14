@@ -6,13 +6,18 @@ vi.mock("@/lib/db", () => ({
     accountService: { findMany: mocks.services },
   },
 }));
-import { savedHsnCodes } from "./saved-hsn-codes";
+import { savedHsnCodes, savedScopedHsnCodes } from "./saved-hsn-codes";
 describe("company saved HSN/SAC codes", () => {
   beforeEach(() => vi.resetAllMocks());
   it("scopes both catalogues to the company and active items", async () => {
     mocks.products.mockResolvedValue([{ hsnCode: "4412" }]);
     mocks.services.mockResolvedValue([{ sacCode: "9983" }]);
     expect(await savedHsnCodes("company-a")).toEqual(["4412", "9983"]);
+    expect(await savedScopedHsnCodes("company-a")).toEqual({
+      productHsnCodes: ["4412"],
+      serviceSacCodes: ["9983"],
+      hsnCodes: ["4412", "9983"],
+    });
     expect(mocks.products).toHaveBeenCalledWith(
       expect.objectContaining({
         where: {

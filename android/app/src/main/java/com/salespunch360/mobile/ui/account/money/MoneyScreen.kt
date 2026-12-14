@@ -178,7 +178,7 @@ fun MoneyScreen(initialMode:String,padding:PaddingValues,vm:AccountMoneyViewMode
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun MoneyEditor(kind:String,data:JsonObject,selected:JsonObject?,saving:Boolean,error:String?,close:()->Unit,save:(String,JsonObject)->Unit,initialAccountType:String="BANK"){
+internal fun MoneyEditor(kind:String,data:JsonObject,selected:JsonObject?,saving:Boolean,error:String?,close:()->Unit,save:(String,JsonObject)->Unit,initialAccountType:String="BANK"){
     val requestKey=remember{java.util.UUID.randomUUID().toString()}
     var branch by remember{mutableStateOf(if(kind in listOf("loan-payments","loan-operations"))selected?.str("branchId").orEmpty()else if(kind=="transfers")data["branchContext"]?.jsonObject?.str("branchId").orEmpty()else "")}
     var source by remember{mutableStateOf("")}
@@ -331,7 +331,7 @@ private fun MoneyEditor(kind:String,data:JsonObject,selected:JsonObject?,saving:
                     item{OutlinedTextField(loanDuration,{loanDuration=it},label={Text("Duration (months)")},isError=loanDuration.isNotBlank()&&loanDuration.toIntOrNull()?.let{it in 1..1200}!=true,supportingText={if(loanDuration.isNotBlank()&&loanDuration.toIntOrNull()?.let{it in 1..1200}!=true)Text("Enter whole months from 1 to 1200.")},enabled=!saving)}
                     item{OutlinedTextField(loanType,{loanType=it},label={Text("Loan type")},enabled=!saving)}
                     item{OutlinedTextField(name,{name=it},label={Text("Lender")},enabled=!saving)}
-                    item{OutlinedTextField(interest,{interest=it},label={Text("Interest rate")},enabled=!saving)}
+                    item{OutlinedTextField(interest,{interest=it},label={Text("Interest rate (%)")},enabled=!saving)}
                 }
                 if(kind=="loan-payments"){
                     item{Row(verticalAlignment=androidx.compose.ui.Alignment.CenterVertically){Checkbox(checked=chargeOnly,onCheckedChange={chargeOnly=it},enabled=!saving,modifier=Modifier.semantics{contentDescription="Charges on loan only"});Text("Charges on loan only")}}
@@ -341,8 +341,8 @@ private fun MoneyEditor(kind:String,data:JsonObject,selected:JsonObject?,saving:
                     item{OutlinedTextField(paymentDescription,{paymentDescription=it},label={Text("Payment description")},enabled=!saving)}
                     item{Text("Payment total: "+(loanPaymentTotal(paymentPrincipal,paymentInterest,charges)?.let{accountMoney(it)}?:"Enter valid amounts"),modifier=Modifier.semantics{liveRegion=LiveRegionMode.Polite})}
                 }
-                if(kind!="loan-payments"||!chargeOnly)item{OutlinedTextField(amount,{amount=it},label={Text(if(kind=="loan-payments")"Principal paid" else "Amount")},enabled=!saving)}
-                item{OutlinedTextField(date,{date=it},label={Text("Date")},enabled=!saving)}
+                if(kind!="loan-payments"||!chargeOnly)item{OutlinedTextField(amount,{amount=it},label={Text(when(kind){"loan-payments"->"Principal paid";"loans"->"Loan principal";else->"Amount"})},enabled=!saving)}
+                item{OutlinedTextField(date,{date=it},label={Text("Date (YYYY-MM-DD)")},enabled=!saving)}
                 if(kind=="transfers")item{TextButton(enabled=!saving&&!transferImageLoading,onClick={imagePicker.launch("image/*")}){Text(if(transferImageLoading)"Reading image…" else "Add image (optional)")};transferImage?.let{image->Text(image.str("name"));TextButton(enabled=!saving,onClick={transferImage=null}){Text("Remove image")}};transferImageError?.let{Text(it,color=MaterialTheme.colorScheme.error);TextButton(enabled=!saving,onClick={transferImageError=null;transferImage=null}){Text("Remove image")}};Text("PNG, JPEG or WebP up to 5 MB.")}
                 if(kind=="transfers")item{OutlinedTextField(transferDescription,{if(it.length<=2000)transferDescription=it},label={Text("Description")},enabled=!saving)}
                 item{OutlinedTextField(reference,{reference=it},label={Text("Reference")},enabled=!saving)}

@@ -17,6 +17,8 @@ data class AddItemState(
     val configLoaded:Boolean=false,
     val canManageItemSettings:Boolean=false,
     val hsnCodes:List<String> = emptyList(),
+    val productHsnCodes:List<String> = emptyList(),
+    val serviceSacCodes:List<String> = emptyList(),
     val warehouses:List<AccountOption> = emptyList(),
     val units:List<AccountOption> = emptyList(),
     val categories:List<AccountOption> = emptyList(),
@@ -27,8 +29,10 @@ data class AddItemState(
     val error:String?=null
 )
 
-class AccountAddItemViewModel(app:Application):AndroidViewModel(app){
-    private val api=ApiClient(SecureSession(app))
+class AccountAddItemViewModel @JvmOverloads constructor(
+    app:Application,
+    private val api:ApiClient=ApiClient(SecureSession(app)),
+):AndroidViewModel(app){
     private val _state=MutableStateFlow(AddItemState())
     val state=_state.asStateFlow()
 
@@ -46,7 +50,10 @@ class AccountAddItemViewModel(app:Application):AndroidViewModel(app){
     fun load()=viewModelScope.launch{
         _state.value=_state.value.copy(loading=true,configLoaded=false,error=null)
         runCatching{api.accountMasterOptions("items") to api.accountMasterOptions("services")}.onSuccess{(products,services)->
-            _state.value=_state.value.copy(loading=false,configLoaded=true,canManageItemSettings=products.canManageItemSettings,warehouses=products.warehouses,hsnCodes=(products.hsnCodes+services.hsnCodes).distinct().sorted(),units=products.units,categories=products.categories,serviceCategories=services.categories,itemSettings=products.itemSettings,error=null,productFields=products.partyCustomFields,serviceFields=services.partyCustomFields)
+            val mergedHsn=(products.hsnCodes+services.hsnCodes).distinct().sorted()
+            val prodCodes=products.productHsnCodes.ifEmpty{mergedHsn}
+            val servCodes=services.serviceSacCodes.ifEmpty{mergedHsn}
+            _state.value=_state.value.copy(loading=false,configLoaded=true,canManageItemSettings=products.canManageItemSettings,warehouses=products.warehouses,hsnCodes=mergedHsn,productHsnCodes=prodCodes,serviceSacCodes=servCodes,units=products.units,categories=products.categories,serviceCategories=services.categories,itemSettings=products.itemSettings,error=null,productFields=products.partyCustomFields,serviceFields=services.partyCustomFields)
         }.onFailure{_state.value=_state.value.copy(loading=false,error="Unable to load item options.")}
     }
 
