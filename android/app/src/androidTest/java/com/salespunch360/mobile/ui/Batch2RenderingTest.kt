@@ -1,14 +1,13 @@
 package com.salespunch360.mobile.ui
 
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
-import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.salespunch360.mobile.SalesNotificationsState
 import com.salespunch360.mobile.data.SalesNotification
 import com.salespunch360.mobile.data.SalesNotificationsContext
-import com.salespunch360.mobile.ui.theme.SalespunchTheme
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -21,7 +20,7 @@ class Batch2RenderingTest {
     @Test
     fun salesNotificationsHeaderAndCardActionsWrapCleanly() {
         rule.setContent {
-            SalespunchTheme {
+            MaterialTheme {
                 SalesNotificationsScreen(
                     state = SalesNotificationsState(
                         loading = false,
@@ -51,15 +50,14 @@ class Batch2RenderingTest {
 
     @Test
     fun salesNotificationsShowsEmptyStateWhenNoItems() {
-        var refreshed = false
         rule.setContent {
-            SalespunchTheme {
+            MaterialTheme {
                 SalesNotificationsScreen(
                     state = SalesNotificationsState(
                         loading = false,
                         data = SalesNotificationsContext(items = emptyList(), unreadCount = 0),
                     ),
-                    refresh = { refreshed = true },
+                    refresh = {},
                     read = {},
                     open = {},
                 )

@@ -35,12 +35,12 @@ class Batch2AccountAcceptanceTest {
         Dispatchers.setMain(UnconfinedTestDispatcher(testScheduler))
         try {
             val api = mock(ApiClient::class.java)
-            `when`(api.accountBootstrap(null, false)).thenReturn(
-                AccountBootstrap(
-                    branch = AccountBranchContext(mode = "BRANCH", branchId = "b-1", branchName = "Main"),
-                ),
+            val bootstrap = mock(AccountBootstrap::class.java)
+            `when`(bootstrap.branch).thenReturn(
+                AccountBranchContext(mode = "BRANCH", branchId = "b-1", branchName = "Main"),
             )
-            `when`(api.accountDashboard("b-1", false)).thenReturn(AccountDashboard())
+            `when`(api.accountBootstrap(null, false)).thenReturn(bootstrap)
+            `when`(api.accountDashboard("b-1", false)).thenReturn(mock(AccountDashboard::class.java))
             `when`(api.accountHome("", emptySet(), "b-1", false)).thenReturn(AccountHome(shareAs = "ASK"))
             `when`(api.saveShareAsPreference("IMAGE"))
                 .thenAnswer { throw ApiException(403, serverMessage = "Account Administrator required.") }

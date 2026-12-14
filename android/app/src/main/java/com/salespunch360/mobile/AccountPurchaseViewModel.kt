@@ -13,8 +13,10 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 import kotlinx.serialization.json.*
 
-class AccountPurchaseViewModel(app: Application) : AndroidViewModel(app) {
-    private val api = ApiClient(SecureSession(app))
+class AccountPurchaseViewModel @JvmOverloads constructor(
+    app: Application,
+    private val api: ApiClient = ApiClient(SecureSession(app)),
+) : AndroidViewModel(app) {
     private val _state = MutableStateFlow(PurchaseState())
     val state: StateFlow<PurchaseState> = _state
 
