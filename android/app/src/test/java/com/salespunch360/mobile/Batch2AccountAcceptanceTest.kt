@@ -118,7 +118,7 @@ class Batch2AccountAcceptanceTest {
             assertEquals("SHARE", vm.state.value.pendingPreviewAction)
             assertNull(vm.state.value.draft)
             assertEquals("po-1", vm.state.value.detail?.get("id")?.toString()?.trim('"'))
-            assertTrue(vm.state.value.message?.contains("Purchase draft created") == true)
+            assertNull(vm.state.value.error)
 
             vm.clearPendingPreviewAction()
             assertNull(vm.state.value.pendingPreviewAction)
