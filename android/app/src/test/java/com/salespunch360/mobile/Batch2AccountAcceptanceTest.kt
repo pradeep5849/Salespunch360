@@ -73,7 +73,7 @@ class Batch2AccountAcceptanceTest {
             val api = mock(ApiClient::class.java)
             `when`(api.purchaseOptions()).thenReturn(
                 buildJsonObject {
-                    putJsonArray("types") { add(kotlinx.serialization.json.JsonPrimitive("PURCHASE_ORDER")) }
+                    putJsonArray("allowedDocumentTypes") { add(kotlinx.serialization.json.JsonPrimitive("PURCHASE_ORDER")) }
                     putJsonArray("branches") {
                         add(buildJsonObject { put("id", "b-1"); put("name", "Main") })
                     }
