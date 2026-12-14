@@ -11,7 +11,6 @@ import {
 import { requirePermission } from "@/lib/auth/authorization";
 import { resolveAccountBranchContext } from "@/lib/account/branch-context";
 import { accountBranchDashboard } from "@/lib/account/branch-dashboard";
-import { enabledModulesForCompany } from "@/lib/account/modules";
 import {Money} from "@/components/account/account-ui";
 import {AccountDate} from "@/components/account/display-preferences";
 import { db } from "@/lib/db";
@@ -40,16 +39,13 @@ export default async function Page({
       new Date(
         Date.UTC(now.getUTCFullYear() - (now.getUTCMonth() < 3 ? 1 : 0), 3, 1),
       ),
-    [data, modules] = await Promise.all([
-      accountBranchDashboard(
-        actor,
-        resolved.context,
-        from,
-        now,
-        query.view === "full" ? "FULL" : "SUMMARY",
-      ),
-      enabledModulesForCompany(actor.companyId),
-    ]),
+    data = await accountBranchDashboard(
+      actor,
+      resolved.context,
+      from,
+      now,
+      query.view === "full" ? "FULL" : "SUMMARY",
+    ),
     title =
       resolved.context.mode === "COMPANY"
         ? "Company Consolidated Dashboard"
@@ -74,13 +70,9 @@ export default async function Page({
         </section>
       </>
     );
+  const modules = data.modules ?? [];
   const visible = dashboardCardVisibility(modules);
-  const settings = await db.accountSettings.findUnique({
-    where: { companyId: actor.companyId },
-    select: { itemSettings: true },
-  });
-  const itemsEnabled =
-    (settings?.itemSettings as { enabled?: boolean } | null)?.enabled !== false;
+  const itemsEnabled = data.itemsEnabled ?? false;
   const links = dashboardLinks(
     actor.accountRole,
     modules,

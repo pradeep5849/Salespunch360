@@ -19,9 +19,13 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.salespunch360.mobile.AccountAddItemViewModel
 import com.salespunch360.mobile.ui.account.inventory.AddItemScreen
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun PurchaseEditor(draft: PurchaseDraft, state: PurchaseState, vm: AccountPurchaseViewModel) {
     var moreOptions by remember{mutableStateOf(false)}
+    var itemDialog by remember { mutableStateOf<Pair<Int,String>?>(null) }
+    var queries by remember { mutableStateOf<Map<Int,String>>(emptyMap()) }
+    val canSave = !state.saving && draft.lines.none{it.quotationUnitReviewRequired} && invoiceCustomFieldsValid(state.invoiceCustomFields,draft.type,draft.customFields)
     val orderPrepared=draft.lines.any{it.sourceOrderLineId.isNotBlank()}
     val sources = state.sources.filter {
         it.str("type") == "PURCHASE_BILL" && it.str("branchId") == draft.branchId && it.str("vendorId") == draft.vendorId
@@ -32,9 +36,9 @@ fun PurchaseEditor(draft: PurchaseDraft, state: PurchaseState, vm: AccountPurcha
         onDismissRequest = vm::closeDraft,
         title = { Text("New ${draft.type.replace('_', ' ')}") },
         confirmButton = {
-            Button(enabled = !state.saving && draft.lines.none{it.quotationUnitReviewRequired} && invoiceCustomFieldsValid(state.invoiceCustomFields,draft.type,draft.customFields), onClick = vm::save) { Text(if (state.saving) "Saving…" else "Create draft") }
+            Button(enabled = canSave, onClick = vm::save) { Text(if (state.saving) "Saving…" else "Create draft") }
         },
-        dismissButton = { Column { Row { TextButton(enabled = !state.saving, onClick = vm::closeDraft) { Text("Cancel") }; TextButton(enabled=!state.saving,onClick=vm::saveAndNew){Text("Save & New")}; TextButton(enabled=!state.saving,onClick={moreOptions=true}){Text("⋮ More options")} }; DropdownMenu(expanded=moreOptions,onDismissRequest={moreOptions=false}) { DropdownMenuItem(text={Text("Share (save draft first)")},onClick={moreOptions=false;vm.save()}); DropdownMenuItem(text={Text("Print (save draft first)")},onClick={moreOptions=false;vm.save()}) }; Text("Share and Print save a draft, then open its authorized preview. No posting.") } },
+        dismissButton = { Column { FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) { TextButton(enabled = !state.saving, onClick = vm::closeDraft) { Text("Cancel") }; TextButton(enabled = canSave, onClick = vm::saveAndNew){Text("Save & New")}; TextButton(enabled = canSave, onClick = {moreOptions=true}){Text("⋮ More options")} }; DropdownMenu(expanded=moreOptions,onDismissRequest={moreOptions=false}) { DropdownMenuItem(text={Text("Share (save draft first)")},enabled=canSave,onClick={moreOptions=false;vm.saveAndPreview("SHARE")}); DropdownMenuItem(text={Text("Print (save draft first)")},enabled=canSave,onClick={moreOptions=false;vm.saveAndPreview("PRINT")}) }; Text("Share and Print save a draft, then open its authorized preview. No posting.") } },
         text = {
             LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 state.error?.let { error -> item { Text(error, color = MaterialTheme.colorScheme.error) } }
@@ -71,7 +75,7 @@ fun PurchaseEditor(draft: PurchaseDraft, state: PurchaseState, vm: AccountPurcha
                     SelectField("Classification", draft.classification, listOf("PURCHASE_COST" to "Purchase cost", "GENERAL_EXPENSES" to "General expenses", "FIXED_ASSET" to "Fixed asset")) { vm.edit(draft.copy(classification = it)) }
                 }
                 item { SelectField("Tax mode", draft.taxMode, listOf("EXCLUSIVE" to "Exclusive", "INCLUSIVE" to "Inclusive")) { vm.edit(draft.copy(taxMode = it)) } }
-                itemsIndexed(draft.lines) { index, line -> PurchaseLine(index, line, draft, state, sourceLines, vm) }
+                itemsIndexed(draft.lines) { index, line -> PurchaseLine(index, line, draft, state, sourceLines, vm, queries[index].orEmpty(), { queries = queries + (index to it) }, { itemDialog = index to queries[index].orEmpty() }) }
                 if(!orderPrepared)item { OutlinedButton(enabled = !state.saving, onClick = vm::addLine) { Text("Add line") } }
                 item { InvoiceCustomFields(state.invoiceCustomFields,draft.type,draft.customFields,state.saving){vm.edit(draft.copy(customFields=it))} }
                 item { OutlinedTextField(draft.notes, { vm.edit(draft.copy(notes = it)) }, label = { Text("Notes") }) }
@@ -79,12 +83,17 @@ fun PurchaseEditor(draft: PurchaseDraft, state: PurchaseState, vm: AccountPurcha
             }
         }
     )
+    itemDialog?.let{(index,name)->
+        val itemVm:AccountAddItemViewModel=viewModel(key="purchase-item-$index-$name")
+        LaunchedEffect(itemDialog){itemVm.beginCreate()}
+        Dialog(onDismissRequest={if(!itemVm.state.value.saving&&!state.itemReturnPending)itemDialog=null},properties=DialogProperties(usePlatformDefaultWidth=false,dismissOnBackPress=false)){
+            Surface(Modifier.fillMaxSize()){AddItemScreen(back={if(!itemVm.state.value.saving)itemDialog=null},navigate={},vm=itemVm,initialService=draft.lines.getOrNull(index)?.lineType=="SERVICE",initialName=name,returnLabel="purchase",returnPending=state.itemReturnPending,returnError=state.itemReturnError,onCreated={id,kind->vm.selectCreatedPurchaseItem(index,id,kind){itemDialog=null}})}
+        }
+    }
 }
 
 @Composable
-private fun PurchaseLine(index: Int, line: SalesLineDraft, draft: PurchaseDraft, state: PurchaseState, sourceLines: List<JsonObject>, vm: AccountPurchaseViewModel) {
-    var itemDialog by remember { mutableStateOf<Pair<Int,String>?>(null) }
-    var queries by remember { mutableStateOf<Map<Int,String>>(emptyMap()) }
+private fun PurchaseLine(index: Int, line: SalesLineDraft, draft: PurchaseDraft, state: PurchaseState, sourceLines: List<JsonObject>, vm: AccountPurchaseViewModel, query: String, onQueryChange: (String) -> Unit, onAddNewItem: () -> Unit) {
 
     val masters = when (line.lineType) {
         "MATERIAL" -> state.products
@@ -124,12 +133,12 @@ private fun PurchaseLine(index: Int, line: SalesLineDraft, draft: PurchaseDraft,
             if(line.sourceOrderLineId.isNotBlank())Text("Order item: ${line.itemName}")else if (line.lineType == "CUSTOM") {
                 OutlinedTextField(line.itemName, { vm.line(index, line.copy(itemName = it)) }, label = { Text("Name") })
             } else {
-                OutlinedTextField(queries[index].orEmpty(),{queries=queries+(index to it)},label={Text("Search company items")})
-                SelectField("Item", line.sourceId, masters.filter{it.id==line.sourceId||it.name.contains(queries[index].orEmpty(),true)}.map { it.id to it.name }) { id ->
+                OutlinedTextField(query, onQueryChange, label={Text("Search company items")})
+                SelectField("Item", line.sourceId, masters.filter{it.id==line.sourceId||it.name.contains(query,true)}.map { it.id to it.name }) { id ->
                     val master = masters.first { it.id == id }
                     vm.line(index, purchaseMasterLine(line,master,draft.taxMode))
                 }
-                if(state.canCreateItems&&line.sourceOrderLineId.isBlank()&&line.lineType in listOf("MATERIAL","PRODUCT","SERVICE"))TextButton(onClick={itemDialog=index to queries[index].orEmpty()}){Text("Add New Item")}
+                if(state.canCreateItems&&line.sourceOrderLineId.isBlank()&&line.lineType in listOf("MATERIAL","PRODUCT","SERVICE"))TextButton(onClick=onAddNewItem){Text("Add New Item")}
             }
             val master=masters.firstOrNull{it.id==line.sourceId}
             if((draft.type=="DEBIT_NOTE"&&line.sourceCommercialLineId.isNotBlank())||line.sourceOrderLineId.isNotBlank())Text("Original unit: "+line.unitName.ifBlank{"Primary unit"})
@@ -155,12 +164,4 @@ private fun PurchaseLine(index: Int, line: SalesLineDraft, draft: PurchaseDraft,
             if (draft.lines.size > 1) TextButton(onClick = { vm.remove(index) }) { Text("Remove") }
         }
     }
-    itemDialog?.let{(index,name)->
-        val itemVm:AccountAddItemViewModel=viewModel(key="purchase-item-$index-$name")
-        LaunchedEffect(itemDialog){itemVm.beginCreate()}
-        Dialog(onDismissRequest={if(!itemVm.state.value.saving&&!state.itemReturnPending)itemDialog=null},properties=DialogProperties(usePlatformDefaultWidth=false,dismissOnBackPress=false)){
-            Surface(Modifier.fillMaxSize()){AddItemScreen(back={if(!itemVm.state.value.saving)itemDialog=null},navigate={},vm=itemVm,initialService=draft.lines[index].lineType=="SERVICE",initialName=name,returnLabel="purchase",returnPending=state.itemReturnPending,returnError=state.itemReturnError,onCreated={id,kind->vm.selectCreatedPurchaseItem(index,id,kind){itemDialog=null}})}
-        }
-    }
-
 }

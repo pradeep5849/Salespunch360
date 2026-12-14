@@ -119,6 +119,17 @@ export async function updateTransactionSettingsAction(fd: FormData) {
   revalidatePath("/workspace/account/settings/transactions");
 }
 
+export async function updateShareAsPreferenceAction(shareAs: "ASK" | "PDF" | "IMAGE") {
+  "use server";
+  const { requirePermissionForMutation } = await import("@/lib/auth/authorization");
+  const { updateShareAsPreferenceForActor } = await import("@/lib/account/settings");
+  const actor = (await requirePermissionForMutation("ACCOUNT_SETTINGS")) as import("@/lib/account/projects").ProjectActor;
+  const result = await updateShareAsPreferenceForActor(actor, { shareAs });
+  revalidatePath("/workspace/account");
+  revalidatePath("/workspace/account/settings/transactions");
+  return result;
+}
+
 export async function updateSalesInvoicePrefixAction(
   branchId: string,
   prefix: string,

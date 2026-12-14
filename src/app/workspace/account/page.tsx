@@ -35,11 +35,14 @@ export default async function Page({
       types: query.types?.split(","),
     });
   const settings=await db.accountSettings.findUnique({where:{companyId:actor.companyId!},select:{transactionDefaults:true}});
-  const defaults=settings?.transactionDefaults as {transactionPreferences?:{shareAs?:unknown}}|null;
+  const defaults=settings?.transactionDefaults as {transactionPreferences?:unknown}|null;
+  const rawShareAs=(defaults?.transactionPreferences as {shareAs?:unknown}|undefined)?.shareAs;
+  const shareAs=rawShareAs==="PDF"?"PDF":rawShareAs==="IMAGE"?"IMAGE":"ASK";
   return (
     <AccountMobileHome
       launcherGroups={transactionLauncherForRole(actor.accountRole,await enabledModulesForCompany(actor.companyId!),resolved.context.mode==="BRANCH"?resolved.context.branchId:undefined)}
-      shareAs={defaults?.transactionPreferences?.shareAs==="PDF"?"PDF":"ASK"}
+      shareAs={shareAs}
+      canEditSharePreference={actor.accountRole==="ACCOUNT_ADMIN"}
       tab={tab}
       unavailableFilters={data.unavailableFilters}
       transactions={data.transactions}

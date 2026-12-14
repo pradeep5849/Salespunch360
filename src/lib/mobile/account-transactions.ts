@@ -171,13 +171,13 @@ export async function mobileSalesDetail(user: MobileAppPrincipal, id: string) {
   const message = `Hi ${row.partyName}, invoice ${row.documentNumber} dated ${formatCalendarDate(row.issueDate, display)} totals ${formatMoney(row.payableAmount ?? row.grandTotal, display)}.${preferences.includeInvoiceLink && row.status === "POSTED" ? `\n${invoiceShareUrl(row)}` : ""}`;
   return {
     ...row,
-    shareAs:
-      (
+    shareAs: (() => {
+      const value = (
         (settings?.transactionDefaults as Record<string, unknown> | null)
           ?.transactionPreferences as Record<string, unknown> | undefined
-      )?.shareAs === "PDF"
-        ? "PDF"
-        : "ASK",
+      )?.shareAs;
+      return value === "PDF" || value === "IMAGE" ? value : "ASK";
+    })(),
     preparedMessages: [
       ...(preferences.sendToParty
         ? [

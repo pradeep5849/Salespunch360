@@ -171,3 +171,13 @@ export async function refreshPurchaseItemOptionsAction(){
  const {commercialEditorOptions}=await import("@/lib/account/commercial");
  return JSON.parse(JSON.stringify(await commercialEditorOptions()));
 }
+
+export async function getCommercialItemCreationOptionsAction(){
+ try{
+  await requirePermissionForMutation("ACCOUNT_PURCHASE_ENTRY");
+ }catch{
+  await requirePermissionForMutation("ACCOUNT_QUOTATION_EDIT");
+ }
+ const {addItemEditorOptions}=await import("@/lib/account/add-item-editor-options");
+ return addItemEditorOptions();
+}

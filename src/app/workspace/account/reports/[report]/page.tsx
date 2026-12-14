@@ -15,6 +15,7 @@ import {ACCOUNT_REPORT_KEYS,REPORT_CATALOGUE,reportSpecificFilters} from "@/lib/
 import { reportExportQuery } from "@/lib/account/reports/queries";
 import { reportCalendarDate } from "@/lib/account/reports/dates";
 import { ReportTable } from "@/components/account/report-table";
+import { ReportShareActions } from "@/components/account/report-share-actions";
 import {StockDetailView} from "@/components/account/stock-detail-view";
 import { notFound } from "next/navigation";
 import { AuthorizationError } from "@/lib/auth/authorization";
@@ -173,6 +174,7 @@ export default async function Page({
           <a href={`/api/account/reports/${report}/csv?${query}`}>CSV</a> ·{" "}
           <a href={`/api/account/reports/${report}/xlsx?${query}`}>Excel</a> ·{" "}
           <a href={`/api/account/reports/${report}/pdf?${query}`}>PDF</a>
+          <ReportShareActions report={report} title={data.title} query={query} />
         </div></ReportResults>}
         {report==="cash-bank"&&<nav aria-label="Cash and bank account types" className={tabsStyles.tabs}>{[["","All accounts"],["CASH","Cash"],["BANK","Bank"],["PETTY_CASH","Petty cash"]].map(([value,label])=>{const tab=new URLSearchParams(query);if(value)tab.set("accountType",value);else tab.delete("accountType");return <Link key={value} href={`/workspace/account/reports/cash-bank?${tab.toString()}`} aria-current={(q.accountType??"")===value?"page":undefined}>{label}</Link>})}</nav>}
         <ReportResults>{data.summary&&<ReportSummary items={data.summary}/>}

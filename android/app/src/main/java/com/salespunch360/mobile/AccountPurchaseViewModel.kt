@@ -13,8 +13,10 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 import kotlinx.serialization.json.*
 
-class AccountPurchaseViewModel(app: Application) : AndroidViewModel(app) {
-    private val api = ApiClient(SecureSession(app))
+class AccountPurchaseViewModel @JvmOverloads constructor(
+    app: Application,
+    private val api: ApiClient = ApiClient(SecureSession(app)),
+) : AndroidViewModel(app) {
     private val _state = MutableStateFlow(PurchaseState())
     val state: StateFlow<PurchaseState> = _state
 
@@ -149,7 +151,9 @@ class AccountPurchaseViewModel(app: Application) : AndroidViewModel(app) {
 
     fun save() = saveDraft(false)
     fun saveAndNew() = saveDraft(true)
-    private fun saveDraft(saveAndNew:Boolean) {
+    fun saveAndPreview(action: String) = saveDraft(false, action)
+    fun clearPendingPreviewAction() { _state.value = _state.value.copy(pendingPreviewAction = null) }
+    private fun saveDraft(saveAndNew:Boolean, previewAction: String? = null) {
         if (_state.value.saving) return
         val draft = _state.value.draft ?: return
         purchaseValidation(draft, _state.value)?.let {
@@ -167,6 +171,7 @@ class AccountPurchaseViewModel(app: Application) : AndroidViewModel(app) {
                 _state.value = _state.value.copy(
                     saving = false,
                     draft = null,
+                    pendingPreviewAction = previewAction,
                     message = "Purchase draft created with server totals."
                 )
                 if(saveAndNew)create(draft.type, initialBranchId=draft.branchId) else open(id)

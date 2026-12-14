@@ -59,8 +59,13 @@ fun SalesDocumentDetail(doc:JsonObject,saving:Boolean,onClose:()->Unit,onPost:(S
         val uri=FileProvider.getUriForFile(context,"${context.packageName}.files",file)
         context.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("application/pdf").putExtra(Intent.EXTRA_STREAM,uri).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION),"Share invoice"))
     }catch(_:Exception){shareError="Invoice could not be shared. Try again."}finally{sharing=false}}}
+    fun shareImages(){if(sharing)return;sharing=true;shareError=null;scope.launch{try{
+        val bytes=ApiClient(SecureSession(context)).accountDocumentPdf(doc.str("type"),doc.str("id"))
+        val files=com.salespunch360.mobile.account.prepareDocumentShare(context,doc.str("documentNumber").ifBlank{doc.str("id")},bytes,true)
+        com.salespunch360.mobile.account.launchDocumentShare(context,files,true)
+    }catch(_:Exception){shareError="Invoice could not be shared. Try again."}finally{sharing=false}}}
     val invoiceAmount=accountMoney(doc.str("grandTotal"))
-    fun shareInvoice(){if(doc.str("shareAs")=="PDF")sharePdf() else shareChoice=true}
+    fun shareInvoice(){when(doc.str("shareAs")){"PDF"->sharePdf();"IMAGE"->shareImages();else->shareChoice=true}}
     if(shareChoice)AlertDialog(onDismissRequest={shareChoice=false},title={Text("Share invoice")},confirmButton={TextButton({shareChoice=false;sharePdf()}){Text("PDF")}},dismissButton={TextButton({shareChoice=false;try{context.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT,"Invoice ${doc.str("documentNumber")} for ${doc.str("partyName")} — $invoiceAmount"),"Share invoice summary"))}catch(_:Exception){shareError="No sharing app is available."}}){Text("Invoice summary")}})
     var confirmDelete by remember(doc.str("id")){mutableStateOf(false)}
     if(!isSale){AlertDialog(onDismissRequest=onClose,title={Text(doc.str("documentNumber").ifBlank{"Sales document"})},confirmButton={if(status=="DRAFT"&&(doc.str("type")=="CREDIT_NOTE"||(doc.str("type")=="SALES_ORDER"&&(doc["capabilities"] as? JsonObject)?.bool("canConfirmSalesOrder")==true)))Button(enabled=!saving,onClick={onPost(doc.str("id"))}){Text(if(doc.str("type")=="SALES_ORDER")"Confirm Sale Order" else "Post")}},dismissButton={TextButton(onClose){Text("Close")}},text={Text("${doc.str("type").replace('_',' ')} · $status\n${doc.str("partyName")}")});return}

@@ -40,7 +40,7 @@ export const PREFIX_TYPES = [
 
 const toggleKeys = Object.values(TRANSACTION_TOGGLES).flat().map(([key]) => key);
 export const transactionPreferencesSchema = z.object(Object.fromEntries(toggleKeys.map(key => [key, z.boolean()])) as Record<(typeof toggleKeys)[number], z.ZodBoolean>)
-  .extend({ shareAs: z.enum(["ASK", "PDF"]), roundingMode: z.literal("NEAREST"), roundingStep: z.coerce.number().positive().max(100) });
+  .extend({ shareAs: z.enum(["ASK", "PDF", "IMAGE"]), roundingMode: z.literal("NEAREST"), roundingStep: z.coerce.number().positive().max(100) });
 
 export type TransactionPreferences = z.infer<typeof transactionPreferencesSchema>;
 export const DEFAULT_TRANSACTION_PREFERENCES: TransactionPreferences = {

@@ -9,6 +9,7 @@ import { useEffect, useRef, useState } from "react";
 import { AccountDate } from "./display-preferences";
 import { Money } from "./account-ui";
 import { AccountIcon, type AccountIconName } from "./account-icons";
+import { updateShareAsPreferenceAction } from "@/app/actions/account-settings";
 
 type Transaction = {
   id: string;
@@ -108,10 +109,12 @@ export function AccountMobileHome({
   canCreateParty = false,
   canCreateSale = false,
   shareAs = "ASK",
+  canEditSharePreference = false,
   launcherGroups = [],
 }: {
   launcherGroups?:{title:string;actions:Action[]}[];
-  shareAs?: "ASK"|"PDF";
+  shareAs?: "ASK"|"PDF"|"IMAGE";
+  canEditSharePreference?: boolean;
   searchScope?: { branchId?: string; scope?: "all" };
   canCreateParty?: boolean;
   canCreateSale?: boolean;
@@ -132,6 +135,9 @@ export function AccountMobileHome({
   const [sharePending,setSharePending]=useState(false);
   const [shareError,setShareError]=useState<{id:string;message:string}|null>(null);
   const [active, setActive] = useState<Transaction | null>(null);
+  const [currentShareAs, setCurrentShareAs] = useState<"ASK" | "PDF" | "IMAGE">(shareAs);
+  const [makeShareDefault, setMakeShareDefault] = useState(false);
+  const [sharePrefStatus, setSharePrefStatus] = useState("");
   const [draftTypes, setDraftTypes] = useState(selectedTypes);
   const [floatingVisible, setFloatingVisible] = useState(true);
   const sheetRef=useRef<HTMLElement>(null);
@@ -220,15 +226,15 @@ export function AccountMobileHome({
           { label: "Show All", icon: "grid", action: () => setSheet("more") },
         ];
   const downloadFile=(file:File)=>{const url=URL.createObjectURL(file),link=document.createElement("a");link.href=url;link.download=file.name;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
-  const shareImages=async()=>{
-   if(!active||active.printType===null||sharePending)return;
+  const shareImages=async(selected:Transaction|null=active)=>{
+   if(!selected||selected.printType===null||sharePending)return;
    setSharePending(true);setShareError(null);setImageDownloads(null);
    try{
-    const files=await printPdfPageImages(await preparePrintPdf(`/api/account/print/${active.printType??active.type}/${active.id}?format=pdf`,active.documentNumber));
-    if(navigator.share&&navigator.canShare?.({files}))await navigator.share({files,title:active.documentNumber});
+    const files=await printPdfPageImages(await preparePrintPdf(`/api/account/print/${selected.printType??selected.type}/${selected.id}?format=pdf`,selected.documentNumber));
+    if(navigator.share&&navigator.canShare?.({files}))await navigator.share({files,title:selected.documentNumber});
     else if(files.length===1)downloadFile(files[0]);
-    else setImageDownloads({id:active.id,files});
-   }catch(error){if(!isShareCancellation(error))setShareError({id:active.id,message:error instanceof Error?error.message:"Could not share images. Please try PDF instead."});}finally{setSharePending(false);}
+    else setImageDownloads({id:selected.id,files});
+   }catch(error){if(!isShareCancellation(error))setShareError({id:selected.id,message:error instanceof Error?error.message:"Could not share images. Please try PDF instead."});}finally{setSharePending(false);}
   };
   const sharePdf = async (selected:Transaction|null=active) => {
     if (!selected||selected.printType===null||sharePending) return;
@@ -416,8 +422,16 @@ export function AccountMobileHome({
                     aria-label="Share"
                     onClick={() => {
                       setActive(tx);
+                      setSharePrefStatus("");
+                      if (currentShareAs === "PDF") {
+                        void sharePdf(tx);
+                        return;
+                      }
+                      if (currentShareAs === "IMAGE") {
+                        void shareImages(tx);
+                        return;
+                      }
                       setSheet("share");
-                      if(shareAs==="PDF")void sharePdf(tx);
                     }}
                   >
                     <AccountIcon name="share" />
@@ -565,8 +579,66 @@ export function AccountMobileHome({
             {shareError?.id===active?.id&&shareError&&<p role="alert">{shareError.message}</p>}
             {sheet === "share" && (
               <div className="account-more-grid">
-                <button disabled={sharePending} onClick={()=>void shareImages()}>{sharePending?"Preparing…":"Share as Image"}</button>
-                <button disabled={sharePending} onClick={()=>void sharePdf()}>{sharePending?"Preparing PDF…":"Share as PDF"}</button>
+                <button
+                  disabled={sharePending}
+                  onClick={() => {
+                    if (makeShareDefault && canEditSharePreference) {
+                      void updateShareAsPreferenceAction("IMAGE")
+                        .then((res) => {
+                          setCurrentShareAs(res.shareAs);
+                          setSharePrefStatus("Saved Image as default.");
+                        })
+                        .catch((err) => {
+                          setSharePrefStatus(
+                            err instanceof Error
+                              ? err.message
+                              : "Could not save default.",
+                          );
+                        });
+                    }
+                    void shareImages();
+                  }}
+                >
+                  {sharePending ? "Preparing…" : "Share as Image"}
+                </button>
+                <button
+                  disabled={sharePending}
+                  onClick={() => {
+                    if (makeShareDefault && canEditSharePreference) {
+                      void updateShareAsPreferenceAction("PDF")
+                        .then((res) => {
+                          setCurrentShareAs(res.shareAs);
+                          setSharePrefStatus("Saved PDF as default.");
+                        })
+                        .catch((err) => {
+                          setSharePrefStatus(
+                            err instanceof Error
+                              ? err.message
+                              : "Could not save default.",
+                          );
+                        });
+                    }
+                    void sharePdf();
+                  }}
+                >
+                  {sharePending ? "Preparing PDF…" : "Share as PDF"}
+                </button>
+                {canEditSharePreference && (
+                  <label className="account-checkbox">
+                    <input
+                      type="checkbox"
+                      checked={makeShareDefault}
+                      onChange={(e) => setMakeShareDefault(e.target.checked)}
+                    />
+                    <span>Make this as default</span>
+                  </label>
+                )}
+                {canEditSharePreference && (
+                  <Link href="/workspace/account/settings/transactions">
+                    Transaction Settings
+                  </Link>
+                )}
+                {sharePrefStatus && <p role="status">{sharePrefStatus}</p>}
               </div>
             )}
             {sheet === "actions" && active && (

@@ -126,11 +126,7 @@ export async function mobileAccountDashboard(
     new Date(
       Date.UTC(now.getUTCFullYear() - (now.getUTCMonth() < 3 ? 1 : 0), 3, 1),
     );
-  const [data, modules] = await Promise.all([
-    accountBranchDashboard(actor, branch.context, from, now),
-    enabledModulesForCompany(actor.companyId),
-  ]);
-  const visible = dashboardCardVisibility(modules as AccountModule[]);
+  const data = await accountBranchDashboard(actor, branch.context, from, now);
   if (data.projectOnly)
     return {
       title:
@@ -155,14 +151,12 @@ export async function mobileAccountDashboard(
       ],
       branchComparison: [],
     };
-  const settings = await db.accountSettings.findUnique({
-    where: { companyId: actor.companyId },
-    select: { itemSettings: true },
-  });
+  const modules = data.modules;
+  const visible = dashboardCardVisibility(modules as AccountModule[]);
   const links = dashboardLinks(
     actor.accountRole,
     modules,
-    (settings?.itemSettings as { enabled?: boolean } | null)?.enabled !== false,
+    data.itemsEnabled,
     branch.context,
     from,
     now,
@@ -259,5 +253,7 @@ export async function mobileAccountHome(
   const branch = await resolveAccountBranchContext(actor, input);
   const settings=await db.accountSettings.findUnique({where:{companyId:actor.companyId},select:{transactionDefaults:true}});
   const defaults=settings?.transactionDefaults as {transactionPreferences?:{shareAs?:unknown}}|null;
-  return {...await accountMobileHomeData(actor, branch.context, input),shareAs:defaults?.transactionPreferences?.shareAs==="PDF"?"PDF":"ASK"};
+  const rawShareAs=defaults?.transactionPreferences?.shareAs;
+  const shareAs=rawShareAs==="PDF"?"PDF":rawShareAs==="IMAGE"?"IMAGE":"ASK";
+  return {...await accountMobileHomeData(actor, branch.context, input),shareAs};
 }

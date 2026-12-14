@@ -467,25 +467,40 @@ export async function runFinancialReportForActor(
       },
       select: { ledgerAccountId: true },
     });
-    const rows = await db.journalLine.findMany({
-      where: {
-        companyId: c.actor.companyId,
-        journalEntry: {
-          status: { in: [...LEDGER_EFFECTIVE_JOURNAL_STATUSES] },
-          entryDate: { gte: c.from, lte: c.to },
-          ...c.branch,
+    const cashAccountFilter = [
+      { ledgerAccount: { systemKey: { in: ["CASH", "BANK"] } } },
+      {
+        ledgerAccountId: {
+          in: moneyAccounts.map((x) => x.ledgerAccountId),
         },
-        OR: [
-          { ledgerAccount: { systemKey: { in: ["CASH", "BANK"] } } },
-          {
-            ledgerAccountId: {
-              in: moneyAccounts.map((x) => x.ledgerAccountId),
-            },
-          },
-        ],
       },
-      include: { journalEntry: true },
-    });
+    ];
+    const [openingAgg, rows] = await Promise.all([
+      db.journalLine.aggregate({
+        where: {
+          companyId: c.actor.companyId,
+          journalEntry: {
+            status: { in: [...LEDGER_EFFECTIVE_JOURNAL_STATUSES] },
+            entryDate: { lt: c.from },
+            ...c.branch,
+          },
+          OR: cashAccountFilter,
+        },
+        _sum: { debit: true, credit: true },
+      }),
+      db.journalLine.findMany({
+        where: {
+          companyId: c.actor.companyId,
+          journalEntry: {
+            status: { in: [...LEDGER_EFFECTIVE_JOURNAL_STATUSES] },
+            entryDate: { gte: c.from, lte: c.to },
+            ...c.branch,
+          },
+          OR: cashAccountFilter,
+        },
+        include: { journalEntry: true },
+      }),
+    ]);
     const r = cashFlow(
       rows.map((x) => ({
         sourceType: x.journalEntry.sourceType,
@@ -493,14 +508,20 @@ export async function runFinancialReportForActor(
         direction: x.debit.gt(0) ? ("IN" as const) : ("OUT" as const),
       })),
     );
+    const openingCash = new D(openingAgg._sum.debit ?? 0).minus(
+      openingAgg._sum.credit ?? 0,
+    );
+    const closingCash = openingCash.plus(r.net);
     return {
       title: "Cash Flow",
       columns: ["Activity", "Amount"],
       rows: [
+        ["Opening cash", n(openingCash)],
         ["Operating", n(r.operating)],
         ["Investing", n(r.investing)],
         ["Financing", n(r.financing)],
         ["Net", n(r.net)],
+        ["Closing cash", n(closingCash)],
       ],
     };
   }
