@@ -164,7 +164,7 @@ fun ActiveItemsManagementScreen(
     val stockMap=remember(s.stock){runCatching{com.salespunch360.mobile.account.productStockTotals(s.stock)}.getOrNull()}
     Scaffold(
         topBar={TopAppBar(title={Text(if(activate)"Inactive Items" else "Active Items")},navigationIcon={IconButton(onClick=back){Icon(Icons.Default.ArrowBack,"Back")}})},
-        bottomBar={Row(Modifier.fillMaxWidth().navigationBarsPadding().padding(16.dp),horizontalArrangement=Arrangement.spacedBy(12.dp)){OutlinedButton(onClick=back,Modifier.weight(1f).height(56.dp)){Text("Cancel")};Button(onClick={vm.setActive(if(products)"items" else "services",selected.toList(),activate){back()}},enabled=selected.isNotEmpty()&&!s.saving&&!s.loading,modifier=Modifier.weight(1f).height(56.dp)){Text(if(activate)"Mark as Active" else "Mark as Inactive")}}}
+        bottomBar={Row(Modifier.fillMaxWidth().navigationBarsPadding().padding(16.dp),horizontalArrangement=Arrangement.spacedBy(12.dp)){OutlinedButton(onClick=back,Modifier.weight(1f).height(56.dp)){Text("Cancel")};Button(onClick={vm.setActive(if(products)"items" else "services",selected.toList(),activate){back()}},enabled=selected.isNotEmpty()&&s.catalogLoaded&&!s.saving&&!s.loading,modifier=Modifier.weight(1f).height(56.dp)){Text(if(activate)"Mark as Active" else "Mark as Inactive")}}}
     ){padding->
         LazyColumn(Modifier.fillMaxSize().padding(padding),contentPadding=PaddingValues(bottom=20.dp)){
             if(s.loading)item{LinearProgressIndicator(Modifier.fillMaxWidth())}

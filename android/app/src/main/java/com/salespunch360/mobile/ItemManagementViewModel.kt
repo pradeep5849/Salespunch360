@@ -35,8 +35,10 @@ data class ItemManagementState(
     val error:String?=null
 )
 
-class ItemManagementViewModel(app:Application):AndroidViewModel(app){
-    private val api=ApiClient(SecureSession(app))
+class ItemManagementViewModel @JvmOverloads constructor(
+    app: Application,
+    private val api: ApiClient = ApiClient(SecureSession(app)),
+): AndroidViewModel(app) {
     private val _state=MutableStateFlow(ItemManagementState())
     val state:StateFlow<ItemManagementState> = _state
     private var assignmentJob:Job?=null
@@ -59,7 +61,7 @@ class ItemManagementViewModel(app:Application):AndroidViewModel(app){
             val stock=api.inventoryStock().map{it.jsonObject}
             com.salespunch360.mobile.account.productStockTotals(stock)
             if(generation==loadGeneration)_state.value=_state.value.copy(loading=false,stock=stock,stockLoaded=true,error=null)
-        }catch(e:CancellationException){throw e}catch(e:Exception){if(generation==loadGeneration)fail(e)}}
+        }catch(e:CancellationException){throw e}catch(e:Exception){if(generation==loadGeneration)readFailed(e)}}
     }
     fun refreshUnits(){
         loadJob?.cancel();val generation=++loadGeneration
@@ -68,7 +70,7 @@ class ItemManagementViewModel(app:Application):AndroidViewModel(app){
             val options=api.accountMasterOptions("units")
             val units=loadAll("units","true")
             if(generation==loadGeneration)_state.value=_state.value.copy(loading=false,units=units,unitConversions=options.unitConversions,error=null)
-        }catch(e:CancellationException){throw e}catch(e:Exception){if(generation==loadGeneration)fail(e)}}
+        }catch(e:CancellationException){throw e}catch(e:Exception){if(generation==loadGeneration)readFailed(e)}}
     }
     fun loadAssignment(kind:String,q:String,offset:Int){assignmentJob?.cancel();val generation=++assignmentGeneration;_state.value=_state.value.copy(assignmentLoading=true,assignmentError=null,assignmentKind=kind,assignmentQuery=q,assignmentOffset=offset);assignmentJob=viewModelScope.launch{try{val page=api.unitAssignmentOptions(kind,q,offset);val rows=page.items;if(generation==assignmentGeneration)_state.value=_state.value.copy(assignmentItems=rows,assignmentLoading=false,assignmentNext=page.nextOffset)}catch(e:CancellationException){throw e}catch(e:Exception){if(generation==assignmentGeneration)_state.value=_state.value.copy(assignmentLoading=false,assignmentItems=emptyList(),assignmentNext=null,assignmentError=(e as? ApiException)?.serverMessage?:"Items could not be loaded. Reconnect and retry.")}}}
     fun closeAssignment(){assignmentJob?.cancel();assignmentGeneration++;_state.value=_state.value.copy(assignmentKind=null,assignmentItems=emptyList(),assignmentLoading=false,assignmentError=null)}
@@ -116,6 +118,17 @@ class ItemManagementViewModel(app:Application):AndroidViewModel(app){
         runCatching{api.saveUnitConversion(base,secondary,rate)}
             .onSuccess{_state.value=_state.value.copy(saving=false);refreshUnits();done()}
             .onFailure{fail(it as Exception)}
+    }
+
+    private fun readFailed(error: Exception) {
+        if (error is ApiException && error.status in listOf(401, 403)) {
+            _state.value = _state.value.copy(
+                units = emptyList(), unitConversions = emptyList(), categories = emptyList(),
+                items = emptyList(), services = emptyList(), stock = emptyList(),
+                catalogLoaded = false, stockLoaded = false,
+            )
+        }
+        fail(error)
     }
 
     private fun fail(e:Exception){

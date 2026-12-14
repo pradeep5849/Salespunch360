@@ -178,3 +178,8 @@ PR #366 passed all mandatory checks, including Android release unit tests, lint,
 Both Chromium profiles passed tab selection, reload, branch preservation and empty state navigation. The affected populated desktop paging and scoped Android API regression also passed. Two focused route-state cases passed. Android now suppresses the empty caption when the load failed, while retaining the header retry and error feedback. The original native tab policy and current release gate provide code evidence. Native rendered verification remains open.
 
 Four targeted browser profile runs passed the changed expense detail controls. Interrupted rejection retains the reason and confirms exactly one retry event. Both Web and Android API reversal date cases also passed.
+
+
+## Inventory recovery and Android rendering
+
+Four focused unit cases and three Chromium profile runs passed. They cover category and unit draft recovery, visible load failures, input bounds and narrow tabs. The added Android release tests cover failed activation, retained selection, retry and clearing unauthorized reads. A separate emulator job exercises native login at 320 dp and 1.6× font scale, using synthetic input. Its result is required before using that run as acceptance evidence.
