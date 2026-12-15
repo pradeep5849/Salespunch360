@@ -794,3 +794,131 @@ body:has(.account-shell) > .workspace-header{display:none}
 
 /* Single-location mode retains internal form values, without branch presentation. */
 [data-company-branch-ui="single"] [data-branch-ui] { display: none !important; }
+
+/* Approved UI/UX Enhancement Layer (UX-01 through UX-12) */
+:root {
+  --surface: #ffffff;
+  --surface-muted: #f8fafc;
+  --border: #dfe5ef;
+  --primary: #2864ec;
+  --primary-hover: #1d4ed8;
+  --success-bg: #ecfdf3;
+  --success-fg: #067647;
+  --warning-bg: #fffaeb;
+  --warning-fg: #b54708;
+  --danger-bg: #fef3f2;
+  --danger-fg: #b42318;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+}
+
+:is(a, button, input, select, textarea, summary):focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.account-stat-grid strong,
+.account-sale-overview strong,
+.account-dashboard-pair h2,
+.account-inventory-overview h2,
+.report-table-scroll td,
+.report-table-scroll th {
+  font-variant-numeric: tabular-nums;
+}
+
+.account-desktop-nav a {
+  padding: 8px 12px;
+  border-radius: 8px;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.account-desktop-nav a:hover {
+  background: var(--pale);
+  color: var(--ink);
+}
+
+.account-desktop-nav a[aria-current="page"],
+.account-bottom-nav a[aria-current="page"] {
+  background: #eef3ff;
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.account-primary {
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.account-primary:hover:not(:disabled) {
+  background: var(--primary-hover);
+}
+
+.account-action {
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.account-action:hover {
+  border-color: #b7c8eb;
+  box-shadow: 0 4px 14px rgba(11, 25, 48, 0.06);
+}
+
+.report-table-scroll {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  max-height: 70vh;
+  overflow: auto;
+}
+
+.report-table-scroll table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.report-table-scroll table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--surface-muted);
+  border-bottom: 2px solid var(--border);
+  padding: 10px 12px;
+  text-align: left;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.report-table-scroll table tbody td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #edf0f5;
+  font-size: 13px;
+}
+
+.report-table-scroll table tbody tr:hover {
+  background: #f8fafd;
+}
+
+.account-document-editor footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 0;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+}
+
+@media (max-width: 759px) {
+  .form-panel {
+    padding: 20px 16px 48px;
+  }
+  .sign-in-form {
+    padding-bottom: env(safe-area-inset-bottom, 16px);
+  }
+  .account-form {
+    padding-bottom: 24px;
+  }
+}
+

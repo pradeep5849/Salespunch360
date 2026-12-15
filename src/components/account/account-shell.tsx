@@ -20,7 +20,7 @@ export function AccountShell({children,companyName,companyAddress,hasCompanyLogo
  return <div className={`account-shell${isRoot?"":" account-inner-shell"}`}>
   {isRoot&&<><header className="account-topbar"><Link className="account-hamburger" href="/workspace/account/menu" aria-label="Open Account menu"><AccountIcon name="menu"/></Link><CompanyIdentity href="/workspace/account" name={companyName} address={companyAddress} hasLogo={hasCompanyLogo} version={companyLogoVersion} className="account-identity workspace-identity"/><div className="account-top-actions">
    <Link aria-label={`${notifications} account notifications`} className="account-icon-button" href="/workspace/account/notifications"><AccountIcon name="bell"/>{notifications>0&&<b>{notifications>99?"99+":notifications}</b>}</Link><AccountProfileMenu userName={userName} role={role} isPlusPrimaryAdmin={isPlusPrimaryAdmin} canSwitchWorkspace={canSwitchWorkspace}/></div></header>
-   <div className="account-desktop-nav" aria-label="Account modules">{navigation.map(group=><Link key={group.label} href={`/workspace/account/menu#${accountNavSectionId(group.label)}`}><AccountText>{group.label}</AccountText></Link>)}</div></>}
+   <div className="account-desktop-nav" aria-label="Account modules">{navigation.map(group=>{const active=group.items.some(item=>pathname===item.href||pathname.startsWith(`${item.href}/`));return <Link key={group.label} href={`/workspace/account/menu#${accountNavSectionId(group.label)}`} aria-current={active?"page":undefined}><AccountText>{group.label}</AccountText></Link>})}</div></>}
   <main className="account-main">{children}</main>
   {isRoot&&<AccountBottomNav items={bottom}/>}
  </div>;
