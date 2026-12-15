@@ -19,7 +19,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.salespunch360.mobile.AccountAddItemViewModel
 import com.salespunch360.mobile.ui.account.inventory.AddItemScreen
 
-@OptIn(ExperimentalLayoutApi::class)
+@OptIn(ExperimentalLayoutApi::class, ExperimentalMaterial3Api::class)
 @Composable
 fun PurchaseEditor(draft: PurchaseDraft, state: PurchaseState, vm: AccountPurchaseViewModel) {
     var moreOptions by remember{mutableStateOf(false)}
@@ -32,15 +32,69 @@ fun PurchaseEditor(draft: PurchaseDraft, state: PurchaseState, vm: AccountPurcha
     }
     val sourceLines = sources.firstOrNull { it.str("id") == draft.sourceDocumentId }?.array("lines").orEmpty()
 
-    AlertDialog(
+    Dialog(
         onDismissRequest = vm::closeDraft,
-        title = { Text("New ${draft.type.replace('_', ' ')}") },
-        confirmButton = {
-            Button(enabled = canSave, onClick = vm::save) { Text(if (state.saving) "Saving…" else "Create draft") }
-        },
-        dismissButton = { Column { FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) { TextButton(enabled = !state.saving, onClick = vm::closeDraft) { Text("Cancel") }; TextButton(enabled = canSave, onClick = vm::saveAndNew){Text("Save & New")}; TextButton(enabled = canSave, onClick = {moreOptions=true}){Text("⋮ More options")} }; DropdownMenu(expanded=moreOptions,onDismissRequest={moreOptions=false}) { DropdownMenuItem(text={Text("Share (save draft first)")},enabled=canSave,onClick={moreOptions=false;vm.saveAndPreview("SHARE")}); DropdownMenuItem(text={Text("Print (save draft first)")},enabled=canSave,onClick={moreOptions=false;vm.saveAndPreview("PRINT")}) }; Text("Share and Print save a draft, then open its authorized preview. No posting.") } },
-        text = {
-            LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        properties = DialogProperties(usePlatformDefaultWidth = false, dismissOnBackPress = true)
+    ) {
+        Scaffold(
+            modifier = Modifier.fillMaxSize(),
+            topBar = {
+                TopAppBar(
+                    title = { Text("New ${draft.type.replace('_', ' ')}") },
+                    navigationIcon = {
+                        TextButton(enabled = !state.saving, onClick = vm::closeDraft) { Text("Close") }
+                    }
+                )
+            },
+            bottomBar = {
+                Surface(tonalElevation = 3.dp, shadowElevation = 4.dp) {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 16.dp, vertical = 12.dp),
+                        verticalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Button(enabled = canSave, onClick = vm::save) {
+                                Text(if (state.saving) "Saving…" else "Create draft")
+                            }
+                            OutlinedButton(enabled = canSave, onClick = vm::saveAndNew) {
+                                Text("Save & New")
+                            }
+                            Box {
+                                TextButton(enabled = canSave, onClick = { moreOptions = true }) {
+                                    Text("⋮ More options")
+                                }
+                                DropdownMenu(expanded = moreOptions, onDismissRequest = { moreOptions = false }) {
+                                    DropdownMenuItem(
+                                        text = { Text("Share (save draft first)") },
+                                        enabled = canSave,
+                                        onClick = { moreOptions = false; vm.saveAndPreview("SHARE") }
+                                    )
+                                    DropdownMenuItem(
+                                        text = { Text("Print (save draft first)") },
+                                        enabled = canSave,
+                                        onClick = { moreOptions = false; vm.saveAndPreview("PRINT") }
+                                    )
+                                }
+                            }
+                            TextButton(enabled = !state.saving, onClick = vm::closeDraft) { Text("Cancel") }
+                        }
+                        Text(
+                            "Share and Print save a draft, then open its authorized preview. No posting.",
+                            style = MaterialTheme.typography.bodySmall
+                        )
+                    }
+                }
+            }
+        ) { pad ->
+            LazyColumn(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(pad)
+                    .padding(horizontal = 16.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
                 state.error?.let { error -> item { Text(error, color = MaterialTheme.colorScheme.error) } }
                 if (state.saving) item { LinearProgressIndicator(Modifier.fillMaxWidth()) }
                 item { if(orderPrepared)Text("Type: ${draft.type}")else SelectField("Type", draft.type, state.types.map { it to it.replace('_', ' ') }) { vm.edit(draft.copy(type = it, sourceDocumentId = "", sourcePurchaseOrderId = "", projectId = "", projectBudgetLineId = "", materialTreatment = "", purpose = "INVENTORY_SALES", lines = listOf(SalesLineDraft(lineType = purchaseInitialLineType(it))))) } }
@@ -82,7 +136,7 @@ fun PurchaseEditor(draft: PurchaseDraft, state: PurchaseState, vm: AccountPurcha
                 item { Text("Totals, GST, stock valuation, and postings are authoritative only after the server response.", style = MaterialTheme.typography.bodySmall) }
             }
         }
-    )
+    }
     itemDialog?.let{(index,name)->
         val itemVm:AccountAddItemViewModel=viewModel(key="purchase-item-$index-$name")
         LaunchedEffect(itemDialog){itemVm.beginCreate()}
