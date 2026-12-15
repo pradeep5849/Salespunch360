@@ -32,7 +32,10 @@ import com.salespunch360.mobile.account.*
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SalesDocumentEditor(
     draft: SalesEditorDraft,
@@ -56,20 +59,47 @@ fun SalesDocumentEditor(
         it.str("type") == "SALES_INVOICE" && it.str("branchId") == draft.branchId && it.str("customerId") == draft.customerId
     }
     val sourceLines = sources.firstOrNull { it.str("id") == draft.sourceDocumentId }?.array("lines").orEmpty()
-    AlertDialog(
+    val canSave = !saving && draft.lines.none{it.quotationUnitReviewRequired} && draft.branchId.isNotBlank() && draft.customerId.isNotBlank() && draft.lines.all {
+        (it.servicePeriodDays.isBlank()||it.servicePeriodDays.toIntOrNull() in 1..3650)&&runCatching { primaryUnitQuantity(it.quantity,it.unitSelection,it.secondaryUnitsPerBase).signum()>0 }.getOrDefault(false) && (it.sourceId.isNotBlank() || it.itemName.isNotBlank())
+    }
+    Dialog(
         onDismissRequest = { if (!saving) onClose() },
-        title = { Text("New ${draft.type.replace('_', ' ')}") },
-        confirmButton = {
-            Button(
-                enabled = !saving && draft.lines.none{it.quotationUnitReviewRequired} && draft.branchId.isNotBlank() && draft.customerId.isNotBlank() && draft.lines.all {
-                    (it.servicePeriodDays.isBlank()||it.servicePeriodDays.toIntOrNull() in 1..3650)&&runCatching { primaryUnitQuantity(it.quantity,it.unitSelection,it.secondaryUnitsPerBase).signum()>0 }.getOrDefault(false) && (it.sourceId.isNotBlank() || it.itemName.isNotBlank())
-                },
-                onClick = { onSave(false) }
-            ) { Text(if (saving) "Saving…" else "Create draft") }
-        },
-        dismissButton = { TextButton(enabled = !saving, onClick = onClose) { Text("Cancel") } },
-        text = {
-            LazyColumn(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        properties = DialogProperties(usePlatformDefaultWidth = false, dismissOnBackPress = true)
+    ) {
+        Scaffold(
+            modifier = Modifier.fillMaxSize(),
+            topBar = {
+                TopAppBar(
+                    title = { Text("New ${draft.type.replace('_', ' ')}") },
+                    navigationIcon = {
+                        TextButton(enabled = !saving, onClick = onClose) { Text("Close") }
+                    }
+                )
+            },
+            bottomBar = {
+                Surface(tonalElevation = 3.dp, shadowElevation = 4.dp) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 16.dp, vertical = 12.dp),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Button(enabled = canSave, onClick = { onSave(false) }) {
+                            Text(if (saving) "Saving…" else "Create draft")
+                        }
+                        TextButton(enabled = !saving, onClick = onClose) { Text("Cancel") }
+                    }
+                }
+            }
+        ) { pad ->
+            LazyColumn(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(pad)
+                    .padding(horizontal = 16.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
                 item { if((draft.sourceQuotationRevisionId.isNotBlank()||draft.sourceSalesOrderId.isNotBlank()))Text("Document type: ${draft.type.replace('_',' ')}") else SelectField("Document type", draft.type, options.types.map { it to it.replace('_', ' ') }) { onDraft(draft.copy(type = it)) } }
                 item { if((draft.sourceQuotationRevisionId.isNotBlank()||draft.sourceSalesOrderId.isNotBlank()))com.salespunch360.mobile.ui.BranchOnly{Text("Branch: ${options.branches.firstOrNull{it.id==draft.branchId}?.name.orEmpty()}")} else SelectField("Branch", draft.branchId, options.branches.map { it.id to it.name }) { onDraft(draft.copy(branchId = it, customerId = "")) } }
                 item { if((draft.sourceQuotationRevisionId.isNotBlank()||draft.sourceSalesOrderId.isNotBlank()))Text("Customer: ${options.customers.firstOrNull{it.id==draft.customerId}?.name.orEmpty()}") else SelectField("Customer", draft.customerId, options.customers.filter { it.branchId == draft.branchId }.map { it.id to it.name }) { onDraft(draft.copy(customerId = it)) } }
@@ -86,7 +116,7 @@ fun SalesDocumentEditor(
                 item { Text("Displayed line values are previews. Tax, totals, numbering, stock, and posting are confirmed by the server.", style = MaterialTheme.typography.bodySmall) }
             }
         }
-    )
+    }
 }
 
 /** Native full-screen Sales Invoice surface. It reuses the canonical sales ViewModel/API. */
