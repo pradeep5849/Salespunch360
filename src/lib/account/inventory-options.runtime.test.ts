@@ -46,16 +46,16 @@ beforeEach(() => {
     fn.mockResolvedValue([]);
 });
 describe("A054 section-specific inventory options", () => {
-  it("warehouse setup reads only the authorized branches", async () => {
+  it("warehouse setup reads only the authorized branches and active products for warehouse assignments", async () => {
     const options = await inventoryOptionsForActor(actor, "warehouses");
     expect(options.branches).toEqual([{ id: branch }]);
     expect(mocks.branch).toHaveBeenCalledWith({
       where: { companyId: company, isActive: true, id: { in: [branch] } },
       orderBy: { name: "asc" },
     });
+    expect(mocks.product).toHaveBeenCalledOnce();
     for (const fn of [
       mocks.warehouse,
-      mocks.product,
       mocks.customer,
       mocks.batch,
       mocks.serial,

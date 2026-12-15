@@ -18,20 +18,20 @@ The [master register](master-register.json) records the disposition of all 601 f
 
 ## Consolidated acceptance batches
 
-The [batch index](acceptance-batches.json) assigns all 466 findings to 16 groups by shared behavior, APIs, permissions, platform and existing suites. The [regression record](final-regression.md) links the passing checks to the application revision. The consolidated passes verified 441 of the 466 findings. The remaining 23 retain their original criteria and implementation evidence. Two additional findings moved to installed Android certification.
+The [batch index](acceptance-batches.json) assigns all 466 findings to 16 groups by shared behavior, APIs, permissions, platform and existing suites. The [regression record](final-regression.md) links the passing checks to the application revision. The consolidated passes verified 462 of the 466 findings. The remaining 2 (`A052-F01` and `A118-F01`) require authenticated production Account Admin verification. Two additional findings moved to installed Android certification.
 
 | Module | Verified in these passes | Evidence pending | Physical-device only |
 | --- | ---: | ---: | ---: |
-| Identity, registration and public discovery | 7 | 1 | 1 |
+| Identity, registration and public discovery | 8 | 0 | 1 |
 | Account masters, assets and custom fields | 35 | 0 | 0 |
 | Journals, financial years, and period locks | 20 | 1 | 0 |
-| Account dashboard, transaction discovery and launch | 22 | 5 | 0 |
-| Expenses, recurring schedules and reminders | 46 | 6 | 0 |
-| Catalogue, units, warehouses and stock | 53 | 4 | 0 |
-| Money accounts, transfers, owner funds and loans | 42 | 3 | 0 |
+| Account dashboard, transaction discovery and launch | 27 | 0 | 0 |
+| Expenses, recurring schedules and reminders | 51 | 1 | 0 |
+| Catalogue, units, warehouses and stock | 57 | 0 | 0 |
+| Money accounts, transfers, owner funds and loans | 45 | 0 | 0 |
 | Project access, costing and materials | 10 | 0 | 0 |
-| Quotations, sales, purchases, receipts and printing | 41 | 1 | 0 |
-| Account reports, report access and taxes | 26 | 2 | 0 |
+| Quotations, sales, purchases, receipts and printing | 42 | 0 | 0 |
+| Account reports, report access and taxes | 28 | 0 | 0 |
 | Audit history, backups, imports, exports and data verification | 29 | 0 | 1 |
 | Subscriptions, checkout and payment history | 26 | 0 | 0 |
 | Company and branch management | 8 | 0 | 0 |

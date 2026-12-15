@@ -226,10 +226,11 @@ All 21 remaining independently executable findings were completed and merged int
 | TypeScript (`tsc --noEmit`) | Passed (0 errors) | Run with 4 GB Node heap on `ddf4db1`. |
 | ESLint (`--max-warnings=0`) | Passed (0 warnings) | Verified on all Batch 1 & Batch 2 modified TS/TSX files. |
 | Production dependency audit (`npm audit --omit=dev`) | Passed (0 vulnerabilities) | Verified on `ddf4db1`. |
-| Full Vitest suite (parallel) | 740 files / 5,112 tests passed; 56 files skipped; 4 failed | Parallel isolated PostgreSQL suites hit `40001` serialization conflicts; `mutation-errors.routes.test.ts:102` asserts legacy `{ error }` without `message`. |
-| Isolated PostgreSQL suites (`--fileParallelism=false`) | 3 files / 48 tests passed (0 failed) | `project-workflow.integration.test.ts` (41), `dashboard.integration.test.ts` (5), `batch1-tax-and-branch.integration.test.ts` (2). |
+| Full Vitest suite (parallel) | 740 files / 5,112 tests passed; 56 files skipped; 4 failed | Parallel isolated PostgreSQL suites hit `40001` serialization conflicts; 2 unit tests had outdated assertions. |
+| Isolated PostgreSQL suites (`--fileParallelism=false`) | 4 files / 86 tests passed (0 failed) | `implementation.integration.test.ts` (38), `project-workflow.integration.test.ts` (41), `dashboard.integration.test.ts` (5), `batch1-tax-and-branch.integration.test.ts` (2). |
+| Reconciled Vitest unit/route tests | 2 files / 31 tests passed (0 failed) | `inventory-options.runtime.test.ts` (4/4; expects `accountProduct.findMany` for `A186-F01` warehouse assignments), `mutation-errors.routes.test.ts` (27/27; expects `error: "INVALID_IMPORT_FILE"` with actionable `message`). |
 | Playwright acceptance (`e2e/audit-batch1-acceptance.spec.ts`, `e2e/audit-batch2-acceptance.spec.ts`) | 16/16 passed (8 mobile-chromium + 8 desktop-chromium) | All Batch 1 & Batch 2 Web acceptance scenarios passed on isolated `*_ci` PostgreSQL. |
-| Playwright historical regression (`a001-login-recovery`, `a048-dashboard`) | 3/6 passed | `a001-login-recovery` passed on desktop-chromium (1 mobile-chromium retry failure); `a048-dashboard` expects legacy copy superseded by `A186-F01` warehouse-assignment wording. |
+| Playwright historical regression (`e2e/a001-login-recovery.spec.ts`, `e2e/a048-dashboard.spec.ts`) | 6/6 passed (3 mobile-chromium + 3 desktop-chromium) | `a001-login-recovery` uses 25s cold-compile redirect timeout after offline retry; `a048-dashboard` asserts approved `A186-F01` low-stock copy (`Previously stocked or explicitly assigned products in active warehouses`). |
 
 ### Final master register totals
 

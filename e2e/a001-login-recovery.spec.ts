@@ -97,7 +97,7 @@ networkTest(
       page.getByRole("button", { name: "Sign In", exact: true }),
     ).toBeEnabled();
     await page.getByRole("button", { name: "Sign In", exact: true }).click();
-    await expect(page).toHaveURL(/\/workspace\/account/);
+    await expect(page).toHaveURL(/\/workspace\/account/, { timeout: 25000 });
   },
 );
 networkTest(
