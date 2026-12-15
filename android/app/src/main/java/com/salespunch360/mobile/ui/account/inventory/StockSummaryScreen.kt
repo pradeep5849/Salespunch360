@@ -164,8 +164,12 @@ import kotlinx.serialization.json.*
   }
  }
 }
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable private fun StockChoice(label:String,value:String,options:List<Pair<String,String>>,modifier:Modifier,onSelect:(String)->Unit){
- var open by remember{mutableStateOf(false)}
- ExposedDropdownMenuBox(open,{open=it},modifier){OutlinedTextField(options.firstOrNull{it.first==value}?.second.orEmpty(),{},readOnly=true,label={Text(label)},modifier=Modifier.menuAnchor().fillMaxWidth());ExposedDropdownMenu(open,{open=false}){options.forEach{option->DropdownMenuItem({Text(option.second)},{onSelect(option.first);open=false})}}}
+ com.salespunch360.mobile.ui.components.AppSingleSelectDropdown(
+  label=label,
+  value=value,
+  options=options.map{com.salespunch360.mobile.ui.components.AppDropdownOption(it.first,it.second)},
+  onChange=onSelect,
+  modifier=modifier
+ )
 }

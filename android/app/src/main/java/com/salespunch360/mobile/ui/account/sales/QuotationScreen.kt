@@ -187,9 +187,9 @@ private fun QuotationEditor(draft: QuotationDraft, state: QuotationState, vm: Qu
                 item { OutlinedTextField(draft.billingName, { vm.editDraft(draft.copy(billingName = it)) }, label = { Text("Billing Name (Optional)") }, isError=draft.billingName.length>240) }
                 item { Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(10.dp)){
                     OutlinedTextField(if(draft.id!=null&&state.detail?.str("id")==draft.id)state.detail.str("documentNumber")else"Assigned on Save",{},readOnly=true,label={Text("Reference No.")},modifier=Modifier.weight(1f))
-                    OutlinedTextField(draft.issueDate,{vm.editDraft(draft.copy(issueDate=it))},label={Text("Issue date")},modifier=Modifier.weight(1f))
+                    com.salespunch360.mobile.ui.DateField("Issue date",draft.issueDate,{vm.editDraft(draft.copy(issueDate=it))},modifier=Modifier.weight(1f))
                 } }
-                item { OutlinedTextField(draft.validUntil, { vm.editDraft(draft.copy(validUntil = it)) }, label = { Text("Valid until") }) }
+                item { com.salespunch360.mobile.ui.DateField("Valid until", draft.validUntil, { vm.editDraft(draft.copy(validUntil = it)) }) }
                 itemsIndexed(draft.lines) { index, line -> QuotationLine(index, line, state, vm){newItemLine=index} }
                 item { OutlinedButton(onClick = vm::addLine) { Text("Add line") } }
                 itemsIndexed(draft.adjustments) { index, adjustment ->

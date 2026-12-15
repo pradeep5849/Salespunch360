@@ -104,8 +104,8 @@ fun SalesDocumentEditor(
                 item { if((draft.sourceQuotationRevisionId.isNotBlank()||draft.sourceSalesOrderId.isNotBlank()))com.salespunch360.mobile.ui.BranchOnly{Text("Branch: ${options.branches.firstOrNull{it.id==draft.branchId}?.name.orEmpty()}")} else SelectField("Branch", draft.branchId, options.branches.map { it.id to it.name }) { onDraft(draft.copy(branchId = it, customerId = "")) } }
                 item { if((draft.sourceQuotationRevisionId.isNotBlank()||draft.sourceSalesOrderId.isNotBlank()))Text("Customer: ${options.customers.firstOrNull{it.id==draft.customerId}?.name.orEmpty()}") else SelectField("Customer", draft.customerId, options.customers.filter { it.branchId == draft.branchId }.map { it.id to it.name }) { onDraft(draft.copy(customerId = it)) } }
                 if (draft.type == "CREDIT_NOTE") item { SelectField("Original invoice", draft.sourceDocumentId, sources.map { it.str("id") to it.str("documentNumber") }) { onDraft(draft.copy(sourceDocumentId = it)) } }
-                item { OutlinedTextField(draft.issueDate, { onDraft(draft.copy(issueDate = it)) }, label = { Text("Issue date (YYYY-MM-DD)") }) }
-                item { OutlinedTextField(draft.dueDate, { onDraft(draft.copy(dueDate = it)) }, label = { Text("Due date (optional)") }) }
+                item { com.salespunch360.mobile.ui.DateField("Issue date", draft.issueDate, { onDraft(draft.copy(issueDate = it)) }) }
+                item { com.salespunch360.mobile.ui.DateField("Due date (optional)", draft.dueDate, { onDraft(draft.copy(dueDate = it)) }) }
                 item { SelectField("Tax mode", draft.taxMode, listOf("EXCLUSIVE" to "Exclusive", "INCLUSIVE" to "Inclusive")) { onDraft(draft.copy(taxMode = it)) } }
                 item { OutlinedTextField(draft.stateOfSupplyCode, { onDraft(draft.copy(stateOfSupplyCode = it)) }, label = { Text("State of supply code") }) }
                 if(draft.sourceSalesOrderId.isNotBlank())item{Text("From order ${draft.orderNumber}. Nothing is saved until Save.")}
@@ -807,24 +807,16 @@ private fun SalesLineEditor(
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SelectField(label: String, value: String, values: List<Pair<String, String>>, modifier: Modifier = Modifier, onChange: (String) -> Unit) {
     if(com.salespunch360.mobile.ui.hideSingleLocationBranchControl(label,value,values.map{it.first},onChange)) { return }
-
-    var open by remember { mutableStateOf(false) }
-    ExposedDropdownMenuBox(expanded = open, onExpandedChange = { open = !open }, modifier = modifier) {
-        OutlinedTextField(
-            value = values.firstOrNull { it.first == value }?.second.orEmpty(),
-            onValueChange = {},
-            readOnly = true,
-            label = { Text(label) },
-            modifier = Modifier.menuAnchor(MenuAnchorType.PrimaryNotEditable).fillMaxWidth()
-        )
-        ExposedDropdownMenu(expanded = open, onDismissRequest = { open = false }) {
-            values.forEach { (id, text) -> DropdownMenuItem(text = { Text(text) }, onClick = { onChange(id); open = false }) }
-        }
-    }
+    com.salespunch360.mobile.ui.components.AppSingleSelectDropdown(
+        label = label,
+        value = value,
+        options = values.map { com.salespunch360.mobile.ui.components.AppDropdownOption(it.first, it.second) },
+        onChange = onChange,
+        modifier = modifier
+    )
 }
 
 @Composable

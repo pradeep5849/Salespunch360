@@ -110,12 +110,12 @@ fun PurchaseEditor(draft: PurchaseDraft, state: PurchaseState, vm: AccountPurcha
                         state.purchaseOrders.filter { it.str("branchId") == draft.branchId && it.str("vendorId") == draft.vendorId }.map { it.str("id") to it.str("documentNumber") }
                     ) { if(it.isNotBlank())vm.prepareOrder(it)else vm.edit(draft.copy(sourcePurchaseOrderId="")) }
                 }
-                if(draft.type=="PURCHASE_BILL") { item { OutlinedTextField(draft.vendorInvoiceNumber,{vm.edit(draft.copy(vendorInvoiceNumber=it))},label={Text("Vendor invoice number")}) }; item { OutlinedTextField(draft.vendorInvoiceDate,{vm.edit(draft.copy(vendorInvoiceDate=it))},label={Text("Vendor invoice date")}) } }
-                item { OutlinedTextField(draft.issueDate, { vm.edit(draft.copy(issueDate = it)) }, label = { Text("Issue date") }) }
-                item { OutlinedTextField(draft.postingDate, { vm.edit(draft.copy(postingDate = it)) }, label = { Text("Accounting date") }) }
+                if(draft.type=="PURCHASE_BILL") { item { OutlinedTextField(draft.vendorInvoiceNumber,{vm.edit(draft.copy(vendorInvoiceNumber=it))},label={Text("Vendor invoice number")}) }; item { com.salespunch360.mobile.ui.DateField("Vendor invoice date",draft.vendorInvoiceDate,{vm.edit(draft.copy(vendorInvoiceDate=it))}) } }
+                item { com.salespunch360.mobile.ui.DateField("Issue date", draft.issueDate, { vm.edit(draft.copy(issueDate = it)) }) }
+                item { com.salespunch360.mobile.ui.DateField("Accounting date", draft.postingDate, { vm.edit(draft.copy(postingDate = it)) }) }
                 item { OutlinedTextField(draft.paymentTerms, { vm.edit(draft.copy(paymentTerms = it)) }, label = { Text("Payment terms") }) }
                 item { OutlinedTextField(draft.grnReference, { vm.edit(draft.copy(grnReference = it)) }, label = { Text("GRN / challan reference") }) }
-                item { OutlinedTextField(draft.dueDate, { vm.edit(draft.copy(dueDate = it)) }, label = { Text("Due date") }) }
+                item { com.salespunch360.mobile.ui.DateField("Due date", draft.dueDate, { vm.edit(draft.copy(dueDate = it)) }) }
                 if(draft.type=="PURCHASE_BILL"&&!orderPrepared&&state.projects.isNotEmpty())item{Column{Text("Purchase For");SingleChoiceSegmentedButtonRow{SegmentedButton(selected=draft.purpose!="PROJECT",onClick={vm.edit(draft.copy(purpose="INVENTORY_SALES",projectId="",projectBudgetLineId="",materialTreatment=""))},shape=SegmentedButtonDefaults.itemShape(0,2)){Text("Regular")};SegmentedButton(selected=draft.purpose=="PROJECT",onClick={vm.edit(draft.copy(purpose="PROJECT",materialTreatment=""))},shape=SegmentedButtonDefaults.itemShape(1,2)){Text("Project")}}}}
                 if (draft.type != "DEBIT_NOTE") {
                     if (draft.purpose == "PROJECT") {

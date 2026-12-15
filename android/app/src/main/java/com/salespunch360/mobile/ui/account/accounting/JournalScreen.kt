@@ -36,7 +36,7 @@ import androidx.compose.foundation.clickable;import androidx.compose.foundation.
     item{error?.let{Text(it,color=MaterialTheme.colorScheme.error)}}
     item{Option("Financial year",d.financialYearId,data.array("financialYears").filter{it.jsonObject.str("status")=="OPEN"&&it.jsonObject["isActive"]?.jsonPrimitive?.booleanOrNull!=false}){change(d.copy(financialYearId=it))}}
     item{Option("Branch",d.branchId,data.array("branches")){change(d.copy(branchId=it))}}
-    item{OutlinedTextField(d.date,{change(d.copy(date=it))},label={Text("Entry date")})}
+    item{com.salespunch360.mobile.ui.DateField("Entry date",d.date,{change(d.copy(date=it))})}
     item{OutlinedTextField(d.reference,{change(d.copy(reference=it))},label={Text("Reference")})}
     item{OutlinedTextField(d.narration,{change(d.copy(narration=it))},label={Text("Narration")})}
     itemsIndexed(d.lines){i,l->Card{Column(Modifier.padding(8.dp)){Option("Ledger",l.ledgerId,data.array("ledgerAccounts").filter{it.jsonObject["allowPosting"]?.jsonPrimitive?.booleanOrNull==true&&it.jsonObject["isActive"]?.jsonPrimitive?.booleanOrNull==true}){v->change(d.copy(lines=d.lines.mapIndexed{n,x->if(n==i)x.copy(ledgerId=v)else x}))};Option("Cost centre (optional)",l.costCentreId,data.array("costCentres")){v->change(d.copy(lines=d.lines.mapIndexed{n,x->if(n==i)x.copy(costCentreId=v)else x}))};Row{OutlinedTextField(l.debit,{v->change(d.copy(lines=d.lines.mapIndexed{n,x->if(n==i)x.copy(debit=v)else x}))},label={Text("Debit")},modifier=Modifier.weight(1f));OutlinedTextField(l.credit,{v->change(d.copy(lines=d.lines.mapIndexed{n,x->if(n==i)x.copy(credit=v)else x}))},label={Text("Credit")},modifier=Modifier.weight(1f))};if(d.lines.size>2)TextButton({change(d.copy(lines=d.lines.filterIndexed{n,_->n!=i}))}){Text("Remove line")}}}}
@@ -46,6 +46,12 @@ import androidx.compose.foundation.clickable;import androidx.compose.foundation.
  }
 }
 @Composable private fun JournalDetail(x:JsonObject,saving:Boolean,error:String?,canReverse:Boolean,close:()->Unit,reverse:(String,String,String)->Unit){var reason by remember{mutableStateOf("")};var date by remember{mutableStateOf(java.time.LocalDate.now().toString())};AlertDialog(onDismissRequest=close,title={Text(x.str("journalNumber"))},text={LazyColumn{item{error?.let{Text(it,color=MaterialTheme.colorScheme.error)}};item{Text("${accountDate(x.str("entryDate"))} · ${x.str("status")}")};item{Text(x.str("narration"))};items(x.array("lines")){e->val l=e.jsonObject;ListItem(headlineContent={Text(l["ledgerAccount"]?.jsonObject?.str("name").orEmpty())},supportingContent={Text(l.str("description"))},trailingContent={Text("Dr ${l.str("debit")} · Cr ${l.str("credit")}")})};if(canReverse&&x.str("status")=="POSTED"){item{OutlinedTextField(date,{date=it},label={Text("Reversal date")})};item{OutlinedTextField(reason,{reason=it},label={Text("Reversal reason")})}}}},confirmButton={if(canReverse&&x.str("status")=="POSTED")Button(enabled=!saving&&reason.trim().length>=3,onClick={reverse(x.str("id"),date,reason)}){Text("Reverse on server")}else TextButton(close){Text("Close")}},dismissButton={TextButton(close){Text("Close")}})}
-@OptIn(ExperimentalMaterial3Api::class) @Composable internal fun Option(label:String,value:String,values:List<JsonElement>,set:(String)->Unit){
+@Composable internal fun Option(label:String,value:String,values:List<JsonElement>,set:(String)->Unit){
  if(com.salespunch360.mobile.ui.hideSingleLocationBranchControl(label,value,values.mapNotNull{it.jsonObject["id"]?.jsonPrimitive?.contentOrNull},set))return
-var open by remember{mutableStateOf(false)};val selected=values.map{it.jsonObject}.firstOrNull{it.str("id")==value};ExposedDropdownMenuBox(open,{open=it}){OutlinedTextField(selected?.str("name")?.ifBlank{null}?:selected?.str("code").orEmpty(),{},readOnly=true,label={Text(label)},modifier=Modifier.menuAnchor());ExposedDropdownMenu(open,{open=false}){values.forEach{e->val x=e.jsonObject;DropdownMenuItem({Text(x.str("name").ifBlank{x.str("code")})},{set(x.str("id"));open=false})}}}}
+ com.salespunch360.mobile.ui.components.AppSingleSelectDropdown(
+  label=label,
+  value=value,
+  options=values.map{val x=it.jsonObject;com.salespunch360.mobile.ui.components.AppDropdownOption(x.str("id"),x.str("name").ifBlank{x.str("code")})},
+  onChange=set
+ )
+}
