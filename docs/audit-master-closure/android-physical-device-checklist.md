@@ -1,0 +1,30 @@
+# Android Physical-Device Certification Checklist
+
+## Latest Installable Android APK
+
+- **Commit (`main`):** `cde6b0c2766394e39089567c9e0bd7ba715f780e` (merged PR #381)
+- **GitHub Actions Run:** [Targeted validation #49451752167](https://github.com/pradeep5849/Salespunch360/actions/runs/49451752167#artifacts)
+- **Artifact Name:** `android-unsigned-release-apk`
+- **Browser Download (signed into GitHub):** `https://github.com/pradeep5849/Salespunch360/actions/runs/49451752167/artifacts/16838927080`
+- **CLI Download:** `gh run download 49451752167 -n android-unsigned-release-apk`
+
+> [!NOTE]
+> The CI artifact is an unsigned release APK (`app-release-unsigned.apk`). Before sideloading onto a physical Android device via `adb install`, sign it with your local debug/release keystore (for example via `apksigner`) or install the signed debug APK built locally. All 11 findings below remain `DEVICE CERTIFICATION DEFERRED` until physical-device testing is completed and confirmed.
+
+---
+
+## Numbered Physical-Device Testing Checklist (11 Pending Findings)
+
+| # | Finding ID | Area | Test Steps on Physical Device | Expected Result | Status |
+| ---: | --- | --- | --- | --- | --- |
+| 1 | `PUB-F01` | Public website Custom Tabs | Open the app unauthenticated → tap public website/legal/article links (Privacy, Terms, Help/Articles) → submit/interact with a public form or navigate within the Custom Tab → press system **Back**. | Allowlisted public routes open cleanly in Android Custom Tabs; form/page navigation works inside the Custom Tab; pressing **Back** returns cleanly to the app's sign-in/origin screen without trapping or crashing. | Pending physical test |
+| 2 | `A049-F04` | Expense attachment download & share | Open an Expense with an attached **PDF**, **JPEG**, and **PNG** → download/share each attachment via the Android system chooser into a receiving app (e.g., Files, Drive, or PDF viewer). | Each file is saved under the `expense-attachments` cache root with its correct MIME type (`application/pdf`, `image/jpeg`, `image/png`); the receiving app opens/previews the file via granted `FileProvider` URI without `SecurityException` or empty-file errors. | Pending physical test |
+| 3 | `A052-F09` | Expenses error vs empty state & retry | 1) Turn off network and open **Expenses** → observe error banner and tap **Retry** after reconnecting.<br>2) Apply a filter with no matching rows.<br>3) Switch branch/scope with network offline. | Initial/refresh failure shows an actionable error with **Retry** while preserving same-scope filters; scope change fails closed without leaking previous-branch rows; an online empty filter shows a clean empty state without an error banner. | Pending physical test |
+| 4 | `A052-F10` | Expenses Cancelled vs Posted status | Open **Expenses** → view **All** tab, switch status filter to **Cancelled**, open a **Cancelled** expense detail, and verify a **Posted** expense. | Cancelled expenses are clearly badged/distinguished in **All**, appear under the **Cancelled** filter and in detail view, and **Posted** expenses remain intact and non-editable/non-reposted. | Pending physical test |
+| 5 | `A113-F06` | Audit/Backup/Report export chooser | Export/share a **CSV** report, an **XLSX** report, and a **JSON** backup from the Android app → pick a receiving app in the Android chooser for all 3 formats. | CSV (`text/csv`), XLSX (`application/vnd.openxmlformats-officedocument.spreadsheetml.sheet`), and JSON (`application/json`) each invoke the Android chooser with readable `FileProvider` URI grants and open cleanly in receiving apps. | Pending physical test |
+| 6 | `A236-F01` | Subcontract purchase create/list/detail | Navigate to **Purchases** → create a **Subcontract Purchase** draft → tap **Save** → open the saved item from the list. | Entry navigation opens the Subcontract form cleanly; saving persists the draft and returns/opens the saved detail with server totals and nonfinancial rules enforced. | Pending physical test |
+| 7 | `N156-F01` | Purchase Bill from PO source shortcut | Open an eligible **Purchase Order** → tap the source shortcut to prepare a **Purchase Bill** → verify prefilled branch, vendor, and remaining quantities → save draft. | The source shortcut launches `PurchaseEditor` pre-scoped to the PO's branch and vendor with accurate remaining quantities; no duplicate or cross-branch leakage occurs. | Pending physical test |
+| 8 | `N263-F01` | Customer/Vendor Advance & application | Open **Sales → Customer Advance** and **Purchases → Vendor Advance** → create an advance → apply it to an invoice/bill → press **Back** / return navigation. | Both advance forms and application screens dispatch regardless of route parameter order; saving updates balances and return navigation lands on the refreshed list/detail without stale state. | Pending physical test |
+| 9 | `N197-F01` | Import detail routing during in-flight load | Open **Utilities → Data Import** → trigger an import preview/load and immediately tap into a saved import record or switch routes before the initial load finishes. | In-flight load cancellation/generation guard prevents stale list responses from overwriting the opened import detail or crashing on route switch. | Pending physical test |
+| 10 | `N261-F01` | Account Reports initialization & sharing | Open **Account Reports** via deep-links/menu with preset query filters (branch, project, party, dates, item/stock/order filters) → tap **Generate Report** → tap **PDF / CSV / XLSX** and **Share on WhatsApp**. | All filter controls initialize from route parameters; report generates and exports with identical parameters; WhatsApp/system chooser opens with `ClipData` + `FileProvider` URI and shows non-delivery confirmation notice. | Pending physical test |
+| 11 | `N156-F02` | Purchase/Invoice typed destination link | From a linked transaction, advance, or notification, tap the typed **Sales Invoice** or **Purchase Bill** link. | Typed destination opens the exact native invoice/bill detail screen (and unsupported links show a safe fallback rather than crashing or navigating to the wrong document). | Pending physical test |

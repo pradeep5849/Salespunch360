@@ -234,8 +234,8 @@ All 21 remaining independently executable findings were completed and merged int
 
 ### Final master register totals
 
-- **Complete — verified:** 579
-- **Implemented, acceptance evidence pending:** 2 (`A052-F01` Production Expenses, `A118-F01` Production Utilities -> Period Locks — require authenticated Account Admin production credentials not present in the environment)
+- **Complete — verified:** 581
+- **Implemented, acceptance evidence pending:** 0 (`A052-F01` Production Expenses and `A118-F01` Production Utilities -> Period Locks verified read-only on `https://www.salespunch360.com` as `play-review-accounts.account-admin@example.invalid`)
 - **Implementation incomplete:** 1 (`A090-F01` approved Hindi translation deferral, English fallback preserved)
 - **Physical-device certification deferred:** 11
 - **Superseded:** 4
