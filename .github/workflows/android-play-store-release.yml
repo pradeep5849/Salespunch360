@@ -204,9 +204,13 @@ jobs:
           "$ANDROID_SDK_ROOT/cmdline-tools/latest/bin/apkanalyzer" manifest print "$APK" > "$MANIFEST"
           grep -Eq 'android:usesCleartextTraffic="false"|usesCleartextTraffic="false"' "$MANIFEST"
           "$ANDROID_SDK_ROOT/cmdline-tools/latest/bin/apkanalyzer" manifest permissions "$APK"
-          if grep -Eq 'AD_ID|ACCESS_ADSERVICES' "$MANIFEST"; then
-            echo "ERROR: Unexpected AD_ID or ACCESS_ADSERVICES permission found in merged manifest"
-            grep -E 'AD_ID|ACCESS_ADSERVICES' "$MANIFEST"
+          if ! grep -q 'com.google.android.gms.permission.AD_ID' "$MANIFEST"; then
+            echo "ERROR: Expected com.google.android.gms.permission.AD_ID in merged manifest for Google Ads attribution"
+            exit 1
+          fi
+          if grep -q 'ACCESS_ADSERVICES_TOPICS' "$MANIFEST"; then
+            echo "ERROR: Unexpected ACCESS_ADSERVICES_TOPICS permission found in merged manifest"
+            grep 'ACCESS_ADSERVICES_TOPICS' "$MANIFEST"
             exit 1
           fi
 

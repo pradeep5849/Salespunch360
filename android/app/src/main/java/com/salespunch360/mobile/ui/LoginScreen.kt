@@ -43,7 +43,9 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import com.salespunch360.mobile.R
+import com.salespunch360.mobile.data.ApiClient
 import com.salespunch360.mobile.data.ApiException
+import com.salespunch360.mobile.data.BillingAnalytics
 import com.salespunch360.mobile.data.RegistrationClient
 import com.salespunch360.mobile.data.SecureSession
 import java.io.IOException
@@ -93,6 +95,7 @@ import kotlinx.coroutines.launch
  var logo by remember{mutableStateOf<RegistrationLogo?>(null)};var logoUri by remember{mutableStateOf<android.net.Uri?>(null)};var passwordVisible by remember{mutableStateOf(false)};var confirmationVisible by remember{mutableStateOf(false)}
  var product by remember{mutableStateOf("SALESPUNCH360")};var company by remember{mutableStateOf("")};var name by remember{mutableStateOf("")};var email by remember{mutableStateOf("")};var password by remember{mutableStateOf("")};var confirm by remember{mutableStateOf("")};var accepted by remember{mutableStateOf(false)};var attempted by remember{mutableStateOf(false)};var submitting by remember{mutableStateOf(false)};var message by remember{mutableStateOf<String?>(null)}
  val context=LocalContext.current;val uriHandler=LocalUriHandler.current;val scope=rememberCoroutineScope();val client=remember(context){RegistrationClient(SecureSession(context.applicationContext))}
+ var attributionConsent by remember { mutableStateOf(BillingAnalytics.preAuthDecision(context)?.let { it.first && it.second } ?: false) }
  var phone by remember { mutableStateOf("") }
  var phoneProof by remember { mutableStateOf<String?>(null) }
  var phoneConfig by remember { mutableStateOf<Pair<Boolean, Boolean>?>(null) }
@@ -147,13 +150,39 @@ import kotlinx.coroutines.launch
     Text("Privacy Policy.",color=MaterialTheme.colorScheme.primary,fontWeight=FontWeight.SemiBold,modifier=Modifier.clickable{runCatching{uriHandler.openUri("https://www.salespunch360.com/privacy")}})
    }
   }
+  Row(verticalAlignment=Alignment.Top){
+   Checkbox(attributionConsent,{attributionConsent=it;edit()},enabled=!submitting)
+   Text("Optional: Allow analytics & Google Ads attribution measurement (installs, sign-ups, trials). No customer data or in-app ads.",style=MaterialTheme.typography.bodySmall,modifier=Modifier.padding(top=8.dp))
+  }
   message?.let{MessageBanner(it){message=null}}
   Button(onClick={
    attempted=true
    if(!validCompany||!validName||!validEmail||!strongPassword||!passwordsMatch||!accepted||!otpReady)return@Button
    scope.launch{
     submitting=true;message=null
-    try{client.register(product,company,name,email,password,confirm,logo,phone.takeIf { phoneConfig?.first == true },phoneProof);onRegistered()}
+    try{
+     val appCtx=context.applicationContext
+     val preAuth=BillingAnalytics.preAuthDecision(appCtx)
+     val analytics=attributionConsent||(preAuth?.first==true)
+     val ads=attributionConsent||(preAuth?.second==true)
+     client.register(product,company,name,email,password,confirm,logo,phone.takeIf { phoneConfig?.first == true },phoneProof,analyticsConsent=analytics)
+     val session=SecureSession(appCtx)
+     if(analytics){
+      BillingAnalytics.choose(appCtx,true,ads)
+      val api=ApiClient(session,session.token())
+      kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.SupervisorJob()+Dispatchers.IO).launch{
+       runCatching{api.saveAnalyticsConsent(true,ads)}
+       BillingAnalytics.logRegistrationAndTrial(appCtx,api)
+      }
+     }else if(preAuth!=null){
+      BillingAnalytics.choose(appCtx,false,false)
+      val api=ApiClient(session,session.token())
+      kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.SupervisorJob()+Dispatchers.IO).launch{
+       runCatching{api.saveAnalyticsConsent(false,false)}
+      }
+     }
+     onRegistered()
+    }
     catch(error:Exception){message=registrationMessage(error)}
     finally{submitting=false}
    }
@@ -177,6 +206,9 @@ private fun registrationMessage(error:Exception)=when(error){
 @Composable
 fun PublicWelcomeScreen(onSignIn: () -> Unit, onRegister: () -> Unit) {
     val uri = LocalUriHandler.current
+    val context = LocalContext.current
+    var showPrivacyChoices by remember { mutableStateOf(false) }
+    var preAuth by remember { mutableStateOf(BillingAnalytics.preAuthDecision(context)) }
     Column(
         Modifier.fillMaxSize().background(SalesPale).verticalScroll(rememberScrollState())
             .navigationBarsPadding().padding(24.dp),
@@ -200,5 +232,44 @@ fun PublicWelcomeScreen(onSignIn: () -> Unit, onRegister: () -> Unit) {
         Button(onRegister, Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text("Start My Free Trial") }
         OutlinedButton(onSignIn, Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text("Sign In") }
         TextButton({ uri.openUri("https://www.salespunch360.com") }) { Text("View Plans & Pricing") }
+        TextButton({ showPrivacyChoices = !showPrivacyChoices }) { Text("Privacy & Attribution Choices") }
+        if (showPrivacyChoices) {
+            Surface(shape = RoundedCornerShape(14.dp), color = Color.White,
+                border = BorderStroke(1.dp, SalesLine), modifier = Modifier.fillMaxWidth()) {
+                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(
+                        "Optional analytics and Google Ads attribution measurement (installs, sign-ups, trials). No customer data is sent, ad personalization stays off, and no in-app ads are shown.",
+                        style = MaterialTheme.typography.bodySmall,
+                    )
+                    preAuth?.let { (analytics, ads) ->
+                        Text(
+                            when {
+                                analytics && ads -> "Current choice: Analytics and advertising attribution"
+                                analytics -> "Current choice: Analytics only"
+                                else -> "Current choice: Optional tracking off"
+                            },
+                            style = MaterialTheme.typography.bodySmall,
+                            fontWeight = FontWeight.SemiBold,
+                            color = SalesNavy,
+                        )
+                    }
+                    TextButton({
+                        BillingAnalytics.choosePreAuth(context.applicationContext, false, false)
+                        preAuth = false to false
+                        showPrivacyChoices = false
+                    }) { Text("Reject optional") }
+                    TextButton({
+                        BillingAnalytics.choosePreAuth(context.applicationContext, true, false)
+                        preAuth = true to false
+                        showPrivacyChoices = false
+                    }) { Text("Analytics only") }
+                    TextButton({
+                        BillingAnalytics.choosePreAuth(context.applicationContext, true, true)
+                        preAuth = true to true
+                        showPrivacyChoices = false
+                    }) { Text("Analytics and advertising attribution") }
+                }
+            }
+        }
     }
 }

@@ -156,9 +156,33 @@ export async function confirmedBillingSuccess(orderId: string) {
   if (!actor.companyId) return null;
   return confirmedOrderForActor({ companyId: actor.companyId }, orderId);
 }
+export async function queueMobileRegistrationAndTrialAnalytics(
+  userId: string,
+  companyId: string,
+  analyticsConsent: boolean,
+) {
+  try {
+    if (
+      !analyticsConsent ||
+      !productionAnalytics() ||
+      internalCompany(companyId)
+    )
+      return;
+    await db.analyticsEventReceipt.createMany({
+      data: [
+        { keyHash: receiptKey("sign_up", userId), eventName: "sign_up" },
+        { keyHash: receiptKey("start_trial", companyId), eventName: "start_trial" },
+      ],
+      skipDuplicates: true,
+    });
+  } catch {
+    /* Registration remains successful when optional analytics storage is unavailable. */
+  }
+}
 export async function claimRegistration(
   userId: string,
   eventName: "sign_up" | "login" = "sign_up",
+  method: "website" | "android" = "website",
 ) {
   const result = await db.analyticsEventReceipt.updateMany({
     where: {
@@ -169,7 +193,19 @@ export async function claimRegistration(
     },
     data: { claimedAt: new Date() },
   });
-  return result.count === 1 ? { method: "website" } : null;
+  return result.count === 1 ? { method } : null;
+}
+export async function claimTrial(companyId: string) {
+  const result = await db.analyticsEventReceipt.updateMany({
+    where: {
+      keyHash: receiptKey("start_trial", companyId),
+      eventName: "start_trial",
+      claimedAt: null,
+      createdAt: { gte: new Date(Date.now() - 86_400_000) },
+    },
+    data: { claimedAt: new Date() },
+  });
+  return result.count === 1 ? { trial_type: "company_free_trial" } : null;
 }
 export async function claimCheckout(
   actor: { id: string; companyId: string },

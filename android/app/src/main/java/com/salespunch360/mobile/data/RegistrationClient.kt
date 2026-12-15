@@ -90,6 +90,7 @@ class RegistrationClient(private val session: SecureSession) {
         logo:RegistrationLogo?=null,
         adminPhone: String? = null,
         firebasePhoneToken: String? = null,
+        analyticsConsent: Boolean = false,
     ): Bootstrap = withContext(Dispatchers.IO) {
         val payload = buildJsonObject {
             put("productEdition", productEdition)
@@ -99,6 +100,7 @@ class RegistrationClient(private val session: SecureSession) {
             put("adminPassword", adminPassword)
             put("confirmPassword", confirmPassword)
             put("legalConsent", true)
+            if (analyticsConsent) put("analyticsConsent", true)
             adminPhone?.let { put("adminPhone", it) }
             firebasePhoneToken?.let { put("firebasePhoneToken", it) }
         }

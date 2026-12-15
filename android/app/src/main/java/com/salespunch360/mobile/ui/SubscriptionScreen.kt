@@ -345,7 +345,7 @@ private fun periodLabel(value:String)=when(value){"SIX_MONTH"->"6 Month";"YEARLY
  TextButton({open=!open},enabled=!busy){Text("Privacy choices")}
  if(busy)CircularProgressIndicator()
  if(open)Column{
-  Text("Optional subscription measurement. No customer names, email or phone numbers are sent. Advertising personalization stays off.")
+  Text("Optional analytics and Google Ads attribution measurement (installs, sign-ups, trials, and verified subscriptions). No customer records are sent and no in-app ads are shown.")
   error?.let{Text(it,color=MaterialTheme.colorScheme.error)}
   TextButton({save(false,false)},enabled=!busy){Text("Reject optional")}
   TextButton({save(true,false)},enabled=!busy){Text("Analytics only")}
