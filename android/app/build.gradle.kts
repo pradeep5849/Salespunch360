@@ -1,7 +1,7 @@
 plugins { id("com.android.application"); id("org.jetbrains.kotlin.android"); id("org.jetbrains.kotlin.plugin.compose"); id("org.jetbrains.kotlin.plugin.serialization"); id("com.google.devtools.ksp") }
 if (file("google-services.json").exists()) apply(plugin="com.google.gms.google-services")
 android { namespace="com.salespunch360.mobile"; compileSdk=36
- defaultConfig { applicationId="com.salespunch360.mobile"; minSdk=26; targetSdk=36; versionCode=3; versionName="0.9.0"; testInstrumentationRunner="androidx.test.runner.AndroidJUnitRunner"; buildConfigField("String","API_BASE_URL","\"https://www.salespunch360.com/\""); manifestPlaceholders["cleartextTraffic"]="false" }
+ defaultConfig { applicationId="com.salespunch360.mobile"; minSdk=26; targetSdk=36; versionCode=4; versionName="0.9.0"; testInstrumentationRunner="androidx.test.runner.AndroidJUnitRunner"; buildConfigField("String","API_BASE_URL","\"https://www.salespunch360.com/\""); manifestPlaceholders["cleartextTraffic"]="false" }
  defaultConfig { buildConfigField("boolean","PLAY_DISTRIBUTION",providers.gradleProperty("playDistribution").orElse("false").get()) }
  buildFeatures { compose=true; buildConfig=true }
  val releaseStore=System.getenv("ANDROID_KEYSTORE_PATH");val releaseAlias=System.getenv("ANDROID_KEY_ALIAS");val releaseStorePassword=System.getenv("ANDROID_KEYSTORE_PASSWORD");val releaseKeyPassword=System.getenv("ANDROID_KEY_PASSWORD")

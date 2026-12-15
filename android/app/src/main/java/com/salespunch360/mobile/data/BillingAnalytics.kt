@@ -8,16 +8,26 @@ import kotlinx.serialization.json.*
 
 /** Both native and web obtain the same atomic server purchase claim. Never log raw customer records. */
 object BillingAnalytics {
+ private const val PRE_AUTH_OWNER="__pre_auth__"
  private fun prefs(context:Context)=context.getSharedPreferences("billing_measurement",Context.MODE_PRIVATE)
  private fun owner(context:Context)=runCatching{SecureSession(context).userId()}.getOrNull()
+ private fun effectiveOwner(context:Context)=owner(context)?:PRE_AUTH_OWNER
  private fun valid(context:Context):Boolean {
-  val id=owner(context)?:return false
+  val id=effectiveOwner(context)
   val age=System.currentTimeMillis()-prefs(context).getLong("updated",0L)
   return prefs(context).getString("owner",null)==id&&age in 0L until 15552000000L
  }
  fun decided(context:Context)=valid(context)&&prefs(context).contains("analytics")
  fun allowed(context:Context)=!BuildConfig.DEBUG&&decided(context)&&prefs(context).getBoolean("analytics",false)
  fun advertising(context:Context)=allowed(context)&&prefs(context).getBoolean("advertising",false)
+ fun preAuthDecision(context:Context):Pair<Boolean,Boolean>?{
+  if(prefs(context).getString("owner",null)!=PRE_AUTH_OWNER||!prefs(context).contains("analytics"))return null
+  return prefs(context).getBoolean("analytics",false) to prefs(context).getBoolean("advertising",false)
+ }
+ fun choosePreAuth(context:Context,analytics:Boolean,ads:Boolean){
+  prefs(context).edit().putString("owner",PRE_AUTH_OWNER).putLong("updated",System.currentTimeMillis()).putBoolean("analytics",analytics).putBoolean("advertising",analytics&&ads).apply()
+  restore(context)
+ }
  fun choose(context:Context,analytics:Boolean,ads:Boolean){
   val id=owner(context)?:return
   prefs(context).edit().putString("owner",id).putLong("updated",System.currentTimeMillis()).putBoolean("analytics",analytics).putBoolean("advertising",analytics&&ads).apply()
@@ -33,6 +43,21 @@ object BillingAnalytics {
   sdk.setConsent(mapOf(FirebaseAnalytics.ConsentType.ANALYTICS_STORAGE to if(allowed(context))yes else no,FirebaseAnalytics.ConsentType.AD_STORAGE to if(advertising(context))yes else no,FirebaseAnalytics.ConsentType.AD_USER_DATA to if(advertising(context))yes else no,FirebaseAnalytics.ConsentType.AD_PERSONALIZATION to no))
   sdk.setAnalyticsCollectionEnabled(allowed(context))
  }}
+ suspend fun logRegistrationAndTrial(context:Context,api:ApiClient){
+  if(!allowed(context))return
+  for(eventName in listOf("sign_up","start_trial")){
+   runCatching{
+    val sdk=FirebaseAnalytics.getInstance(context)
+    val response=api.billingAnalytics(null,eventName,advertising(context))
+    if(response["eligible"]?.jsonPrimitive?.booleanOrNull!=true||!allowed(context))return@runCatching
+    val params=response["params"]?.jsonObject?:return@runCatching
+    val bundle=Bundle()
+    for(key in listOf("method","trial_type","environment"))params[key]?.jsonPrimitive?.contentOrNull?.let{bundle.putString(key,it)}
+    params["ads_eligible"]?.jsonPrimitive?.longOrNull?.let{bundle.putLong("ads_eligible",it)}
+    sdk.logEvent(eventName,bundle)
+   }
+  }
+ }
  suspend fun event(context:Context,api:ApiClient,orderId:String,eventName:String){
   if(!allowed(context)||eventName !in listOf("purchase","begin_checkout"))return
   runCatching{

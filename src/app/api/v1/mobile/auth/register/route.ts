@@ -6,6 +6,7 @@ import { createMobileSession, mobileBootstrap } from "@/lib/mobile/auth";
 import { mobileJson, mobileUnexpected } from "@/lib/mobile/http";
 import { consumeRateLimit, requestFingerprint } from "@/lib/security/request";
 import { readBoundedBody, readBoundedMultipart, RequestBodyTooLarge } from "@/lib/security/request-body";
+import { queueMobileRegistrationAndTrialAnalytics } from "@/lib/analytics/server";
 
 type RegistrationBody = {
   productEdition?: unknown;
@@ -17,6 +18,7 @@ type RegistrationBody = {
   adminPassword?: unknown;
   confirmPassword?: unknown;
   legalConsent?: unknown;
+  analyticsConsent?: unknown;
 };
 
 export async function POST(request: Request) {
@@ -33,6 +35,7 @@ export async function POST(request: Request) {
           return {
             ...Object.fromEntries(form),
             legalConsent: form.get("legalConsent") === "true",
+            analyticsConsent: form.get("analyticsConsent") === "true",
           };
         })()
       : JSON.parse(new TextDecoder().decode(await readBoundedBody(request, 65536)));
@@ -92,6 +95,13 @@ export async function POST(request: Request) {
       parsed.data.adminEmail,
       parsed.data.adminPassword,
     );
+    if (raw.analyticsConsent === true && session.user.companyId) {
+      await queueMobileRegistrationAndTrialAnalytics(
+        session.user.id,
+        session.user.companyId,
+        true,
+      );
+    }
     return mobileJson(
       {
         accessToken: session.token,

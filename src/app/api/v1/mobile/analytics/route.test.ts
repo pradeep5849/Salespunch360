@@ -4,6 +4,8 @@ const m = vi.hoisted(() => ({
   can: vi.fn(),
   purchase: vi.fn(),
   checkout: vi.fn(),
+  registration: vi.fn(),
+  trial: vi.fn(),
   production: vi.fn(),
   internal: vi.fn(),
 }));
@@ -18,6 +20,8 @@ vi.mock("@/lib/mobile/http", () => ({
 vi.mock("@/lib/analytics/server", () => ({
   claimPurchase: m.purchase,
   claimCheckout: m.checkout,
+  claimRegistration: m.registration,
+  claimTrial: m.trial,
   productionAnalytics: m.production,
   internalCompany: m.internal,
 }));
@@ -108,6 +112,69 @@ it("rejects client-supplied transaction values and sensitive extras", async () =
     (
       await POST(
         request({ ...body, value: 1, email: "synthetic@example.invalid" }),
+      )
+    ).status,
+  ).toBe(400);
+});
+it("claims sign_up and start_trial events without an orderId", async () => {
+  m.registration.mockResolvedValue({ method: "android" });
+  m.trial.mockResolvedValue({ trial_type: "company_free_trial" });
+  const signUp = await (
+    await POST(
+      request({
+        eventName: "sign_up",
+        analyticsConsent: true,
+        advertisingConsent: true,
+      }),
+    )
+  ).json();
+  expect(m.registration).toHaveBeenCalledWith("actor", "sign_up", "android");
+  expect(signUp).toMatchObject({
+    eligible: true,
+    eventName: "sign_up",
+    params: { method: "android", ads_eligible: 1, environment: "production" },
+  });
+  const trial = await (
+    await POST(
+      request({
+        eventName: "start_trial",
+        analyticsConsent: true,
+        advertisingConsent: false,
+      }),
+    )
+  ).json();
+  expect(m.trial).toHaveBeenCalledWith("tenant");
+  expect(trial).toMatchObject({
+    eligible: true,
+    eventName: "start_trial",
+    params: {
+      trial_type: "company_free_trial",
+      ads_eligible: 0,
+      environment: "production",
+    },
+  });
+});
+it("rejects orderId on sign_up and missing orderId on purchase", async () => {
+  expect(
+    (
+      await POST(
+        request({
+          eventName: "sign_up",
+          orderId: id,
+          analyticsConsent: true,
+          advertisingConsent: true,
+        }),
+      )
+    ).status,
+  ).toBe(400);
+  expect(
+    (
+      await POST(
+        request({
+          eventName: "purchase",
+          analyticsConsent: true,
+          advertisingConsent: true,
+        }),
       )
     ).status,
   ).toBe(400);

@@ -4,13 +4,15 @@ import { mobileJson, mobileUnauthorized } from "@/lib/mobile/http";
 import {
   claimCheckout,
   claimPurchase,
+  claimRegistration,
+  claimTrial,
   productionAnalytics,
   internalCompany,
 } from "@/lib/analytics/server";
 const schema = z
   .object({
-    eventName: z.enum(["begin_checkout", "purchase"]),
-    orderId: z.string().uuid(),
+    eventName: z.enum(["sign_up", "start_trial", "begin_checkout", "purchase"]),
+    orderId: z.string().uuid().optional(),
     analyticsConsent: z.literal(true),
     advertisingConsent: z.boolean(),
   })
@@ -29,13 +31,28 @@ export async function POST(request: Request) {
       return mobileJson({ error: "FORBIDDEN" }, 403);
     const parsed = schema.safeParse(await request.json());
     if (!parsed.success) return mobileJson({ error: "INVALID_INPUT" }, 400);
+    const { eventName, orderId } = parsed.data;
+    if (
+      (eventName === "sign_up" || eventName === "start_trial") &&
+      orderId !== undefined
+    )
+      return mobileJson({ error: "INVALID_INPUT" }, 400);
+    if (
+      (eventName === "begin_checkout" || eventName === "purchase") &&
+      !orderId
+    )
+      return mobileJson({ error: "INVALID_INPUT" }, 400);
     if (!productionAnalytics() || internalCompany(actor.companyId))
       return mobileJson({ eligible: false });
     const identity = { id: actor.id, companyId: actor.companyId };
     const params =
-      parsed.data.eventName === "purchase"
-        ? await claimPurchase(identity, parsed.data.orderId)
-        : await claimCheckout(identity, parsed.data.orderId);
+      eventName === "sign_up"
+        ? await claimRegistration(actor.id, "sign_up", "android")
+        : eventName === "start_trial"
+          ? await claimTrial(actor.companyId)
+          : eventName === "purchase"
+            ? await claimPurchase(identity, orderId!)
+            : await claimCheckout(identity, orderId!);
     return mobileJson(
       params
         ? {
