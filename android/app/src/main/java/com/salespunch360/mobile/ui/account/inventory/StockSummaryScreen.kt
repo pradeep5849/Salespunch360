@@ -122,7 +122,29 @@ import kotlinx.serialization.json.*
    item{ElevatedCard{Column(Modifier.padding(12.dp)){Text("Number of Items: ${metrics.itemCount}");Text("Low Stock Items: ${metrics.lowStockCount}");Text("Total Stock Value: ${accountMoney(metrics.value)}")}}}
    if(rows.isEmpty())item{Text(if(state.data?.array("rows").isNullOrEmpty())"No inventory items are available in this branch." else "No stock items match these filters.")}
   }
-  items(rows,key={it.str("id")}){row->ElevatedCard{Column(Modifier.fillMaxWidth().padding(12.dp)){Text(row.str("name"),style=MaterialTheme.typography.titleMedium);Text(row.str("category"));if(row["active"]?.jsonPrimitive?.booleanOrNull==false)Text("Inactive");Text("Stock quantity: ${row.str("quantity").toBigDecimalOrNull()?.setScale(display.decimals,RoundingMode.HALF_UP)?.toPlainString()?:row.str("quantity")}");Text("Stock value: ${accountMoney(row.str("value"))}")}}}
+  items(rows,key={it.str("id")}){row->
+   val qtyNum=row.str("quantity").toBigDecimalOrNull()
+   val level=row.str("level").ifBlank{if(qtyNum!=null&&qtyNum.signum()<0)"negative" else if(row["isLowStock"]?.jsonPrimitive?.booleanOrNull==true)"low" else "available"}
+   val (badgeBg,badgeFg,badgeText)=when(level){
+    "negative"->Triple(androidx.compose.ui.graphics.Color(0xFFFEF3F2),androidx.compose.ui.graphics.Color(0xFFB42318),"Negative")
+    "low"->Triple(androidx.compose.ui.graphics.Color(0xFFFFFAEB),androidx.compose.ui.graphics.Color(0xFFB54708),"Low stock")
+    else->Triple(androidx.compose.ui.graphics.Color(0xFFECFDF3),androidx.compose.ui.graphics.Color(0xFF067647),"Available")
+   }
+   ElevatedCard{
+    Column(Modifier.fillMaxWidth().padding(12.dp),verticalArrangement=Arrangement.spacedBy(4.dp)){
+     Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween,verticalAlignment=Alignment.CenterVertically){
+      Text(row.str("name"),style=MaterialTheme.typography.titleMedium,modifier=Modifier.weight(1f))
+      Surface(shape=androidx.compose.foundation.shape.RoundedCornerShape(10.dp),color=badgeBg){
+       Text(badgeText,style=MaterialTheme.typography.labelSmall,color=badgeFg,modifier=Modifier.padding(horizontal=8.dp,vertical=2.dp))
+      }
+     }
+     Text(row.str("category"))
+     if(row["active"]?.jsonPrimitive?.booleanOrNull==false)Text("Inactive")
+     Text("Stock quantity: ${qtyNum?.setScale(display.decimals,RoundingMode.HALF_UP)?.toPlainString()?:row.str("quantity")}")
+     Text("Stock value: ${accountMoney(row.str("value"))}")
+    }
+   }
+  }
  }
  if(filterSheetOpen){
   ModalBottomSheet(onDismissRequest={filterSheetOpen=false}){
