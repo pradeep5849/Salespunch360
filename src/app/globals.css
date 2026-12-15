@@ -1019,6 +1019,24 @@ body:has(.account-shell) > .workspace-header{display:none}
   border-radius: var(--radius-md);
 }
 
+.ux-callout-warning {
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: var(--warning-bg);
+  color: var(--warning-fg);
+  border: 1px solid #fedf89;
+  font-size: 13px;
+}
+
+.ux-callout-danger {
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: var(--danger-bg);
+  color: var(--danger-fg);
+  border: 1px solid #fecdca;
+  font-size: 13px;
+}
+
 @media (max-width: 759px) {
   .form-panel {
     padding: 20px 16px 48px;

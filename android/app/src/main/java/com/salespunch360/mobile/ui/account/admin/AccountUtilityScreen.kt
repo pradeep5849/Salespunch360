@@ -221,7 +221,15 @@ fun AccountUtilityScreen(
             }
             "backup" -> Column(Modifier.verticalScroll(rememberScrollState())) {
                 if(backupMode=="restore") {
-                    Text("Restore backup")
+                    Text("Restore backup", style = MaterialTheme.typography.titleMedium)
+                    Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.errorContainer)) {
+                        Text(
+                            "Warning: Restoring a backup replaces existing company data once confirmed. Review all record count differences carefully before proceeding.",
+                            color = MaterialTheme.colorScheme.onErrorContainer,
+                            style = MaterialTheme.typography.bodySmall,
+                            modifier = Modifier.padding(12.dp)
+                        )
+                    }
                     Text("Replace this existing company with the exact saved backup state. Entries and changes after that backup will be removed. No new company is created.")
                     Text("The primary company administrator with all-branch access must confirm. Logins, user accounts, subscriptions and recovery records are retained.")
                     Button(enabled=!state.loading&&!fileBusy,onClick={restorePicker.launch(arrayOf("application/json","application/octet-stream"))}){Text(if(fileBusy)"Reading backup…" else "Choose and validate backup")}
