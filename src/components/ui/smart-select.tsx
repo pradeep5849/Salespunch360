@@ -11,8 +11,9 @@ export type SmartSelectOption = {
 
 type SmartSelectProps = {
   options: SmartSelectOption[];
-  value: string;
-  onChange: (value: string) => void;
+  value?: string;
+  defaultValue?: string;
+  onChange?: (value: string) => void;
   name?: string;
   placeholder?: string;
   ariaLabel?: string;
@@ -28,7 +29,8 @@ type SmartSelectProps = {
 
 export function SmartSelect({
   options,
-  value,
+  value: controlledValue,
+  defaultValue = "",
   onChange,
   name,
   placeholder = "Select",
@@ -42,6 +44,8 @@ export function SmartSelect({
   id,
   className = "",
 }: SmartSelectProps) {
+  const [uncontrolledValue, setUncontrolledValue] = useState(defaultValue);
+  const value = controlledValue !== undefined ? controlledValue : uncontrolledValue;
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [openUpward, setOpenUpward] = useState(false);
@@ -105,7 +109,10 @@ export function SmartSelect({
   }
 
   function handleSelect(nextValue: string) {
-    onChange(nextValue);
+    if (controlledValue === undefined) {
+      setUncontrolledValue(nextValue);
+    }
+    onChange?.(nextValue);
     setOpen(false);
   }
 
