@@ -89,4 +89,11 @@ button, input { font:inherit; }
   outline: 2px solid var(--primary);
   outline-offset: 2px;
 }
+:is(select, input[type="date"]) {
+  min-height: 44px;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  text-overflow: ellipsis;
+}
 
