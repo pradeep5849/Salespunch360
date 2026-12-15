@@ -38,7 +38,7 @@ jobs:
           packages: "platform-tools"
 
       - name: Install Android SDK packages
-        run: sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+        run: sdkmanager "platform-tools" "platforms;android-36" "build-tools;36.0.0"
 
       - name: Validate permanent keystore, both passwords and pinned fingerprints
         env:
@@ -107,7 +107,7 @@ jobs:
           python3 - <<'PY'
           import os, pathlib, re, subprocess, tempfile, zipfile
           pattern = re.compile(r'localhost|10\.0\.2\.2|127\.0\.0\.1', re.I)
-          tool = pathlib.Path(os.environ["ANDROID_SDK_ROOT"]) / "build-tools/35.0.0/dexdump"
+          tool = pathlib.Path(os.environ["ANDROID_SDK_ROOT"]) / "build-tools/36.0.0/dexdump"
           with tempfile.TemporaryDirectory() as tmp:
               with zipfile.ZipFile("SalesPunch360-production-test.apk") as apk:
                   for name in apk.namelist():
@@ -156,7 +156,7 @@ jobs:
               ("Lcom/google/android/gms/internal/firebase-auth-api/zzaic;", "<init>"),
               ("Lcom/google/android/recaptcha/internal/zzic;", "zzb"),
           }
-          tool = pathlib.Path(os.environ["ANDROID_SDK_ROOT"]) / "build-tools/35.0.0/dexdump"
+          tool = pathlib.Path(os.environ["ANDROID_SDK_ROOT"]) / "build-tools/36.0.0/dexdump"
           for filename in sys.argv[1:]:
               with zipfile.ZipFile(filename) as archive, tempfile.TemporaryDirectory() as tmp:
                   for entry in archive.infolist():
@@ -203,6 +203,12 @@ jobs:
 
           "$ANDROID_SDK_ROOT/cmdline-tools/latest/bin/apkanalyzer" manifest print "$APK" > "$MANIFEST"
           grep -Eq 'android:usesCleartextTraffic="false"|usesCleartextTraffic="false"' "$MANIFEST"
+          "$ANDROID_SDK_ROOT/cmdline-tools/latest/bin/apkanalyzer" manifest permissions "$APK"
+          if grep -Eq 'AD_ID|ACCESS_ADSERVICES' "$MANIFEST"; then
+            echo "ERROR: Unexpected AD_ID or ACCESS_ADSERVICES permission found in merged manifest"
+            grep -E 'AD_ID|ACCESS_ADSERVICES' "$MANIFEST"
+            exit 1
+          fi
 
       - name: Upload Play release artifacts
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
