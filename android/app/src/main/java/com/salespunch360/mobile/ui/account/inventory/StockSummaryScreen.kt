@@ -126,9 +126,9 @@ import kotlinx.serialization.json.*
    val qtyNum=row.str("quantity").toBigDecimalOrNull()
    val level=row.str("level").ifBlank{if(qtyNum!=null&&qtyNum.signum()<0)"negative" else if(row["isLowStock"]?.jsonPrimitive?.booleanOrNull==true)"low" else "available"}
    val (badgeBg,badgeFg,badgeText)=when(level){
-    "negative"->androidx.compose.ui.graphics.Color(0xFFFEF3F2) to androidx.compose.ui.graphics.Color(0xFFB42318) to "Negative"
-    "low"->androidx.compose.ui.graphics.Color(0xFFFFFAEB) to androidx.compose.ui.graphics.Color(0xFFB54708) to "Low stock"
-    else->androidx.compose.ui.graphics.Color(0xFFECFDF3) to androidx.compose.ui.graphics.Color(0xFF067647) to "Available"
+    "negative"->Triple(androidx.compose.ui.graphics.Color(0xFFFEF3F2),androidx.compose.ui.graphics.Color(0xFFB42318),"Negative")
+    "low"->Triple(androidx.compose.ui.graphics.Color(0xFFFFFAEB),androidx.compose.ui.graphics.Color(0xFFB54708),"Low stock")
+    else->Triple(androidx.compose.ui.graphics.Color(0xFFECFDF3),androidx.compose.ui.graphics.Color(0xFF067647),"Available")
    }
    ElevatedCard{
     Column(Modifier.fillMaxWidth().padding(12.dp),verticalArrangement=Arrangement.spacedBy(4.dp)){
