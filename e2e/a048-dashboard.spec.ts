@@ -127,7 +127,7 @@ test("dashboard drill-downs retain context and disable inaccessible destinations
   await low.click();
   await expect(page).toHaveURL(/inventory\/low-stock/);
   await expect(
-    page.getByText(/Warehouse positions with recorded movements/),
+    page.getByText(/Previously stocked or explicitly assigned products in active warehouses/),
   ).toBeVisible();
   // Single-branch presentation hides only branch context, not stock dates/help.
   await expect(page.locator("p").filter({ hasText: /As of/ })).toBeVisible();

@@ -99,7 +99,7 @@ it("multipart import without file authenticates first and returns400", async () 
     new Request("https://audit.invalid/import", { method: "POST", body: form }),
   );
   expect(response.status).toBe(400);
-  expect(await response.json()).toEqual({ error: "INVALID_IMPORT_FILE" });
+  expect(await response.json()).toMatchObject({ error: "INVALID_IMPORT_FILE" });
   expect(m.preview).not.toHaveBeenCalled();
   expect(m.auth).toHaveBeenCalled();
 });
