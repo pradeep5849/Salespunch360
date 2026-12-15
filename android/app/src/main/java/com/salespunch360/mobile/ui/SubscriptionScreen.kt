@@ -181,7 +181,14 @@ private fun billingHistoryTime(value:String?):String=if(value==null)"Not recorde
 
 @Composable private fun AccountPurchase(data:MobileBillingContext,onQuote:(BillingQuote)->Unit,onError:(Throwable)->Unit){val context=LocalContext.current;val api=remember{ApiClient(SecureSession(context))};val scope=rememberCoroutineScope();var period by remember{mutableStateOf("SIX_MONTH")};var quantity by remember{mutableIntStateOf(1)};var busy by remember{mutableStateOf(false)};val six=data.prices.firstOrNull{it.role=="ACCOUNT_PACKAGE"&&it.period=="SIX_MONTH"}?.amount?:"400.00";val year=data.prices.firstOrNull{it.role=="ACCOUNT_PACKAGE"&&it.period=="YEARLY"}?.amount?:"700.00";ContentCard("Account Packages","6 Months ₹$six · Yearly ₹$year per package."){PeriodSelector(period){period=it};PackageSelector(quantity){quantity=it};Text("(${packageContents(quantity)})",style=MaterialTheme.typography.bodySmall,color=SalesMuted);Button({busy=true;scope.launch{runCatching{api.billingQuote(BillingQuoteRequest(kind="ACCOUNT_PACKAGE",billingPeriod=period,quantity=quantity))}.onSuccess(onQuote).onFailure(onError);busy=false}},enabled=!busy,modifier=Modifier.fillMaxWidth()){Text(if(busy)"Calculating…" else "Review Checkout")}}}
 @Composable private fun PeriodSelector(period:String,change:(String)->Unit){Row(horizontalArrangement=Arrangement.spacedBy(8.dp)){listOf("SIX_MONTH" to "6 Month","YEARLY" to "Yearly").forEach{(value,label)->FilterChip(selected=period==value,onClick={change(value)},label={Text(label)})}}}
-@Composable private fun PackageSelector(value:Int,change:(Int)->Unit){var expanded by remember{mutableStateOf(false)};Column(verticalArrangement=Arrangement.spacedBy(4.dp)){Text("Account Packages",fontWeight=FontWeight.SemiBold);Box{OutlinedButton({expanded=true},Modifier.fillMaxWidth()){Text(value.toString(),Modifier.fillMaxWidth())};DropdownMenu(expanded,{expanded=false}){(1..100).forEach{count->DropdownMenuItem(text={Text(count.toString())},onClick={change(count);expanded=false})}}}}}
+@Composable private fun PackageSelector(value:Int,change:(Int)->Unit){
+ com.salespunch360.mobile.ui.components.AppSingleSelectDropdown(
+  label="Account Packages",
+  value=value.toString(),
+  options=(1..100).map{com.salespunch360.mobile.ui.components.AppDropdownOption(it.toString(),it.toString())},
+  onChange={it.toIntOrNull()?.let(change)}
+ )
+}
 @Composable private fun NumberField(label:String,value:String,change:(String)->Unit){OutlinedTextField(value,{change(it.filter(Char::isDigit).take(5))},label={Text(label)},singleLine=true,modifier=Modifier.fillMaxWidth())}
 private fun packageContents(count:Int)="$count package${if(count==1)"" else "s"} = $count Account Admin, $count Accountant, $count Project Manager, $count Data Entry"
 private fun periodLabel(value:String)=when(value){"SIX_MONTH"->"6 Month";"YEARLY"->"Yearly";else->value.replace('_',' ')}

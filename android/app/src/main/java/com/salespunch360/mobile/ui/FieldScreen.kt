@@ -264,32 +264,24 @@ private fun PendingCheckoutCard(v:FieldVisit,busy:Boolean,addPhone:(String,Strin
 
 @Composable
 private fun FollowUpSelector(tasks:List<FollowUpTask>,selected:String?,change:(FollowUpTask)->Unit){
- var expanded by remember{mutableStateOf(false)}
- val current=tasks.firstOrNull{it.id==selected}
- Box{
-  OutlinedButton({expanded=true},Modifier.fillMaxWidth()){
-   Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween){
-    Text(current?.let{"${followUpBucket(it)} · ${it.leadTitle} · ${it.dueDate.take(10)}"}?:if(tasks.isEmpty())"No scheduled visit follow-ups" else "Select scheduled visit follow-up",Modifier.weight(1f))
-    Text("▼")
-   }
-  }
-  DropdownMenu(expanded,{expanded=false}){tasks.forEach{task->DropdownMenuItem({Text("${followUpBucket(task)} · ${task.leadTitle} · ${task.dueDate.take(10)}")},{change(task);expanded=false})}}
- }
+ com.salespunch360.mobile.ui.components.AppSingleSelectDropdown(
+  label="Scheduled visit follow-up",
+  value=selected.orEmpty(),
+  placeholder=if(tasks.isEmpty())"No scheduled visit follow-ups" else "Select scheduled visit follow-up",
+  options=tasks.map{com.salespunch360.mobile.ui.components.AppDropdownOption(it.id,"${followUpBucket(it)} · ${it.leadTitle} · ${it.dueDate.take(10)}")},
+  onChange={id->tasks.firstOrNull{it.id==id}?.let(change)}
+ )
 }
 
 @Composable
 private fun CustomerSelector(customers:List<Customer>,selected:String?,change:(String)->Unit){
- var expanded by remember{mutableStateOf(false)}
- val current=customers.firstOrNull{it.id==selected}
- Box{
-  OutlinedButton({expanded=true},Modifier.fillMaxWidth()){
-   Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween,verticalAlignment=Alignment.CenterVertically){
-    Text(current?.let{it.name+if(it.checkInReferenceSetAt==null)" — first check-in (photo required)" else ""}?:"Select your assigned customer",Modifier.weight(1f))
-    Text("▼")
-   }
-  }
-  DropdownMenu(expanded,{expanded=false}){customers.forEach{c->DropdownMenuItem({Text(c.name+if(c.checkInReferenceSetAt==null)" — first check-in (photo required)" else "")},{change(c.id);expanded=false})}}
- }
+ com.salespunch360.mobile.ui.components.AppSingleSelectDropdown(
+  label="Customer",
+  value=selected.orEmpty(),
+  placeholder="Select your assigned customer",
+  options=customers.map{com.salespunch360.mobile.ui.components.AppDropdownOption(it.id,it.name+if(it.checkInReferenceSetAt==null)" — first check-in (photo required)" else "")},
+  onChange=change
+ )
 }
 
 private fun followUpBucket(task:FollowUpTask):String{

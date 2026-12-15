@@ -223,18 +223,18 @@ private fun AdminDateButton(label:String,value:String,change:(String)->Unit,modi
 
 @Composable
 private fun AdminEmployeeDropdown(selected:String?,options:JsonArray,change:(String?)->Unit,allowAll:Boolean){
- var open by remember{mutableStateOf(false)}
- val selectedName=options.firstOrNull{it.jsonObject.adminText("id")==selected}?.jsonObject?.adminText("name")
- Box{
-  OutlinedButton({open=true},Modifier.fillMaxWidth()){Column(Modifier.weight(1f),horizontalAlignment=Alignment.Start){Text("Employee",style=MaterialTheme.typography.labelSmall,color=SalesMuted);Text(selectedName?:if(allowAll)"All users" else "Select employee")};Icon(Icons.Default.ArrowDropDown,null)}
-  DropdownMenu(expanded=open,onDismissRequest={open=false}){
-   if(allowAll)DropdownMenuItem(text={Text("All users")},onClick={change(null);open=false})
-   options.forEach{item->
-    val o=item.jsonObject
-    DropdownMenuItem(text={Text(o.adminText("name")?:"Employee")},onClick={change(o.adminText("id"));open=false})
-   }
-  }
- }
+ com.salespunch360.mobile.ui.components.AppSingleSelectDropdown(
+  label="Employee",
+  value=selected.orEmpty(),
+  placeholder=if(allowAll)"All users" else "Select employee",
+  allowClear=allowAll,
+  options=options.mapNotNull{item->
+   val o=item.jsonObject
+   val id=o.adminText("id")?:return@mapNotNull null
+   com.salespunch360.mobile.ui.components.AppDropdownOption(id,o.adminText("name")?:"Employee")
+  },
+  onChange={change(it.ifBlank{null})}
+ )
 }
 
 @Composable
