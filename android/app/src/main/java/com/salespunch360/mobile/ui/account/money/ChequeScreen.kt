@@ -35,9 +35,20 @@ import kotlinx.serialization.json.*
   if(!state.loading&&state.error==null&&state.rows.isEmpty())Text(if(state.q.isBlank())if(state.tab=="ALL")"No cheques."else"No ${state.tab.lowercase()} cheques."else"No cheques match this search.")
   LazyColumn(Modifier.weight(1f),verticalArrangement=Arrangement.spacedBy(8.dp)) {
    items(state.rows,key={it.str("id")}) {row->
-    Card(Modifier.fillMaxWidth()){Column(Modifier.padding(16.dp)) {
-     Text(row.str("partyName"),style=MaterialTheme.typography.titleMedium)
-     Text("Cheque ${row.str("chequeNumber")} · ${row.str("status")}")
+    Card(Modifier.fillMaxWidth()){Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(4.dp)) {
+     val cStatus=row.str("status")
+     val (cBg,cFg)=when(cStatus){
+      "CLEARED"->androidx.compose.ui.graphics.Color(0xFFECFDF3) to androidx.compose.ui.graphics.Color(0xFF067647)
+      "BOUNCED","CANCELLED"->androidx.compose.ui.graphics.Color(0xFFFEF3F2) to androidx.compose.ui.graphics.Color(0xFFB42318)
+      else->androidx.compose.ui.graphics.Color(0xFFFFFAEB) to androidx.compose.ui.graphics.Color(0xFFB54708)
+     }
+     Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween){
+      Text(row.str("partyName"),style=MaterialTheme.typography.titleMedium,modifier=Modifier.weight(1f))
+      Surface(shape=androidx.compose.foundation.shape.RoundedCornerShape(10.dp),color=cBg){
+       Text(cStatus,style=MaterialTheme.typography.labelSmall,color=cFg,modifier=Modifier.padding(horizontal=8.dp,vertical=2.dp))
+      }
+     }
+     Text("Cheque ${row.str("chequeNumber")} · $cStatus")
      Text("Amount: ${row["amount"]?.jsonPrimitive?.contentOrNull?.let{accountMoney(it)} ?: "Not recorded"}")
      Text("Date: ${accountDate(row.str("chequeDate"))}")
      val account=row["moneyAccount"] as? JsonObject
