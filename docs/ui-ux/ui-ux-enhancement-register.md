@@ -1,7 +1,12 @@
 # Separate UI/UX Enhancement Audit & Register
 
-> [!IMPORTANT]
-> **Approval Required:** This is a separate UI/UX enhancement register. **No UI/UX design changes will be implemented until you review and approve specific items from this register.** All existing business rules, permissions, branch isolation, and accounting invariants will be preserved unchanged.
+> [!NOTE]
+> **Approved & In Progress:** Batches A–E are approved by the user. All existing business rules, permissions, branch isolation, and accounting invariants are preserved unchanged.
+>
+> | Batch | Scope | Status | PR |
+> | --- | --- | --- | --- |
+> | **Foundation** | `UX-01`–`UX-12` tokens, `:focus-visible`, `tabular-nums`, sticky tables/footers, `aria-current`, Android `PurchaseEditor` | Merged | [PR #381](https://github.com/pradeep5849/Salespunch360/pull/381) |
+> | **Batch A** | `UX-05` Commercial Documents: Android `SalesDocumentEditor` full-screen `Dialog`+`Scaffold`, Web 2-column header grid & line cards | In Review | Pending |
 
 ---
 
