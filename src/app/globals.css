@@ -942,6 +942,46 @@ body:has(.account-shell) > .workspace-header{display:none}
   border-top: 1px solid var(--border);
 }
 
+.account-dashboard-modern .account-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+  transition: box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.account-dashboard-modern .account-card:hover {
+  border-color: #cbd5e1;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+}
+
+.account-dashboard-modern .account-card > small {
+  display: inline-block;
+  letter-spacing: 0.05em;
+  font-weight: 700;
+  color: #475569;
+}
+
+.account-dashboard-modern .account-breakdown-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 0;
+  border-bottom: 1px dashed #e2e8f0;
+  font-variant-numeric: tabular-nums;
+}
+
+.account-dashboard-modern .account-breakdown-row:last-of-type {
+  border-bottom: 0;
+}
+
+.account-bottom-nav a[aria-current="page"] {
+  color: var(--primary);
+  background: #eef4ff;
+  border-radius: 12px;
+  font-weight: 700;
+}
+
 @media (max-width: 759px) {
   .form-panel {
     padding: 20px 16px 48px;

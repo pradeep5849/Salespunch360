@@ -6,7 +6,8 @@
 > | Batch | Scope | Status | PR |
 > | --- | --- | --- | --- |
 > | **Foundation** | `UX-01`–`UX-12` tokens, `:focus-visible`, `tabular-nums`, sticky tables/footers, `aria-current`, Android `PurchaseEditor` | Merged | [PR #381](https://github.com/pradeep5849/Salespunch360/pull/381) |
-> | **Batch A** | `UX-05` Commercial Documents: Android `SalesDocumentEditor` full-screen `Dialog`+`Scaffold`, Web 2-column header grid & line cards | In Review | Pending |
+> | **Batch A** | `UX-05` Commercial Documents: Android `SalesDocumentEditor` full-screen `Dialog`+`Scaffold`, Web 2-column header grid & line cards | Merged | [PR #383](https://github.com/pradeep5849/Salespunch360/pull/383) |
+> | **Batch B** | `UX-03`–`UX-04` App Shell, Active Branch Pill, & Dashboard KPI bands across Web and Android | In Review | Pending |
 
 ---
 

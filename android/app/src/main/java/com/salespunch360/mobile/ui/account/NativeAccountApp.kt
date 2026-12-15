@@ -128,6 +128,23 @@ fun NativeAccountAuthenticatedApp(
                 title={CompanyIdentity(data.company.name,data.company.address,data.company.logoUrl)},
                 navigationIcon={IconButton(onClick={vm.select(ACCOUNT_MENU)}){Icon(Icons.Default.Menu,"Open Account menu")}},
                 actions={
+                    val branchUi=com.salespunch360.mobile.ui.LocalBranchUiEnabled.current
+                    if(branchUi&&account?.branch!=null){
+                        Surface(
+                            shape=androidx.compose.foundation.shape.RoundedCornerShape(16.dp),
+                            color=Color(0xFFEEF4FF),
+                            modifier=Modifier.padding(end=4.dp)
+                        ){
+                            Text(
+                                text=if(account.branch.mode=="COMPANY")"All Branches" else (account.branch.branchName?:"Branch"),
+                                style=MaterialTheme.typography.labelSmall,
+                                color=Color(0xFF1E4E9E),
+                                fontWeight=FontWeight.SemiBold,
+                                maxLines=1,
+                                modifier=Modifier.padding(horizontal=10.dp,vertical=4.dp)
+                            )
+                        }
+                    }
                     val notificationCount=account?.notifications?.pendingExpenseApprovals?:0
                     IconButton(onClick={vm.select("/workspace/account/notifications")}){
                         BadgedBox(badge={if(notificationCount>0)Badge{Text(if(notificationCount>99)"99+" else notificationCount.toString())}}){Icon(Icons.Default.Notifications,"Account notifications")}
@@ -528,14 +545,17 @@ private fun AccountDashboardScreen(
         }
         if(data?.projectOnly!=true){
             if(data?.visibility?.sales==true){
+                item{Text("Sales & Revenue",style=MaterialTheme.typography.titleSmall,color=MaterialTheme.colorScheme.primary,fontWeight=FontWeight.Bold)}
                 item{DashboardMetricCard("SALE OVERVIEW · CURRENT MONTH",formatMetric(data.currentMonthSales,"MONEY"),data.salesGrowthPercent?.let{"$it% from previous month"}?:"Comparison available after the first recorded month")}
                 item{Text("Six month sales trend",style=MaterialTheme.typography.titleMedium)}
                 items(data.salesTrend){point->ListItem(headlineContent={Text(point.month)},trailingContent={Text(formatMetric(point.total,"MONEY"),color=if(point.total.toDoubleOrNull()?.let{it<0}==true)MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface)})}
             }
+            item{Text("Cash & Liquidity",style=MaterialTheme.typography.titleSmall,color=MaterialTheme.colorScheme.primary,fontWeight=FontWeight.Bold)}
             if(data?.visibility?.expenses==true)item{DashboardMetricCard("EXPENSES",formatMetric(data.currentMonthExpenses,"MONEY"),"Posted this month")}
             item{DashboardMetricCard("CASH & BANK",formatMetric(data?.metrics?.firstOrNull{it.key=="cashBank"}?.value?:"0","MONEY"),"Cash in hand ${formatMetric(data?.metrics?.firstOrNull{it.key=="cash"}?.value?:"0","MONEY")} · Bank ${formatMetric(data?.metrics?.firstOrNull{it.key=="bank"}?.value?:"0","MONEY")}")}
             data?.links?.cashBank?.let{href->item{TextButton(onClick={navigate(href)}){Text("View cash and bank report")}}}
             if(data?.visibility?.inventory==true){
+                item{Text("Inventory & Operations",style=MaterialTheme.typography.titleSmall,color=MaterialTheme.colorScheme.primary,fontWeight=FontWeight.Bold)}
                 item{DashboardMetricCard("INVENTORY",formatMetric(data.metrics.firstOrNull{it.key=="stockValue"}?.value?:"0","MONEY"),"${data.itemCount} tracked products · ${data.lowStockItems} low-stock warehouse positions with recorded movements")}
                 items(data.lowStockPreview){row->ListItem(headlineContent={Text(row.name)},supportingContent={Text(row.warehouse)},trailingContent={Text(row.quantity)})}
                 data.links.lowStock?.let{href->item{TextButton(onClick={navigate(href)}){Text("Low Stock")}}}
