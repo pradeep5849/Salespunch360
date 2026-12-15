@@ -82,7 +82,12 @@ fun LeadsScreen(allowStageActions:Boolean=true,initialLeadId:String?=null,onInit
    Row(horizontalArrangement=Arrangement.spacedBy(7.dp)){OutlinedTextField(state.query,vm::setQuery,label={Text("Search name or phone")},singleLine=true,modifier=Modifier.weight(1f));Button({vm.refresh()},Modifier.padding(top=8.dp)){Text("Search")}}
    if(state.options.size>1){Box{OutlinedButton({employeeMenu=true},Modifier.fillMaxWidth()){Text(state.options.firstOrNull{it.id==state.employeeId}?.name?:"All Employees")};DropdownMenu(employeeMenu,{employeeMenu=false}){DropdownMenuItem({Text("All Employees")},{employeeMenu=false;vm.setEmployee(null);vm.refresh(employee=null)});state.options.forEach{u->DropdownMenuItem({Text("${u.name} · ${u.salesRole.name.replace('_',' ')}")},{employeeMenu=false;vm.setEmployee(u.id);vm.refresh(employee=u.id)})}}}}
    LazyRow(horizontalArrangement=Arrangement.spacedBy(6.dp)){item{SummaryChip("Loaded leads",state.leads.size,!pendingView&&selectedStage==null){pendingView=false;vm.selectStage(null)}};item{SummaryChip("Pending",state.pending.count,pendingView){pendingView=true}};items(LeadStage.entries){s->SummaryChip(stageLabel(s),state.leads.count{it.stage==s},!pendingView&&selectedStage==s){pendingView=false;vm.selectStage(s)}}}
-   if(!pendingView){Box{OutlinedButton({stageMenu=true},Modifier.fillMaxWidth()){Text(selectedStage?.let(::stageLabel)?:"All stages")};DropdownMenu(stageMenu,{stageMenu=false}){DropdownMenuItem({Text("All stages")},{vm.selectStage(null);stageMenu=false});LeadStage.entries.forEach{s->DropdownMenuItem({Text(stageLabel(s))},{vm.selectStage(s);stageMenu=false})}}}}
+   if(!pendingView){
+    LazyRow(horizontalArrangement=Arrangement.spacedBy(8.dp)){
+     item{FilterChip(selected=selectedStage==null,onClick={vm.selectStage(null)},label={Text("All stages")})}
+     items(LeadStage.entries){s->FilterChip(selected=selectedStage==s,onClick={vm.selectStage(s)},label={Text(stageLabel(s))})}
+    }
+   }
    state.message?.let{MessageBanner(it,vm::clear)}
   }
   if(pendingView){

@@ -9,7 +9,8 @@
 > | **Batch A** | `UX-05` Commercial Documents: Android `SalesDocumentEditor` full-screen `Dialog`+`Scaffold`, Web 2-column header grid & line cards | Merged | [PR #383](https://github.com/pradeep5849/Salespunch360/pull/383) |
 > | **Batch B** | `UX-03`–`UX-04` App Shell, Active Branch Pill, & Dashboard KPI bands across Web and Android | Merged | [PR #384](https://github.com/pradeep5849/Salespunch360/pull/384) |
 > | **Batch C** | `UX-06`–`UX-07` Expenses status pills & summary card, Stock Summary level badges | Merged | [PR #385](https://github.com/pradeep5849/Salespunch360/pull/385) |
-> | **Batch D** | `UX-08`–`UX-10` Android `JournalEditor` full-screen `Dialog`+`Scaffold` with live balance pill, Cheque status badges, report toolbar | In Review | Pending |
+> | **Batch D** | `UX-08`–`UX-10` Android `JournalEditor` full-screen `Dialog`+`Scaffold` with live balance pill, Cheque status badges, report toolbar | Merged | [PR #386](https://github.com/pradeep5849/Salespunch360/pull/386) |
+> | **Batch E** | `UX-02`, `UX-11`–`UX-12` Pipeline-stage FilterChips in `LeadsScreen`, Restore warning callout in `AccountUtilityScreen`, warning/danger callout tokens | In Review | Pending |
 
 ---
 
