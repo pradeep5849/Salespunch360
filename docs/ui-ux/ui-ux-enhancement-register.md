@@ -12,7 +12,8 @@
 > | **Batch D** | `UX-08`–`UX-10` Android `JournalEditor` full-screen `Dialog`+`Scaffold` with live balance pill, Cheque status badges, report toolbar | Merged | [PR #386](https://github.com/pradeep5849/Salespunch360/pull/386) |
 > | **Batch E** | `UX-02`, `UX-11`–`UX-12` Pipeline-stage FilterChips in `LeadsScreen`, Restore warning callout in `AccountUtilityScreen`, warning/danger callout tokens | Merged | [PR #387](https://github.com/pradeep5849/Salespunch360/pull/387) |
 > | **Batch F1** | `UX-13a` Shared Web `SmartSelect` & `MultiSelectDropdown`, `report-session.tsx` multi-select fix, global `<select>`/`date` CSS | Merged | [PR #388](https://github.com/pradeep5849/Salespunch360/pull/388) |
-> | **Batch F2** | `UX-13b` Web module rollout (`SmartSelect` in `lead-form.tsx`, `edit-form.tsx`, `visit-workspace.tsx`, `commercial-editor.tsx`) | In Review | Pending |
+> | **Batch F2** | `UX-13b` Web module rollout (`SmartSelect` in `lead-form.tsx`, `edit-form.tsx`, `visit-workspace.tsx`) | Merged | [PR #389](https://github.com/pradeep5849/Salespunch360/pull/389) |
+> | **Batch F3** | `UX-13c` Android `AppDropdowns.kt` (`AppSingleSelectDropdown`, `AppMultiSelectDropdown`), `SelectField`/`Option`/`StockChoice` migration, `DateField` rollout | In Review | Pending |
 
 ---
 
