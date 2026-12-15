@@ -61,10 +61,13 @@ fun ExpenseOverviewScreen(padding:PaddingValues,initialQuery:String,onNavigate:(
    }
   }
   if(!s.loading&&s.error==null&&!s.itemTab)s.summary?.let{totals->
-   HorizontalDivider()
-   Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween){Text("Total Expense",fontWeight=FontWeight.Bold);Text(accountMoney(totals.str("expense")),fontWeight=FontWeight.Bold)}
-   Text("Posted totals · all history")
-   if(totals.str("income").toBigDecimalOrNull()?.signum()?.let{it!=0}==true)Text("Other Income: ${accountMoney(totals.str("income"))}")
+   ElevatedCard(Modifier.fillMaxWidth()){
+    Column(Modifier.padding(12.dp),verticalArrangement=Arrangement.spacedBy(4.dp)){
+     Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween){Text("Total Expense",fontWeight=FontWeight.Bold);Text(accountMoney(totals.str("expense")),fontWeight=FontWeight.Bold)}
+     Text("Posted totals · all history",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
+     if(totals.str("income").toBigDecimalOrNull()?.signum()?.let{it!=0}==true)Text("Other Income: ${accountMoney(totals.str("income"))}",style=MaterialTheme.typography.bodyMedium)
+    }
+   }
   }
   if(s.canManage&&!s.itemTab)OutlinedButton(
    onClick={onNavigate("/workspace/account/expenses/categories?create=true&$initialQuery")},

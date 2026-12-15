@@ -982,6 +982,31 @@ body:has(.account-shell) > .workspace-header{display:none}
   font-weight: 700;
 }
 
+.ux-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.ux-badge-success {
+  background: var(--success-bg);
+  color: var(--success-fg);
+}
+
+.ux-badge-warning {
+  background: var(--warning-bg);
+  color: var(--warning-fg);
+}
+
+.ux-badge-danger {
+  background: var(--danger-bg);
+  color: var(--danger-fg);
+}
+
 @media (max-width: 759px) {
   .form-panel {
     padding: 20px 16px 48px;
