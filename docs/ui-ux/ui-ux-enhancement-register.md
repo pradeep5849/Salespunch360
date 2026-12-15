@@ -10,7 +10,8 @@
 > | **Batch B** | `UX-03`–`UX-04` App Shell, Active Branch Pill, & Dashboard KPI bands across Web and Android | Merged | [PR #384](https://github.com/pradeep5849/Salespunch360/pull/384) |
 > | **Batch C** | `UX-06`–`UX-07` Expenses status pills & summary card, Stock Summary level badges | Merged | [PR #385](https://github.com/pradeep5849/Salespunch360/pull/385) |
 > | **Batch D** | `UX-08`–`UX-10` Android `JournalEditor` full-screen `Dialog`+`Scaffold` with live balance pill, Cheque status badges, report toolbar | Merged | [PR #386](https://github.com/pradeep5849/Salespunch360/pull/386) |
-> | **Batch E** | `UX-02`, `UX-11`–`UX-12` Pipeline-stage FilterChips in `LeadsScreen`, Restore warning callout in `AccountUtilityScreen`, warning/danger callout tokens | In Review | Pending |
+> | **Batch E** | `UX-02`, `UX-11`–`UX-12` Pipeline-stage FilterChips in `LeadsScreen`, Restore warning callout in `AccountUtilityScreen`, warning/danger callout tokens | Merged | [PR #387](https://github.com/pradeep5849/Salespunch360/pull/387) |
+> | **Batch F1** | `UX-13a` Shared Web `SmartSelect` & `MultiSelectDropdown`, `report-session.tsx` multi-select fix, global `<select>`/`date` CSS | In Review | Pending |
 
 ---
 
@@ -101,3 +102,13 @@
 - **Existing Design:** Multi-page settings links and utility lists; subscription cart/checkout uses standard `.account-card` blocks.
 - **Proposed Design:** Grouped **Settings Hub** with search/quick-jump sidebar on Desktop, clearer plan-comparison cards in Billing/Renewal, and explicit warning/confirmation callouts on destructive or lock utilities (Period Locks, Numbering Restart, Restore).
 - **Impact:** Safer administration and clearer subscription management.
+
+---
+
+### UX-13 — Global Dropdown & Selector Standards (Batches F1–F3)
+- **Scope:** Shared Web [`smart-select.tsx`](file:///home/antigravity/pradeep5849/Salespunch360/src/components/ui/smart-select.tsx), [`report-session.tsx`](file:///home/antigravity/pradeep5849/Salespunch360/src/components/workspace/report-session.tsx), [`globals.css`](file:///home/antigravity/pradeep5849/Salespunch360/src/app/globals.css), Web module selectors (F2), and Android `AppDropdowns.kt` + `DateField` rollout (F3).
+- **Standards:** All dropdowns collapsed by default; single-line ellipsis trigger (`44px` Web / `56.dp` Android); radio indicators for single-select; checkboxes + Select All + Clear Selection for multi-select; search for long lists (`>= 8` items) with server-side search preserved where applicable; viewport-clamped popovers on Desktop and bottom sheets on Mobile/Android; unified `DateField` calendar pickers on Android.
+- **Migration Inventory:**
+  - **F1 (Web Shared + Multi-Select):** `src/components/ui/smart-select.tsx`, `src/components/workspace/report-session.tsx`, `src/app/globals.css`, `src/app/(marketing)/public-shared.css`.
+  - **F2 (Web Modules):** `src/app/workspace/account/transactions/new/commercial-editor.tsx`, `src/app/workspace/account/quotations/quotation-editor.tsx`, `src/app/workspace/check-ins/visit-workspace.tsx`, `src/app/workspace/leads/lead-form.tsx`, `src/app/workspace/leads/edit-form.tsx`, `src/components/account/report-hub.tsx`.
+  - **F3 (Android Shared + DateField):** `android/.../ui/components/AppDropdowns.kt`, `SalesDocumentEditor.kt`, `PurchaseEditor.kt`, `QuotationScreen.kt`, `JournalScreen.kt`, `InventoryScreen.kt`, `AddItemScreen.kt`, `StockSummaryScreen.kt`, `AdminReportScreens.kt`, `FieldScreen.kt`, `LeadsScreen.kt`, `TelecallingScreen.kt`, `SubscriptionScreen.kt`.

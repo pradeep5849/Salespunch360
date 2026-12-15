@@ -10,6 +10,7 @@ import {
   type FormEvent,
 } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
+import { MultiSelectDropdown } from "@/components/ui/smart-select";
 
 const Session = createContext({ dirty: false, invalidate: () => {} });
 export function ReportSession({ children }: { children: ReactNode }) {
@@ -152,37 +153,29 @@ function ReportEmployeeOptions({
   return (
     <label>
       Employees
-      <select
+      <MultiSelectDropdown
         name="employeeIds"
-        multiple
-        value={picked.length ? picked : [""]}
-        onChange={(event) => {
-          const values = Array.from(
-            event.currentTarget.selectedOptions,
-            (option) => option.value,
-          );
-          setPicked(
-            values.includes("") && picked.length ? [] : values.filter(Boolean),
-          );
-        }}
-        aria-label="Employees (select one, several, or All Employees)"
+        ariaLabel="Employees (select one, several, or All Employees)"
+        allLabel="All Employees"
+        placeholder="All Employees"
         disabled={loading || !!error}
-      >
-        <option value="">All Employees</option>
-        {!loading &&
-          picked
-            .filter((id) => !options.some((option) => option.id === id))
-            .map((id) => (
-              <option value={id} key={id}>
-                Unavailable employee — change selection
-              </option>
-            ))}
-        {options.map((employee) => (
-          <option key={employee.id} value={employee.id}>
-            {employee.name}
-          </option>
-        ))}
-      </select>
+        values={picked}
+        onChange={setPicked}
+        options={[
+          ...(!loading
+            ? picked
+                .filter((id) => !options.some((option) => option.id === id))
+                .map((id) => ({
+                  value: id,
+                  label: "Unavailable employee — change selection",
+                }))
+            : []),
+          ...options.map((employee) => ({
+            value: employee.id,
+            label: employee.name,
+          })),
+        ]}
+      />
       <small
         data-report-options-unavailable={loading || !!error ? true : undefined}
       >
