@@ -31,7 +31,7 @@ export async function POST(request: Request) {
       return mobileJson({ error: "FORBIDDEN" }, 403);
     const parsed = schema.safeParse(await request.json());
     if (!parsed.success) return mobileJson({ error: "INVALID_INPUT" }, 400);
-    const { eventName, orderId, advertisingConsent } = parsed.data;
+    const { eventName, orderId } = parsed.data;
     if (
       (eventName === "sign_up" || eventName === "start_trial") &&
       orderId !== undefined
