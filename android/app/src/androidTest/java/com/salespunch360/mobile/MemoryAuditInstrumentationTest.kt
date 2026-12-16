@@ -108,23 +108,30 @@ class MemoryAuditInstrumentationTest {
             NativeMapPoint(12.9716 + i * 0.0001, 77.5946 + i * 0.0001, label = "P$i")
         }
         val inventoryRows = (1..200).map { "Item #$it — SKU-${1000 + it} · Qty: ${it * 3}" }
+        val show = mutableStateOf(true)
 
         ActivityScenario.launch(ComponentActivity::class.java).use { scenario ->
+            Log.i("MemoryAudit", "MAP_TEST_STEP=1_LAUNCHED")
             scenario.onActivity { activity ->
                 activity.setContent {
-                    Column(Modifier.fillMaxSize()) {
-                        NativeMap(
-                            segments = listOf(points),
-                            markers = listOf(points.first(), points.last()),
-                            modifier = Modifier.fillMaxWidth().height(220.dp),
-                        )
-                        LazyColumn(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                            items(inventoryRows) { row -> Text(row) }
+                    if (show.value) {
+                        Column(Modifier.fillMaxSize()) {
+                            NativeMap(
+                                segments = listOf(points),
+                                markers = listOf(points.first(), points.last()),
+                                modifier = Modifier.fillMaxWidth().height(220.dp),
+                            )
+                            LazyColumn(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                items(inventoryRows) { row -> Text(row) }
+                            }
                         }
                     }
                 }
             }
-            Thread.sleep(2500)
+            Log.i("MemoryAudit", "MAP_TEST_STEP=2_CONTENT_SET")
+            Thread.sleep(2000)
+            show.value = false
+            Thread.sleep(300)
             Log.i("MemoryAudit", "MAP_AND_INVENTORY_200_RENDERED=true")
         }
     }
