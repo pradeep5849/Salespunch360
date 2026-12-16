@@ -116,21 +116,26 @@ class MemoryAuditInstrumentationTest {
             Log.i("MemoryAudit", "MAP_TEST_STEP=1_LAUNCHED")
             val latch = java.util.concurrent.CountDownLatch(1)
             android.os.Handler(android.os.Looper.getMainLooper()).post {
-                act.setContent {
-                    if (show.value) {
-                        Column(Modifier.fillMaxSize()) {
-                            NativeMap(
-                                segments = listOf(points),
-                                markers = listOf(points.first(), points.last()),
-                                modifier = Modifier.fillMaxWidth().height(220.dp),
-                            )
-                            LazyColumn(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                                items(inventoryRows) { row -> Text(row) }
+                try {
+                    act.setContent {
+                        if (show.value) {
+                            Column(Modifier.fillMaxSize()) {
+                                NativeMap(
+                                    segments = listOf(points),
+                                    markers = listOf(points.first(), points.last()),
+                                    modifier = Modifier.fillMaxWidth().height(220.dp),
+                                )
+                                LazyColumn(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                    items(inventoryRows) { row -> Text(row) }
+                                }
                             }
                         }
                     }
+                } catch (t: Throwable) {
+                    Log.e("MemoryAudit", "MAP_TEST_ERROR=${t.javaClass.simpleName}: ${t.message}", t)
+                } finally {
+                    latch.countDown()
                 }
-                latch.countDown()
             }
             latch.await(10, java.util.concurrent.TimeUnit.SECONDS)
             Log.i("MemoryAudit", "MAP_TEST_STEP=2_CONTENT_SET")

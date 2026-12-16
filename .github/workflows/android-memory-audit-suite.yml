@@ -81,7 +81,7 @@ jobs:
             fi
           done
           echo "=== INSTRUMENTATION MEMORY AUDIT LOGS ==="
-          "$adb" logcat -d -s MemoryAudit:I || true
+          "$adb" logcat -d -s MemoryAudit:* AndroidRuntime:E || true
           test "$inst_rc" -eq 0
           grep -q "OK (1 test)" "$RUNNER_TEMP/inst.log"
 
