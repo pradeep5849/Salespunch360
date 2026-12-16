@@ -7,6 +7,8 @@ import android.graphics.BitmapFactory
 import android.net.Uri
 import android.os.Debug
 import android.util.Log
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -15,9 +17,10 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Text
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.unit.dp
+import androidx.test.core.app.ActivityScenario
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import coil3.SingletonImageLoader
@@ -36,14 +39,11 @@ import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
-import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 
 @RunWith(AndroidJUnit4::class)
 class MemoryAuditInstrumentationTest {
-    @get:Rule
-    val composeRule = createComposeRule()
 
     private val context: Context
         get() = ApplicationProvider.getApplicationContext()
@@ -109,39 +109,42 @@ class MemoryAuditInstrumentationTest {
         }
         val inventoryRows = (1..200).map { "Item #$it — SKU-${1000 + it} · Qty: ${it * 3}" }
 
-        composeRule.mainClock.autoAdvance = false
-        composeRule.setContent {
-            Column(Modifier.fillMaxSize()) {
-                NativeMap(
-                    segments = listOf(points),
-                    markers = listOf(points.first(), points.last()),
-                    modifier = Modifier.fillMaxWidth().height(220.dp),
-                )
-                LazyColumn(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    items(inventoryRows) { row -> Text(row) }
+        ActivityScenario.launch(ComponentActivity::class.java).use { scenario ->
+            scenario.onActivity { activity ->
+                activity.setContent {
+                    Column(Modifier.fillMaxSize()) {
+                        NativeMap(
+                            segments = listOf(points),
+                            markers = listOf(points.first(), points.last()),
+                            modifier = Modifier.fillMaxWidth().height(220.dp),
+                        )
+                        LazyColumn(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            items(inventoryRows) { row -> Text(row) }
+                        }
+                    }
                 }
             }
+            Thread.sleep(2500)
+            Log.i("MemoryAudit", "MAP_AND_INVENTORY_200_RENDERED=true")
         }
-        composeRule.mainClock.advanceTimeBy(500)
-        Thread.sleep(2500)
-        Log.i("MemoryAudit", "MAP_AND_INVENTORY_200_RENDERED=true")
     }
 
     @Test
     fun barcodeCameraDialogOpensAndReleasesCleanly() {
-        val show = androidx.compose.runtime.mutableStateOf(true)
-        composeRule.mainClock.autoAdvance = false
-        composeRule.setContent {
-            if (show.value) {
-                BarcodeCameraDialog(onDetected = {}, onClose = { show.value = false })
+        val show = mutableStateOf(true)
+        ActivityScenario.launch(ComponentActivity::class.java).use { scenario ->
+            scenario.onActivity { activity ->
+                activity.setContent {
+                    if (show.value) {
+                        BarcodeCameraDialog(onDetected = {}, onClose = { show.value = false })
+                    }
+                }
             }
+            Thread.sleep(2500)
+            show.value = false
+            Thread.sleep(300)
+            Log.i("MemoryAudit", "BARCODE_CAMERA_DIALOG_RENDERED=true")
         }
-        composeRule.mainClock.advanceTimeBy(500)
-        Thread.sleep(2500)
-        show.value = false
-        composeRule.mainClock.advanceTimeBy(200)
-        Thread.sleep(300)
-        Log.i("MemoryAudit", "BARCODE_CAMERA_DIALOG_RENDERED=true")
     }
 
     @Test
