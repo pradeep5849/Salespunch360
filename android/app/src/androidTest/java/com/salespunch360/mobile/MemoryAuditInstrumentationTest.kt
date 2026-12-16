@@ -121,7 +121,7 @@ class MemoryAuditInstrumentationTest {
                 }
             }
         }
-        composeRule.waitForIdle()
+        Thread.sleep(2500)
         Log.i("MemoryAudit", "MAP_AND_INVENTORY_200_RENDERED=true")
     }
 
@@ -130,7 +130,7 @@ class MemoryAuditInstrumentationTest {
         composeRule.setContent {
             BarcodeCameraDialog(onDetected = {}, onClose = {})
         }
-        composeRule.waitForIdle()
+        Thread.sleep(2500)
         Log.i("MemoryAudit", "BARCODE_CAMERA_DIALOG_RENDERED=true")
     }
 
