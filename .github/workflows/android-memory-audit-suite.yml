@@ -35,7 +35,9 @@ jobs:
           sudo chown "$(id -u):$(id -g)" /dev/kvm
           emulator="$ANDROID_HOME/emulator/emulator"
           adb="$ANDROID_HOME/platform-tools/adb"
-          printf 'no\n' | avdmanager create avd --force --name audit-opt36 --package "system-images;android-36;google_apis;x86_64"
+          export ANDROID_AVD_HOME="$HOME/.android/avd"
+          mkdir -p "$ANDROID_AVD_HOME"
+          printf 'no\n' | avdmanager create avd --force --name audit-opt36 --package "system-images;android-36;google_apis;x86_64" --abi google_apis/x86_64
           "$adb" start-server
           "$emulator" -avd audit-opt36 -port 5554 -memory 4096 -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader -feature -Vulkan -camera-back virtualscene -camera-front emulated > "$RUNNER_TEMP/opt-emulator.log" 2>&1 &
           emulator_pid=$!
