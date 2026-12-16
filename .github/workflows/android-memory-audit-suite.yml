@@ -67,7 +67,8 @@ jobs:
 
           "$adb" logcat -c
           echo "=== RUNNING INSTRUMENTATION TESTS ==="
-          "$adb" shell am instrument -w -e class com.salespunch360.mobile.MemoryAuditInstrumentationTest com.salespunch360.mobile.test/androidx.test.runner.AndroidJUnitRunner
+          "$adb" shell am instrument -w -e class com.salespunch360.mobile.MemoryAuditInstrumentationTest com.salespunch360.mobile.test/androidx.test.runner.AndroidJUnitRunner | tee "$RUNNER_TEMP/inst.log"
+          grep -q "OK (" "$RUNNER_TEMP/inst.log"
           echo "=== INSTRUMENTATION MEMORY AUDIT LOGS ==="
           "$adb" logcat -d -s MemoryAudit:I
 

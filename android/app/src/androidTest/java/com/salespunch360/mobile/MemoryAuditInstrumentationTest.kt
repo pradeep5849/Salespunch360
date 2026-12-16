@@ -87,7 +87,7 @@ class MemoryAuditInstrumentationTest {
     }
 
     @Test
-    fun max10MbExpenseAttachmentReadWithinMemoryBudget() = runBlocking {
+    fun max10MbExpenseAttachmentReadWithinMemoryBudget() = runBlocking<Unit> {
         val file = File(context.cacheDir, "audit_10mb.pdf")
         file.outputStream().use { out ->
             out.write("%PDF-1.4\n".toByteArray())
