@@ -111,9 +111,12 @@ class MemoryAuditInstrumentationTest {
         val show = mutableStateOf(true)
 
         ActivityScenario.launch(ComponentActivity::class.java).use { scenario ->
+            lateinit var act: ComponentActivity
+            scenario.onActivity { act = it }
             Log.i("MemoryAudit", "MAP_TEST_STEP=1_LAUNCHED")
-            scenario.onActivity { activity ->
-                activity.setContent {
+            val latch = java.util.concurrent.CountDownLatch(1)
+            android.os.Handler(android.os.Looper.getMainLooper()).post {
+                act.setContent {
                     if (show.value) {
                         Column(Modifier.fillMaxSize()) {
                             NativeMap(
@@ -127,11 +130,13 @@ class MemoryAuditInstrumentationTest {
                         }
                     }
                 }
+                latch.countDown()
             }
+            latch.await(10, java.util.concurrent.TimeUnit.SECONDS)
             Log.i("MemoryAudit", "MAP_TEST_STEP=2_CONTENT_SET")
             Thread.sleep(2000)
             show.value = false
-            Thread.sleep(300)
+            Thread.sleep(500)
             Log.i("MemoryAudit", "MAP_AND_INVENTORY_200_RENDERED=true")
         }
     }
