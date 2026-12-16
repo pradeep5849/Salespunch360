@@ -1,0 +1,99 @@
+name: Android 16 Memory Optimisation Benchmark
+
+on:
+  push:
+    branches:
+      - perf/android-memory-optimisation
+
+permissions:
+  contents: read
+
+jobs:
+  memory-benchmark:
+    name: Memory Optimisation & 30-Min TrackingService Soak (Android 16, 4 GB)
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4
+        with:
+          packages: "platform-tools emulator system-images;android-36;google_apis;x86_64"
+
+      - name: Run Android unit tests, lint, and build debug + androidTest APKs
+        working-directory: android
+        run: ./gradlew --no-daemon testDebugUnitTest lintDebug assembleDebug assembleDebugAndroidTest
+
+      - name: Boot Android 16 (4 GB) emulator, run memory audit instrumentation & 30-min TrackingService soak
+        working-directory: android
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo chown "$(id -u):$(id -g)" /dev/kvm
+          emulator="$ANDROID_HOME/emulator/emulator"
+          adb="$ANDROID_HOME/platform-tools/adb"
+          printf 'no\n' | avdmanager create avd --force --name audit-opt36 --package "system-images;android-36;google_apis;x86_64"
+          "$adb" start-server
+          "$emulator" -avd audit-opt36 -port 5554 -memory 4096 -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader -feature -Vulkan -camera-back virtualscene -camera-front emulated > "$RUNNER_TEMP/opt-emulator.log" 2>&1 &
+          emulator_pid=$!
+          cleanup() {
+            grep -E "ERROR|FATAL|Boot completed" "$RUNNER_TEMP/opt-emulator.log" || true
+            kill "$emulator_pid" 2>/dev/null || true
+          }
+          trap cleanup EXIT
+          for attempt in $(seq 1 120); do
+            kill -0 "$emulator_pid"
+            if [[ $(timeout 5 "$adb" -s emulator-5554 shell getprop sys.boot_completed 2>/dev/null | tr -d "\r") == 1 ]]; then
+              break
+            fi
+            sleep 3
+          done
+
+          export ANDROID_SERIAL=emulator-5554
+          "$adb" wait-for-device
+          "$adb" install -r app/build/outputs/apk/debug/app-debug.apk
+          "$adb" install -r app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
+
+          PKG="com.salespunch360.mobile"
+          for perm in CAMERA ACCESS_FINE_LOCATION ACCESS_COARSE_LOCATION ACCESS_BACKGROUND_LOCATION POST_NOTIFICATIONS; do
+            "$adb" shell pm grant "$PKG" "android.permission.$perm" || true
+          done
+          "$adb" emu geo fix 77.5946 12.9716 || true
+
+          "$adb" logcat -c
+          echo "=== RUNNING INSTRUMENTATION TESTS ==="
+          "$adb" shell am instrument -w -e class com.salespunch360.mobile.MemoryAuditInstrumentationTest com.salespunch360.mobile.test/androidx.test.runner.AndroidJUnitRunner
+          echo "=== INSTRUMENTATION MEMORY AUDIT LOGS ==="
+          "$adb" logcat -d -s MemoryAudit:I
+
+          # Verify TrackingService is actively running in User-Perceived Services state
+          echo "=== TRACKINGSERVICE 30-MIN SOAK (USER-PERCEIVED SERVICES) ==="
+          "$adb" shell am instrument -w -e class com.salespunch360.mobile.MemoryAuditInstrumentationTest#startTrackingServiceForSoakIfPermitted -e runSoak true com.salespunch360.mobile.test/androidx.test.runner.AndroidJUnitRunner > "$RUNNER_TEMP/soak-inst.log" 2>&1 &
+          soak_pid=$!
+          sleep 5
+          "$adb" shell input keyevent KEYCODE_HOME
+          sleep 3
+          APP_UID=$("$adb" shell pm list packages -U "$PKG" | sed -n 's/.*uid:\([0-9]*\).*/\1/p' | tr -d '\r')
+          dump_state() {
+            local label="$1"
+            echo ""
+            echo "=== STATE: $label ==="
+            "$adb" shell cmd activity get-uid-state "$APP_UID" || true
+            "$adb" shell dumpsys activity oom | grep -A 2 "salespunch360" || true
+            "$adb" shell dumpsys activity services "$PKG" | grep -E "TrackingService|isForeground|foregroundId" || true
+            "$adb" shell dumpsys meminfo "$PKG" | grep -E "Native Heap|Dalvik Heap|Stack|Ashmem|Unknown|TOTAL PSS:|TOTAL RSS:|TOTAL SWAP" || true
+          }
+          dump_state "TRACKING_T0_MIN"
+          for minute in $(seq 1 30); do
+            lon=$(python3 -c "print(f'{77.5946 + $minute * 0.0005:.5f}')")
+            lat=$(python3 -c "print(f'{12.9716 + $minute * 0.0005:.5f}')")
+            "$adb" emu geo fix "$lon" "$lat" || true
+            sleep 60
+            if [[ "$minute" == 10 || "$minute" == 20 || "$minute" == 30 ]]; then
+              dump_state "TRACKING_T${minute}_MIN"
+            fi
+          done
+          kill "$soak_pid" 2>/dev/null || true

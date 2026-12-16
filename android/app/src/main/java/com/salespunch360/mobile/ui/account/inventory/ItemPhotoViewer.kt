@@ -13,6 +13,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import com.salespunch360.mobile.data.ApiClient
 import com.salespunch360.mobile.data.SecureSession
+import com.salespunch360.mobile.data.decodeSampledBitmap
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -26,7 +27,7 @@ fun ItemPhotoViewer(kind:String,id:String,name:String){
  var error by remember(id){mutableStateOf(false)}
  IconButton(onClick={open=true}){Icon(Icons.Default.Image,"View photo for $name")}
  if(open){
-  LaunchedEffect(kind,id,attempt){error=false;image=null;runCatching{withContext(Dispatchers.IO){val bytes=api.itemPhoto(kind,id);BitmapFactory.decodeByteArray(bytes,0,bytes.size)?.asImageBitmap()?:throw IllegalArgumentException("Invalid photo")}}.onSuccess{image=it}.onFailure{error=true}}
-  AlertDialog(onDismissRequest={open=false},title={Text("$name photo")},text={val bitmap=image;if(bitmap!=null)Image(bitmap,"$name photo",Modifier.size(240.dp))else if(error)Text("Photo could not be loaded. Check your connection and retry.")else CircularProgressIndicator()},confirmButton={TextButton(onClick={open=false}){Text("Close")}},dismissButton={if(error)TextButton(onClick={attempt++}){Text("Retry")}})
+  LaunchedEffect(kind,id,attempt){error=false;image=null;runCatching{withContext(Dispatchers.IO){val bytes=api.itemPhoto(kind,id);decodeSampledBitmap(bytes,1024,1024)?.asImageBitmap()?:throw IllegalArgumentException("Invalid photo")}}.onSuccess{image=it}.onFailure{error=true}}
+  AlertDialog(onDismissRequest={open=false;image=null},title={Text("$name photo")},text={val bitmap=image;if(bitmap!=null)Image(bitmap,"$name photo",Modifier.size(240.dp))else if(error)Text("Photo could not be loaded. Check your connection and retry.")else CircularProgressIndicator()},confirmButton={TextButton(onClick={open=false;image=null}){Text("Close")}},dismissButton={if(error)TextButton(onClick={attempt++}){Text("Retry")}})
  }
 }
