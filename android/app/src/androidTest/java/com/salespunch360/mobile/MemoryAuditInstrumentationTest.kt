@@ -109,6 +109,7 @@ class MemoryAuditInstrumentationTest {
         }
         val inventoryRows = (1..200).map { "Item #$it — SKU-${1000 + it} · Qty: ${it * 3}" }
 
+        composeRule.mainClock.autoAdvance = false
         composeRule.setContent {
             Column(Modifier.fillMaxSize()) {
                 NativeMap(
@@ -121,16 +122,25 @@ class MemoryAuditInstrumentationTest {
                 }
             }
         }
+        composeRule.mainClock.advanceTimeBy(500)
         Thread.sleep(2500)
         Log.i("MemoryAudit", "MAP_AND_INVENTORY_200_RENDERED=true")
     }
 
     @Test
     fun barcodeCameraDialogOpensAndReleasesCleanly() {
+        val show = androidx.compose.runtime.mutableStateOf(true)
+        composeRule.mainClock.autoAdvance = false
         composeRule.setContent {
-            BarcodeCameraDialog(onDetected = {}, onClose = {})
+            if (show.value) {
+                BarcodeCameraDialog(onDetected = {}, onClose = { show.value = false })
+            }
         }
+        composeRule.mainClock.advanceTimeBy(500)
         Thread.sleep(2500)
+        show.value = false
+        composeRule.mainClock.advanceTimeBy(200)
+        Thread.sleep(300)
         Log.i("MemoryAudit", "BARCODE_CAMERA_DIALOG_RENDERED=true")
     }
 
