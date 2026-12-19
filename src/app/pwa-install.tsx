@@ -1,11 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-
-type InstallPromptEvent = Event & {
-  prompt: () => Promise<void>;
-  userChoice: Promise<{ outcome: "accepted" | "dismissed"; platform: string }>;
-};
+import { useRouter } from "next/navigation";
 
 declare global {
   interface Navigator {
@@ -35,62 +31,40 @@ export function shouldRegisterPwaServiceWorker() {
 }
 
 export function PwaInstall() {
-  const [promptEvent, setPromptEvent] = useState<InstallPromptEvent | null>(null);
-  const [showIosHelp, setShowIosHelp] = useState(false);
-  const [dismissed, setDismissed] = useState(false);
-
+  const router = useRouter();
+  const [mode, setMode] = useState<"android" | "ios" | null>(null);
   useEffect(() => {
     if (isStandalone() || isNativeAndroidWebView()) return;
-    const wasDismissed = window.localStorage.getItem(DISMISS_KEY) === "1";
-    if (wasDismissed) return;
-
-    const onPrompt = (event: Event) => {
-      event.preventDefault();
-      setPromptEvent(event as InstallPromptEvent);
-    };
-    const onInstalled = () => {
-      setPromptEvent(null);
-      setShowIosHelp(false);
-    };
-    window.addEventListener("beforeinstallprompt", onPrompt);
-    window.addEventListener("appinstalled", onInstalled);
-
-    let iosHelpTimer: number | undefined;
-    if (isIosSafari()) {
-      iosHelpTimer = window.setTimeout(() => setShowIosHelp(true), 0);
+    const android = /Android/i.test(navigator.userAgent);
+    const ios = isIosSafari();
+    const suppress = (event: Event) => event.preventDefault();
+    window.addEventListener("beforeinstallprompt", suppress);
+    const timer = window.setTimeout(() => {
+    if (android || ios) {
+      try {
+        const key = android ? "sp360-play-install-dismissed" : DISMISS_KEY;
+        if (window.localStorage.getItem(key) !== "1") setMode(android ? "android" : "ios");
+      } catch { setMode(android ? "android" : "ios"); }
     }
-
+    }, 0);
     return () => {
-      window.removeEventListener("beforeinstallprompt", onPrompt);
-      window.removeEventListener("appinstalled", onInstalled);
-      if (iosHelpTimer !== undefined) window.clearTimeout(iosHelpTimer);
+      window.clearTimeout(timer);
+      window.removeEventListener("beforeinstallprompt", suppress);
     };
   }, []);
-
-  if (dismissed || (!promptEvent && !showIosHelp)) return null;
-
+  if (!mode) return null;
   const dismiss = () => {
-    window.localStorage.setItem(DISMISS_KEY, "1");
-    setDismissed(true);
-    setPromptEvent(null);
-    setShowIosHelp(false);
+    try { window.localStorage.setItem(mode === "android" ? "sp360-play-install-dismissed" : DISMISS_KEY, "1"); } catch {}
+    setMode(null);
   };
-
-  const install = async () => {
-    if (!promptEvent) return;
-    await promptEvent.prompt();
-    const choice = await promptEvent.userChoice;
-    if (choice.outcome === "accepted") setPromptEvent(null);
-  };
-
   return (
     <aside className="pwa-install" role="region" aria-label="Install SalesPunch360">
       <div>
         <strong>Install SalesPunch360</strong>
-        <span>{showIosHelp ? "In Safari, tap Share, then Add to Home Screen." : "Add SalesPunch360 to your home screen for faster access."}</span>
+        <span>{mode === "ios" ? "In Safari, tap Share, then Add to Home Screen." : "Download the Android app from Google Play."}</span>
       </div>
       <div className="pwa-install-actions">
-        {promptEvent ? <button type="button" onClick={install}>Install</button> : null}
+        {mode === "android" ? <button type="button" onClick={() => { router.push("/android"); }}>Download from Google Play</button> : null}
         <button type="button" className="pwa-install-later" onClick={dismiss}>Not now</button>
       </div>
     </aside>
