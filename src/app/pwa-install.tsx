@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 
 declare global {
   interface Navigator {
@@ -30,6 +31,7 @@ export function shouldRegisterPwaServiceWorker() {
 }
 
 export function PwaInstall() {
+  const router = useRouter();
   const [mode, setMode] = useState<"android" | "ios" | null>(null);
   useEffect(() => {
     if (isStandalone() || isNativeAndroidWebView()) return;
@@ -37,13 +39,18 @@ export function PwaInstall() {
     const ios = isIosSafari();
     const suppress = (event: Event) => event.preventDefault();
     window.addEventListener("beforeinstallprompt", suppress);
+    const timer = window.setTimeout(() => {
     if (android || ios) {
       try {
         const key = android ? "sp360-play-install-dismissed" : DISMISS_KEY;
         if (window.localStorage.getItem(key) !== "1") setMode(android ? "android" : "ios");
       } catch { setMode(android ? "android" : "ios"); }
     }
-    return () => window.removeEventListener("beforeinstallprompt", suppress);
+    }, 0);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("beforeinstallprompt", suppress);
+    };
   }, []);
   if (!mode) return null;
   const dismiss = () => {
@@ -57,7 +64,7 @@ export function PwaInstall() {
         <span>{mode === "ios" ? "In Safari, tap Share, then Add to Home Screen." : "Download the Android app from Google Play."}</span>
       </div>
       <div className="pwa-install-actions">
-        {mode === "android" ? <button type="button" onClick={() => { window.location.assign("/android"); }}>Download from Google Play</button> : null}
+        {mode === "android" ? <button type="button" onClick={() => { router.push("/android"); }}>Download from Google Play</button> : null}
         <button type="button" className="pwa-install-later" onClick={dismiss}>Not now</button>
       </div>
     </aside>
