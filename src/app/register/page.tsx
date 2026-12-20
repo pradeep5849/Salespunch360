@@ -9,10 +9,16 @@ import { TRIAL_DURATION_DAYS } from "@/lib/trial/config";
 
 export const metadata: Metadata = { title: "Start free trial" };
 
+const ALLOWED_PRODUCTS = new Set(["SALESPUNCH360", "SALESPUNCH360_ACCOUNT", "SALESPUNCH360_PLUS"] as const);
+
 export default async function RegisterPage({searchParams}:{searchParams:Promise<{product?:string}>}) {
   const authenticated=await getAuthenticatedUser();if(authenticated) redirect(authenticatedHome(authenticated));
-  await searchParams;
-  const initialProduct="SALESPUNCH360" as const;
+  const { product } = await searchParams;
+  const initialProduct = (
+    product && ALLOWED_PRODUCTS.has(product as "SALESPUNCH360" | "SALESPUNCH360_ACCOUNT" | "SALESPUNCH360_PLUS")
+      ? product
+      : "SALESPUNCH360"
+  ) as "SALESPUNCH360" | "SALESPUNCH360_ACCOUNT" | "SALESPUNCH360_PLUS";
   return (
     <main className="register-shell">
       <header className="register-header">
@@ -22,7 +28,7 @@ export default async function RegisterPage({searchParams}:{searchParams:Promise<
       <section className="register-intro">
         <p className="eyebrow">{TRIAL_DURATION_DAYS}-day free trial</p>
         <h1>Create your company workspace</h1>
-        <p className="muted">Start your Field Sales & CRM workspace. No card required.</p>
+        <p className="muted">Choose Field Sales &amp; CRM, Account Management, or Plus. No card required.</p>
       </section>
       <RegistrationForm initialProduct={initialProduct} phoneVerificationEnabled={process.env.PHONE_VERIFICATION_ENABLED === "true"} />
     </main>
