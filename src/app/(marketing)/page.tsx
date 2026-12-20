@@ -69,7 +69,7 @@ export default async function Home() {
             <Link className="button" href="/register">
               Start Free Trial
             </Link>
-            <Link className="button secondary" href="/demo">
+            <Link className="button secondary" href="https://www.youtube.com/shorts/L0A-Fe4BE9I" target="_blank" rel="noopener noreferrer">
               Watch Demo
             </Link>
           </div>
