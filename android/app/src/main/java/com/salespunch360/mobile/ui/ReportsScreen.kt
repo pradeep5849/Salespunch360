@@ -156,7 +156,7 @@ fun ReportsScreen(
    if(state.type=="gps"){
     item{GpsSummary(r)}
     (r["employeeReports"] as? JsonArray)?.forEach{person->item{val row=person.jsonObject;GpsSummary(row)}}
-    item{GpsRouteMap(r,gpsIncludeEvents,gpsShowGeofence)}
+    item(key="gps-route-map"){GpsRouteMap(r,gpsIncludeEvents,gpsShowGeofence)}
 
     if(gpsRawData){
      val points=r["points"]?.jsonArray?:JsonArray(emptyList())
@@ -283,31 +283,38 @@ private fun GpsSummary(r:JsonObject){
 
 @Composable
 private fun GpsRouteMap(r:JsonObject,includeEvents:Boolean,showGeofence:Boolean){
- val segments=(r["segments"]?.jsonArray?:JsonArray(emptyList())).map{segment->
-  segment.jsonArray.mapNotNull{item->
+ val parsed=remember(r,includeEvents,showGeofence){
+  val segments=(r["segments"]?.jsonArray?:JsonArray(emptyList())).map{segment->
+   segment.jsonArray.mapNotNull{item->
+    val o=item.jsonObject
+    val lat=o["latitude"]?.jsonPrimitive?.doubleOrNull
+    val lng=o["longitude"]?.jsonPrimitive?.doubleOrNull
+    if(lat!=null&&lng!=null)NativeMapPoint(lat,lng)else null
+   }
+  }
+  val eventMarkers=if(includeEvents)(r["markers"]?.jsonArray?:JsonArray(emptyList())).mapNotNull{item->
    val o=item.jsonObject
    val lat=o["latitude"]?.jsonPrimitive?.doubleOrNull
    val lng=o["longitude"]?.jsonPrimitive?.doubleOrNull
-   if(lat!=null&&lng!=null)NativeMapPoint(lat,lng)else null
-  }
+   if(lat!=null&&lng!=null)NativeMapPoint(lat,lng,o.text("label"))else null
+  }else emptyList()
+  val geofence=r["geofence"]?.takeUnless{it is JsonNull}?.jsonObject
+  val geofenceMarker=if(showGeofence&&geofence!=null){
+   val lat=geofence["latitude"]?.jsonPrimitive?.doubleOrNull
+   val lng=geofence["longitude"]?.jsonPrimitive?.doubleOrNull
+   val radius=geofence["radiusMeters"]?.jsonPrimitive?.intOrNull
+   if(lat!=null&&lng!=null)listOf(NativeMapPoint(lat,lng,"Attendance geofence${radius?.let{" · ${it}m radius"}.orEmpty()}"))else emptyList()
+  }else emptyList()
+  val markers=(eventMarkers+geofenceMarker).distinctBy{Triple(it.latitude,it.longitude,it.label)}
+  Triple(segments,markers,geofence!=null)
  }
- val eventMarkers=if(includeEvents)(r["markers"]?.jsonArray?:JsonArray(emptyList())).mapNotNull{item->
-  val o=item.jsonObject
-  val lat=o["latitude"]?.jsonPrimitive?.doubleOrNull
-  val lng=o["longitude"]?.jsonPrimitive?.doubleOrNull
-  if(lat!=null&&lng!=null)NativeMapPoint(lat,lng,o.text("label"))else null
- }else emptyList()
- val geofence=r["geofence"]?.takeUnless{it is JsonNull}?.jsonObject
- val geofenceMarker=if(showGeofence&&geofence!=null){
-  val lat=geofence["latitude"]?.jsonPrimitive?.doubleOrNull
-  val lng=geofence["longitude"]?.jsonPrimitive?.doubleOrNull
-  val radius=geofence["radiusMeters"]?.jsonPrimitive?.intOrNull
-  if(lat!=null&&lng!=null)listOf(NativeMapPoint(lat,lng,"Attendance geofence${radius?.let{" · ${it}m radius"}.orEmpty()}"))else emptyList()
- }else emptyList()
- val markers=(eventMarkers+geofenceMarker).distinctBy{Triple(it.latitude,it.longitude,it.label)}
- if(segments.flatten().isNotEmpty()||markers.isNotEmpty()){
+ val segments=parsed.first
+ val markers=parsed.second
+ val hasGeofence=parsed.third
+ val hasCoordinates=remember(segments,markers){segments.any{it.isNotEmpty()}||markers.isNotEmpty()}
+ if(hasCoordinates){
   NativeMap(segments,markers,modifier=Modifier.fillMaxWidth().height(320.dp))
-  if(showGeofence&&geofence!=null){
+  if(showGeofence&&hasGeofence){
    Text("Geofence reference is shown on the map with its configured radius.",style=MaterialTheme.typography.bodySmall,color=SalesMuted)
   }
  }else{

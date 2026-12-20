@@ -259,6 +259,7 @@ export async function getAttendanceOverview() {
       id: true,
       name: true,
       salesRole: true,
+      designation: true,
       isActive: true,
       attendances: {
         where: { branchId: branches.branchId, endedAt: null },
