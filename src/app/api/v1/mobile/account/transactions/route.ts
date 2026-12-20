@@ -10,7 +10,7 @@ import {
   mobileUnauthorized,
   mobileUnexpected,
 } from "@/lib/mobile/http";
-import { commercialActionFailure } from "@/lib/account/commercial-error";
+import { commercialActionFailure } from "@/lib/account/commercial-action-errors";
 const CONFLICT_CODES = new Set([
   "IDEMPOTENCY_KEY_REUSED",
   "SALE_ALREADY_REVISED",
