@@ -32,8 +32,8 @@ const failure = (e: unknown) => {
   if (message === "SUBSCRIPTION_REQUIRED") return mobileJson({ error: message }, 403);
   if (message === "RATE_LIMITED") return mobileJson({ error: message }, 429);
   const result = commercialActionFailure(e);
-  if (CONFLICT_CODES.has(message)) return mobileJson({ error: result.errorCode, message: result.error }, 409);
-  if (result.errorCode !== "SAVE_FAILED") return mobileJson({ error: result.errorCode, message: result.error }, 400);
+  if (CONFLICT_CODES.has(message)) return mobileJson({ error: result.errorCode, message: result.message }, 409);
+  if (result.errorCode !== "SAVE_FAILED") return mobileJson({ error: result.errorCode, message: result.message }, 400);
   return null;
 };
 export async function GET(r: Request) {
