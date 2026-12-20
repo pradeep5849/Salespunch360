@@ -148,9 +148,24 @@ export default async function Page({
               Ledger-backed balance as of <AccountDate value={now.toISOString()}/>;
               includes inactive accounts with historical balances.
             </p>
-            {links.cashBank && (
-              <Link href={links.cashBank}>View cash and bank report →</Link>
-            )}
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
+              <Link href="/workspace/account/money/cash-in-hand">Cash In-Hand →</Link>
+              <Link href="/workspace/account/money/bank-accounts">Bank Accounts →</Link>
+              {links.cashBank && (
+                <Link href={links.cashBank}>Report →</Link>
+              )}
+            </div>
+          </AccountCard>
+          <AccountCard>
+            <small>RECEIVABLES &amp; PAYABLES</small>
+            <div className="account-breakdown-row">
+              <span>Receivables</span>
+              <strong><Money value={data.receivables}/></strong>
+            </div>
+            <div className="account-breakdown-row">
+              <span>Vendor payables</span>
+              <strong><Money value={data.payables}/></strong>
+            </div>
           </AccountCard>
         </section>
         {visible.inventory && (
@@ -181,12 +196,14 @@ export default async function Page({
         )}
         {links.reports && (
           <AccountCard className="account-reports-overview">
-            <small>REPORTS</small>
+            <small>MOST-USED REPORTS</small>
             <h2>Understand your business</h2>
-            <p>
-              Open ledger-backed financial, sales, tax and inventory reports.
-            </p>
-            <Link href={links.reports}>See Reports →</Link>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 8, margin: "8px 0" }}>
+              <Link href="/workspace/account/reports/profit-loss">Profit &amp; Loss</Link>
+              {" · "}
+              {links.expenseReport && <><Link href={links.expenseReport}>Expenses</Link>{" · "}</>}
+              <Link href={links.reports}>All Reports →</Link>
+            </div>
           </AccountCard>
         )}
         {visible.expenses && (

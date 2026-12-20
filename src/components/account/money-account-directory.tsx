@@ -11,6 +11,7 @@ import { moneyDashboardForActor } from "@/lib/account/money";
 import type { ProjectActor } from "@/lib/account/projects";
 import { WorkspacePageHeader } from "@/components/workspace/workspace-page-header";
 import { ClientMoney } from "./display-preferences";
+import { MoneyAccountListClient } from "./money-account-actions";
 export async function MoneyAccountDirectory({
   type,
   query = {},
@@ -49,6 +50,11 @@ export async function MoneyAccountDirectory({
       new Prisma.Decimal(0),
     );
   const title = type === "BANK" ? "Bank Accounts" : "Cash In-Hand";
+  const canEntry = canUsePermission(
+    actor,
+    "SALESPUNCH360_ACCOUNT",
+    "ACCOUNT_MONEY_ENTRY",
+  );
   return (
     <main className="employees-shell">
       <section className="employees-content">
@@ -70,10 +76,6 @@ export async function MoneyAccountDirectory({
           >
             Cash In-Hand
           </Link>
-          {" · "}
-          <Link href={`/workspace/account/money/accounts?${scopeQuery}`}>
-            All money accounts
-          </Link>
         </nav>
         <p data-branch-ui>
           Scope:{" "}
@@ -84,37 +86,25 @@ export async function MoneyAccountDirectory({
         <p>
           Total balance: <ClientMoney value={total.toFixed()} />
         </p>
-        {canUsePermission(
-          actor,
-          "SALESPUNCH360_ACCOUNT",
-          "ACCOUNT_MONEY_ENTRY",
-        ) && (
+        {canEntry && (
           <Link
             href={`/workspace/account/money/accounts?type=${type}&${scopeQuery}`}
           >
             {type === "BANK" ? "Add bank account" : "Add cash account"}
           </Link>
         )}
-        {rows.length === 0 ? (
-          <p>
-            No {type === "BANK" ? "bank" : "cash"} accounts have been added.
-          </p>
-        ) : (
-          <ul aria-label={`${title} list`}>
-            {rows.map((row) => (
-              <li key={row.id}>
-                <Link
-                  href={`/workspace/account/money/accounts/${row.id}?${scopeQuery}`}
-                >
-                  <strong>{row.name}</strong>
-                </Link>
-                {" · "}
-                <ClientMoney value={row.balance.toFixed()} />
-                {!row.isActive && <span> · Inactive</span>}
-              </li>
-            ))}
-          </ul>
-        )}
+        <MoneyAccountListClient
+          type={type}
+          title={title}
+          scopeQuery={scopeQuery}
+          canEntry={canEntry}
+          rows={rows.map((row) => ({
+            id: row.id,
+            name: row.name,
+            balance: row.balance.toFixed(),
+            isActive: row.isActive,
+          }))}
+        />
       </section>
     </main>
   );
