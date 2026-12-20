@@ -156,17 +156,19 @@ export default async function Page({
               )}
             </div>
           </AccountCard>
-          <AccountCard>
-            <small>RECEIVABLES &amp; PAYABLES</small>
-            <div className="account-breakdown-row">
-              <span>Receivables</span>
-              <strong><Money value={data.receivables}/></strong>
-            </div>
-            <div className="account-breakdown-row">
-              <span>Vendor payables</span>
-              <strong><Money value={data.payables}/></strong>
-            </div>
-          </AccountCard>
+          {(data.receivables !== undefined || data.payables !== undefined) && (
+            <AccountCard>
+              <small>RECEIVABLES &amp; PAYABLES</small>
+              <div className="account-breakdown-row">
+                <span>Receivables</span>
+                <strong><Money value={data.receivables ?? 0}/></strong>
+              </div>
+              <div className="account-breakdown-row">
+                <span>Vendor payables</span>
+                <strong><Money value={data.payables ?? 0}/></strong>
+              </div>
+            </AccountCard>
+          )}
         </section>
         {visible.inventory && (
           <AccountCard className="account-inventory-overview">
