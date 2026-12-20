@@ -390,7 +390,7 @@ export function OwnerForms({
               ))}
             </select>
           </label>
-          {entryType==="CAPITAL_WITHDRAWAL"&&owners.find(owner=>owner.id===activeOwner)?.currentBalances&&<p>Remaining posted capital: <Money value={owners.find(owner=>owner.id===activeOwner)!.currentBalances!.capital}/></p>}
+          {entryType==="CAPITAL_WITHDRAWAL"&&owners.find(owner=>owner.id===activeOwner)?.currentBalances&&<p>Invested Capital: <Money value={owners.find(owner=>owner.id===activeOwner)!.currentBalances!.capital}/></p>}
           {entryType==="CAPITAL_WITHDRAWAL"&&repaymentChoices.length>0&&<fieldset><legend>Asset funding being repaid</legend><p>Enter the part of this capital withdrawal repaying each recorded asset allocation. Any remainder uses unallocated owner capital.</p>{repaymentChoices.map(row=><label key={row.id}>{row.assetName} — {row.remainingAmount} remaining<input disabled={pending} aria-label={`Repayment toward ${row.assetName}`} inputMode="decimal" pattern="[0-9]{1,16}(\.[0-9]{1,2})?" value={fundingAmounts[row.id]??""} onChange={event=>setFundingAmounts(old=>({...old,[row.id]:event.target.value}))}/></label>)}</fieldset>}
           <label>
             Amount
