@@ -53,7 +53,7 @@ fun InvoicePdfPreview(id:String,documentType:String="SALES_INVOICE",onClose:()->
             bitmap=result.first;pages=result.second
         }catch(_:Exception){error="Invoice preview could not be rendered."}
     }
-    Scaffold(topBar={TopAppBar(title={Text("Invoice Preview")},navigationIcon={TextButton(onClose){Text("Close")}})},bottomBar={Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceEvenly){TextButton({pageIndex--},enabled=pageIndex>0&&bitmap!=null){Text("Previous")};Text("${pageIndex+1} / ${pages.coerceAtLeast(1)}");TextButton({pageIndex++},enabled=pageIndex+1<pages&&bitmap!=null){Text("Next")}}}){padding->
+    Scaffold(topBar={TopAppBar(title={Text("Invoice Preview")},navigationIcon={TextButton(onClose){Text("Close")}})},bottomBar={Surface(tonalElevation=2.dp){Row(Modifier.fillMaxWidth().navigationBarsPadding(),horizontalArrangement=Arrangement.SpaceEvenly){TextButton({pageIndex--},enabled=pageIndex>0&&bitmap!=null){Text("Previous")};Text("${pageIndex+1} / ${pages.coerceAtLeast(1)}");TextButton({pageIndex++},enabled=pageIndex+1<pages&&bitmap!=null){Text("Next")}}}}){padding->
         Column(Modifier.fillMaxSize().padding(padding).padding(12.dp)){
             error?.let{Text(it,color=MaterialTheme.colorScheme.error)}
             bitmap?.let{Image(it.asImageBitmap(),"Invoice page ${pageIndex+1}",Modifier.fillMaxWidth().weight(1f))}?:run{if(error==null)CircularProgressIndicator()}

@@ -14,7 +14,7 @@ import androidx.compose.foundation.clickable;import androidx.compose.foundation.
    topBar={TopAppBar(title={Text(if(d.opening)"Opening balance" else "Manual journal")},navigationIcon={TextButton(enabled=!saving,onClick=close){Text("Close")}})},
    bottomBar={
     Surface(tonalElevation=3.dp,shadowElevation=4.dp){
-     Column(Modifier.fillMaxWidth().padding(horizontal=16.dp,vertical=10.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
+     Column(Modifier.fillMaxWidth().navigationBarsPadding().imePadding().padding(horizontal=16.dp,vertical=10.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
       Surface(shape=androidx.compose.foundation.shape.RoundedCornerShape(10.dp),color=if(balanced)androidx.compose.ui.graphics.Color(0xFFECFDF3) else androidx.compose.ui.graphics.Color(0xFFFFFAEB)){
        Text(
         text=if(balanced)"Balanced · Dr ${totalDebit.toPlainString()} = Cr ${totalCredit.toPlainString()}" else "Dr ${totalDebit.toPlainString()} · Cr ${totalCredit.toPlainString()} (Diff: ${diff.abs().toPlainString()})",

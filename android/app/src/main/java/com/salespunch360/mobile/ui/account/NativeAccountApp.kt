@@ -484,9 +484,9 @@ internal fun AccountMenuScreen(groups:List<AccountNavigationGroup>,padding:Paddi
             if(reports||utilities||backup||advanced){
                 item(key="account-group-$groupIndex-${group.label}"){
                     OutlinedButton(onClick={if(utilities)utilitiesOpen=!utilitiesOpen else if(backup)backupOpen=!backupOpen else if(advanced)advancedOpen=!advancedOpen else reportsOpen=!reportsOpen},modifier=Modifier.fillMaxWidth().padding(top=6.dp)){
-                        Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween){
-                            Text(accountLabel(group.label),fontWeight=FontWeight.Bold)
-                            Text(if(expanded)"⌃" else "⌄")
+                        Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween,verticalAlignment=Alignment.CenterVertically){
+                            Text(accountLabel(group.label),fontWeight=FontWeight.Bold,color=Color(0xFFE96912))
+                            Icon(if(expanded)Icons.Default.KeyboardArrowUp else Icons.Default.KeyboardArrowDown,contentDescription=if(expanded)"Collapse" else "Expand",tint=Color(0xFFE96912))
                         }
                     }
                 }
@@ -500,7 +500,7 @@ internal fun AccountMenuScreen(groups:List<AccountNavigationGroup>,padding:Paddi
                 }
             }else{
                 item(key="account-group-$groupIndex-${group.label}"){
-                    Text(accountLabel(group.label),style=MaterialTheme.typography.titleSmall,fontWeight=FontWeight.Bold,color=MaterialTheme.colorScheme.primary,modifier=Modifier.padding(top=10.dp,bottom=2.dp))
+                    Text(accountLabel(group.label),style=MaterialTheme.typography.titleSmall,fontWeight=FontWeight.Bold,color=Color(0xFFE96912),modifier=Modifier.padding(top=10.dp,bottom=2.dp))
                 }
                 items(rows.size,key={rowIndex->"account-row-$groupIndex-$rowIndex-${rows[rowIndex].label}-${rows[rowIndex].href}"}){rowIndex->
                     val nav=rows[rowIndex]

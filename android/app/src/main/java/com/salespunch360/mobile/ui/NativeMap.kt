@@ -73,9 +73,9 @@ fun NativeMap(
     }
 
     val map = remember {
+        Configuration.getInstance().userAgentValue = context.packageName
         MapView(context).apply {
             setMultiTouchControls(true)
-            setBuiltInZoomControls(true)
             controller.setZoom(16.0)
         }
     }
@@ -99,7 +99,7 @@ fun NativeMap(
 
                 renderedSegments.forEach { segment ->
                     view.overlays.add(
-                        Polyline().apply {
+                        Polyline(view).apply {
                             setPoints(segment.map { GeoPoint(it.latitude, it.longitude) })
                             outlinePaint.color = android.graphics.Color.rgb(25, 96, 180)
                             outlinePaint.strokeWidth = 7f
@@ -127,7 +127,13 @@ fun NativeMap(
                         val south = allRenderedPoints.minOf { it.latitude }
                         val east = allRenderedPoints.maxOf { it.longitude }
                         val west = allRenderedPoints.minOf { it.longitude }
-                        view.zoomToBoundingBox(BoundingBox(north, east, south, west), true, 64)
+                        val box = BoundingBox(north, east, south, west)
+                        view.post {
+                            if (view.width > 0 && view.height > 0 && view.isAttachedToWindow) {
+                                view.zoomToBoundingBox(box, false, 64)
+                                view.invalidate()
+                            }
+                        }
                     }
                 }
                 view.invalidate()

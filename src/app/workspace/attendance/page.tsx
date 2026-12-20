@@ -88,7 +88,7 @@ export default async function AttendancePage() {
                         <div className="avatar">{employee.name.charAt(0)}</div>
                         <div>
                           <strong>{employee.name}</strong>
-                          <span>{employee.salesRole === "MANAGER" ? "Manager" : "Sales"} · {employee.isActive ? "Active employee" : "Inactive employee"}</span>
+                          <span>{employee.salesRole === "MANAGER" ? "Manager" : employee.designation?.toLowerCase() === "telecaller" ? "Telecaller" : "Sales"} · {employee.isActive ? "Active employee" : "Inactive employee"}</span>
                         </div>
                         <div className={open ? "working-pill" : "off-pill"}>
                           {open

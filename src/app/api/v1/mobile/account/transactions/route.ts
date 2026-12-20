@@ -10,11 +10,32 @@ import {
   mobileUnauthorized,
   mobileUnexpected,
 } from "@/lib/mobile/http";
-const failure = (e: unknown) =>
-  e instanceof z.ZodError ||
-  (e instanceof Error && e.message === "INVALID_INPUT")
-    ? mobileJson({ error: "INVALID_INPUT" }, 400)
-    : null;
+import { commercialActionFailure } from "@/lib/account/commercial-error";
+const CONFLICT_CODES = new Set([
+  "IDEMPOTENCY_KEY_REUSED",
+  "SALE_ALREADY_REVISED",
+  "SALE_RETURN_LINE_HISTORY_REQUIRED",
+  "SALE_RETURN_HISTORY_INCONSISTENT",
+  "SALE_STOCK_SOURCE_HISTORY_REQUIRED",
+  "SALE_STOCK_COST_HISTORY_INCONSISTENT",
+  "RETURN_REVISION_STOCK_CONFIGURATION_CHANGED",
+  "SALE_HAS_PENDING_CHEQUE",
+  "SALE_HAS_PAYMENTS_OR_ADJUSTMENTS",
+  "SALE_NOT_EDITABLE",
+  "SALE_REPLACEMENT_ALREADY_POSTED",
+]);
+const failure = (e: unknown) => {
+  if (e instanceof z.ZodError || (e instanceof Error && e.message === "INVALID_INPUT")) {
+    return mobileJson({ error: "INVALID_INPUT" }, 400);
+  }
+  const message = e instanceof Error ? e.message : "";
+  if (message === "SUBSCRIPTION_REQUIRED") return mobileJson({ error: message }, 403);
+  if (message === "RATE_LIMITED") return mobileJson({ error: message }, 429);
+  const result = commercialActionFailure(e);
+  if (CONFLICT_CODES.has(message)) return mobileJson({ error: result.errorCode, message: result.error }, 409);
+  if (result.errorCode !== "SAVE_FAILED") return mobileJson({ error: result.errorCode, message: result.error }, 400);
+  return null;
+};
 export async function GET(r: Request) {
   try {
     const u = new URL(r.url);
