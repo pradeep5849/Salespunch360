@@ -31,6 +31,7 @@ function PasswordIcon({ visible }: { visible: boolean }) {
 
 export function RegistrationForm({
   phoneVerificationEnabled,
+  initialProduct = "SALESPUNCH360",
 }: {
   phoneVerificationEnabled: boolean;
   initialProduct?:
