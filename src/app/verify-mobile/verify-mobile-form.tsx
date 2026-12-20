@@ -21,7 +21,14 @@ export function VerifyMobileForm({ initialPhone }: { initialPhone: string }) {
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ phone }),
       });
-      if (!reserve.ok) throw new Error(reserve.status === 429 ? "SMS limit reached. Try again later." : "Unable to request OTP.");
+      if (!reserve.ok) {
+        const body: { error?: string; retryAfterSeconds?: number } = await reserve.json().catch(() => ({}));
+        throw new Error(
+          reserve.status === 429
+            ? (body.retryAfterSeconds ? `Please wait ${body.retryAfterSeconds}s before requesting another OTP.` : "Too many OTP requests. Please try again later.")
+            : "Unable to request OTP.",
+        );
+      }
       setConfirmation(await sendFirebasePhoneCode(phone, "first-use-recaptcha"));
     } catch (e) { setError(e instanceof Error ? e.message : "Unable to send OTP."); }
     finally { setBusy(false); }

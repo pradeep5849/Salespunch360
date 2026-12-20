@@ -55,7 +55,9 @@ export function RegistrationForm({
     },
     [logoPreview],
   );
-  const productEdition = "SALESPUNCH360";
+  const [productEdition, setProductEdition] = useState<
+    "SALESPUNCH360" | "SALESPUNCH360_ACCOUNT" | "SALESPUNCH360_PLUS"
+  >(initialProduct ?? "SALESPUNCH360");
   const confirmationEntered = confirmation.length > 0;
   const passwordsMatch = confirmationEntered && password === confirmation;
   const attrs = (name: string) => ({
@@ -64,6 +66,15 @@ export function RegistrationForm({
       ? `${name}-error`
       : undefined,
   });
+  const productOptions: Array<{
+    value: "SALESPUNCH360" | "SALESPUNCH360_ACCOUNT" | "SALESPUNCH360_PLUS";
+    title: string;
+    subtitle: string;
+  }> = [
+    { value: "SALESPUNCH360", title: "SalesPunch360", subtitle: "Field Sales & CRM" },
+    { value: "SALESPUNCH360_ACCOUNT", title: "SalesPunch360 Account", subtitle: "Account & Business Management" },
+    { value: "SALESPUNCH360_PLUS", title: "SalesPunch360 Plus", subtitle: "Field Sales + Account Management" },
+  ];
   return (
     <form
       onReset={(event) => event.preventDefault()}
@@ -79,7 +90,7 @@ export function RegistrationForm({
           <span>1</span>
           <div>
             <h2>Choose product</h2>
-            <p>Field Sales & CRM is available for registration.</p>
+            <p>Select the workspace edition for your business.</p>
           </div>
         </div>
         <div
@@ -89,10 +100,22 @@ export function RegistrationForm({
           aria-required="true"
           {...attrs("productEdition")}
         >
-          <button className="product-card selected" type="button" role="radio" aria-checked="true">
-            <strong>SalesPunch360</strong>
-            <span>Field Sales & CRM</span>
-          </button>
+          {productOptions.map((option) => {
+            const selected = productEdition === option.value;
+            return (
+              <button
+                key={option.value}
+                className={selected ? "product-card selected" : "product-card"}
+                type="button"
+                role="radio"
+                aria-checked={selected}
+                onClick={() => setProductEdition(option.value)}
+              >
+                <strong>{option.title}</strong>
+                <span>{option.subtitle}</span>
+              </button>
+            );
+          })}
         </div>
         <FieldError
           name="productEdition"
@@ -215,7 +238,14 @@ export function RegistrationForm({
                       headers: { "content-type": "application/json" },
                       body: JSON.stringify({ phone: adminPhone }),
                     });
-                    if (!response.ok) throw new Error(response.status === 429 ? "SMS limit reached. Try again later." : "Unable to reserve SMS. Please try again.");
+                    if (!response.ok) {
+                      const body: { error?: string; retryAfterSeconds?: number } = await response.json().catch(() => ({}));
+                      throw new Error(
+                        response.status === 429
+                          ? (body.retryAfterSeconds ? `Please wait ${body.retryAfterSeconds}s before requesting another OTP.` : "Too many OTP requests. Please try again later.")
+                          : "Unable to send OTP. Please try again.",
+                      );
+                    }
                     setPhoneConfirmation(await sendFirebasePhoneCode(adminPhone, "registration-recaptcha"));
                   } catch (error) {
                     setPhoneError(error instanceof Error ? error.message : "SMS could not be sent.");

@@ -115,7 +115,13 @@ import kotlinx.coroutines.launch
   TextButton(onClick={if(!submitting)onBack()},contentPadding=PaddingValues(0.dp),enabled=!submitting){Text("← Back")}
   Text("Create your workspace",style=MaterialTheme.typography.headlineSmall,fontWeight=FontWeight.Bold);Text("Start your SalesPunch360 free trial.")
   Text("Choose product",style=MaterialTheme.typography.titleMedium)
-  listOf("SALESPUNCH360" to "Sales Tracking").forEach{(value,label)->FilterChip(selected=product==value,onClick={product=value;edit()},label={Text(label)},enabled=!submitting)}
+  FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+   listOf(
+    "SALESPUNCH360" to "Sales Tracking",
+    "SALESPUNCH360_ACCOUNT" to "Account",
+    "SALESPUNCH360_PLUS" to "Plus",
+   ).forEach{(value,label)->FilterChip(selected=product==value,onClick={product=value;edit()},label={Text(label)},enabled=!submitting)}
+  }
   OutlinedTextField(company,{company=it;edit()},Modifier.fillMaxWidth(),label={Text("Company name")},singleLine=true,enabled=!submitting,isError=attempted&&!validCompany,supportingText={if(attempted&&!validCompany)Text("Enter at least 2 characters")})
   Text("Company logo (optional)");logoUri?.let{AsyncImage(model=it,contentDescription="Company logo preview",modifier=Modifier.size(96.dp))};Row{TextButton({logoPicker.launch("image/*")},enabled=!submitting){Text("Choose logo")};if(logo!=null)TextButton({logo=null;logoUri=null},enabled=!submitting){Text("Remove logo")}};Text("JPEG, PNG or WebP · maximum 5 MB",style=MaterialTheme.typography.bodySmall)
   OutlinedTextField(name,{name=it;edit()},Modifier.fillMaxWidth(),label={Text("Full name")},singleLine=true,enabled=!submitting,isError=attempted&&!validName,supportingText={if(attempted&&!validName)Text("Enter at least 2 characters")})
@@ -163,8 +169,8 @@ import kotlinx.coroutines.launch
     try{
      val appCtx=context.applicationContext
      val preAuth=BillingAnalytics.preAuthDecision(appCtx)
-     val analytics=attributionConsent||(preAuth?.first==true)
-     val ads=attributionConsent||(preAuth?.second==true)
+     val analytics=attributionConsent
+     val ads=attributionConsent&&(preAuth?.second!=false)
      client.register(product,company,name,email,password,confirm,logo,phone.takeIf { phoneConfig?.first == true },phoneProof,analyticsConsent=analytics)
      val session=SecureSession(appCtx)
      if(analytics){
@@ -231,45 +237,51 @@ fun PublicWelcomeScreen(onSignIn: () -> Unit, onRegister: () -> Unit) {
         }
         Button(onRegister, Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text("Start My Free Trial") }
         OutlinedButton(onSignIn, Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text("Sign In") }
-        TextButton({ uri.openUri("https://www.salespunch360.com") }) { Text("View Plans & Pricing") }
-        TextButton({ showPrivacyChoices = !showPrivacyChoices }) { Text("Privacy & Attribution Choices") }
+        TextButton({ uri.openUri("https://www.salespunch360.com/pricing") }) { Text("View Plans & Pricing") }
+        TextButton({ showPrivacyChoices = true }) { Text("Privacy & Attribution Choices") }
         if (showPrivacyChoices) {
-            Surface(shape = RoundedCornerShape(14.dp), color = Color.White,
-                border = BorderStroke(1.dp, SalesLine), modifier = Modifier.fillMaxWidth()) {
-                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text(
-                        "Optional analytics and Google Ads attribution measurement (installs, sign-ups, trials). No customer data is sent, ad personalization stays off, and no in-app ads are shown.",
-                        style = MaterialTheme.typography.bodySmall,
-                    )
-                    preAuth?.let { (analytics, ads) ->
+            AlertDialog(
+                onDismissRequest = { showPrivacyChoices = false },
+                title = { Text("Privacy & Attribution Choices", color = SalesNavy) },
+                text = {
+                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Text(
-                            when {
-                                analytics && ads -> "Current choice: Analytics and advertising attribution"
-                                analytics -> "Current choice: Analytics only"
-                                else -> "Current choice: Optional tracking off"
-                            },
+                            "Optional analytics and Google Ads attribution measurement (installs, sign-ups, trials). No customer data is sent, ad personalization stays off, and no in-app ads are shown.",
                             style = MaterialTheme.typography.bodySmall,
-                            fontWeight = FontWeight.SemiBold,
-                            color = SalesNavy,
                         )
+                        preAuth?.let { (analytics, ads) ->
+                            Text(
+                                when {
+                                    analytics && ads -> "Current choice: Analytics and advertising attribution"
+                                    analytics -> "Current choice: Analytics only"
+                                    else -> "Current choice: Optional tracking off"
+                                },
+                                style = MaterialTheme.typography.bodySmall,
+                                fontWeight = FontWeight.SemiBold,
+                                color = SalesNavy,
+                            )
+                        }
+                        TextButton({
+                            BillingAnalytics.choosePreAuth(context.applicationContext, false, false)
+                            preAuth = false to false
+                            showPrivacyChoices = false
+                        }, modifier = Modifier.fillMaxWidth()) { Text("Reject optional") }
+                        TextButton({
+                            BillingAnalytics.choosePreAuth(context.applicationContext, true, false)
+                            preAuth = true to false
+                            showPrivacyChoices = false
+                        }, modifier = Modifier.fillMaxWidth()) { Text("Analytics only") }
+                        TextButton({
+                            BillingAnalytics.choosePreAuth(context.applicationContext, true, true)
+                            preAuth = true to true
+                            showPrivacyChoices = false
+                        }, modifier = Modifier.fillMaxWidth()) { Text("Analytics and advertising attribution") }
                     }
-                    TextButton({
-                        BillingAnalytics.choosePreAuth(context.applicationContext, false, false)
-                        preAuth = false to false
-                        showPrivacyChoices = false
-                    }) { Text("Reject optional") }
-                    TextButton({
-                        BillingAnalytics.choosePreAuth(context.applicationContext, true, false)
-                        preAuth = true to false
-                        showPrivacyChoices = false
-                    }) { Text("Analytics only") }
-                    TextButton({
-                        BillingAnalytics.choosePreAuth(context.applicationContext, true, true)
-                        preAuth = true to true
-                        showPrivacyChoices = false
-                    }) { Text("Analytics and advertising attribution") }
-                }
-            }
+                },
+                confirmButton = {
+                    TextButton({ showPrivacyChoices = false }) { Text("Close") }
+                },
+            )
         }
     }
 }
