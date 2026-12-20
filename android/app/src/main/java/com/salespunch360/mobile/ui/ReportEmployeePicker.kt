@@ -10,6 +10,7 @@ import com.salespunch360.mobile.ReportsViewModel
 import com.salespunch360.mobile.ui.components.AppDropdownOption
 import com.salespunch360.mobile.ui.components.AppMultiSelectDropdown
 import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 
