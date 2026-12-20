@@ -196,23 +196,18 @@ const groups: AccountNavGroup[] = [
         permission: "ACCOUNT_MONEY_VIEW",
       },
       {
-        label: "Cash & bank accounts",
-        href: "/workspace/account/money/accounts",
-        permission: "ACCOUNT_MONEY_VIEW",
-      },
-      {
-        label: "Transfers",
-        href: "/workspace/account/money/transfers",
-        permission: "ACCOUNT_MONEY_VIEW",
-      },
-      {
         label: "Cheques",
         href: "/workspace/account/money/cheques",
         permission: "ACCOUNT_MONEY_VIEW",
       },
       {
-        label: "Capital & drawings",
+        label: "Owner Capital",
         href: "/workspace/account/money/capital",
+        permission: "ACCOUNT_MONEY_VIEW",
+      },
+      {
+        label: "Profit Withdrawals",
+        href: "/workspace/account/money/capital?view=drawings",
         permission: "ACCOUNT_MONEY_VIEW",
       },
       {
@@ -225,28 +220,10 @@ const groups: AccountNavGroup[] = [
   {
     label: "Accounting",
     items: [
-      {label:"Audit History",href:"/workspace/account/utilities/audit",permission:"ACCOUNT_SETTINGS",roles:["ACCOUNT_ADMIN"]},
-      {
-        label: "Journals",
-        href: "/workspace/account/accounting/journals",
-        permission: "ACCOUNT_LEDGER_VIEW",
-      },
       {
         label: "Financial Years",
         href: "/workspace/account/utilities/financial-year",
         permission: "ACCOUNT_PERIOD_LOCK",
-      },
-    ],
-  },
-  {
-    label: "Advanced Accounting",
-    expandable: true,
-    items: [
-      {
-        label: "Chart of Accounts",
-        href: "/workspace/account/accounting/accounts",
-        permission: "ACCOUNT_LEDGER_VIEW",
-        roles: ["ACCOUNT_ADMIN", "ACCOUNTANT"],
       },
     ],
   },
