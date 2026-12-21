@@ -43,13 +43,21 @@ class ParityScreenshotTest {
 
     private fun saveScreenshot(name: String) {
         compose.waitForIdle()
-        val bitmap = compose.onRoot().captureToImage().asAndroidBitmap()
-        val target = InstrumentationRegistry.getInstrumentation().targetContext
-        val dir = File(target.getExternalFilesDir(null) ?: target.filesDir, "parity-screenshots")
-        dir.mkdirs()
-        val file = File(dir, "$name.png")
-        FileOutputStream(file).use { out ->
-            bitmap.compress(Bitmap.CompressFormat.PNG, 100, out)
+        Thread.sleep(300)
+        val instrumentation = InstrumentationRegistry.getInstrumentation()
+        val bitmap = instrumentation.uiAutomation.takeScreenshot()
+            ?: compose.onRoot().captureToImage().asAndroidBitmap()
+        val resolver = instrumentation.targetContext.contentResolver
+        val values = android.content.ContentValues().apply {
+            put(android.provider.MediaStore.Downloads.DISPLAY_NAME, "$name.png")
+            put(android.provider.MediaStore.Downloads.MIME_TYPE, "image/png")
+            put(android.provider.MediaStore.Downloads.RELATIVE_PATH, "Download/parity-screenshots")
+        }
+        val uri = resolver.insert(android.provider.MediaStore.Downloads.EXTERNAL_CONTENT_URI, values)
+        if (uri != null) {
+            resolver.openOutputStream(uri)?.use { out ->
+                bitmap.compress(Bitmap.CompressFormat.PNG, 100, out)
+            }
         }
     }
 
