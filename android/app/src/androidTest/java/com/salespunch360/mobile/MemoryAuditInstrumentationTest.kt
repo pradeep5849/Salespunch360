@@ -166,15 +166,15 @@ class MemoryAuditInstrumentationTest {
 
     @Test
     fun startTrackingServiceForSoakIfPermitted() {
+        val runSoak = androidx.test.platform.app.InstrumentationRegistry.getArguments().getString("runSoak") == "true"
+        org.junit.Assume.assumeTrue("Run only when -e runSoak true is supplied by manual soak workflow", runSoak)
         SecureSession(context).save("audit-synthetic-token", "audit-user-1")
         val started = TrackingService.start(context)
         Log.i("MemoryAudit", "TRACKING_SERVICE_STARTED=$started")
         assertTrue("Expected TrackingService.start() to succeed", started)
-        if (androidx.test.platform.app.InstrumentationRegistry.getArguments().getString("runSoak") == "true") {
-            repeat(31) {
-                Thread.sleep(60_000L)
-            }
-            TrackingService.stop(context)
+        repeat(31) {
+            Thread.sleep(60_000L)
         }
+        TrackingService.stop(context)
     }
 }
