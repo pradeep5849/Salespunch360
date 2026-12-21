@@ -209,8 +209,8 @@ fun FieldScreen(
       }
      }
      photo?.let{bytes->
-      val preview=remember(bytes){android.graphics.BitmapFactory.decodeByteArray(bytes,0,bytes.size)}
-      Image(preview.asImageBitmap(),"Captured check-in photo preview",Modifier.fillMaxWidth().height(180.dp),contentScale=ContentScale.Crop)
+      val preview=remember(bytes){decodeSampledBitmap(bytes,960,960)}
+      if(preview!=null)Image(preview.asImageBitmap(),"Captured check-in photo preview",Modifier.fillMaxWidth().height(180.dp),contentScale=ContentScale.Crop)
       TextButton({photo=null},Modifier.fillMaxWidth()){Text("Remove Photo")}
      }
      Column(verticalArrangement=Arrangement.spacedBy(1.dp)){
