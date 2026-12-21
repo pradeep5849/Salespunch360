@@ -107,4 +107,24 @@ it("oversized declared uploads are rejected before parsing or persistence", asyn
 });
 
 afterEach(()=>vi.unstubAllEnvs());
-it("rejects unsupported Account mobile registration without creating a company",async()=>{const r=await POST(new Request("https://example.test/api/v1/mobile/auth/register",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...data,productEdition:"SALESPUNCH360_ACCOUNT"})}));expect(r.status).toBe(400);expect(m.register).not.toHaveBeenCalled();expect(m.session).not.toHaveBeenCalled()});
+it.each(["SALESPUNCH360_ACCOUNT", "SALESPUNCH360_PLUS"] as const)("accepts %s mobile registration", async (productEdition) => {
+  m.register.mockResolvedValueOnce({ user: { id: "u1", email: data.adminEmail, companyId: "c1" } });
+  m.session.mockResolvedValueOnce({ token: "tok", expiresAt: new Date("2027-01-01T00:00:00Z") });
+  const r = await POST(new Request("https://example.test/api/v1/mobile/auth/register", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ ...data, productEdition }),
+  }));
+  expect(r.status).toBe(201);
+  expect(m.register).toHaveBeenCalledWith(expect.objectContaining({ productEdition }));
+});
+it("rejects unknown product edition without creating a company", async () => {
+  const r = await POST(new Request("https://example.test/api/v1/mobile/auth/register", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ ...data, productEdition: "UNKNOWN_EDITION" }),
+  }));
+  expect(r.status).toBe(400);
+  expect(m.register).not.toHaveBeenCalled();
+  expect(m.session).not.toHaveBeenCalled();
+});

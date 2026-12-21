@@ -256,7 +256,11 @@ export async function mobileCreateSales(
     },
     "mobile-sale-receipt",
   );
-  return getCommercialDocumentForActor(actor, row.id);
+  try {
+    return await getCommercialDocumentForActor(actor, row.id);
+  } catch {
+    return row;
+  }
 }
 export async function mobilePostSales(user: MobileAppPrincipal, id: string) {
   const actor = permit(user, "ACCOUNT_JOURNAL_POST");

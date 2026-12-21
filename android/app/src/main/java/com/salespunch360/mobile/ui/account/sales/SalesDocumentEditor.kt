@@ -81,6 +81,7 @@ fun SalesDocumentEditor(
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
+                            .navigationBarsPadding()
                             .padding(horizontal = 16.dp, vertical = 12.dp),
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                         verticalAlignment = Alignment.CenterVertically
@@ -339,6 +340,7 @@ private fun DirectSaleInvoiceEditor(
                     }
                 }
                 val selectedItem=(options.products+options.services).firstOrNull{it.name.equals(itemName,true)}
+                if(selectedItem!=null&&!selectedItem.taxRate.isNullOrBlank())item{Text("Tax Rate: GST ${selectedItem.taxRate}%",style=MaterialTheme.typography.bodyMedium,fontWeight=FontWeight.Medium,color=MaterialTheme.colorScheme.primary)}
                 if(options.transactionPreference("displayPurchasePrice")&&selectedItem!=null)item{Text("Purchase Price: ${selectedItem.costPrice?.let{accountMoney(it)}?:"Not recorded"}")}
                 if(options.transactionPreference("lastFiveSalePrices")&&selectedItem!=null)item{Column{Text("Last 5 Sale Prices",fontWeight=FontWeight.Bold);val prices=options.recentSalePrices.filter{it.str("sourceId")==selectedItem.id};if(prices.isEmpty())Text("No previous sales for this item.");prices.forEach{price->Text("${price.str("documentNumber")} · ${accountDate(price.str("issueDate"))} · ${accountMoney(price.str("rate"))}")}}}
                 item{OutlinedTextField(itemDescription,{itemDescription=it},label={Text("Description")},minLines=4,modifier=Modifier.fillMaxWidth())}
@@ -552,6 +554,16 @@ private fun DirectSaleInvoiceEditor(
                     }
                 }
             }
+            val selectedBranchName = options.branches.firstOrNull { it.id == draft.branchId }?.name.orEmpty()
+            if (selectedBranchName.isNotBlank()) {
+                item {
+                    Text(
+                        "Firm Name: $selectedBranchName",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
             item{
                 if(options.projects.isNotEmpty()){
                     SelectField(
@@ -591,9 +603,11 @@ private fun DirectSaleInvoiceEditor(
             item{Text("Charges",fontWeight=FontWeight.Bold)}
             item{OutlinedTextField(draft.freightAmount,{onDraft(draft.copy(freightAmount=it))},enabled=!saving,label={Text("Freight amount")},modifier=Modifier.fillMaxWidth())}
             item{OutlinedTextField(draft.otherChargesAmount,{onDraft(draft.copy(otherChargesAmount=it))},enabled=!saving,label={Text("Other charges amount")},modifier=Modifier.fillMaxWidth())}
+            item{OutlinedTextField(draft.roundOffAmount,{onDraft(draft.copy(roundOffAmount=it))},enabled=!saving,label={Text("Round Off")},placeholder={Text("0.00")},modifier=Modifier.fillMaxWidth())}
+            val previewTotal=salesPreviewTotal(draft,options)
             val advance=com.salespunch360.mobile.account.salesPreviewAdvance(draft,options)
             if(advance.signum()>0)item{Text("Advance applied: ${accountMoney(advance.toPlainString())}")}
-            if(cash)item{Text("New payment: ${accountMoney((salesPreviewTotal(draft,options)-advance).max(java.math.BigDecimal.ZERO).toPlainString())}",color=MaterialTheme.colorScheme.primary)}
+            if(cash)item{Text("New payment: ${accountMoney((previewTotal-advance).max(java.math.BigDecimal.ZERO).toPlainString())}",color=MaterialTheme.colorScheme.primary)}
             if(options.transactionPreference("transactionTax",true))item{OutlinedTextField(draft.transactionTaxRate,{onDraft(draft.copy(transactionTaxRate=it))},enabled=!saving,label={Text("Transaction Tax (%)")},placeholder={Text("Use item tax rates")},modifier=Modifier.fillMaxWidth())}
             if(options.transactionPreference("transactionDiscount",true))item{OutlinedTextField(draft.transactionDiscount,{onDraft(draft.copy(transactionDiscount=it))},enabled=!saving,label={Text("Transaction Discount (%)")},placeholder={Text("Use item discounts")},modifier=Modifier.fillMaxWidth())}
             if(options.transactionPreference("reverseCharge",true))item{Row(verticalAlignment=Alignment.CenterVertically){Checkbox(draft.reverseCharge,{onDraft(draft.copy(reverseCharge=it))},enabled=!saving);Text("Reverse Charge")}}
@@ -602,7 +616,12 @@ private fun DirectSaleInvoiceEditor(
                 item{Row(verticalAlignment=Alignment.CenterVertically){Checkbox(draft.receivedEnabled,{onDraft(draft.copy(receivedEnabled=it))},enabled=!saving);Text("Received")}}
                 if(draft.receivedEnabled)item{OutlinedTextField(draft.receivedAmount,{onDraft(draft.copy(receivedAmount=it))},enabled=!saving,label={Text("Received Amount")},modifier=Modifier.fillMaxWidth())}
             }
-            if(draft.editingSourceId.isBlank())item{SelectField("Payment Type",draft.paymentType,listOf("CASH" to "Cash","BANK" to "Bank","CHEQUE" to "Cheque")){if(!saving)onDraft(draft.copy(paymentType=it))}}
+            if(draft.editingSourceId.isBlank())item{
+                Column(verticalArrangement=Arrangement.spacedBy(4.dp)){
+                    SelectField("Payment Type",draft.paymentType,listOf("CASH" to "Cash","BANK" to "Bank","CHEQUE" to "Cheque","UPI" to "UPI","CARD" to "Card")){if(!saving)onDraft(draft.copy(paymentType=it))}
+                    TextButton(onClick={navigate("/workspace/account/money/accounts")},enabled=!saving,contentPadding=PaddingValues(0.dp)){Text("+ Add Payment Type")}
+                }
+            }
             draft.recordedPayments?.takeIf{draft.editingSourceId.isNotBlank()}?.let { saved ->
                 item{Text("Recorded payments",fontWeight=FontWeight.Bold)}
                 item{Text("Received on saved invoice: ${accountMoney(saved.received)}")}
@@ -621,9 +640,22 @@ private fun DirectSaleInvoiceEditor(
             }
             if(draft.editingSourceId.isBlank())item{OutlinedTextField(draft.paymentReference,{onDraft(draft.copy(paymentReference=it.take(160)))},enabled=!saving&&(cash||draft.receivedEnabled),label={Text("Payment Ref No.")},modifier=Modifier.fillMaxWidth())}
             item{
-                Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween){
-                    Text("Total Amount",fontWeight=FontWeight.Bold)
-                    Text(accountMoney(salesPreviewTotal(draft,options).toPlainString()),fontWeight=FontWeight.Bold)
+                val receivedNow=when{
+                    draft.editingSourceId.isNotBlank()->draft.recordedPayments?.received?.toBigDecimalOrNull()?:java.math.BigDecimal.ZERO
+                    cash->(previewTotal-advance).max(java.math.BigDecimal.ZERO)
+                    draft.receivedEnabled->draft.receivedAmount.toBigDecimalOrNull()?:java.math.BigDecimal.ZERO
+                    else->java.math.BigDecimal.ZERO
+                }
+                val balanceDue=(previewTotal-advance-receivedNow).max(java.math.BigDecimal.ZERO)
+                Column(verticalArrangement=Arrangement.spacedBy(6.dp)){
+                    Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween){
+                        Text("Total Amount",fontWeight=FontWeight.Bold)
+                        Text(accountMoney(previewTotal.toPlainString()),fontWeight=FontWeight.Bold)
+                    }
+                    Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween){
+                        Text("Balance Due",fontWeight=FontWeight.SemiBold,color=MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text(accountMoney(balanceDue.toPlainString()),fontWeight=FontWeight.SemiBold,color=if(balanceDue.signum()>0)MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary)
+                    }
                 }
             }
         }
@@ -651,9 +683,8 @@ private fun DirectSaleInvoiceEditor(
         Column(Modifier.fillMaxWidth().padding(16.dp)){
             Text("Select Customer",style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.Bold)
             OutlinedTextField(customerQuery,{customerQuery=it},label={Text("Search parties")},modifier=Modifier.fillMaxWidth())
-            Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween){
-                Text("Showing Saved Parties",fontWeight=FontWeight.Bold)
-                TextButton(onClick={clearParty();addCustomer=true}){Text("Add new party")}
+            Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.End){
+                TextButton(onClick={clearParty();addCustomer=true}){Text("+ Add new party")}
             }
             options.customers.filter{it.name.contains(customerQuery,true)}.forEach{party->
                 ListItem(
