@@ -82,7 +82,7 @@ internal suspend fun readExpenseAttachment(context:android.content.Context,uri:U
  item{OutlinedTextField(reference,{reference=it},label={Text("Reference")})};item{OutlinedTextField(notes,{notes=it},label={Text("Notes")})};error?.let{item{Text(it,color=MaterialTheme.colorScheme.error,modifier=Modifier.semantics{liveRegion=LiveRegionMode.Polite})}}
     }
     HorizontalDivider()
-    Row(Modifier.fillMaxWidth().padding(16.dp),horizontalArrangement=Arrangement.spacedBy(8.dp)) {
+    Row(Modifier.fillMaxWidth().navigationBarsPadding().imePadding().padding(16.dp),horizontalArrangement=Arrangement.spacedBy(8.dp)) {
      if(!existing.containsKey("id"))OutlinedButton({save(true)},enabled=canSave,modifier=Modifier.weight(1f)){Text("Save & New")}
      Button({save(false)},enabled=canSave,modifier=Modifier.weight(1f)){Text(if(saving)"Saving…"else if(existing.containsKey("id")||type=="REIMBURSEMENT")"Save draft"else if(income)"Save receipt"else "Save")}
     }

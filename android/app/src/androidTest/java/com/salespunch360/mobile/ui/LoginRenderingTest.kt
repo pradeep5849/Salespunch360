@@ -61,14 +61,14 @@ class LoginRenderingTest {
         compose.onNodeWithContentDescription("Hide password").assertIsDisplayed().performClick()
         val remember = compose.onNodeWithText("Remember me")
         remember.performScrollTo().assertIsOff().performClick().assertIsOn()
-        compose.onNodeWithText("Sign in").performScrollTo().performClick()
+        compose.onNodeWithText("Sign In").performScrollTo().performClick()
         compose.runOnIdle {
             assertEquals(Triple("render-fixture@example.invalid", "fixture-password", true), submitted)
             message.value = "Fixture sign-in error"
         }
         compose.onNodeWithText("Fixture sign-in error").performScrollTo().assertIsDisplayed()
         compose.runOnIdle { pending.value = true }
-        compose.onNodeWithText("Sign in").assertDoesNotExist()
+        compose.onNodeWithText("Sign In").assertDoesNotExist()
         compose.runOnIdle { pending.value = false }
         compose.onNodeWithText("Register Now").performScrollTo().performClick()
         compose.runOnIdle { assertEquals(1, signUp) }
