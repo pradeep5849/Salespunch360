@@ -153,6 +153,26 @@ class ParityScreenshotTest {
     }
 
     @Test
+    fun captureSalesNotificationsEmptyScreen() {
+        compose.setContent {
+            AppTheme {
+                Box(Modifier.fillMaxSize().background(Color.White)) {
+                    SalesNotificationsScreen(
+                        state = SalesNotificationsState(
+                            loading = false,
+                            data = SalesNotificationsContext(items = emptyList(), unreadCount = 0),
+                        ),
+                        refresh = {},
+                        read = {},
+                        open = {},
+                    )
+                }
+            }
+        }
+        saveScreenshot("b2_sales_notifications_empty")
+    }
+
+    @Test
     fun captureExpenseEditorScreen() {
         val options = buildJsonObject {
             put("companyName", "SalesPunch360 Accounts Demo")

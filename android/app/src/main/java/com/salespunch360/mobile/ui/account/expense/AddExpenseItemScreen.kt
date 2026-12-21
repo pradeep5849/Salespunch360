@@ -10,6 +10,7 @@ import com.salespunch360.mobile.data.ApiClient
 import com.salespunch360.mobile.data.SecureSession
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.delay
+import com.salespunch360.mobile.ui.components.safeDialogBottomBar
 import kotlinx.serialization.json.*
 import java.util.UUID
 import androidx.compose.material.icons.Icons
@@ -74,7 +75,7 @@ internal fun AddExpenseItemScreen(onClose: () -> Unit, onSave: (String) -> Unit)
                     matches.forEach { item -> TextButton({onSave(item["name"]!!.jsonPrimitive.content)},enabled=!saving){Text(item["name"]!!.jsonPrimitive.content)} }
                 }
                 HorizontalDivider()
-                Row(Modifier.fillMaxWidth().navigationBarsPadding().imePadding().padding(16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp).safeDialogBottomBar(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     OutlinedButton(onClose, enabled=!saving, modifier = Modifier.weight(1f)) { Text("Cancel") }
                     Button({ if(!saving)scope.launch {
                         saving=true;error=null
