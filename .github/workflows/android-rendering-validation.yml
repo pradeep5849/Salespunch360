@@ -58,17 +58,25 @@ jobs:
           "$adb" shell settings put global transition_animation_scale 0
           "$adb" shell settings put global animator_duration_scale 0
           gradle_args=(--no-daemon --max-workers=1 "-Dorg.gradle.jvmargs=-Xmx3g -Dfile.encoding=UTF-8" -Pkotlin.compiler.execution.strategy=in-process connectedDebugAndroidTest)
+          test_exit=0
           if ! ./gradlew "${gradle_args[@]}" 2>&1 | tee "$RUNNER_TEMP/audit-android-test.log"; then
-            if ! grep -q 'com.google.devtools.ksp.*was not found' "$RUNNER_TEMP/audit-android-test.log"; then
-              exit 1
+            if grep -q 'com.google.devtools.ksp.*was not found' "$RUNNER_TEMP/audit-android-test.log"; then
+              ./gradlew --info --refresh-dependencies "${gradle_args[@]}" || test_exit=$?
+            else
+              test_exit=1
             fi
-            ./gradlew --info --refresh-dependencies "${gradle_args[@]}"
           fi
+          mkdir -p "$GITHUB_WORKSPACE/parity-screenshots"
+          "$adb" -s emulator-5554 pull /sdcard/Download/parity-screenshots/. "$GITHUB_WORKSPACE/parity-screenshots/" || true
+          ls -la "$GITHUB_WORKSPACE/parity-screenshots" || true
+          exit "$test_exit"
       - name: Retain instrumentation results
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: android-rendering-results
-          path: android/app/build/outputs/androidTest-results/
+          path: |
+            android/app/build/outputs/androidTest-results/
+            parity-screenshots/
           if-no-files-found: ignore
           retention-days: 7
