@@ -1,6 +1,8 @@
 package com.salespunch360.mobile.ui
 
+import android.content.ContentValues
 import android.graphics.Bitmap
+import android.provider.MediaStore
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
@@ -15,6 +17,7 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.unit.dp
 import androidx.test.platform.app.InstrumentationRegistry
+import com.salespunch360.mobile.SalesNotificationsState
 import com.salespunch360.mobile.data.AccountBootstrap
 import com.salespunch360.mobile.data.AccountBootstrapCompany
 import com.salespunch360.mobile.data.AccountBootstrapUser
@@ -24,12 +27,13 @@ import com.salespunch360.mobile.data.AccountEntitlement
 import com.salespunch360.mobile.data.AccountHomeParty
 import com.salespunch360.mobile.data.AccountRole
 import com.salespunch360.mobile.data.ProductEdition
+import com.salespunch360.mobile.data.SalesNotification
+import com.salespunch360.mobile.data.SalesNotificationsContext
 import com.salespunch360.mobile.ui.account.AccountHomeParties
 import com.salespunch360.mobile.ui.account.AccountMenuScreen
 import com.salespunch360.mobile.ui.account.expense.ExpenseEditor
+import com.salespunch360.mobile.ui.account.inventory.InventoryManagementTabs
 import com.salespunch360.mobile.ui.account.money.MoneyEditor
-import java.io.File
-import java.io.FileOutputStream
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
@@ -43,22 +47,34 @@ class ParityScreenshotTest {
 
     private fun saveScreenshot(name: String) {
         compose.waitForIdle()
-        Thread.sleep(300)
+        Thread.sleep(350)
         val instrumentation = InstrumentationRegistry.getInstrumentation()
         val bitmap = instrumentation.uiAutomation.takeScreenshot()
             ?: compose.onRoot().captureToImage().asAndroidBitmap()
         val resolver = instrumentation.targetContext.contentResolver
-        val values = android.content.ContentValues().apply {
-            put(android.provider.MediaStore.Downloads.DISPLAY_NAME, "$name.png")
-            put(android.provider.MediaStore.Downloads.MIME_TYPE, "image/png")
-            put(android.provider.MediaStore.Downloads.RELATIVE_PATH, "Download/parity-screenshots")
+        val values = ContentValues().apply {
+            put(MediaStore.Downloads.DISPLAY_NAME, "$name.png")
+            put(MediaStore.Downloads.MIME_TYPE, "image/png")
+            put(MediaStore.Downloads.RELATIVE_PATH, "Download/parity-screenshots")
         }
-        val uri = resolver.insert(android.provider.MediaStore.Downloads.EXTERNAL_CONTENT_URI, values)
+        val uri = resolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values)
         if (uri != null) {
             resolver.openOutputStream(uri)?.use { out ->
                 bitmap.compress(Bitmap.CompressFormat.PNG, 100, out)
             }
         }
+    }
+
+    @Test
+    fun captureWelcomeScreen() {
+        compose.setContent {
+            MaterialTheme {
+                Box(Modifier.fillMaxSize().background(Color.White)) {
+                    PublicWelcomeScreen(onSignIn = {}, onRegister = {})
+                }
+            }
+        }
+        saveScreenshot("b1_welcome")
     }
 
     @Test
@@ -106,20 +122,34 @@ class ParityScreenshotTest {
     }
 
     @Test
-    fun capturePartiesHomeScreen() {
-        val parties = listOf(
-            AccountHomeParty("a", "Apex Trading Co.", "2026-12-18", "12450.00"),
-            AccountHomeParty("b", "Metro Supplies Pvt Ltd", "2026-12-15", "0.00"),
-            AccountHomeParty("c", "Sri Lakshmi Enterprises", "2026-12-10", "4800.50"),
-        )
+    fun captureSalesNotificationsScreen() {
         compose.setContent {
             MaterialTheme {
                 Box(Modifier.fillMaxSize().background(Color.White)) {
-                    AccountHomeParties(parties) {}
+                    SalesNotificationsScreen(
+                        state = SalesNotificationsState(
+                            loading = false,
+                            data = SalesNotificationsContext(
+                                items = listOf(
+                                    SalesNotification(
+                                        id = "n-1",
+                                        eventType = "FOLLOW_UP",
+                                        title = "Follow-up due",
+                                        body = "Call Demo Design Studio today",
+                                        createdAt = "2026-12-20",
+                                    ),
+                                ),
+                                unreadCount = 1,
+                            ),
+                        ),
+                        refresh = {},
+                        read = {},
+                        open = {},
+                    )
                 }
             }
         }
-        saveScreenshot("b6_parties_home")
+        saveScreenshot("b2_sales_notifications")
     }
 
     @Test
@@ -166,7 +196,36 @@ class ParityScreenshotTest {
     }
 
     @Test
-    fun captureMoneyEditorScreen() {
+    fun captureInventoryTabsScreen() {
+        compose.setContent {
+            MaterialTheme {
+                Box(Modifier.fillMaxSize().background(Color.White)) {
+                    InventoryManagementTabs(0) {}
+                }
+            }
+        }
+        saveScreenshot("b5_inventory_tabs")
+    }
+
+    @Test
+    fun capturePartiesHomeScreen() {
+        val parties = listOf(
+            AccountHomeParty("a", "Apex Trading Co.", "2026-12-18", "12450.00"),
+            AccountHomeParty("b", "Metro Supplies Pvt Ltd", "2026-12-15", "0.00"),
+            AccountHomeParty("c", "Sri Lakshmi Enterprises", "2026-12-10", "4800.50"),
+        )
+        compose.setContent {
+            MaterialTheme {
+                Box(Modifier.fillMaxSize().background(Color.White)) {
+                    AccountHomeParties(parties) {}
+                }
+            }
+        }
+        saveScreenshot("b6_parties_home")
+    }
+
+    @Test
+    fun captureMoneyLoansEditorScreen() {
         val data = buildJsonObject {
             putJsonArray("branches") {
                 add(buildJsonObject { put("id", "b1"); put("name", "Main Branch") })
@@ -191,5 +250,62 @@ class ParityScreenshotTest {
             }
         }
         saveScreenshot("b8_money_loans_editor")
+    }
+
+    @Test
+    fun captureMoneyOwnersEditorScreen() {
+        val data = buildJsonObject {
+            putJsonArray("branches") {
+                add(buildJsonObject { put("id", "b1"); put("name", "Main Branch") })
+            }
+            putJsonArray("accounts") {
+                add(buildJsonObject { put("id", "a1"); put("name", "HDFC Bank"); put("branchId", "b1"); put("isActive", true); put("type", "BANK") })
+            }
+            putJsonArray("owners") {
+                add(buildJsonObject { put("id", "o1"); put("name", "Partner A"); put("isActive", true) })
+            }
+        }
+        compose.setContent {
+            MaterialTheme {
+                Box(Modifier.fillMaxSize().background(Color.White)) {
+                    MoneyEditor(
+                        kind = "owners",
+                        data = data,
+                        selected = null,
+                        saving = false,
+                        error = null,
+                        close = {},
+                        save = { _, _ -> },
+                    )
+                }
+            }
+        }
+        saveScreenshot("b8_money_owners_editor")
+    }
+
+    @Test
+    fun captureMoneyAccountsEditorScreen() {
+        val data = buildJsonObject {
+            putJsonArray("branches") {
+                add(buildJsonObject { put("id", "b1"); put("name", "Main Branch") })
+            }
+        }
+        compose.setContent {
+            MaterialTheme {
+                Box(Modifier.fillMaxSize().background(Color.White)) {
+                    MoneyEditor(
+                        kind = "accounts",
+                        data = data,
+                        selected = null,
+                        saving = false,
+                        error = null,
+                        close = {},
+                        save = { _, _ -> },
+                        initialAccountType = "BANK",
+                    )
+                }
+            }
+        }
+        saveScreenshot("b8_money_accounts_editor")
     }
 }
