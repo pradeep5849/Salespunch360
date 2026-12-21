@@ -1,4 +1,5 @@
 import { postOwnerAssetContributionForActor } from "@/lib/account/owner-asset-contribution";
+import { mobileAccountActor } from "@/lib/mobile/account-transactions";
 import { authenticateMobileToken } from "@/lib/mobile/auth";
 import {
   mobileAuthorizationFailure,
@@ -30,7 +31,8 @@ function failure(error: unknown) {
 
 export async function POST(request: Request) {
   try {
-    const actor = await authenticateMobileToken(request.headers.get("authorization"));
+    const principal = await authenticateMobileToken(request.headers.get("authorization"));
+    const actor = mobileAccountActor(principal);
     const body = await request.json();
     const result = await postOwnerAssetContributionForActor(actor, body);
     return mobileJson(result, result.replayed ? 200 : 201);
