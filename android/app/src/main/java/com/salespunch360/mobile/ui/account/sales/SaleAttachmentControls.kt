@@ -62,7 +62,7 @@ internal fun SaleCreationFiles(files:List<SaleCreationAttachment>,saving:Boolean
   error?.let{Text(it,color=MaterialTheme.colorScheme.error)}
   if(reading)LinearProgressIndicator(Modifier.fillMaxWidth())
   files.forEachIndexed{index,file->
-   Text("${if(file.mimeType.startsWith("image/"))"Image" else "Document"}: ${file.name}")
+   Text("${if(file.mime.startsWith("image/"))"Image" else "Document"}: ${file.name}")
    TextButton(enabled=!saving&&!reading,onClick={currentOnFiles(currentFiles.filterIndexed{position,_->position!=index})}){Text("Remove ${file.name}")}
   }
   Row(horizontalArrangement=Arrangement.spacedBy(8.dp)){
