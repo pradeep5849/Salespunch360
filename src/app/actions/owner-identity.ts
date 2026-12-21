@@ -56,3 +56,33 @@ export async function postOwnerEntryAction(raw: unknown) {
     };
   }
 }
+
+export async function contributeOwnerAssetAction(raw: unknown) {
+  try {
+    const { postOwnerAssetContributionForActor } = await import(
+      "@/lib/account/owner-asset-contribution"
+    );
+    const actor = (await requirePermissionForMutation(
+      "ACCOUNT_JOURNAL_POST",
+    )) as ProjectActor;
+    const row = await postOwnerAssetContributionForActor(actor, raw);
+    revalidatePath("/workspace/account/money/capital");
+    revalidatePath("/workspace/account/assets");
+    return {
+      kind: "success" as const,
+      message: row.replayed
+        ? `Asset contribution already posted (${row.assetNumber}).`
+        : `Asset contributed directly to capital (${row.assetNumber}).`,
+      id: row.id,
+    };
+  } catch (error) {
+    const fieldErrors: Record<string, string[] | undefined> =
+      error instanceof z.ZodError ? error.flatten().fieldErrors : {};
+    return {
+      kind: "error" as const,
+      message: accountErrorMessage(error),
+      fieldErrors,
+    };
+  }
+}
+

@@ -81,6 +81,12 @@ export default async function Page({
           canPost={data.capabilities.postOwnerTransactions}
           fundingRepayments={fundingRepayments}
         />
+        {data.capabilities.postOwnerTransactions && (
+          <OwnerAssetContributionForm
+            owners={data.owners}
+            branches={data.branches}
+          />
+        )}
       </div>
     </section>
   );
