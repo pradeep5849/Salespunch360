@@ -61,7 +61,7 @@ export async function postOwnerAssetContributionForActor(
   if (
     !actor.companyId ||
     !canUsePermission(actor, "SALESPUNCH360_ACCOUNT", "ACCOUNT_JOURNAL_POST") ||
-    !canUsePermission(actor, "SALESPUNCH360_ACCOUNT", "ACCOUNT_MASTER_WRITE")
+    !canUsePermission(actor, "SALESPUNCH360_ACCOUNT", "ACCOUNT_ACCOUNTS")
   ) {
     throw new AuthorizationError();
   }

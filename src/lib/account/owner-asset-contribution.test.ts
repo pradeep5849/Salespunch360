@@ -17,11 +17,11 @@ const baseActor = {
   companyId: "company-1",
   branchAccessScope: "ALL_BRANCHES",
   branchIds: [BRANCH_ID],
-  permissions: ["ACCOUNT_JOURNAL_POST", "ACCOUNT_MASTER_WRITE"],
+  permissions: ["ACCOUNT_JOURNAL_POST", "ACCOUNT_ACCOUNTS"],
 } as unknown as Parameters<typeof postOwnerAssetContributionForActor>[0];
 
 describe("postOwnerAssetContributionForActor guards", () => {
-  it("rejects without ACCOUNT_MASTER_WRITE permission", async () => {
+  it("rejects without ACCOUNT_ACCOUNTS permission", async () => {
     const actor = {
       ...baseActor,
       permissions: ["ACCOUNT_JOURNAL_POST"],
