@@ -32,27 +32,43 @@ internal fun SaleCreationFiles(files:List<SaleCreationAttachment>,saving:Boolean
  val currentOnReading by rememberUpdatedState(onReading)
  var reading by remember{mutableStateOf(false)}
  var error by remember{mutableStateOf<String?>(null)}
- val picker=rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()){uri->
+ val imagePicker=rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()){uri->
   if(uri!=null)scope.launch{
    reading=true;currentOnReading(true);error=null
    try{
     val(name,mime,bytes)=readExpenseAttachment(context,uri)
+    require(mime=="image/png"||mime=="image/jpeg"){"Choose a PNG or JPEG image."}
     val combined=currentFiles+SaleCreationAttachment(name,mime,bytes.copyOf())
     require(validSaleCreationAttachments(combined)){"Choose PDF, PNG or JPEG files, up to 50 files and 10 MB combined."}
     currentOnFiles(combined)
-   }catch(e:CancellationException){throw e}catch(e:Exception){error=if(e is IllegalArgumentException)e.message else "The file could not be read. Select it again."}finally{reading=false;currentOnReading(false)}
+   }catch(e:CancellationException){throw e}catch(e:Exception){error=if(e is IllegalArgumentException)e.message else "The image could not be read. Select it again."}finally{reading=false;currentOnReading(false)}
+  }
+ }
+ val documentPicker=rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()){uri->
+  if(uri!=null)scope.launch{
+   reading=true;currentOnReading(true);error=null
+   try{
+    val(name,mime,bytes)=readExpenseAttachment(context,uri)
+    require(mime=="application/pdf"){"Choose a PDF document."}
+    val combined=currentFiles+SaleCreationAttachment(name,mime,bytes.copyOf())
+    require(validSaleCreationAttachments(combined)){"Choose PDF, PNG or JPEG files, up to 50 files and 10 MB combined."}
+    currentOnFiles(combined)
+   }catch(e:CancellationException){throw e}catch(e:Exception){error=if(e is IllegalArgumentException)e.message else "The document could not be read. Select it again."}finally{reading=false;currentOnReading(false)}
   }
  }
  Column(Modifier.fillMaxWidth(),verticalArrangement=Arrangement.spacedBy(6.dp)){
   Text("Images and documents",style=MaterialTheme.typography.titleSmall)
-  Text("PDF, PNG or JPEG; up to 10 MB in total.",style=MaterialTheme.typography.bodySmall)
+  Text("Add PNG/JPEG images or PDF documents separately; up to 50 files and 10 MB in total.",style=MaterialTheme.typography.bodySmall)
   error?.let{Text(it,color=MaterialTheme.colorScheme.error)}
   if(reading)LinearProgressIndicator(Modifier.fillMaxWidth())
   files.forEachIndexed{index,file->
-   Text(file.name)
+   Text("${if(file.mimeType.startsWith("image/"))"Image" else "Document"}: ${file.name}")
    TextButton(enabled=!saving&&!reading,onClick={currentOnFiles(currentFiles.filterIndexed{position,_->position!=index})}){Text("Remove ${file.name}")}
   }
-  OutlinedButton(enabled=!saving&&!reading,onClick={picker.launch(arrayOf("application/pdf","image/png","image/jpeg"))}){Text("Add image or document")}
+  Row(horizontalArrangement=Arrangement.spacedBy(8.dp)){
+   OutlinedButton(enabled=!saving&&!reading,onClick={imagePicker.launch(arrayOf("image/png","image/jpeg"))}){Text("Add Image")}
+   OutlinedButton(enabled=!saving&&!reading,onClick={documentPicker.launch(arrayOf("application/pdf"))}){Text("Add Document")}
+  }
  }
 }
 
