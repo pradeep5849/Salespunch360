@@ -7,4 +7,7 @@
 | PL-008, PL-009, PL-010–015 (menu/capital) | #399 / `97de7562594347da3be055b57db7ce1458993062` | All 6/6 passed | Merged | Auto-deployed | Merged on `main` | Revert #399 |
 | PL-017, PL-019 (backend) | #398 / `1d8ee3140bb751e83104b9df9444d2a5c29b9953` | All 6/6 passed | Merged | Auto-deployed | Merged on `main` | Revert #398 |
 | PL-008 (search + 2×2 popup), PL-010–015 (Dashboard cards) | #402 / `8494fd8` | All 6/6 passed | Merged | Auto-deployed | `dashboard/page.test.tsx` (6/6) passed | Revert #402 |
-| PL-003 (`"Showing Saved Items"` removed) | #408 / `6cdbe91` | All 6/6 passed | Merged | Auto-deploy triggered | `sale-invoice-vyapar.test.ts` (3/3) passed | Revert #408 |
+| PL-003 (`"Showing Saved Items"` removed) | #408 / `6cdbe91` | All 6/6 passed | Merged | Auto-deployed | `sale-invoice-vyapar.test.ts` (3/3) passed | Revert #408 |
+| PL-005 (atomic inline `newParty`, split Image/Document pickers) | #410 / `faf421c` | All 6/6 passed | Merged | Auto-deploy triggered | `sale-submit.test.ts` (4/4), `sale-invoice-vyapar.test.ts` (3/3) | Revert #410 |
+| PL-009 (direct non-cash owner asset contribution) | #412 / `4887d73` | All 6/6 passed | Merged | Auto-deploy triggered | `owner-asset-contribution.test.ts` (3/3) | Revert #412 |
+| PL-010–015 (More Transactions toggles, SVG sales trend, Cheques/Loans cards) | #411 / `fd2775f` | All 6/6 passed | Merged | Auto-deploy triggered | `dashboard/page.test.tsx` (6/6) | Revert #411 |
