@@ -425,6 +425,44 @@ export async function accountBranchDashboard(
     })),
     categoryNames,
   );
+  const [openChequeGroups, activeLoanSummary] = await Promise.all([
+    db.cheque.groupBy({
+      by: ["status"],
+      where: {
+        companyId: actor.companyId,
+        ...branch,
+        status: { in: ["RECEIVED", "DEPOSITED", "ISSUED"] },
+      },
+      _count: true,
+      _sum: { amount: true },
+    }),
+    db.loan.aggregate({
+      where: {
+        companyId: actor.companyId,
+        ...branch,
+        status: "ACTIVE",
+        archivedAt: null,
+      },
+      _count: true,
+      _sum: { principal: true },
+    }),
+  ]);
+  const openChequesReceivedCount = openChequeGroups
+    .filter((row) => row.status === "RECEIVED" || row.status === "DEPOSITED")
+    .reduce((acc, row) => acc + row._count, 0);
+  const openChequesReceivedAmount = sum(
+    openChequeGroups
+      .filter((row) => row.status === "RECEIVED" || row.status === "DEPOSITED")
+      .map((row) => row._sum.amount ?? Z),
+  );
+  const openChequesIssuedCount = openChequeGroups
+    .filter((row) => row.status === "ISSUED")
+    .reduce((acc, row) => acc + row._count, 0);
+  const openChequesIssuedAmount = sum(
+    openChequeGroups
+      .filter((row) => row.status === "ISSUED")
+      .map((row) => row._sum.amount ?? Z),
+  );
   return {
     projectOnly: false as const,
     modules,
