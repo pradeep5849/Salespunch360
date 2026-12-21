@@ -86,6 +86,10 @@ export async function updateGeneralSettingsAction(fd: FormData) {
       warnUnsavedChanges: fd.get("warnUnsavedChanges") === "on",
       appearance: "STANDARD",
       fixedAssetsEnabled: fd.get("fixedAssetsEnabled") === "on",
+      estimateEnabled: fd.get("estimateEnabled") === "on",
+      proformaEnabled: fd.get("proformaEnabled") === "on",
+      ordersEnabled: fd.get("ordersEnabled") === "on",
+      deliveryChallanEnabled: fd.get("deliveryChallanEnabled") === "on",
     });
   } catch (error) {
     if (error instanceof Error && error.message === "BUSINESS_CURRENCY_LOCKED")

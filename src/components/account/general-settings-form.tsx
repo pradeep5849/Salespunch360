@@ -6,7 +6,7 @@ import {useEffect,useRef,useState} from "react";
 import {updateGeneralSettingsAction} from "@/app/actions/account-settings";
 import {SaveFeedbackForm,SaveSubmitButton,SavePendingFields} from "./save-feedback";
 
-type Values={appLanguage:string;baseCurrency:string;displayDecimalPlaces:number;dateFormat:string;warnUnsavedChanges:boolean;appearance:string;fixedAssetsEnabled:boolean};
+type Values={appLanguage:string;baseCurrency:string;displayDecimalPlaces:number;dateFormat:string;warnUnsavedChanges:boolean;appearance:string;fixedAssetsEnabled:boolean;estimateEnabled?:boolean;proformaEnabled?:boolean;ordersEnabled?:boolean;deliveryChallanEnabled?:boolean};
 type Info={title:string;what:string;how?:string;why?:string};
 const INFO:Record<string,Info>={
  currency:{title:"Business Currency",what:"Selects the primary currency for this SalesPunch360 business.",how:"Its code and symbol are used on applicable Sales, Purchase, Expense, accounting and report screens.",why:"A consistent business currency keeps records and reports comparable."},
@@ -38,7 +38,20 @@ export function GeneralSettingsForm({values}:{values:Values}){
  const branchPresentation=useBranchPresentation();
  const translate=useAccountLabel();
  const[warning,setWarning]=useState(values.warnUnsavedChanges);
- const[assetsEnabled,setAssetsEnabled]=useState(values.fixedAssetsEnabled);
+ const[moduleFlags,setModuleFlags]=useState<Record<string,boolean>>({
+  assets:values.fixedAssetsEnabled,
+  estimate:values.estimateEnabled??false,
+  proforma:values.proformaEnabled??false,
+  orders:values.ordersEnabled??false,
+  challan:values.deliveryChallanEnabled??false,
+ });
+ const FEATURE_INPUT_NAME:Record<string,string>={
+  assets:"fixedAssetsEnabled",
+  estimate:"estimateEnabled",
+  proforma:"proformaEnabled",
+  orders:"ordersEnabled",
+  challan:"deliveryChallanEnabled",
+ };
  const[dirty,setDirty]=useState(false),[decimals,setDecimals]=useState(Math.min(4,Math.max(0,values.displayDecimalPlaces))),[info,setInfo]=useState<Info|null>(null);
  useEffect(()=>{
   if(!dirty||!warning)return;
@@ -73,7 +86,7 @@ export function GeneralSettingsForm({values}:{values:Values}){
   <Link className="general-settings-row navigates" href="/workspace/account/inventory/warehouses"><span><AccountText>Godown / Warehouse &amp; Stock Transfer</AccountText> <InfoButton topic="warehouse" onOpen={setInfo}/></span><b aria-hidden>›</b></Link>
   <Link className="general-settings-row navigates" href="/workspace/account/settings/backup"><span><AccountText>Backup Settings</AccountText> <InfoButton topic="backup" onOpen={setInfo}/></span><b aria-hidden>›</b></Link>
   <h2><AccountText>MORE TRANSACTIONS</AccountText></h2>
-  {availableFeatures.map(([label,topic,supported])=>row(<span>{translate(label)} <InfoButton topic={topic} onOpen={setInfo}/></span>,<label className="settings-feature-state"><input type="checkbox" name={topic==="assets"?"fixedAssetsEnabled":undefined} checked={topic==="assets"?assetsEnabled:supported} disabled={topic!=="assets"} onChange={e=>{setAssetsEnabled(e.target.checked);setDirty(true)}} aria-label={label}/><span>{topic==="assets"?translate(assetsEnabled?"On":"Off"):translate(supported?"Available":"Not available")}</span></label>,label))}
+  {availableFeatures.map(([label,topic,supported])=>row(<span>{translate(label)} <InfoButton topic={topic} onOpen={setInfo}/></span>,<label className="settings-feature-state"><input type="checkbox" name={supported?FEATURE_INPUT_NAME[topic]:undefined} checked={supported?Boolean(moduleFlags[topic]):false} disabled={!supported} onChange={e=>{setModuleFlags(prev=>({...prev,[topic]:e.target.checked}));setDirty(true)}} aria-label={label}/><span>{supported?translate(moduleFlags[topic]?"On":"Off"):translate("Not available")}</span></label>,label))}
   <div className="general-settings-save"><SaveSubmitButton className="account-primary"><AccountText>Save General Settings</AccountText></SaveSubmitButton>{dirty&&<small role="status"><AccountText>Unsaved changes</AccountText></small>}</div>
  </SaveFeedbackForm><InfoDialog info={info} onClose={()=>setInfo(null)}/></>;
 }
