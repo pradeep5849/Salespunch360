@@ -69,7 +69,6 @@ export async function MoneyAccountDirectory({
           >
             Bank Accounts
           </Link>
-          {" · "}
           <Link
             href={`/workspace/account/money/cash-in-hand?${scopeQuery}`}
             aria-current={type === "CASH" ? "page" : undefined}
