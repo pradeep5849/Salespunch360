@@ -22,7 +22,7 @@ export async function submitSaleForActor(actor:Actor,raw:unknown,payment:unknown
  const parsedNewParty=hasInlineNewParty?partySchema.parse(rawObj.newParty):null;
  const inlineBranchId=hasInlineNewParty?z.string().guid().parse(rawObj.branchId):null;
  if(hasInlineNewParty){
-  if(!canUsePermission(actor,"SALESPUNCH360_ACCOUNT","ACCOUNT_MASTER_WRITE"))throw new AuthorizationError();
+  if(!canUsePermission(actor,"SALESPUNCH360_ACCOUNT","ACCOUNT_ACCOUNTS"))throw new AuthorizationError();
   if(actor.branchAccessScope==="SELECTED_BRANCHES"&&!actor.branchIds?.includes(inlineBranchId!))throw new AuthorizationError();
   if(!z.string().guid().safeParse(rawObj.idempotencyKey).success)throw new Error("INVALID_INPUT");
  }
@@ -38,7 +38,7 @@ export async function submitSaleForActor(actor:Actor,raw:unknown,payment:unknown
  try{return await inAccountTransaction(undefined,async tx=>{
   let docPayload:Record<string,unknown>=baseDocPayload;
   if(parsedNewParty&&inlineBranchId){
-   const existing=await tx.commercialDocument.findFirst({where:{companyId:actor.companyId,idempotencyKey:String(rawObj.idempotencyKey)},select:{partyId:true}});
+   const existing=await tx.commercialDocument.findFirst({where:{companyId:actor.companyId,creationRequestKey:String(rawObj.idempotencyKey)},select:{partyId:true}});
    if(existing){
     docPayload={...baseDocPayload,partyId:existing.partyId};
    }else{

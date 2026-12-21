@@ -14,7 +14,7 @@ const baseActor={
  role:"ACCOUNT_ADMIN",
  branchAccessScope:"ALL_BRANCHES",
  branchIds:[BRANCH_ID],
- permissions:["ACCOUNT_JOURNAL_POST","ACCOUNT_SETTLEMENT_ENTRY","ACCOUNT_MASTER_WRITE"],
+ permissions:["ACCOUNT_JOURNAL_POST","ACCOUNT_SETTLEMENT_ENTRY","ACCOUNT_ACCOUNTS"],
 } as unknown as Parameters<typeof submitSaleForActor>[0];
 
 describe("submitSaleForActor inline newParty guards",()=>{
@@ -29,7 +29,7 @@ describe("submitSaleForActor inline newParty guards",()=>{
   })).rejects.toThrow("INVALID_INPUT");
  });
 
- it("rejects inline newParty without ACCOUNT_MASTER_WRITE permission",async()=>{
+ it("rejects inline newParty without ACCOUNT_ACCOUNTS permission",async()=>{
   const actor={...baseActor,permissions:["ACCOUNT_JOURNAL_POST"]} as unknown as Parameters<typeof submitSaleForActor>[0];
   await expect(submitSaleForActor(actor,{
    type:"SALES_INVOICE",
