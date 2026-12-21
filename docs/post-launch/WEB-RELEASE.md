@@ -6,4 +6,5 @@
 | PL-021, PL-022 | #397 / `af47692f6d7158bb11e7f2b6345a9b18ab433126` | All 6/6 passed + `native-rendering` | Merged | Deployed | Verified 2026-12-20: `https://www.salespunch360.com/register` renders all 3 editions; `/pricing` HTTP 200 | Revert #397 |
 | PL-008, PL-009, PL-010–015 (menu/capital) | #399 / `97de7562594347da3be055b57db7ce1458993062` | All 6/6 passed | Merged | Auto-deployed | Merged on `main` | Revert #399 |
 | PL-017, PL-019 (backend) | #398 / `1d8ee3140bb751e83104b9df9444d2a5c29b9953` | All 6/6 passed | Merged | Auto-deployed | Merged on `main` | Revert #398 |
-| PL-008 (search + 2×2 popup), PL-010–015 (Dashboard cards) | #402 / `8494fd8` | All 6/6 passed | Merged | Auto-deploy triggered | `dashboard/page.test.tsx` (6/6) passed | Revert #402 |
+| PL-008 (search + 2×2 popup), PL-010–015 (Dashboard cards) | #402 / `8494fd8` | All 6/6 passed | Merged | Auto-deployed | `dashboard/page.test.tsx` (6/6) passed | Revert #402 |
+| PL-003 (`"Showing Saved Items"` removed) | #408 / `6cdbe91` | All 6/6 passed | Merged | Auto-deploy triggered | `sale-invoice-vyapar.test.ts` (3/3) passed | Revert #408 |
