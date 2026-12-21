@@ -12,6 +12,7 @@ import {
   MoneyReadUnavailable,
 } from "@/components/account/money-read-unavailable";
 import { OwnerForms } from "./owner-forms";
+import { OwnerAssetContributionForm } from "./owner-asset-contribution-form";
 export default async function Page({
   searchParams,
 }: {

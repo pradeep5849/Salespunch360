@@ -6,7 +6,7 @@ import { canUsePermission } from "@/lib/auth/permissions";
 import { postJournalInTx } from "@/lib/accounting/service";
 import { ensureOpenFinancialYearForDate } from "./financial-year";
 import { inAccountTransaction } from "./transaction-scope";
-import type { ProjectActor } from "./project-accounting-guard";
+import type { ProjectActor } from "./projects";
 
 const D = Prisma.Decimal;
 
