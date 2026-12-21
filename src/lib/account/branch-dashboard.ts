@@ -455,6 +455,16 @@ export async function accountBranchDashboard(
     })),
     itemCount: productCount,
     lowStockItems: lowStockPositions.length,
+    openCheques: {
+      receivedCount: openChequesReceivedCount,
+      receivedAmount: openChequesReceivedAmount,
+      issuedCount: openChequesIssuedCount,
+      issuedAmount: openChequesIssuedAmount,
+    },
+    activeLoans: {
+      count: activeLoanSummary._count,
+      principal: activeLoanSummary._sum.principal ?? Z,
+    },
     lowStockPreview: lowStockPositions.slice(0, 3).map((row) => ({
       productId: row.productId,
       warehouseId: row.warehouseId,

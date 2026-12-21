@@ -98,28 +98,56 @@ export default async function Page({
                 ? "Previous-period comparison becomes available after the first recorded month."
                 : `${data.salesGrowthPercent.gte(0) ? "↑" : "↓"} ${data.salesGrowthPercent.abs().toString()}% from previous month`}
             </p>
-            <div
-              className="account-mini-chart"
-              aria-label="Six month sales trend"
-            >
-              {data.salesTrend.map((point) => (
-                <span key={point.month}>
-                  <i
-                    aria-hidden="true"
-                    style={{
-                      height: `${Math.abs(
-                        signedTrendPercent(
-                          point.total.toString(),
-                          data.salesTrend.map((row) => row.total.toString()),
-                        ),
-                      )}%`,
-                      background: point.total.lt(0) ? "#b42318" : undefined,
-                    }}
-                  />
-                  <small>{point.month}</small>
-                </span>
-              ))}
-            </div>
+            {(() => {
+              const vals = data.salesTrend.map((r) => Number(r.total.toString()) || 0);
+              const minV = Math.min(0, ...vals);
+              const maxV = Math.max(1, ...vals);
+              const span = Math.max(1, maxV - minV);
+              const w = 360;
+              const h = 110;
+              const padX = 24;
+              const padTop = 14;
+              const padBottom = 26;
+              const plotH = h - padTop - padBottom;
+              const step = data.salesTrend.length > 1 ? (w - padX * 2) / (data.salesTrend.length - 1) : 0;
+              const coords = data.salesTrend.map((point, idx) => {
+                const v = Number(point.total.toString()) || 0;
+                const x = padX + idx * step;
+                const y = padTop + plotH - ((v - minV) / span) * plotH;
+                return { x, y, v, month: point.month };
+              });
+              const poly = coords.map((c) => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(" ");
+              const zeroY = padTop + plotH - ((0 - minV) / span) * plotH;
+              return (
+                <svg
+                  className="account-mini-chart-svg"
+                  viewBox={`0 0 ${w} ${h}`}
+                  role="img"
+                  aria-label="Six month sales trend"
+                  style={{ width: "100%", height: "auto", maxHeight: 130, display: "block", margin: "12px 0" }}
+                >
+                  <line x1={padX} x2={w - padX} y1={zeroY} y2={zeroY} stroke="#d0d5dd" strokeWidth="1" />
+                  {coords.length > 1 && (
+                    <polyline
+                      fill="none"
+                      stroke="#E96912"
+                      strokeWidth="2.5"
+                      strokeLinejoin="round"
+                      strokeLinecap="round"
+                      points={poly}
+                    />
+                  )}
+                  {coords.map((c) => (
+                    <g key={c.month}>
+                      <circle cx={c.x} cy={c.y} r="3.5" fill={c.v < 0 ? "#b42318" : "#E96912"} />
+                      <text x={c.x} y={h - 6} textAnchor="middle" fontSize="10" fill="#667085">
+                        {c.month}
+                      </text>
+                    </g>
+                  ))}
+                </svg>
+              );
+            })()}
             <ul aria-label="Exact monthly sales values">
               {data.salesTrend.map((point) => (
                 <li key={point.month}>
@@ -167,6 +195,28 @@ export default async function Page({
                 <span>Vendor payables</span>
                 <strong><Money value={data.payables ?? 0}/></strong>
               </div>
+            </AccountCard>
+          )}
+          {data.openCheques && (
+            <AccountCard>
+              <small>OPEN CHEQUES</small>
+              <h2>
+                {data.openCheques.receivedCount + data.openCheques.issuedCount} open
+              </h2>
+              <p>
+                Received: {data.openCheques.receivedCount} (<Money value={data.openCheques.receivedAmount}/>) · Issued: {data.openCheques.issuedCount} (<Money value={data.openCheques.issuedAmount}/>)
+              </p>
+              <Link href="/workspace/account/money/cheques">Open Cheques →</Link>
+            </AccountCard>
+          )}
+          {data.activeLoans && (
+            <AccountCard>
+              <small>ACTIVE LOANS</small>
+              <h2><Money value={data.activeLoans.principal}/></h2>
+              <p>
+                {data.activeLoans.count} active loan{data.activeLoans.count === 1 ? "" : "s"}
+              </p>
+              <Link href="/workspace/account/money/loans">Manage Loans →</Link>
             </AccountCard>
           )}
         </section>
