@@ -1,8 +1,5 @@
 import {BranchOnly,BranchText} from "@/components/workspace/branch-presentation";
-import {
-  dashboardLinks,
-  signedTrendPercent,
-} from "@/lib/account/dashboard-links";
+import { dashboardLinks } from "@/lib/account/dashboard-links";
 import Link from "next/link";
 import {
   AccountCard,

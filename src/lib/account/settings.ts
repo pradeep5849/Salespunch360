@@ -211,7 +211,7 @@ export async function updateGeneralSettingsForActor(actor:ProjectActor,raw:unkno
   if(input.baseCurrency!==(current?.baseCurrency??"INR")&&await recordedCurrencyHistory(tx,actor.companyId!))throw new Error("BUSINESS_CURRENCY_LOCKED");
   const stored=current?.enabledModules??[...LEGACY_DEFAULT_ACCOUNT_MODULES];
   const hasModuleUpdates=[fixedAssetsEnabled,estimateEnabled,proformaEnabled,ordersEnabled,deliveryChallanEnabled].some(v=>v!==undefined);
-  let nextModules=new Set(stored);
+  const nextModules=new Set(stored);
   const toggle=(flag:boolean|undefined,mods:Array<typeof stored[number]>)=>{if(flag===undefined)return;for(const m of mods){if(flag)nextModules.add(m);else nextModules.delete(m)}};
   toggle(fixedAssetsEnabled,["ASSETS"]);
   toggle(estimateEnabled,["QUOTATIONS_BOQ"]);
