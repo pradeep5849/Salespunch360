@@ -848,6 +848,11 @@ body:has(.account-shell) > .workspace-header{display:none}
   transition: background-color 0.15s ease, transform 0.1s ease;
 }
 
+a.account-primary {
+  color: #fff !important;
+  text-decoration: none;
+}
+
 .account-primary:hover:not(:disabled) {
   background: var(--primary-hover);
 }
@@ -1070,9 +1075,9 @@ body:has(.account-shell) > .workspace-header{display:none}
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  background: var(--surface);
-  color: #0f172a;
-  border: 1px solid var(--border);
+  background: var(--surface) !important;
+  color: #0f172a !important;
+  border: 1px solid var(--border) !important;
   border-radius: 8px;
   font: inherit;
   text-align: left;
