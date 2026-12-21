@@ -26,3 +26,24 @@ Master reference: Existing **Web UI** (`https://www.salespunch360.com`), except 
 | Android Memory Lifecycle | N/A | `SalesPunchApp.kt`, `BitmapSampling.kt`, 4 preview screens | Merged | #407 (`f0dbfcd`) | Coil trim (9.0 MB → 0), sampled 4000×3000 previews (−75%), manual-only `workflow_dispatch` benchmark; all 7/7 CI checks passed |
 
 > Inventory baseline: **195 Web pages** (`src/app/**/page.tsx`) and **56 Android screen/editor files** (`*Screen.kt`, `*Editor.kt`, `*App.kt`).
+
+## Real Rendered Screenshot Parity Findings (2026-12-21)
+
+### Android Emulator Captures (`ParityScreenshotTest`, Run `50731779342`)
+10 real Compose screenshots captured on Android 35 emulator and inspected visually side by side against live Web (`390×844`):
+- **Captured screens:** `b1_welcome`, `b1_login`, `b2_account_menu`, `b2_sales_notifications`, `b4_expense_editor`, `b5_inventory_tabs`, `b6_parties_home`, `b8_money_accounts_editor`, `b8_money_loans_editor`, `b8_money_owners_editor`.
+- **Android defects caught & fixed (PR pending CI):**
+  1. **`ExpenseEditor` (`b4_expense_editor.png`) — PL-001:** Bottom gesture bar overlapped `Save & New` and `Save`. Fixed with `.navigationBarsPadding().imePadding()` in `ExpenseScreen.kt`.
+  2. **`MoneyEditor` (`b8_money_*.png`) — PL-003:** `Branch`, `Money account`, `Owner / partner`, `Account type`, and `Transaction` dropdowns lacked right-side chevron icons and full-width alignment. Fixed with `ExposedDropdownMenuDefaults.TrailingIcon(expanded = open)` and `Modifier.fillMaxWidth()` in `MoneyScreen.kt`.
+  3. **`LoginScreen` (`b1_login.png`) vs Web `b1_signin__mobile.png`:** `Remember me` checkbox touched the `Password` field; button label was `"Sign in"` vs Web `"Sign In"`. Fixed in `LoginScreen.kt` & `LoginRenderingTest.kt`.
+  4. **Harness theme fidelity:** Switched `ParityScreenshotTest.kt` from raw `MaterialTheme` to production `AppTheme` so re-captured screenshots reflect actual brand colors.
+
+### Live Web Captures (`play-review-sales`, `play-review-accounts`)
+17 live mobile Web screenshots (`390×844`) + desktop landing captured with zero customer data touched.
+
+### Separate Newly Discovered Web Defects (Held Open — Approval Required Before Merge)
+PR **#415** (`fix/live-screenshot-visual-defects`, `29867e7`, 6/6 CI passed, **NOT merged**) contains:
+- **Previously approved scope:** `.ux-select-trigger` contrast fix for `All Employees` on `/workspace/reports/check-ins` (**PL-003**); stray `·` dot removed between `Bank Accounts` and `Cash In-Hand` (**PL-008**).
+- **Newly discovered Web defects (awaiting owner approval):** `a.account-primary` dark blue text on blue button (`New document` / `Create document` on `/workspace/account/transactions`); unstyled `Refresh attendance` button on `/workspace/attendance`; Sale Editor `<`/`⚙` underlines, `Billing Name (Optional)` spacing, inline `Reverse Charge` checkbox.
+- **Logged only (not modified):** Landing page `"Start Free Trial"` pill wraps onto 3 lines at `390px`; `/workspace/account/parties/customers` returns HTTP `404` (actual route is `/workspace/account/customers`).
+

@@ -68,7 +68,7 @@ class ParityScreenshotTest {
     @Test
     fun captureWelcomeScreen() {
         compose.setContent {
-            MaterialTheme {
+            AppTheme {
                 Box(Modifier.fillMaxSize().background(Color.White)) {
                     PublicWelcomeScreen(onSignIn = {}, onRegister = {})
                 }
@@ -80,7 +80,7 @@ class ParityScreenshotTest {
     @Test
     fun captureLoginScreen() {
         compose.setContent {
-            MaterialTheme {
+            AppTheme {
                 Box(Modifier.fillMaxSize().background(Color.White)) {
                     LoginScreen(null, false, {}, { _, _, _ -> }, {})
                 }
@@ -92,7 +92,7 @@ class ParityScreenshotTest {
     @Test
     fun captureAccountMenuScreen() {
         compose.setContent {
-            MaterialTheme {
+            AppTheme {
                 CompositionLocalProvider(LocalBranchUiEnabled provides true) {
                     Box(Modifier.fillMaxSize().background(Color.White)) {
                         AccountMenuScreen(
@@ -124,7 +124,7 @@ class ParityScreenshotTest {
     @Test
     fun captureSalesNotificationsScreen() {
         compose.setContent {
-            MaterialTheme {
+            AppTheme {
                 Box(Modifier.fillMaxSize().background(Color.White)) {
                     SalesNotificationsScreen(
                         state = SalesNotificationsState(
@@ -177,7 +177,7 @@ class ParityScreenshotTest {
             }
         }
         compose.setContent {
-            MaterialTheme {
+            AppTheme {
                 Box(Modifier.fillMaxSize().background(Color.White)) {
                     ExpenseEditor(
                         existing = buildJsonObject { put("branchId", "b1"); put("categoryId", "c1"); put("moneyAccountId", "m1") },
@@ -198,7 +198,7 @@ class ParityScreenshotTest {
     @Test
     fun captureInventoryTabsScreen() {
         compose.setContent {
-            MaterialTheme {
+            AppTheme {
                 Box(Modifier.fillMaxSize().background(Color.White)) {
                     InventoryManagementTabs(0) {}
                 }
@@ -215,7 +215,7 @@ class ParityScreenshotTest {
             AccountHomeParty("c", "Sri Lakshmi Enterprises", "2026-12-10", "4800.50"),
         )
         compose.setContent {
-            MaterialTheme {
+            AppTheme {
                 Box(Modifier.fillMaxSize().background(Color.White)) {
                     AccountHomeParties(parties) {}
                 }
@@ -235,7 +235,7 @@ class ParityScreenshotTest {
             }
         }
         compose.setContent {
-            MaterialTheme {
+            AppTheme {
                 Box(Modifier.fillMaxSize().background(Color.White)) {
                     MoneyEditor(
                         kind = "loans",
@@ -266,7 +266,7 @@ class ParityScreenshotTest {
             }
         }
         compose.setContent {
-            MaterialTheme {
+            AppTheme {
                 Box(Modifier.fillMaxSize().background(Color.White)) {
                     MoneyEditor(
                         kind = "owners",
@@ -291,7 +291,7 @@ class ParityScreenshotTest {
             }
         }
         compose.setContent {
-            MaterialTheme {
+            AppTheme {
                 Box(Modifier.fillMaxSize().background(Color.White)) {
                     MoneyEditor(
                         kind = "accounts",

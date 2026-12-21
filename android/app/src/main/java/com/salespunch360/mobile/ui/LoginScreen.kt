@@ -59,7 +59,7 @@ import kotlinx.coroutines.launch
   Image(painter=painterResource(R.drawable.salespunch360_logo),contentDescription="SalesPunch360 — Track. Punch. Perform.",modifier=Modifier.fillMaxWidth().heightIn(max=150.dp),contentScale=ContentScale.Fit);Spacer(Modifier.height(12.dp));Text("Field force management, simplified",textAlign=TextAlign.Center,color=SalesMuted,fontWeight=FontWeight.SemiBold);Spacer(Modifier.height(28.dp));Text("Welcome Back!",style=MaterialTheme.typography.headlineLarge,fontWeight=FontWeight.Bold,color=SalesNavy,textAlign=TextAlign.Center);Text("Sign in to continue",color=SalesMuted);Spacer(Modifier.height(24.dp))
   OutlinedTextField(email,{email=it;onEdit()},Modifier.fillMaxWidth(),label={Text("Email")},placeholder={Text("Email")},singleLine=true,isError=attempted&&!validEmail,supportingText={if(attempted&&!validEmail)Text("Enter a valid email address")},keyboardOptions=KeyboardOptions(keyboardType=KeyboardType.Email,imeAction=ImeAction.Next),keyboardActions=KeyboardActions(onNext={passwordFocus.requestFocus()}),enabled=!submitting)
   Spacer(Modifier.height(8.dp));OutlinedTextField(password,{password=it;onEdit()},Modifier.fillMaxWidth().focusRequester(passwordFocus),label={Text("Password")},placeholder={Text("Password")},singleLine=true,visualTransformation=if(visible)VisualTransformation.None else PasswordVisualTransformation(),trailingIcon={IconButton({visible=!visible}){Icon(if(visible)Icons.Default.VisibilityOff else Icons.Default.Visibility,if(visible)"Hide password" else "Show password")}},keyboardOptions=KeyboardOptions(keyboardType=KeyboardType.Password,imeAction=ImeAction.Done),keyboardActions=KeyboardActions(onDone={focus.clearFocus();attempted=true;if(validEmail&&password.isNotBlank()&&!submitting)onLogin(email,password,rememberMe)}),enabled=!submitting)
-  Row(Modifier.fillMaxWidth().toggleable(value=rememberMe,enabled=!submitting,role=Role.Checkbox,onValueChange={rememberMe=it;onEdit()}),verticalAlignment=Alignment.CenterVertically){Checkbox(rememberMe,onCheckedChange=null,enabled=!submitting);Text("Remember me")}
+  Row(Modifier.fillMaxWidth().padding(top=10.dp).toggleable(value=rememberMe,enabled=!submitting,role=Role.Checkbox,onValueChange={rememberMe=it;onEdit()}),verticalAlignment=Alignment.CenterVertically){Checkbox(rememberMe,onCheckedChange=null,enabled=!submitting);Text("Remember me")}
   message?.let { Spacer(Modifier.height(12.dp)); MessageBanner(it, onEdit) }
   Spacer(Modifier.height(20.dp))
   Button(
@@ -75,7 +75,7 @@ import kotlinx.coroutines.launch
       enabled = !submitting && password.isNotBlank(),
   ) {
       if (submitting) CircularProgressIndicator(Modifier.size(22.dp), strokeWidth = 2.dp)
-      else Text("Sign in")
+      else Text("Sign In")
   }
   Spacer(Modifier.height(18.dp))
   FlowRow(

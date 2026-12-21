@@ -374,7 +374,7 @@ private fun Pick(label:String,value:String,values:List<JsonElement>,enabled:Bool
     var open by remember{mutableStateOf(false)}
     val selected=values.map{it.jsonObject}.firstOrNull{it.str("id")==value}
     ExposedDropdownMenuBox(open,{if(enabled)open=it}){
-        OutlinedTextField(selected?.str("name")?.ifBlank{null}?:selected?.str("lender").orEmpty(),{},readOnly=true,label={Text(label)},enabled=enabled,modifier=Modifier.menuAnchor())
+        OutlinedTextField(selected?.str("name")?.ifBlank{null}?:selected?.str("lender").orEmpty(),{},readOnly=true,label={Text(label)},trailingIcon={ExposedDropdownMenuDefaults.TrailingIcon(expanded=open)},enabled=enabled,modifier=Modifier.fillMaxWidth().menuAnchor())
         ExposedDropdownMenu(open,{open=false}){values.forEach{entry->val row=entry.jsonObject;DropdownMenuItem({Text(row.str("name").ifBlank{row.str("lender")})},{set(row.str("id"));open=false})}}
     }
 }
@@ -383,7 +383,7 @@ private fun Pick(label:String,value:String,values:List<JsonElement>,enabled:Bool
 private fun PickText(label:String,value:String,values:List<String>,enabled:Boolean=true,set:(String)->Unit){
     var open by remember{mutableStateOf(false)}
     ExposedDropdownMenuBox(open,{if(enabled)open=it}){
-        OutlinedTextField(moneyTypeLabel(value),{},readOnly=true,label={Text(label)},enabled=enabled,modifier=Modifier.menuAnchor())
+        OutlinedTextField(moneyTypeLabel(value),{},readOnly=true,label={Text(label)},trailingIcon={ExposedDropdownMenuDefaults.TrailingIcon(expanded=open)},enabled=enabled,modifier=Modifier.fillMaxWidth().menuAnchor())
         ExposedDropdownMenu(open,{open=false}){values.forEach{option->DropdownMenuItem({Text(moneyTypeLabel(option))},{set(option);open=false})}}
     }
 }
