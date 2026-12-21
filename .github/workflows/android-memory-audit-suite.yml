@@ -1,9 +1,7 @@
 name: Android 16 Memory Optimisation Benchmark
 
 on:
-  push:
-    branches:
-      - perf/android-memory-optimisation
+  workflow_dispatch:
 
 permissions:
   contents: read
