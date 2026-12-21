@@ -6,6 +6,8 @@ on:
       - ".github/workflows/android-rendering-validation.yml"
       - "android/app/src/androidTest/**"
       - "android/app/src/main/java/com/salespunch360/mobile/ui/LoginScreen.kt"
+      - "android/app/src/main/java/com/salespunch360/mobile/data/ApiClient.kt"
+      - "android/app/src/main/java/com/salespunch360/mobile/data/FollowUpMutationClient.kt"
       - "android/app/build.gradle.kts"
   workflow_dispatch:
 
