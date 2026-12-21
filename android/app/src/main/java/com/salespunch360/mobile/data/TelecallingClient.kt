@@ -19,7 +19,7 @@ data class CallbackPage(val items:List<CallbackQueueItem> = emptyList(),val page
 
 class TelecallingClient(private val session: SecureSession) {
     companion object {
-        private val http = OkHttpClient.Builder().connectTimeout(15, TimeUnit.SECONDS).readTimeout(20, TimeUnit.SECONDS).writeTimeout(20, TimeUnit.SECONDS).retryOnConnectionFailure(true).build()
+        private val http = OkHttpClient.Builder().addInterceptor { chain -> ApiClient.testInterceptor?.intercept(chain) ?: chain.proceed(chain.request()) }.connectTimeout(15, TimeUnit.SECONDS).readTimeout(20, TimeUnit.SECONDS).writeTimeout(20, TimeUnit.SECONDS).retryOnConnectionFailure(true).build()
     }
     private val json = Json { ignoreUnknownKeys = true }
     private val media = "application/json".toMediaType()

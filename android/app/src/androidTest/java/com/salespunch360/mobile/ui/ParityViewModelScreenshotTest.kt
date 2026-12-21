@@ -156,11 +156,11 @@ class ParityViewModelScreenshotTest {
 
     // Batch 8: Money (Bank, Cash, Owners, Loans, Cheques)
     @Test fun captureMoneyBank() = renderAndCapture("b8_vm_money_bank") {
-        MoneyScreen(initialMode = "accounts", padding = PaddingValues(0.dp))
+        MoneyScreen(initialMode = "bank-accounts", padding = PaddingValues(0.dp))
     }
 
     @Test fun captureMoneyCash() = renderAndCapture("b8_vm_money_cash") {
-        MoneyScreen(initialMode = "cash", padding = PaddingValues(0.dp))
+        MoneyScreen(initialMode = "cash-in-hand", padding = PaddingValues(0.dp))
     }
 
     @Test fun captureMoneyOwners() = renderAndCapture("b8_vm_money_owners") {

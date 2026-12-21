@@ -68,8 +68,11 @@ object ParityFakeApi {
         path == "api/v1/mobile/leads" -> leadsArrayJson()
         path == "api/v1/mobile/follow-ups" && query.contains("view=telecallers") -> telecallersJson()
         path == "api/v1/mobile/follow-ups" -> followUpsJson()
-        path == "api/v1/mobile/telecalling/queue" -> telecallingQueueJson()
-        path == "api/v1/mobile/telecalling" -> telecallingContextJson()
+        path == "api/v1/mobile/telecalling" && query.contains("view=queue") -> """[]"""
+        path == "api/v1/mobile/telecalling" && query.contains("view=callbacks") -> """{"items":[],"page":1,"hasMore":false}"""
+        path == "api/v1/mobile/telecalling" && query.contains("view=sales-actions") -> """[]"""
+        path == "api/v1/mobile/telecalling" && query.contains("view=history") -> """[]"""
+        path == "api/v1/mobile/telecalling" -> """{}"""
         path == "api/v1/mobile/reports/employees" -> reportEmployeesJson()
         path == "api/v1/mobile/reports" -> reportJson(query)
         path == "api/v1/mobile/targets" && query.contains("view=monthly") -> monthlyTargetsJson()
@@ -97,7 +100,7 @@ object ParityFakeApi {
         path == "api/v1/mobile/account/inventory/stock" -> stockArrayJson()
         path.startsWith("api/v1/mobile/account/inventory/") -> """[]"""
         path.startsWith("api/v1/mobile/account/master-data/") && query.contains("view=options") -> masterOptionsJson()
-        path.startsWith("api/v1/mobile/account/master-data/") -> masterListJson()
+        path.startsWith("api/v1/mobile/account/master-data/") -> masterListJson(path, query)
         path == "api/v1/mobile/account/money/cheques/options" -> chequeOptionsJson()
         path == "api/v1/mobile/account/money/cheques" -> chequesPageJson()
         path == "api/v1/mobile/account/money/loans/overview" -> loansOverviewJson()
@@ -148,10 +151,10 @@ object ParityFakeApi {
 
     private fun attendanceOverviewJson() = """{
       "employees":[
-        {"id":"e1","name":"Sridhara K","role":"SALES","status":"CHECKED_IN","checkInAt":"2026-12-21T03:30:00Z","workingMinutes":185,"branchName":"Main Branch"},
-        {"id":"e2","name":"Sushmitha R","role":"SALES","status":"CHECKED_IN","checkInAt":"2026-12-21T03:45:00Z","workingMinutes":170,"branchName":"Main Branch"},
-        {"id":"e3","name":"Dungi P","role":"SALES","designation":"Telecaller","status":"CHECKED_IN","checkInAt":"2026-12-21T04:00:00Z","workingMinutes":155,"branchName":"Main Branch"},
-        {"id":"e4","name":"Ravi Sharma","role":"MANAGER","status":"NOT_CHECKED_IN","workingMinutes":0,"branchName":"North Branch"}
+        {"id":"e1","name":"Sridhara K","salesRole":"SALES","isActive":true,"working":true,"startedAt":"2026-12-21T03:30:00Z","gpsPointCount":48},
+        {"id":"e2","name":"Sushmitha R","salesRole":"SALES","isActive":true,"working":true,"startedAt":"2026-12-21T03:45:00Z","gpsPointCount":32},
+        {"id":"e3","name":"Dungi P","salesRole":"SALES","isActive":true,"working":true,"startedAt":"2026-12-21T04:00:00Z","gpsPointCount":0},
+        {"id":"e4","name":"Ravi Sharma","salesRole":"MANAGER","isActive":true,"working":false,"gpsPointCount":0}
       ]
     }"""
 
@@ -198,19 +201,16 @@ object ParityFakeApi {
 
     private fun leadsPageJson() = """{"leads":${leadsArrayJson()},"page":1,"hasMore":false}"""
 
-    private fun telecallersJson() = """[{"id":"e3","name":"Dungi P","email":"dungi@example.invalid"}]"""
+    private fun telecallersJson() = """[{"id":"e3","name":"Dungi P"}]"""
 
     private fun followUpsJson() = """{
-      "page":1,"hasMore":false,"status":"PENDING",
+      "page":1,"hasMore":false,"status":"DUE_TODAY",
       "tasks":[
         {"id":"f1","status":"PENDING","dueDate":"2026-12-21","notes":"Share updated price list","leadId":"l1","leadTitle":"Demo Design Studio – Bulk Order","subjectName":"Demo Design Studio","assignedUserId":"e3","assignedUserName":"Dungi P","canCancel":true,"canStartCheckIn":true},
         {"id":"f2","status":"PENDING","dueDate":"2026-12-22","notes":"Confirm delivery schedule","leadId":"l2","leadTitle":"Sunrise Hardware Annual Supply","subjectName":"Sunrise Hardware","assignedUserId":"e1","assignedUserName":"Sridhara K","canCancel":true,"canStartCheckIn":false}
       ],
-      "employees":[{"id":"e1","name":"Sridhara K","role":"SALES"},{"id":"e3","name":"Dungi P","role":"SALES"}]
+      "employees":[{"id":"e1","name":"Sridhara K","salesRole":"SALES"},{"id":"e3","name":"Dungi P","salesRole":"SALES"}]
     }"""
-
-    private fun telecallingContextJson() = """{"enabled":true,"pendingCount":2,"overdueCount":1,"completedToday":5}"""
-    private fun telecallingQueueJson() = """{"items":[],"page":1,"hasMore":false}"""
 
     private fun reportEmployeesJson() = """{"employees":[{"id":"e1","name":"Sridhara K"},{"id":"e2","name":"Sushmitha R"},{"id":"e3","name":"Dungi P"}]}"""
 
@@ -235,10 +235,23 @@ object ParityFakeApi {
         }"""
     }
 
-    private fun targetsJson() = """{"targets":[],"employees":[{"id":"e1","name":"Sridhara K"}]}"""
+    private fun targetsJson() = """{"targets":[],"options":[]}"""
     private fun monthlyTargetsJson() = """{"month":"2026-12","rows":[{"employeeId":"e1","employeeName":"Sridhara K","targetVisits":40,"actualVisits":28,"targetLeads":15,"actualLeads":11}],"canEdit":true}"""
-    private fun companyJson() = """{"company":{"id":"c1","name":"SalesPunch360 Sales Demo","productEdition":"$edition"},"operations":{},"geofence":{},"travel":{}}"""
-    private fun billingJson() = """{"planName":"SalesPunch360 Plus","status":"ACTIVE","orders":[],"page":1,"hasMore":false}"""
+    private fun companyJson() = """{
+      "company":{"id":"c1","name":"SalesPunch360 Sales Demo","timezone":"Asia/Kolkata","currencyCode":"INR"},
+      "entitlement":{"state":"ACTIVE","operationalWritesAllowed":true},
+      "prices":[],
+      "paymentProvider":"CASHFREE",
+      "paymentMessage":"Subscription active."
+    }"""
+    private fun billingJson() = """{
+      "hasSales":true,"hasAccount":true,"isPlus":true,
+      "teamStructure":"MANAGER_LED",
+      "prices":[],
+      "orders":[],
+      "onlinePaymentAvailable":true,
+      "orderPage":1,"orderTotalPages":1,"hasMoreOrders":false,"firstPurchase":false
+    }"""
 
     private fun accountBootstrapJson() = """{
       "user":{"id":"demo-user-1","name":"Account Admin","role":"ACCOUNT_ADMIN"},
@@ -271,12 +284,13 @@ object ParityFakeApi {
         {"id":"p3","name":"Sri Lakshmi Enterprises","lastActivity":"2026-12-10","balance":"4800.50"}
       ],
       "transactions":[
-        {"id":"t1","type":"SALES_INVOICE","number":"INV-000104","partyName":"Apex Trading Co.","date":"2026-12-18","total":"24800.00","status":"POSTED"},
-        {"id":"t2","type":"PURCHASE_BILL","number":"PUR-000042","partyName":"Metro Supplies Pvt Ltd","date":"2026-12-16","total":"18500.00","status":"POSTED"}
+        {"id":"t1","type":"SALES_INVOICE","documentNumber":"INV-000104","partyName":"Apex Trading Co.","issueDate":"2026-12-18","grandTotal":"24800.00","status":"POSTED"},
+        {"id":"t2","type":"PURCHASE_BILL","documentNumber":"PUR-000042","partyName":"Metro Supplies Pvt Ltd","issueDate":"2026-12-16","grandTotal":"18500.00","status":"POSTED"}
       ]
     }"""
 
     private fun salesOptionsJson() = """{
+      "allowedDocumentTypes":["SALES_INVOICE","CREDIT_NOTE","SALES_ORDER","PROFORMA_INVOICE","DELIVERY_CHALLAN"],
       "branches":[{"id":"b1","name":"Main Branch"}],
       "customers":[{"id":"p1","name":"Apex Trading Co.","phone":"9876543210","state":"Karnataka"}],
       "products":[{"id":"pr1","name":"LED Flood Light 100W","sku":"LED-100","salePrice":"1250.00","gstRate":"18","unit":"PCS"}],
@@ -285,13 +299,14 @@ object ParityFakeApi {
     }"""
 
     private fun salesArrayJson() = """[
-      {"id":"s1","type":"SALES_INVOICE","number":"INV-000104","partyName":"Apex Trading Co.","date":"2026-12-18","total":"24800.00","balanceDue":"12450.00","status":"POSTED"},
-      {"id":"s2","type":"SALES_INVOICE","number":"INV-000103","partyName":"Sri Lakshmi Enterprises","date":"2026-12-15","total":"14200.00","balanceDue":"0.00","status":"POSTED"}
+      {"id":"s1","type":"SALES_INVOICE","documentNumber":"INV-000104","partyName":"Apex Trading Co.","issueDate":"2026-12-18","grandTotal":"24800.00","outstanding":"12450.00","paymentStatus":"PARTIAL","status":"POSTED"},
+      {"id":"s2","type":"SALES_INVOICE","documentNumber":"INV-000103","partyName":"Sri Lakshmi Enterprises","issueDate":"2026-12-15","grandTotal":"14200.00","outstanding":"0.00","paymentStatus":"PAID","status":"POSTED"}
     ]"""
 
     private fun salesPageJson() = """{"items":${salesArrayJson()},"rows":${salesArrayJson()},"nextCursor":null}"""
 
     private fun purchaseOptionsJson() = """{
+      "allowedDocumentTypes":["PURCHASE_BILL","PURCHASE_ORDER","DEBIT_NOTE"],
       "branches":[{"id":"b1","name":"Main Branch"}],
       "vendors":[{"id":"v1","name":"Metro Supplies Pvt Ltd","phone":"9876543211","state":"Karnataka"}],
       "products":[{"id":"pr1","name":"LED Flood Light 100W","sku":"LED-100","purchasePrice":"820.00","gstRate":"18","unit":"PCS"}],
@@ -299,7 +314,7 @@ object ParityFakeApi {
     }"""
 
     private fun purchasesArrayJson() = """[
-      {"id":"pu1","type":"PURCHASE_BILL","number":"PUR-000042","partyName":"Metro Supplies Pvt Ltd","date":"2026-12-16","total":"18500.00","balanceDue":"8500.00","status":"POSTED"}
+      {"id":"pu1","type":"PURCHASE_BILL","documentNumber":"PUR-000042","partyName":"Metro Supplies Pvt Ltd","issueDate":"2026-12-16","grandTotal":"18500.00","outstanding":"8500.00","paymentStatus":"PARTIAL","status":"POSTED"}
     ]"""
 
     private fun purchasesPageJson() = """{"items":${purchasesArrayJson()},"rows":${purchasesArrayJson()},"nextCursor":null}"""
@@ -346,29 +361,49 @@ object ParityFakeApi {
     }"""
 
     private fun stockArrayJson() = """[
-      {"id":"pr1","name":"LED Flood Light 100W","sku":"LED-100","warehouseName":"Main Warehouse","quantity":"48","unit":"PCS","reorderLevel":"10"},
-      {"id":"pr2","name":"Copper Cable 2.5mm","sku":"CAB-25","warehouseName":"Main Warehouse","quantity":"2","unit":"COIL","reorderLevel":"5"}
+      {"id":"pr1","productId":"pr1","productName":"LED Flood Light 100W","name":"LED Flood Light 100W","sku":"LED-100","warehouseName":"Main Warehouse","quantity":"48","onHand":"48","unit":"PCS","reorderLevel":"10"},
+      {"id":"pr2","productId":"pr2","productName":"Copper Cable 2.5mm","name":"Copper Cable 2.5mm","sku":"CAB-25","warehouseName":"Main Warehouse","quantity":"2","onHand":"2","unit":"COIL","reorderLevel":"5"}
     ]"""
 
     private fun lowStockArrayJson() = """[
-      {"id":"pr2","name":"Copper Cable 2.5mm","sku":"CAB-25","warehouseName":"Main Warehouse","quantity":"2","unit":"COIL","reorderLevel":"5"}
+      {"id":"pr2","productId":"pr2","productName":"Copper Cable 2.5mm","name":"Copper Cable 2.5mm","sku":"CAB-25","warehouseName":"Main Warehouse","quantity":"2","onHand":"2","unit":"COIL","reorderLevel":"5"}
     ]"""
 
     private fun masterOptionsJson() = """{"branches":[{"id":"b1","name":"Main Branch"}],"states":["Karnataka","Maharashtra","Tamil Nadu"]}"""
 
-    private fun masterListJson() = """[
-      {"id":"p1","name":"Apex Trading Co.","phone":"9876543210","isActive":true,"balance":"12450.00"},
-      {"id":"p2","name":"Metro Supplies Pvt Ltd","phone":"9876543211","isActive":true,"balance":"0.00"}
-    ]"""
+    private fun masterListJson(path: String, query: String): String {
+        if (query.contains("offset=") && !query.contains("offset=0")) return """[]"""
+        return when {
+            path.endsWith("/items") -> """[
+              {"id":"it1","name":"LED Flood Light 100W","sku":"LED-100","isActive":true,"salePrice":"1250.00"},
+              {"id":"it2","name":"Copper Cable 2.5mm","sku":"CAB-25","isActive":true,"salePrice":"2700.00"}
+            ]"""
+            path.endsWith("/services") -> """[
+              {"id":"sv1","name":"Site Installation","isActive":true,"sellingRate":"3500.00"}
+            ]"""
+            path.endsWith("/categories") -> """[
+              {"id":"ct1","name":"Lighting","isActive":true}
+            ]"""
+            else -> """[
+              {"id":"p1","name":"Apex Trading Co.","phone":"9876543210","isActive":true,"balance":"12450.00"},
+              {"id":"p2","name":"Metro Supplies Pvt Ltd","phone":"9876543211","isActive":true,"balance":"0.00"}
+            ]"""
+        }
+    }
 
     private fun moneyContextJson() = """{
-      "capabilities":{"postMoneyEntries":true},
+      "capabilities":{"postMoneyEntries":true,"postOwnerTransactions":true,"manageOwners":true,"manageLoans":true},
+      "dashboard":{
+        "accounts":[
+          {"id":"a1","name":"HDFC Bank","branchId":"b1","type":"BANK","balance":"312500.00","isActive":true,"accountNumber":"XXXX4821"},
+          {"id":"a2","name":"Cash In-Hand","branchId":"b1","type":"CASH","balance":"45000.00","isActive":true}
+        ]
+      },
       "branches":[{"id":"b1","name":"Main Branch"}],
-      "accounts":[
-        {"id":"a1","name":"HDFC Bank","branchId":"b1","type":"BANK","balance":"312500.00","isActive":true,"accountNumber":"XXXX4821"},
-        {"id":"a2","name":"Cash In-Hand","branchId":"b1","type":"CASH","balance":"45000.00","isActive":true}
-      ],
       "owners":[{"id":"o1","name":"Partner A","investedCapital":"1500000.00","isActive":true}],
+      "ownerTransactions":[
+        {"id":"ot1","ownerFinancialAccountId":"o1","type":"CAPITAL_CONTRIBUTION","amount":"1500000.00","transactionDate":"2026-04-01","description":"Initial partner capital"}
+      ],
       "loans":[{"id":"ln1","lenderName":"ICICI Business Loan","principal":"500000.00","outstanding":"320000.00","branchId":"b1","status":"ACTIVE"}],
       "transfers":[]
     }"""
@@ -379,7 +414,7 @@ object ParityFakeApi {
       "rows":[
         {"id":"ch1","chequeNumber":"482910","direction":"RECEIVED","status":"RECEIVED","partyName":"Apex Trading Co.","amount":"12450.00","chequeDate":"2026-12-22","bankName":"HDFC Bank"}
       ],
-      "hasMore":false,"offset":0,"counts":{"open":1,"closed":0,"all":1}
+      "total":1,"canClose":true,"canCorrect":true,"hasMore":false,"offset":0,"counts":{"open":1,"closed":0,"all":1}
     }"""
 
     private fun loansOverviewJson() = """{
@@ -395,7 +430,7 @@ object ParityFakeApi {
 
     private fun projectOptionsJson() = """{"branches":[{"id":"b1","name":"Main Branch"}],"customers":[{"id":"p1","name":"Apex Trading Co."}]}"""
     private fun projectsJson() = """{"rows":[{"id":"pj1","name":"Warehouse Solar Retrofit","customerName":"Apex Trading Co.","status":"ACTIVE","budget":"250000.00","spent":"110000.00"}],"page":1,"hasMore":false}"""
-    private fun accountReportOptionsJson() = """{"branches":[{"id":"b1","name":"Main Branch"}],"favourites":["profit-loss","sale-register"]}"""
+    private fun accountReportOptionsJson() = """{"branches":[{"id":"b1","name":"Main Branch"}],"favourites":["profit-loss","sale-register"],"reports":[{"key":"profit-loss","label":"Profit & Loss","group":"Financial"},{"key":"sale-register","label":"Sale Register","group":"Transaction"},{"key":"gst-summary","label":"GST Summary","group":"GST"}]}"""
     private fun accountReportJson() = """{"title":"Profit & Loss","rows":[{"label":"Sales Revenue","amount":"284000.00"},{"label":"Operating Expenses","amount":"54200.00"},{"label":"Net Profit","amount":"229800.00"}],"summary":{"revenue":"284000.00","expenses":"54200.00","profit":"229800.00"}}"""
     private fun journalHistoryJson() = """{"rows":[],"page":1,"hasMore":false,"total":0}"""
     private fun accountingOverviewJson() = """{"financialYears":[{"id":"fy1","name":"FY 2026-27","isClosed":false}],"openPeriodLocks":0}"""

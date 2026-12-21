@@ -41,7 +41,31 @@ internal fun RegistrationPhoneOtp(
     val proofCallback by rememberUpdatedState(onProof)
     var active by remember { mutableStateOf(true) }
     DisposableEffect(Unit) { onDispose { active = false } }
-    fun fail() { busy = false; message = "Verification failed. Please try again." }
+    fun fail(error: Throwable? = null) {
+        busy = false
+        val code = (error as? com.google.firebase.auth.FirebaseAuthException)?.errorCode
+            ?: error?.let { it::class.simpleName }
+            ?: "UNKNOWN"
+        android.util.Log.w("FirebasePhoneOtp", "OTP failed: code=$code")
+        message = when (error) {
+            is com.google.firebase.FirebaseNetworkException -> "Network error. Check your connection and try again."
+            is com.google.firebase.FirebaseTooManyRequestsException -> "Too many SMS attempts. Wait a few minutes and try again."
+            is com.google.firebase.auth.FirebaseAuthInvalidCredentialsException -> when (code) {
+                "ERROR_INVALID_VERIFICATION_CODE" -> "Invalid OTP code. Please check and try again."
+                "ERROR_INVALID_PHONE_NUMBER" -> "Enter a valid mobile number with country code."
+                "ERROR_SESSION_EXPIRED" -> "OTP expired. Tap Resend OTP to request a new code."
+                else -> "Verification failed ($code). Please try again."
+            }
+            is com.google.firebase.auth.FirebaseAuthException -> when (code) {
+                "ERROR_APP_NOT_AUTHORIZED" -> "This app build is not authorized for Firebase Phone Auth ($code)."
+                "ERROR_CAPTCHA_CHECK_FAILED", "ERROR_MISSING_CLIENT_IDENTIFIER" -> "App verification failed ($code). Please update Google Play services and retry."
+                "ERROR_QUOTA_EXCEEDED" -> "SMS quota exceeded ($code). Try again later."
+                "ERROR_OPERATION_NOT_ALLOWED" -> "Phone sign-in is disabled in Firebase ($code)."
+                else -> "Verification failed ($code). Please try again."
+            }
+            else -> "Verification failed ($code). Please try again."
+        }
+    }
     fun confirm(credential: com.google.firebase.auth.PhoneAuthCredential) {
         val requested = phone
         busy = true
@@ -50,8 +74,8 @@ internal fun RegistrationPhoneOtp(
                 if (active && currentPhone == requested) {
                     busy = false; verified = true; message = null; proofCallback(token)
                 }
-            }, { if (active && currentPhone == requested) fail() })
-        }.onFailure { fail() }
+            }, { error -> if (active && currentPhone == requested) fail(error) })
+        }.onFailure { error -> fail(error) }
     }
     OutlinedTextField(phone, { onProof(null); onPhoneChange(it) }, Modifier.fillMaxWidth(),
         label = { Text("Mobile number with country code") }, singleLine = true,
@@ -70,8 +94,8 @@ internal fun RegistrationPhoneOtp(
                                 verificationId = id; resend = token; busy = false
                             } },
                             { credential -> if (active && currentPhone == requested && !verified) confirm(credential) },
-                            { if (active && currentPhone == requested) fail() })
-                    }.onFailure { fail() }
+                            { error -> if (active && currentPhone == requested) fail(error) })
+                    }.onFailure { error -> fail(error) }
                 }
             }, { error -> if (active && currentPhone == requested) { busy = false; message = error } })
         }, enabled = enabled && !busy && activity != null && Regex("^\\+[1-9]\\d{1,14}$").matches(phone)) {
