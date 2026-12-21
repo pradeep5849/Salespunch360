@@ -100,7 +100,7 @@ object ParityFakeApi {
         path == "api/v1/mobile/account/inventory/stock" -> stockArrayJson()
         path.startsWith("api/v1/mobile/account/inventory/") -> """[]"""
         path.startsWith("api/v1/mobile/account/master-data/") && query.contains("view=options") -> masterOptionsJson()
-        path.startsWith("api/v1/mobile/account/master-data/") -> masterListJson(query)
+        path.startsWith("api/v1/mobile/account/master-data/") -> masterListJson(path, query)
         path == "api/v1/mobile/account/money/cheques/options" -> chequeOptionsJson()
         path == "api/v1/mobile/account/money/cheques" -> chequesPageJson()
         path == "api/v1/mobile/account/money/loans/overview" -> loansOverviewJson()
@@ -371,12 +371,25 @@ object ParityFakeApi {
 
     private fun masterOptionsJson() = """{"branches":[{"id":"b1","name":"Main Branch"}],"states":["Karnataka","Maharashtra","Tamil Nadu"]}"""
 
-    private fun masterListJson(query: String): String =
-        if (query.contains("offset=") && !query.contains("offset=0")) """[]"""
-        else """[
-      {"id":"p1","name":"Apex Trading Co.","phone":"9876543210","isActive":true,"balance":"12450.00"},
-      {"id":"p2","name":"Metro Supplies Pvt Ltd","phone":"9876543211","isActive":true,"balance":"0.00"}
-    ]"""
+    private fun masterListJson(path: String, query: String): String {
+        if (query.contains("offset=") && !query.contains("offset=0")) return """[]"""
+        return when {
+            path.endsWith("/items") -> """[
+              {"id":"it1","name":"LED Flood Light 100W","sku":"LED-100","isActive":true,"salePrice":"1250.00"},
+              {"id":"it2","name":"Copper Cable 2.5mm","sku":"CAB-25","isActive":true,"salePrice":"2700.00"}
+            ]"""
+            path.endsWith("/services") -> """[
+              {"id":"sv1","name":"Site Installation","isActive":true,"sellingRate":"3500.00"}
+            ]"""
+            path.endsWith("/categories") -> """[
+              {"id":"ct1","name":"Lighting","isActive":true}
+            ]"""
+            else -> """[
+              {"id":"p1","name":"Apex Trading Co.","phone":"9876543210","isActive":true,"balance":"12450.00"},
+              {"id":"p2","name":"Metro Supplies Pvt Ltd","phone":"9876543211","isActive":true,"balance":"0.00"}
+            ]"""
+        }
+    }
 
     private fun moneyContextJson() = """{
       "capabilities":{"postMoneyEntries":true,"postOwnerTransactions":true,"manageOwners":true,"manageLoans":true},

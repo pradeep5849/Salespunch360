@@ -66,7 +66,17 @@ fun AccountSalesScreen(initialType: String?, padding: PaddingValues, navigate:(S
                             Column(Modifier.weight(1f)){Text(row.party,fontWeight=FontWeight.SemiBold);Text(if(isSale)paymentLabel else row.type.replace('_',' '),style=MaterialTheme.typography.labelSmall,color=if(row.paymentStatus=="PAID")MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant)}
                             Column{Text("#${row.number}",fontWeight=FontWeight.Medium,style=MaterialTheme.typography.bodySmall);Text(accountDate(row.date),style=MaterialTheme.typography.labelSmall)}
                         }
-                        Row(Modifier.fillMaxWidth().padding(horizontal=14.dp,vertical=8.dp)){Column(Modifier.weight(1f)){Text("Total",style=MaterialTheme.typography.labelSmall);Text(accountMoney(row.total),fontWeight=FontWeight.SemiBold)};if(row.type=="SALES_INVOICE"&&row.status=="POSTED"){Column(Modifier.weight(1f)){Text("Balance",style=MaterialTheme.typography.labelSmall);Text(accountMoney(row.balance.ifBlank{"0"}),fontWeight=FontWeight.SemiBold)}};IconButton(onClick={printTarget=row}){Icon(Icons.Default.Print,"Print")};IconButton(onClick={printTarget=row}){Icon(Icons.Default.Share,"Share")};IconButton(onClick={vm.open(row.id)}){Icon(Icons.Default.MoreVert,"More")}}
+                        Column(Modifier.fillMaxWidth().padding(horizontal=14.dp,vertical=8.dp),verticalArrangement=Arrangement.spacedBy(4.dp)){
+                            Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(16.dp)){
+                                Column(Modifier.weight(1f)){Text("Total",style=MaterialTheme.typography.labelSmall);Text(accountMoney(row.total),fontWeight=FontWeight.SemiBold,maxLines=1)}
+                                if(row.type=="SALES_INVOICE"&&row.status=="POSTED"){Column(Modifier.weight(1f)){Text("Balance",style=MaterialTheme.typography.labelSmall);Text(accountMoney(row.balance.ifBlank{"0"}),fontWeight=FontWeight.SemiBold,maxLines=1)}}
+                            }
+                            Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.End){
+                                IconButton(onClick={printTarget=row}){Icon(Icons.Default.Print,"Print")}
+                                IconButton(onClick={printTarget=row}){Icon(Icons.Default.Share,"Share")}
+                                IconButton(onClick={vm.open(row.id)}){Icon(Icons.Default.MoreVert,"More")}
+                            }
+                        }
                     }
                 }
             }
