@@ -64,11 +64,20 @@ jobs:
             fi
             ./gradlew --info --refresh-dependencies "${gradle_args[@]}"
           fi
+      - name: Pull rendered parity screenshots
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/parity-screenshots"
+          "$ANDROID_HOME/platform-tools/adb" -s emulator-5554 pull /sdcard/Android/data/com.salespunch360.mobile/files/parity-screenshots/. "$GITHUB_WORKSPACE/parity-screenshots/" || true
+          ls -la "$GITHUB_WORKSPACE/parity-screenshots" || true
       - name: Retain instrumentation results
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: android-rendering-results
-          path: android/app/build/outputs/androidTest-results/
+          path: |
+            android/app/build/outputs/androidTest-results/
+            parity-screenshots/
           if-no-files-found: ignore
           retention-days: 7
