@@ -49,7 +49,7 @@ fun DateField(label:String,value:String,onValue:(String)->Unit,modifier:Modifier
    confirmButton={TextButton({state.selectedDateMillis?.let{onValue(Instant.ofEpochMilli(it).atZone(ZoneOffset.UTC).toLocalDate().toString())};open=false}){Text("Select")}},
    dismissButton={TextButton({open=false}){Text("Cancel")}},
   ){
-   DatePicker(state=state,showModeToggle=false)
+   DatePicker(state=state,showModeToggle=true)
   }
  }
 }
