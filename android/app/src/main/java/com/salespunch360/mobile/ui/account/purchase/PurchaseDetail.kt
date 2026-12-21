@@ -16,7 +16,7 @@ import com.salespunch360.mobile.account.array
 import com.salespunch360.mobile.account.str
 import kotlinx.serialization.json.*
 @Composable fun PurchaseDetail(d:JsonObject,saving:Boolean,onClose:()->Unit,onPost:(String)->Unit,navigate:(String)->Unit={},canDuplicate:Boolean=false,onDuplicate:()->Unit={},canCorrect:Boolean=false,onCorrect:()->Unit={}){
- Dialog(onDismissRequest=onClose,properties=DialogProperties(usePlatformDefaultWidth=false)){
+ Dialog(onDismissRequest=onClose,properties=com.salespunch360.mobile.ui.components.safeFullScreenDialogProperties()){
   Surface(Modifier.fillMaxSize()){
    LazyColumn(Modifier.fillMaxSize(),contentPadding=PaddingValues(20.dp),verticalArrangement=Arrangement.spacedBy(12.dp)){
     item{Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween){Text(d.str("documentNumber"),style=MaterialTheme.typography.titleLarge);TextButton(onClose){Text("Close")}};Text("${d.str("type").replace('_',' ')} · ${d.str("status")}",fontWeight=FontWeight.Bold);Text(d.str("partyName"));Text((d["branch"] as? JsonObject)?.str("name").orEmpty());Text("Date: ${accountDate(d.str("issueDate"))}")}

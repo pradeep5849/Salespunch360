@@ -28,7 +28,7 @@ fun QuotationThemeScreen(state:QuotationState,vm:QuotationViewModel){
  val themes=data.array("themes")
  val selected=themes.indexOfFirst{it.str("id")==state.selectedTheme}.coerceAtLeast(0)
  fun move(offset:Int){if(themes.isNotEmpty())vm.chooseTheme(themes[(selected+offset+themes.size)%themes.size].str("id"))}
- Dialog(onDismissRequest={if(!state.saving)vm.cancelTheme()},properties=DialogProperties(usePlatformDefaultWidth=false)){
+ Dialog(onDismissRequest={if(!state.saving)vm.cancelTheme()},properties=com.salespunch360.mobile.ui.components.safeFullScreenDialogProperties()){
   Surface(Modifier.fillMaxSize()){
    Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)){
     Row(Modifier.fillMaxWidth().background(Color(0xFFE4F3FF)).padding(12.dp),verticalAlignment=Alignment.CenterVertically){

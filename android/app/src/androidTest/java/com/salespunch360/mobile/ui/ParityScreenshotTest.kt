@@ -308,4 +308,33 @@ class ParityScreenshotTest {
         }
         saveScreenshot("b8_money_accounts_editor")
     }
+
+    @Test
+    fun captureMoneyTransfersEditorScreen() {
+        val data = buildJsonObject {
+            putJsonArray("branches") {
+                add(buildJsonObject { put("id", "b1"); put("name", "Main Branch") })
+            }
+            putJsonArray("accounts") {
+                add(buildJsonObject { put("id", "a1"); put("name", "HDFC Bank"); put("branchId", "b1"); put("isActive", true); put("type", "BANK") })
+                add(buildJsonObject { put("id", "a2"); put("name", "Cash In-Hand"); put("branchId", "b1"); put("isActive", true); put("type", "CASH") })
+            }
+        }
+        compose.setContent {
+            AppTheme {
+                Box(Modifier.fillMaxSize().background(Color.White)) {
+                    MoneyEditor(
+                        kind = "transfers",
+                        data = data,
+                        selected = null,
+                        saving = false,
+                        error = null,
+                        close = {},
+                        save = { _, _ -> },
+                    )
+                }
+            }
+        }
+        saveScreenshot("b8_money_transfers_editor")
+    }
 }

@@ -66,7 +66,7 @@ fun QuotationPdfPreview(bytes:ByteArray,onClose:()->Unit,onShare:()->Unit,docume
  LaunchedEffect(bytes,number){
   page=renderQuotationPage(context,bytes,number)
  }
- Dialog(onDismissRequest=onClose,properties=DialogProperties(usePlatformDefaultWidth=false)){
+ Dialog(onDismissRequest=onClose,properties=com.salespunch360.mobile.ui.components.safeFullScreenDialogProperties()){
   Surface(Modifier.fillMaxSize()){
    Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing).padding(12.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
     Text(previewLabel,style=MaterialTheme.typography.titleLarge)

@@ -34,7 +34,7 @@ fun PurchaseEditor(draft: PurchaseDraft, state: PurchaseState, vm: AccountPurcha
 
     Dialog(
         onDismissRequest = vm::closeDraft,
-        properties = DialogProperties(usePlatformDefaultWidth = false, dismissOnBackPress = true)
+        properties = com.salespunch360.mobile.ui.components.safeFullScreenDialogProperties(dismissOnBackPress = true)
     ) {
         Scaffold(
             modifier = Modifier.fillMaxSize(),

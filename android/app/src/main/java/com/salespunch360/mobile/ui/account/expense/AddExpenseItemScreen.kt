@@ -53,27 +53,27 @@ internal fun AddExpenseItemScreen(onClose: () -> Unit, onSave: (String) -> Unit)
         catch(_:Exception){error="Expense items could not be loaded. Try again."}
     }
     val focus = remember { FocusRequester() }
-    Dialog(onDismissRequest = {if(!saving)onClose()}, properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
+    Dialog(onDismissRequest = {if(!saving)onClose()}, properties = com.salespunch360.mobile.ui.components.safeFullScreenDialogProperties()) {
         Surface(Modifier.fillMaxSize()) {
             Column(Modifier.fillMaxSize().systemBarsPadding().imePadding()) {
-                Row(Modifier.fillMaxWidth().padding(16.dp)) {
+                Row(Modifier.fillMaxWidth().padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
                     IconButton(onClose,enabled=!saving) { Icon(Icons.Default.ArrowBack, "Back to expense") }
-                    Text("Add Expense Item", style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(top = 10.dp))
-                    OutlinedButton({picker.launch("image/*")},enabled=!saving){Text(photoName?:"Add item photo (optional)")}
-                    error?.let{Text(it,color=MaterialTheme.colorScheme.error)}
-                    if(matches.isNotEmpty())Text("Saved expense items")
-                    matches.forEach { item -> TextButton({onSave(item["name"]!!.jsonPrimitive.content)},enabled=!saving){Text(item["name"]!!.jsonPrimitive.content)} }
+                    Text("Add Expense Item", style = MaterialTheme.typography.titleLarge)
                 }
                 HorizontalDivider()
-                Column(Modifier.weight(1f).padding(16.dp).verticalScroll(rememberScrollState())) {
+                Column(Modifier.weight(1f).padding(16.dp).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     OutlinedTextField(
                         name, { if (it.length <= 240) name = it },
                         label = { Text("Item name *") }, singleLine = true, enabled=!saving,
                         modifier = Modifier.fillMaxWidth().focusRequester(focus),
                     )
+                    OutlinedButton({picker.launch("image/*")},enabled=!saving){Text(photoName?:"Add item photo (optional)")}
+                    error?.let{Text(it,color=MaterialTheme.colorScheme.error)}
+                    if(matches.isNotEmpty())Text("Saved expense items", style = MaterialTheme.typography.labelLarge)
+                    matches.forEach { item -> TextButton({onSave(item["name"]!!.jsonPrimitive.content)},enabled=!saving){Text(item["name"]!!.jsonPrimitive.content)} }
                 }
                 HorizontalDivider()
-                Row(Modifier.fillMaxWidth().padding(16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Row(Modifier.fillMaxWidth().navigationBarsPadding().imePadding().padding(16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     OutlinedButton(onClose, enabled=!saving, modifier = Modifier.weight(1f)) { Text("Cancel") }
                     Button({ if(!saving)scope.launch {
                         saving=true;error=null
