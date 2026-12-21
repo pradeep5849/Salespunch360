@@ -1,0 +1,202 @@
+package com.salespunch360.mobile.ui
+
+import android.content.ContentValues
+import android.graphics.Bitmap
+import android.provider.MediaStore
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.test.captureToImage
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.unit.dp
+import androidx.test.platform.app.InstrumentationRegistry
+import com.salespunch360.mobile.data.MobileRole
+import com.salespunch360.mobile.ui.account.AccountMasterScreen
+import com.salespunch360.mobile.ui.account.expense.ExpenseOverviewScreen
+import com.salespunch360.mobile.ui.account.inventory.AccountItemsScreen
+import com.salespunch360.mobile.ui.account.inventory.InventoryScreen
+import com.salespunch360.mobile.ui.account.inventory.StockSummaryScreen
+import com.salespunch360.mobile.ui.account.money.ChequeScreen
+import com.salespunch360.mobile.ui.account.money.MoneyScreen
+import com.salespunch360.mobile.ui.account.project.ProjectScreen
+import com.salespunch360.mobile.ui.account.purchase.PurchaseScreen
+import com.salespunch360.mobile.ui.account.reports.AccountReportsScreen
+import com.salespunch360.mobile.ui.account.sales.AccountSalesScreen
+import org.junit.After
+import org.junit.Before
+import org.junit.Rule
+import org.junit.Test
+
+/**
+ * Renders real ViewModel-backed Android screens across Batches 2–9 using
+ * [ParityFakeApi] so every screenshot uses production Compose trees,
+ * production [AppTheme], and live JSON decoding without touching production.
+ */
+class ParityViewModelScreenshotTest {
+    @get:Rule
+    val compose = createComposeRule()
+
+    @Before
+    fun setUp() {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        ParityFakeApi.install(context, edition = "SALESPUNCH360_ACCOUNT", role = "ADMIN")
+    }
+
+    @After
+    fun tearDown() {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        ParityFakeApi.uninstall(context)
+    }
+
+    private fun renderAndCapture(
+        name: String,
+        edition: String = "SALESPUNCH360_ACCOUNT",
+        role: String = "ADMIN",
+        settleMs: Long = 900,
+        content: @Composable () -> Unit,
+    ) {
+        ParityFakeApi.edition = edition
+        ParityFakeApi.role = role
+        compose.setContent {
+            AppTheme {
+                CompositionLocalProvider(LocalBranchUiEnabled provides true) {
+                    Box(Modifier.fillMaxSize().background(Color.White)) {
+                        content()
+                    }
+                }
+            }
+        }
+        compose.waitForIdle()
+        Thread.sleep(settleMs)
+        compose.waitForIdle()
+        val instrumentation = InstrumentationRegistry.getInstrumentation()
+        val bitmap = instrumentation.uiAutomation.takeScreenshot()
+            ?: compose.onRoot().captureToImage().asAndroidBitmap()
+        val resolver = instrumentation.targetContext.contentResolver
+        val values = ContentValues().apply {
+            put(MediaStore.Downloads.DISPLAY_NAME, "$name.png")
+            put(MediaStore.Downloads.MIME_TYPE, "image/png")
+            put(MediaStore.Downloads.RELATIVE_PATH, "Download/parity-screenshots")
+        }
+        val uri = resolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values)
+        if (uri != null) {
+            resolver.openOutputStream(uri)?.use { out ->
+                bitmap.compress(Bitmap.CompressFormat.PNG, 100, out)
+            }
+        }
+    }
+
+    // Batch 3: Sales & Purchases
+    @Test fun captureSalesList() = renderAndCapture("b3_vm_sales_list") {
+        AccountSalesScreen(initialType = null, padding = PaddingValues(0.dp))
+    }
+
+    @Test fun capturePurchasesList() = renderAndCapture("b3_vm_purchases_list") {
+        PurchaseScreen(initialType = null, padding = PaddingValues(0.dp))
+    }
+
+    // Batch 4: Expenses Overview
+    @Test fun captureExpensesOverview() = renderAndCapture("b4_vm_expenses_overview") {
+        ExpenseOverviewScreen(padding = PaddingValues(0.dp), initialQuery = "", onNavigate = {})
+    }
+
+    // Batch 5: Inventory
+    @Test fun captureInventoryStock() = renderAndCapture("b5_vm_inventory_stock") {
+        InventoryScreen(initialMode = "stock", padding = PaddingValues(0.dp))
+    }
+
+    @Test fun captureStockSummary() = renderAndCapture("b5_vm_stock_summary") {
+        StockSummaryScreen(padding = PaddingValues(0.dp))
+    }
+
+    @Test fun captureItemsList() = renderAndCapture("b5_vm_items_list") {
+        AccountItemsScreen(padding = PaddingValues(0.dp), canSettings = true, navigate = {})
+    }
+
+    // Batch 6: Parties, Leads, Follow-Ups, Telecalling
+    @Test fun captureCustomersMaster() = renderAndCapture("b6_vm_customers_master") {
+        AccountMasterScreen(kind = "customers", contentPadding = PaddingValues(0.dp))
+    }
+
+    @Test fun captureLeads() = renderAndCapture("b6_vm_leads", edition = "SALESPUNCH360") {
+        LeadsScreen()
+    }
+
+    @Test fun captureFollowUps() = renderAndCapture("b6_vm_followups", edition = "SALESPUNCH360") {
+        FollowUpsScreen(startCheckIn = {}, viewLead = {})
+    }
+
+    @Test fun captureTelecalling() = renderAndCapture("b6_vm_telecalling", edition = "SALESPUNCH360") {
+        TelecallingScreen()
+    }
+
+    // Batch 7: Attendance, Employees, Branches, Customer Admin
+    @Test fun captureTeamAttendance() = renderAndCapture("b7_vm_team_attendance", edition = "SALESPUNCH360") {
+        TeamAttendanceScreen(role = MobileRole.ADMIN)
+    }
+
+    @Test fun captureEmployees() = renderAndCapture("b7_vm_employees", edition = "SALESPUNCH360") {
+        EmployeesScreen()
+    }
+
+    @Test fun captureBranches() = renderAndCapture("b7_vm_branches", edition = "SALESPUNCH360") {
+        BranchesScreen()
+    }
+
+    @Test fun captureCustomerAdmin() = renderAndCapture("b7_vm_customer_admin", edition = "SALESPUNCH360") {
+        CustomerAdminScreen()
+    }
+
+    // Batch 8: Money (Bank, Cash, Owners, Loans, Cheques)
+    @Test fun captureMoneyBank() = renderAndCapture("b8_vm_money_bank") {
+        MoneyScreen(initialMode = "accounts", padding = PaddingValues(0.dp))
+    }
+
+    @Test fun captureMoneyCash() = renderAndCapture("b8_vm_money_cash") {
+        MoneyScreen(initialMode = "cash", padding = PaddingValues(0.dp))
+    }
+
+    @Test fun captureMoneyOwners() = renderAndCapture("b8_vm_money_owners") {
+        MoneyScreen(initialMode = "owners", padding = PaddingValues(0.dp))
+    }
+
+    @Test fun captureMoneyLoans() = renderAndCapture("b8_vm_money_loans") {
+        MoneyScreen(initialMode = "loans", padding = PaddingValues(0.dp))
+    }
+
+    @Test fun captureCheques() = renderAndCapture("b8_vm_cheques") {
+        ChequeScreen(padding = PaddingValues(0.dp))
+    }
+
+    // Batch 9: Projects, Reports, Targets, Company Profile, Subscription
+    @Test fun captureProjects() = renderAndCapture("b9_vm_projects") {
+        ProjectScreen(padding = PaddingValues(0.dp))
+    }
+
+    @Test fun captureAccountReports() = renderAndCapture("b9_vm_account_reports") {
+        AccountReportsScreen(initial = null, padding = PaddingValues(0.dp))
+    }
+
+    @Test fun captureSalesReports() = renderAndCapture("b9_vm_sales_reports", edition = "SALESPUNCH360") {
+        SalesReportScreen(type = "check-ins")
+    }
+
+    @Test fun captureTargets() = renderAndCapture("b9_vm_targets", edition = "SALESPUNCH360") {
+        TargetsScreen(role = MobileRole.ADMIN)
+    }
+
+    @Test fun captureCompanyProfile() = renderAndCapture("b9_vm_company_profile", edition = "SALESPUNCH360") {
+        CompanyProfileScreen()
+    }
+
+    @Test fun captureSubscription() = renderAndCapture("b9_vm_subscription", edition = "SALESPUNCH360_PLUS") {
+        SubscriptionScreen()
+    }
+}

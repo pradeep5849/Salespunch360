@@ -11,7 +11,9 @@ import okhttp3.RequestBody.Companion.toRequestBody
 import org.json.JSONObject
 
 class FollowUpMutationClient(private val session: SecureSession) {
-    private val http = OkHttpClient()
+    private val http = OkHttpClient.Builder()
+        .addInterceptor { chain -> ApiClient.testInterceptor?.intercept(chain) ?: chain.proceed(chain.request()) }
+        .build()
     private val media = "application/json".toMediaType()
     private val json = Json { ignoreUnknownKeys = true }
 
