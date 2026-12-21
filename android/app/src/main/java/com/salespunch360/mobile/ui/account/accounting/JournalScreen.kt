@@ -8,7 +8,7 @@ import androidx.compose.foundation.clickable;import androidx.compose.foundation.
  val totalCredit=d.lines.fold(java.math.BigDecimal.ZERO){acc,l->acc+(l.credit.toBigDecimalOrNull()?:java.math.BigDecimal.ZERO)}
  val diff=totalDebit.subtract(totalCredit)
  val balanced=diff.signum()==0&&totalDebit.signum()>0
- androidx.compose.ui.window.Dialog(onDismissRequest={if(!saving)close()},properties=androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth=false,dismissOnBackPress=true)){
+ androidx.compose.ui.window.Dialog(onDismissRequest={if(!saving)close()},properties=com.salespunch360.mobile.ui.components.safeFullScreenDialogProperties(dismissOnBackPress=true)){
   Scaffold(
    modifier=Modifier.fillMaxSize(),
    topBar={TopAppBar(title={Text(if(d.opening)"Opening balance" else "Manual journal")},navigationIcon={TextButton(enabled=!saving,onClick=close){Text("Close")}})},

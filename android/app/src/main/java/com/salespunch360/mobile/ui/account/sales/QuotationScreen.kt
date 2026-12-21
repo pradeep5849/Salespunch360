@@ -135,7 +135,7 @@ private fun QuotationEditor(draft: QuotationDraft, state: QuotationState, vm: Qu
         val itemVm:AccountAddItemViewModel=viewModel(key="quotation-item-${draft.creationRequestKey}")
         val index=newItemLine!!
         LaunchedEffect(index){itemVm.beginCreate()}
-        Dialog(onDismissRequest={if(!itemVm.state.value.saving&&!state.itemReturnPending&&itemVm.state.value.createdItemId==null)newItemLine=null},properties=DialogProperties(usePlatformDefaultWidth=false)){
+        Dialog(onDismissRequest={if(!itemVm.state.value.saving&&!state.itemReturnPending&&itemVm.state.value.createdItemId==null)newItemLine=null},properties=com.salespunch360.mobile.ui.components.safeFullScreenDialogProperties()){
             Surface(Modifier.fillMaxSize()){AddItemScreen(back={if(!itemVm.state.value.saving)newItemLine=null},navigate=navigate,vm=itemVm,initialService=draft.lines[index].lineType=="SERVICE",returnPending=state.itemReturnPending,returnError=state.itemReturnError,onCreated={id,kind->vm.selectCreatedItem(index,id,kind){newItemLine=null}})}
         };return
     }
@@ -144,7 +144,7 @@ private fun QuotationEditor(draft: QuotationDraft, state: QuotationState, vm: Qu
     LaunchedEffect(draft.customerId,draft.branchId,state.canViewPartyBalance){vm.loadPartyBalance(draft.customerId,draft.branchId)}
     if(newPartyOpen){
         val partyVm:AccountMasterViewModel=viewModel(key="quotation-party-${draft.creationRequestKey}")
-        Dialog(onDismissRequest={if(!partyVm.state.value.saving)newPartyOpen=false},properties=DialogProperties(usePlatformDefaultWidth=false)){
+        Dialog(onDismissRequest={if(!partyVm.state.value.saving)newPartyOpen=false},properties=com.salespunch360.mobile.ui.components.safeFullScreenDialogProperties()){
             Surface(Modifier.fillMaxSize()){
                 AccountMasterScreen("customers",PaddingValues(0.dp),vm=partyVm,initialCreate=true,canCreate=state.canCreateParty,initialBranchId=draft.branchId,lockCreateBranch=true,cancelLabel="Return to estimate",onCancel={newPartyOpen=false},onCreatedRecord={party->vm.selectCreatedParty(party);partyQuery="";newPartyOpen=false})
             }
@@ -152,7 +152,7 @@ private fun QuotationEditor(draft: QuotationDraft, state: QuotationState, vm: Qu
         return
     }
     var termsExpanded by remember(draft.creationRequestKey){mutableStateOf(false)}
-    Dialog(onDismissRequest={if(!readingAttachment)vm.closeDraft()},properties=DialogProperties(usePlatformDefaultWidth=false)){
+    Dialog(onDismissRequest={if(!readingAttachment)vm.closeDraft()},properties=com.salespunch360.mobile.ui.components.safeFullScreenDialogProperties()){
         Surface(Modifier.fillMaxSize()){
             Column(Modifier.fillMaxSize().safeDrawingPadding().imePadding()){
                 Row(Modifier.fillMaxWidth().padding(horizontal=12.dp,vertical=8.dp),horizontalArrangement=Arrangement.spacedBy(8.dp)){

@@ -35,7 +35,7 @@ internal suspend fun readExpenseAttachment(context:android.content.Context,uri:U
  fun requestClose(){if(saving)return;if(dirty)confirmClose=true else onClose()}
  fun save(saveNew:Boolean){onSave(buildJsonObject{put("recordAsPaid",!existing.containsKey("id")&&type!="REIMBURSEMENT");put("branchId",branch);put("categoryId",category);put("type",type);put("projectId",project);put("moneyAccountId",account);put("transactionDate",date);put("taxableAmount",if(lines.isEmpty())amount else "0");put("billedItems",JsonArray(lines.map{l->buildJsonObject{put("name",l.name);put("quantity",l.quantity);put("rate",l.rate)}}));put("additionalCharges",charges);put("roundOffEnabled",round);put("taxRate",if(gst&&!income)tax else "0");put("cessRate",if(gst&&!income)cess else "0");put("taxMode",mode);put("taxCreditTreatment",credit);put("stateOfSupplyCode",supply);put("reference",reference);put("notes",notes)},saveNew)}
  val canSave = !saving&&dateValid&&branch.isNotBlank()&&category.isNotBlank()&&preview!=null&&(type=="REIMBURSEMENT"||account.isNotBlank())&&(type!="PROJECT_EXPENSE"||project.isNotBlank())
- androidx.compose.ui.window.Dialog(onDismissRequest={requestClose()},properties=androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth=false,decorFitsSystemWindows=false,dismissOnClickOutside=false)) {
+ androidx.compose.ui.window.Dialog(onDismissRequest={requestClose()},properties=com.salespunch360.mobile.ui.components.safeFullScreenDialogProperties(dismissOnClickOutside=false)) {
   Surface(Modifier.fillMaxSize()) {
    Column(Modifier.fillMaxSize().systemBarsPadding().imePadding()) {
     Row(Modifier.fillMaxWidth().padding(horizontal=12.dp,vertical=8.dp),verticalAlignment=Alignment.CenterVertically) {

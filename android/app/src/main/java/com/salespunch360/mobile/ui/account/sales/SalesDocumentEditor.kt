@@ -64,7 +64,7 @@ fun SalesDocumentEditor(
     }
     Dialog(
         onDismissRequest = { if (!saving) onClose() },
-        properties = DialogProperties(usePlatformDefaultWidth = false, dismissOnBackPress = true)
+        properties = com.salespunch360.mobile.ui.components.safeFullScreenDialogProperties(dismissOnBackPress = true)
     ) {
         Scaffold(
             modifier = Modifier.fillMaxSize(),
