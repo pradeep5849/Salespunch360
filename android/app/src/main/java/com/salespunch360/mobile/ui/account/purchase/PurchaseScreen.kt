@@ -57,7 +57,7 @@ fun PurchaseScreen(initialType: String?, padding: PaddingValues, initialProjectI
             items(state.rows, key = { it.id }) { row ->
                 ListItem(
                     headlineContent = { Text(row.number, fontWeight = FontWeight.Bold) },
-                    supportingContent = { Text("${row.party} · ${accountDate(row.date)} · ${row.type.replace('_', ' ')}") },
+                    supportingContent = { Text(listOf(row.party, accountDate(row.date), row.type.replace('_', ' ')).filter { it.isNotBlank() }.joinToString(" · ")) },
                     trailingContent = { Column { Text(accountMoney(row.total)); Text(row.paymentStatus.ifBlank{row.status}); if(row.balance.isNotBlank())Text("Balance ${accountMoney(row.balance)}") } },
                     modifier = Modifier.clickable { vm.open(row.id) }
                 )

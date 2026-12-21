@@ -24,7 +24,7 @@ fun DateField(label:String,value:String,onValue:(String)->Unit,modifier:Modifier
    readOnly=true,
    enabled=false,
    singleLine=true,
-   label={Text(label)},
+   label={Text(label,maxLines=1,overflow=androidx.compose.ui.text.style.TextOverflow.Ellipsis)},
    placeholder={Text("Select date")},
    trailingIcon={Icon(Icons.Default.DateRange,"Select date")},
    colors=OutlinedTextFieldDefaults.colors(

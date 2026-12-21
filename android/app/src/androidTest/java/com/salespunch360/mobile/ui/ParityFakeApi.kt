@@ -102,6 +102,7 @@ object ParityFakeApi {
         path == "api/v1/mobile/account/money/cheques" -> chequesPageJson()
         path == "api/v1/mobile/account/money/loans/overview" -> loansOverviewJson()
         path == "api/v1/mobile/account/money/owner-summary" -> ownerSummaryJson()
+        path == "api/v1/mobile/account/money/asset-funding" -> """{"summary":[{"id":"as1","name":"Office Laptop Set","branchId":"b1","purchaseValue":"85000.00","ownerFunded":"0.00","companyFunded":"85000.00","fundingStatus":"CONFIRMED","fundings":[]}],"sources":[],"history":[]}"""
         path == "api/v1/mobile/account/money" -> moneyContextJson()
         path == "api/v1/mobile/account/projects/options" -> projectOptionsJson()
         path == "api/v1/mobile/account/projects" -> projectsJson()
@@ -361,6 +362,7 @@ object ParityFakeApi {
     ]"""
 
     private fun moneyContextJson() = """{
+      "capabilities":{"postMoneyEntries":true},
       "branches":[{"id":"b1","name":"Main Branch"}],
       "accounts":[
         {"id":"a1","name":"HDFC Bank","branchId":"b1","type":"BANK","balance":"312500.00","isActive":true,"accountNumber":"XXXX4821"},

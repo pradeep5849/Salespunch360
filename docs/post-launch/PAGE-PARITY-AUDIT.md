@@ -53,4 +53,20 @@ PR **#415** (`8bf6479`, 6/6 CI passed, **approved & merged**):
 - Landing page `"Start Free Trial"` pill wraps onto 3 lines at `390px`.
 - `/workspace/account/parties/customers` returns HTTP `404` (actual route is `/workspace/account/customers`).
 
+## Reconciled 9-Batch Coverage Summary (2026-12-21, PR #419 / #420)
+
+| Metric | Web Routes (`page.tsx`) | Android Files (`.kt`) | Notes |
+|---|---|---|---|
+| Total applicable inventory | **195** | **56** | Excludes backend-only / internal routes |
+| Rendered screenshots captured | **18** (live demo: 1 desktop + 17 mobile) | **38** (12 static/AppTheme + 26 ViewModel-backed via `ParityFakeApi`) | Zero customer data touched; Plus Demo live Web login pending next gentle capture |
+| Visually inspected & compared | **18** | **37** (+1 added in PR #420: `b8_vm_asset_funding`) | Actual PNGs reviewed side by side |
+| Defects corrected & merged | **5** (#415, explicitly approved) | **7** (#416, #417, #418, #420: `MoneyEditor`, `LoginScreen`, `FullScreenDialog` 10 dialogs, `ExpenseEditor`/`AddExpenseItemScreen` nav insets, `DateField` single-line label, `PurchaseScreen` stray dots, `AssetFundingScreen` PL-009 + chevron) | All merged after green CI |
+| Emulator-verified | Live Web checked | **38** compiled & rendered on Android 35 emulator (`AppTheme`) | Remaining unpopulated mock JSON keys tracked for next `ParityFakeApi` pass |
+| Pending (real device / live E2E) | Plus Demo 2 live captures | PL-001 nav bars, PL-007 Privacy dialog, PL-016 dense GPS route, PL-017 telecaller punch, PL-018 lead assign/delete, PL-019 bank/UPI sale & reversal, PL-021/PL-022 live OTP + 11 prior deferred items | Separate from automated parity |
+
+### New Defects Caught via `ParityViewModelScreenshotTest` (PR #419) & Fixed in PR #420
+1. **`DateField.kt` (`b9_vm_sales_reports.png`):** `From Date` wrapped onto 2 lines inside its `OutlinedTextField`, making it taller than `To Date` → added `maxLines = 1, overflow = TextOverflow.Ellipsis`.
+2. **`PurchaseScreen.kt` (`b3_vm_purchases_list.png`):** Stray `" · · "` dots rendered when optional fields were blank → filtered blank values before joining with `" · "`.
+3. **`AssetFundingScreen.kt` (PL-009 + PL-003):** Added mobile route `POST /api/v1/mobile/account/money/owner-asset-contribution` (reusing `postOwnerAssetContributionForActor`), `ApiClient.contributeOwnerAsset`, expandable **Contribute Asset (Non-Cash)** card in `AssetFundingScreen.kt`, and `trailingIcon` + `fillMaxWidth()` on `FundingSourcePicker`.
+
 

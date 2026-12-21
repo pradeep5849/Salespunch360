@@ -257,6 +257,7 @@ class ApiClient(private val session:SecureSession,private val pinnedToken:String
  suspend fun ownerHistory(id:String,from:String="",to:String="",offset:Int=0,scopeQuery:String="")=json.parseToJsonElement(call("api/v1/mobile/account/money/owners/${enc(id)}?from=${enc(from)}&to=${enc(to)}&offset=$offset${if(scopeQuery.isNotBlank())"&$scopeQuery"else""}")).jsonObject
  suspend fun assetFundingOptions(query:String="",search:String=""):JsonObject {val scope=com.salespunch360.mobile.account.moneyContextQuery(query);return json.parseToJsonElement(call("api/v1/mobile/account/money/asset-funding?"+listOf(scope,"q=${enc(search)}").filter{it.isNotBlank()}.joinToString("&"))).jsonObject}
  suspend fun mutateAssetFunding(payload:JsonObject)=json.parseToJsonElement(call("api/v1/mobile/account/money/asset-funding","POST",payload.toString())).jsonObject
+ suspend fun contributeOwnerAsset(payload:JsonObject)=json.parseToJsonElement(call("api/v1/mobile/account/money/owner-asset-contribution","POST",payload.toString())).jsonObject
  suspend fun ownerCapitalSummary()=json.parseToJsonElement(call("api/v1/mobile/account/money/owner-summary")).jsonObject
  suspend fun assetOptions()=json.parseToJsonElement(call("api/v1/mobile/account/assets/options?offset=0")).jsonObject
  suspend fun assetOptionsPage(offset: Int) = json.parseToJsonElement(call("api/v1/mobile/account/assets/options?offset=$offset")).jsonObject

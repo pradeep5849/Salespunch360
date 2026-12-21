@@ -175,6 +175,10 @@ class ParityViewModelScreenshotTest {
         ChequeScreen(padding = PaddingValues(0.dp))
     }
 
+    @Test fun captureAssetFunding() = renderAndCapture("b8_vm_asset_funding") {
+        com.salespunch360.mobile.ui.account.money.AssetFundingScreen(padding = PaddingValues(0.dp), query = "", onBack = {})
+    }
+
     // Batch 9: Projects, Reports, Targets, Company Profile, Subscription
     @Test fun captureProjects() = renderAndCapture("b9_vm_projects") {
         ProjectScreen(padding = PaddingValues(0.dp))
