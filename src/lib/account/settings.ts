@@ -200,14 +200,22 @@ export async function createPrintTemplate(raw: unknown) { const actor = await re
 export async function resolvePrintTemplate(companyId: string, branchId: string, documentType: string, paperSize: PrintPaperSize) { return db.printTemplate.findFirst({ where: { companyId, documentType, paperSize, isActive: true, OR: [{ branchId }, { branchId: null }] }, orderBy: [{ branchId: "desc" }, { isDefault: "desc" }, { version: "desc" }] }); }
 export function buildUpiUri(profile: { upiId?: string; upiPayeeName?: string }, amount?: Prisma.Decimal, reference?: string, currency="INR") { if (currency!=="INR"||!profile.upiId) return null; const params = new URLSearchParams({ pa: profile.upiId, pn: profile.upiPayeeName ?? "" }); if (amount) params.set("am", amount.toFixed(2)); if (reference) params.set("tn", reference.slice(0, 80)); params.set("cu", "INR"); return `upi://pay?${params.toString()}`; }
 
-export const generalSettingsSchema=z.object({appLanguage:z.enum(["en","hi"]),baseCurrency:z.string().trim().toUpperCase().pipe(businessCurrencySchema),displayDecimalPlaces:z.coerce.number().int().min(0).max(4),dateFormat:z.enum(["DD/MM/YYYY","MM/DD/YYYY","YYYY-MM-DD"]),warnUnsavedChanges:z.boolean(),appearance:z.literal("STANDARD"),fixedAssetsEnabled:z.boolean().optional(),estimateEnabled:z.boolean().optional(),proformaEnabled:z.boolean().optional(),ordersEnabled:z.boolean().optional(),deliveryChallanEnabled:z.boolean().optional()}).strict();
+export function resolveMoreTransactionFlags(raw: unknown) {
+  const defaults = raw && typeof raw === "object" && !Array.isArray(raw) ? (raw as Record<string, unknown>) : {};
+  return {
+    otherIncomeEnabled: defaults.otherIncomeEnabled !== false,
+    printAmountOnChallan: defaults.printAmountOnChallan !== false,
+  };
+}
+
+export const generalSettingsSchema=z.object({appLanguage:z.enum(["en","hi"]),baseCurrency:z.string().trim().toUpperCase().pipe(businessCurrencySchema),displayDecimalPlaces:z.coerce.number().int().min(0).max(4),dateFormat:z.enum(["DD/MM/YYYY","MM/DD/YYYY","YYYY-MM-DD"]),warnUnsavedChanges:z.boolean(),appearance:z.literal("STANDARD"),fixedAssetsEnabled:z.boolean().optional(),estimateEnabled:z.boolean().optional(),proformaEnabled:z.boolean().optional(),ordersEnabled:z.boolean().optional(),deliveryChallanEnabled:z.boolean().optional(),otherIncomeEnabled:z.boolean().optional(),printAmountOnChallan:z.boolean().optional()}).strict();
 export async function updateGeneralSettingsForActor(actor:ProjectActor,raw:unknown){
  if(!actor.companyId||actor.accountRole!=="ACCOUNT_ADMIN")throw new AuthorizationError();
- const {fixedAssetsEnabled,estimateEnabled,proformaEnabled,ordersEnabled,deliveryChallanEnabled,...input}=generalSettingsSchema.parse(raw);
+ const {fixedAssetsEnabled,estimateEnabled,proformaEnabled,ordersEnabled,deliveryChallanEnabled,otherIncomeEnabled,printAmountOnChallan,...input}=generalSettingsSchema.parse(raw);
  return db.$transaction(async tx=>{
   await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${actor.companyId! + ":account-settings"}))`;
   await tx.$executeRaw`SELECT 1 FROM "companies" WHERE "id"=${actor.companyId!}::uuid FOR UPDATE`;
-  const current=await tx.accountSettings.findUnique({where:{companyId:actor.companyId!},select:{enabledModules:true,baseCurrency:true}});
+  const current=await tx.accountSettings.findUnique({where:{companyId:actor.companyId!},select:{enabledModules:true,baseCurrency:true,transactionDefaults:true}});
   if(input.baseCurrency!==(current?.baseCurrency??"INR")&&await recordedCurrencyHistory(tx,actor.companyId!))throw new Error("BUSINESS_CURRENCY_LOCKED");
   const stored=current?.enabledModules??[...LEGACY_DEFAULT_ACCOUNT_MODULES];
   const hasModuleUpdates=[fixedAssetsEnabled,estimateEnabled,proformaEnabled,ordersEnabled,deliveryChallanEnabled].some(v=>v!==undefined);
@@ -219,9 +227,12 @@ export async function updateGeneralSettingsForActor(actor:ProjectActor,raw:unkno
   toggle(ordersEnabled,["SALES_ORDER","PURCHASE_ORDER"]);
   toggle(deliveryChallanEnabled,["DELIVERY_CHALLAN"]);
   const enabledModules=hasModuleUpdates?[...nextModules]:undefined;
-  const data={...input,...(enabledModules?{enabledModules}:{})};
+  const hasDefaultUpdates=otherIncomeEnabled!==undefined||printAmountOnChallan!==undefined;
+  const existingDefaults=current?.transactionDefaults&&typeof current.transactionDefaults==="object"&&!Array.isArray(current.transactionDefaults)?(current.transactionDefaults as Record<string,unknown>):{};
+  const transactionDefaults=hasDefaultUpdates?({...existingDefaults,...(otherIncomeEnabled!==undefined?{otherIncomeEnabled}:{}),...(printAmountOnChallan!==undefined?{printAmountOnChallan}:{})} as Prisma.InputJsonValue):undefined;
+  const data={...input,...(enabledModules?{enabledModules}:{}),...(transactionDefaults?{transactionDefaults}:{})};
   const row=await tx.accountSettings.upsert({where:{companyId:actor.companyId!},create:{companyId:actor.companyId!,...data},update:data});
-  await tx.accountingAuditEvent.create({data:{companyId:actor.companyId!,actorUserId:actor.id,eventType:"SETTINGS_CHANGED",entityType:"ACCOUNT_SETTINGS",entityId:actor.companyId!,metadata:{sections:["GENERAL"],...(fixedAssetsEnabled!==undefined?{fixedAssetsEnabled}:{}),...(estimateEnabled!==undefined?{estimateEnabled}:{}),...(proformaEnabled!==undefined?{proformaEnabled}:{}),...(ordersEnabled!==undefined?{ordersEnabled}:{}),...(deliveryChallanEnabled!==undefined?{deliveryChallanEnabled}:{})}}});
+  await tx.accountingAuditEvent.create({data:{companyId:actor.companyId!,actorUserId:actor.id,eventType:"SETTINGS_CHANGED",entityType:"ACCOUNT_SETTINGS",entityId:actor.companyId!,metadata:{sections:["GENERAL"],...(fixedAssetsEnabled!==undefined?{fixedAssetsEnabled}:{}),...(estimateEnabled!==undefined?{estimateEnabled}:{}),...(proformaEnabled!==undefined?{proformaEnabled}:{}),...(ordersEnabled!==undefined?{ordersEnabled}:{}),...(deliveryChallanEnabled!==undefined?{deliveryChallanEnabled}:{}),...(otherIncomeEnabled!==undefined?{otherIncomeEnabled}:{}),...(printAmountOnChallan!==undefined?{printAmountOnChallan}:{})}}});
   return row;
  });
 }

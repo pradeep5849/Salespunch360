@@ -12,3 +12,4 @@
 | PL-009 (direct non-cash owner asset contribution) | #412 / `4887d73` | All 6/6 passed | Merged | Auto-deploy triggered | `owner-asset-contribution.test.ts` (3/3) | Revert #412 |
 | PL-010–015 (More Transactions toggles, SVG sales trend, Cheques/Loans cards) | #411 / `fd2775f` | All 6/6 passed | Merged | Auto-deploy triggered | `dashboard/page.test.tsx` (6/6) | Revert #411 |
 | Live-screenshot visual & WCAG contrast fixes (`.ux-select-trigger`, `a.account-primary`, Bank/Cash stray dot, Attendance refresh, Sale Editor polish) | #415 / `8bf6479` | All 6/6 passed | Merged | Auto-deploy triggered | Verified visually on live captures | Revert #415 |
+| PL-010–015 (`Other Income` toggle & `Print Amount on Challan` preference in `transactionDefaults`, honored in HTML/PDF + shared Android PDF) | Pending PR | Pending | Pending | Pending merge | `print-challan-amount.test.ts` (4/4), `y04-print-coverage.test.ts` (52/52) | Revert PR |
