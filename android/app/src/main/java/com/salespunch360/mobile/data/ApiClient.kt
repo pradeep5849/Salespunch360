@@ -259,6 +259,8 @@ class ApiClient(private val session:SecureSession,private val pinnedToken:String
  suspend fun mutateAssetFunding(payload:JsonObject)=json.parseToJsonElement(call("api/v1/mobile/account/money/asset-funding","POST",payload.toString())).jsonObject
  suspend fun contributeOwnerAsset(payload:JsonObject)=json.parseToJsonElement(call("api/v1/mobile/account/money/owner-asset-contribution","POST",payload.toString())).jsonObject
  suspend fun ownerCapitalSummary()=json.parseToJsonElement(call("api/v1/mobile/account/money/owner-summary")).jsonObject
+ suspend fun challanReturnOptions(sourceDocumentId:String)=json.parseToJsonElement(call("api/v1/mobile/account/challan-returns?sourceDocumentId=${enc(sourceDocumentId)}")).jsonObject
+ suspend fun createChallanReturn(payload:JsonObject)=json.parseToJsonElement(call("api/v1/mobile/account/challan-returns","POST",payload.toString())).jsonObject
  suspend fun assetOptions()=json.parseToJsonElement(call("api/v1/mobile/account/assets/options?offset=0")).jsonObject
  suspend fun assetOptionsPage(offset: Int) = json.parseToJsonElement(call("api/v1/mobile/account/assets/options?offset=$offset")).jsonObject
  suspend fun asset(id:String)=json.parseToJsonElement(call("api/v1/mobile/account/assets/${enc(id)}")).jsonObject

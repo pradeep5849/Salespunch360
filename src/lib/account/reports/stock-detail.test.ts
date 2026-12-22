@@ -23,7 +23,7 @@ it("keeps opening, in, out and closing coherent for negative stock and returns",
 });
 it("uses existing movement directions for opening, purchases, returns, transfers and adjustments",async()=>{
  m.movements.mockResolvedValue(Object.values(StockMovementType).map(type=>movement(type,"1")));
- const report=await runFinancialReportForActor(actor,"stock-detail",input);expect(report.rows[0].slice(3)).toEqual(["0.0000","5.0000","4.0000","1.0000"]);
+ const report=await runFinancialReportForActor(actor,"stock-detail",input);expect(report.rows[0].slice(3)).toEqual(["0.0000","6.0000","4.0000","2.0000"]);
 });
 it("bounds metadata, warehouse and movement reads to company, branch and inclusive cutoff",async()=>{
  await runFinancialReportForActor(actor,"stock-detail",input);

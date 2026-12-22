@@ -143,6 +143,13 @@ export const commercialDocumentPolicies: Record<
     prefix: "DC-",
     financial: false,
   },
+  DELIVERY_CHALLAN_RETURN: {
+    modules: ["SALES", "DELIVERY_CHALLAN_RETURN"],
+    permission: "ACCOUNT_SALES_ENTRY",
+    party: "customer",
+    prefix: "DCR-",
+    financial: false,
+  },
   CREDIT_NOTE: {
     modules: ["SALES", "CREDIT_NOTE"],
     permission: "ACCOUNT_SALES_ENTRY",
