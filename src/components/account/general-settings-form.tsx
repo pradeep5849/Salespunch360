@@ -6,7 +6,7 @@ import {useEffect,useRef,useState} from "react";
 import {updateGeneralSettingsAction} from "@/app/actions/account-settings";
 import {SaveFeedbackForm,SaveSubmitButton,SavePendingFields} from "./save-feedback";
 
-type Values={appLanguage:string;baseCurrency:string;displayDecimalPlaces:number;dateFormat:string;warnUnsavedChanges:boolean;appearance:string;fixedAssetsEnabled:boolean;estimateEnabled?:boolean;proformaEnabled?:boolean;ordersEnabled?:boolean;deliveryChallanEnabled?:boolean};
+type Values={appLanguage:string;baseCurrency:string;displayDecimalPlaces:number;dateFormat:string;warnUnsavedChanges:boolean;appearance:string;fixedAssetsEnabled:boolean;estimateEnabled?:boolean;proformaEnabled?:boolean;ordersEnabled?:boolean;deliveryChallanEnabled?:boolean;otherIncomeEnabled?:boolean;printAmountOnChallan?:boolean};
 type Info={title:string;what:string;how?:string;why?:string};
 const INFO:Record<string,Info>={
  currency:{title:"Business Currency",what:"Selects the primary currency for this SalesPunch360 business.",how:"Its code and symbol are used on applicable Sales, Purchase, Expense, accounting and report screens.",why:"A consistent business currency keeps records and reports comparable."},
@@ -18,17 +18,17 @@ const INFO:Record<string,Info>={
  backup:{title:"Backup Settings",what:"SalesPunch360 provides manual and scheduled private master-data backup bundles.",how:"Open Backup Settings to configure the interval or generate a checksum-protected export.",why:"The export complements—but does not replace—your hosting provider’s tested database backups."},
  estimate:{title:"Estimate / Quotation",what:"A non-posting offer of goods, services and prices to a customer.",how:"Use the existing Quotations workflow when the module and your permissions allow it.",why:"It documents an offer before creating a posted sale."},
  proforma:{title:"Proforma Invoice",what:"A preliminary sales document that does not post an accounting invoice.",how:"Create it through the existing Sales transaction workflow.",why:"It communicates expected items and totals before the final invoice."},
- income:{title:"Other Income",what:"Income outside the normal sale-invoice workflow.",how:"Record it only through available SalesPunch360 accounting workflows and permissions.",why:"Separate classification supports accurate reporting."},
+ income:{title:"Other Income",what:"Income outside the normal sale-invoice workflow.",how:"Uses the existing OTHER_INCOME workflow stored independently via transactionDefaults. Disabling hides new entry shortcuts without deleting historical records.",why:"Separate classification supports accurate reporting."},
  orders:{title:"Sale / Purchase Order",what:"Orders record an intention to sell or buy before billing.",how:"Use the existing Sales Order or Purchase Order transaction flows when enabled.",why:"Orders help track commitments without prematurely posting an invoice or bill."},
  assets:{title:"Fixed Assets (FA)",what:"Long-term business assets tracked by SalesPunch360 accounting.",how:"Use the existing Assets module according to your role and module access.",why:"Separate asset records support accurate balance-sheet reporting."},
  challan:{title:"Delivery Challan",what:"A document for goods dispatched without creating a sale invoice at that time.",how:"Use the existing Delivery Challan workflow when enabled.",why:"It records the movement and delivery of goods before final billing where applicable."},
- returnChallan:{title:"Goods Return on Delivery Challan",what:"Records goods returned against a delivery movement.",how:"This separate option is not currently supported; use only existing validated return workflows.",why:"Avoiding unsupported shortcuts protects stock accuracy."},
- printChallan:{title:"Print Amount on Challan",what:"Would control whether monetary amounts appear on a delivery challan printout.",how:"A separate control is not currently supported by the print-template architecture.",why:"SalesPunch360 does not show a functional toggle until the print workflow supports it safely."},
+ returnChallan:{title:"Goods Return on Delivery Challan",what:"Records goods returned against a delivery movement.",how:"Design prepared for approval in docs/post-launch/DELIVERY-CHALLAN-RETURN-DESIGN.md. Not enabled until the validated stock-return workflow is implemented.",why:"Avoiding unsupported shortcuts protects stock accuracy."},
+ printChallan:{title:"Print Amount on Challan",what:"Controls whether monetary amounts appear on Delivery Challan printouts and PDFs.",how:"Applies identically to Web print/PDF and Android PDF output via the shared server renderer.",why:"Allows hiding prices when dispatching goods to sites or consignees."},
 };
 function InfoButton({topic,onOpen}:{topic:keyof typeof INFO;onOpen:(info:Info)=>void}){return <button className="settings-info" type="button" aria-label={`About ${INFO[topic].title}`} onClick={event=>{event.preventDefault();event.stopPropagation();onOpen(INFO[topic])}}>i</button>}
 function InfoDialog({info,onClose}:{info:Info|null;onClose:()=>void}){const ok=useRef<HTMLButtonElement>(null);useEffect(()=>{if(!info)return;ok.current?.focus();const key=(e:KeyboardEvent)=>{if(e.key==="Escape")onClose()};document.addEventListener("keydown",key);return()=>document.removeEventListener("keydown",key)},[info,onClose]);if(!info)return null;return <div className="settings-modal-backdrop" role="presentation" onMouseDown={e=>{if(e.target===e.currentTarget)onClose()}}><section className="settings-info-modal" role="dialog" aria-modal="true" aria-labelledby="settings-info-title"><h2 id="settings-info-title">{info.title}</h2><h3>What is this?</h3><p>{info.what}</p>{info.how&&<><h3>How it is used?</h3><p>{info.how}</p></>}{info.why&&<><h3>Why to use?</h3><p>{info.why}</p></>}<button ref={ok} type="button" className="account-primary" onClick={onClose}>OK</button></section></div>}
 const availableFeatures=[
- ["Estimate / Quotation","estimate",true],["Proforma Invoice","proforma",true],["Other Income","income",false],["Sale / Purchase Order","orders",true],["Fixed Assets","assets",true],["Delivery Challan","challan",true],["Goods Return on Delivery Challan","returnChallan",false],["Print Amount on Challan","printChallan",false],
+ ["Estimate / Quotation","estimate",true],["Proforma Invoice","proforma",true],["Other Income","income",true],["Sale / Purchase Order","orders",true],["Fixed Assets","assets",true],["Delivery Challan","challan",true],["Goods Return on Delivery Challan","returnChallan",false],["Print Amount on Challan","printChallan",true],
 ] as const;
 type BrowserNavigation = {
  addEventListener(type:"navigate", listener:(event:Event & {destination:{url:string}})=>void):void;
@@ -42,15 +42,19 @@ export function GeneralSettingsForm({values}:{values:Values}){
   assets:values.fixedAssetsEnabled,
   estimate:values.estimateEnabled??false,
   proforma:values.proformaEnabled??false,
+  income:values.otherIncomeEnabled??true,
   orders:values.ordersEnabled??false,
   challan:values.deliveryChallanEnabled??false,
+  printChallan:values.printAmountOnChallan??true,
  });
  const FEATURE_INPUT_NAME:Record<string,string>={
   assets:"fixedAssetsEnabled",
   estimate:"estimateEnabled",
   proforma:"proformaEnabled",
+  income:"otherIncomeEnabled",
   orders:"ordersEnabled",
   challan:"deliveryChallanEnabled",
+  printChallan:"printAmountOnChallan",
  };
  const[dirty,setDirty]=useState(false),[decimals,setDecimals]=useState(Math.min(4,Math.max(0,values.displayDecimalPlaces))),[info,setInfo]=useState<Info|null>(null);
  useEffect(()=>{
