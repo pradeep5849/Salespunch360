@@ -4,6 +4,7 @@ const IN = new Set<StockMovementType>([
   "OPENING",
   "PURCHASE",
   "SALES_RETURN",
+  "DELIVERY_CHALLAN_RETURN_IN",
   "TRANSFER_IN",
   "ADJUSTMENT_IN",
 ]);

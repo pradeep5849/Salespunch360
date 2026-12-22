@@ -56,7 +56,7 @@ function assertChallanReturnPermissions(actor: ProjectActor) {
   if (
     !actor.companyId ||
     !canUsePermission(actor, "SALESPUNCH360_ACCOUNT", "ACCOUNT_ACCOUNTS") ||
-    !canUsePermission(actor, "SALESPUNCH360_ACCOUNT", "ACCOUNT_INVENTORY")
+    !canUsePermission(actor, "SALESPUNCH360_ACCOUNT", "ACCOUNT_STOCK")
   ) {
     throw new AuthorizationError();
   }
@@ -283,7 +283,7 @@ export async function postChallanReturnForActor(
     if (!warehouse) throw new Error("INVALID_WAREHOUSE");
 
     const returnDate = new Date(`${input.returnDate}T00:00:00.000Z`);
-    await ensureOpenFinancialYearForDate(tx, companyId, returnDate);
+    await ensureOpenFinancialYearForDate(companyId, returnDate, tx);
 
     const { returnedByLine, invoicedByLine } = await loadLineQuantities(
       tx,
@@ -382,9 +382,11 @@ export async function postChallanReturnForActor(
         postingDate: returnDate,
         notes: input.reason ?? null,
         subtotal,
+        taxableTotal: subtotal,
         taxTotal,
         grandTotal,
         payableAmount: grandTotal,
+        balanceDue: new D(0),
         taxMode: source.taxMode,
         createdById: actor.id,
         lines: {
@@ -434,6 +436,7 @@ export async function postChallanReturnForActor(
           sourceLineId: line.id,
           batchId: line.batchId,
           serialNumberId: line.serialNumberId,
+          movementDate: returnDate,
           reason: input.reason ?? `Return against ${source.documentNumber}`,
           createdById: actor.id,
         },
@@ -444,7 +447,7 @@ export async function postChallanReturnForActor(
       data: {
         companyId,
         actorUserId: actor.id,
-        eventType: "DOCUMENT_POSTED",
+        eventType: "RECORD_RESTORED",
         entityType: "COMMERCIAL_DOCUMENT",
         entityId: created.id,
         metadata: {
