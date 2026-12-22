@@ -247,8 +247,13 @@ private fun DirectSaleInvoiceEditor(
             customerState.takeIf{it.isNotBlank()}?.let{put("stateCode",it)}
             put("gstRegistrationType",gstType)
         }
+        if(!stay&&draft.editingSourceId.isBlank()&&draft.type=="SALES_INVOICE"){
+            onDraft(draft.copy(customerId="",newParty=payload))
+            addCustomer=false;customerSheet=false
+            return
+        }
         onCreateCustomer(payload){id->
-            onDraft(draft.copy(customerId=id))
+            onDraft(draft.copy(customerId=id,newParty=null))
             if(stay)clearParty() else {addCustomer=false;customerSheet=false}
         }
     }

@@ -58,7 +58,12 @@ maxReturnable(L) = dispatchedQty(L)
 - **Web:** Action button **"Return Goods"** on posted `DELIVERY_CHALLAN` detail view (hidden if `maxReturnable == 0` for all lines), plus printable return receipt via existing `renderAccountPrintHtml` / `renderAccountPrintPdf`.
 - **Android:** Matching **"Return Goods"** button inside `SalesDocumentDetail.kt` calling `POST /api/v1/mobile/account/challan-returns` (shared server transaction).
 
-## 8. Approval Checklist Before Implementation
-- [ ] Approve adding `DELIVERY_CHALLAN_RETURN` to `CommercialDocumentType` and `DELIVERY_CHALLAN_RETURN_IN` to `StockMovementType` (Prisma migration).
-- [ ] Confirm whether returns may be received into a **different active warehouse** within the same branch or only the original dispatch warehouse.
-- [ ] Confirm whether a `DELIVERY_CHALLAN_RETURN` receipt PDF should honor `Print Amount on Challan` (recommended: **Yes**).
+## 8. Confirmed Decisions & Final Migration Summary
+- [x] **Receiving warehouse rule (confirmed 2026-12-22):** Full and partial returns may be received into the **original dispatch warehouse OR another authorized active warehouse within the same branch**.
+- [x] **Print Amount on Challan (confirmed 2026-12-22):** `DELIVERY_CHALLAN_RETURN` printouts/PDFs honor `AccountSettings.transactionDefaults.printAmountOnChallan` via the shared `hideAmounts` renderer flag.
+- [x] **Accounting & duplicate prevention (confirmed 2026-12-22):** Unbilled returns restore physical stock only (`DR` none / `CR` none); invoiced quantities are blocked (`USE_CREDIT_NOTE`); concurrent requests serialize on source challan row lock (`FOR UPDATE`); SHA-256 `creationRequestHash` prevents duplicate stock movements.
+- [ ] **Final sign-off to execute Prisma migration:**
+  - `ALTER TYPE "AccountModule" ADD VALUE IF NOT EXISTS 'DELIVERY_CHALLAN_RETURN';` *(optional — can alternatively use `transactionDefaults` JSON)*
+  - `ALTER TYPE "CommercialDocumentType" ADD VALUE IF NOT EXISTS 'DELIVERY_CHALLAN_RETURN';`
+  - `ALTER TYPE "StockMovementType" ADD VALUE IF NOT EXISTS 'DELIVERY_CHALLAN_RETURN_IN';`
+  - No destructive changes; zero existing table columns altered or dropped.
