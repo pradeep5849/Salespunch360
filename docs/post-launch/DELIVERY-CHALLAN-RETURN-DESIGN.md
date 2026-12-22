@@ -1,6 +1,6 @@
 # Goods Return on Delivery Challan — Design for Approval
 
-**Status:** Proposed design — **awaiting explicit user approval before schema migration or implementation.**
+**Status:** Approved and implemented on `feat/delivery-challan-return-workflow` (PR #424 pending CI & merge). Three additive `ALTER TYPE ... ADD VALUE IF NOT EXISTS` enum additions applied in `prisma/migrations/20261222191000_add_delivery_challan_return_enums/migration.sql`.
 
 ## 1. Objective
 Allow authorized users to record full or partial goods returns directly against an issued `DELIVERY_CHALLAN` without creating a bogus invoice, credit note, or duplicate stock movement.

@@ -16,6 +16,10 @@ import {
   commercialDocumentControls,
   getCommercialDocument,
 } from "@/lib/account/commercial";
+import { getChallanReturnOptionsForActor } from "@/lib/account/challan-return";
+import { requirePermission } from "@/lib/auth/authorization";
+import type { ProjectActor } from "@/lib/account/projects";
+import { ChallanReturnPanel } from "./challan-return-panel";
 import { redirect } from "next/navigation";
 export default async function Page({
   params,
@@ -30,6 +34,12 @@ export default async function Page({
     today = new Date().toISOString().slice(0, 10);
   // Every invoice entry point uses the scoped financial snapshot and retained metadata.
   if (x.type === "SALES_INVOICE") redirect(`/workspace/account/sales/${x.id}`);
+  const challanReturnOptions =
+    x.type === "DELIVERY_CHALLAN" && x.status === "POSTED"
+      ? await requirePermission("ACCOUNT_ACCOUNTS")
+          .then((actor) => getChallanReturnOptionsForActor(actor as ProjectActor, x.id))
+          .catch(() => null)
+      : null;
 
   return (
     <main>
@@ -154,6 +164,15 @@ export default async function Page({
             <button>Post / Issue</button>
           </form>
         )}
+      {challanReturnOptions && (
+        <ChallanReturnPanel
+          sourceDocumentId={challanReturnOptions.sourceDocumentId}
+          documentNumber={challanReturnOptions.documentNumber}
+          warehouses={challanReturnOptions.warehouses}
+          lines={challanReturnOptions.lines}
+          defaultDate={today}
+        />
+      )}
       {(x.stockMovements.length > 0 ||
         x.projectMaterialMovements.length > 0) && (
         <section>
