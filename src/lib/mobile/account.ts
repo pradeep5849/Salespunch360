@@ -234,6 +234,16 @@ export async function mobileAccountDashboard(
       expenses: decimalText(row.expenses),
       operatingContribution: decimalText(row.operatingContribution),
     })),
+    openCheques: {
+      receivedCount: data.openCheques.receivedCount,
+      receivedAmount: decimalText(data.openCheques.receivedAmount),
+      issuedCount: data.openCheques.issuedCount,
+      issuedAmount: decimalText(data.openCheques.issuedAmount),
+    },
+    activeLoans: {
+      count: data.activeLoans.count,
+      principal: decimalText(data.activeLoans.principal),
+    },
   };
 }
 

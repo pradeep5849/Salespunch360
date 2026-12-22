@@ -550,12 +550,32 @@ private fun AccountDashboardScreen(
                 item{Text("Sales & Revenue",style=MaterialTheme.typography.titleSmall,color=MaterialTheme.colorScheme.primary,fontWeight=FontWeight.Bold)}
                 item{DashboardMetricCard("SALE OVERVIEW · CURRENT MONTH",formatMetric(data.currentMonthSales,"MONEY"),data.salesGrowthPercent?.let{"$it% from previous month"}?:"Comparison available after the first recorded month")}
                 item{Text("Six month sales trend",style=MaterialTheme.typography.titleMedium)}
+                if(data.salesTrend.isNotEmpty())item{SalesTrendLineChart(data.salesTrend)}
                 items(data.salesTrend){point->ListItem(headlineContent={Text(point.month)},trailingContent={Text(formatMetric(point.total,"MONEY"),color=if(point.total.toDoubleOrNull()?.let{it<0}==true)MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface)})}
             }
             item{Text("Cash & Liquidity",style=MaterialTheme.typography.titleSmall,color=MaterialTheme.colorScheme.primary,fontWeight=FontWeight.Bold)}
             if(data?.visibility?.expenses==true)item{DashboardMetricCard("EXPENSES",formatMetric(data.currentMonthExpenses,"MONEY"),"Posted this month")}
             item{DashboardMetricCard("CASH & BANK",formatMetric(data?.metrics?.firstOrNull{it.key=="cashBank"}?.value?:"0","MONEY"),"Cash in hand ${formatMetric(data?.metrics?.firstOrNull{it.key=="cash"}?.value?:"0","MONEY")} · Bank ${formatMetric(data?.metrics?.firstOrNull{it.key=="bank"}?.value?:"0","MONEY")}")}
             data?.links?.cashBank?.let{href->item{TextButton(onClick={navigate(href)}){Text("View cash and bank report")}}}
+            if(data!=null){
+                val openChequeCount=data.openCheques.receivedCount+data.openCheques.issuedCount
+                item{
+                    DashboardMetricCard(
+                        "OPEN CHEQUES",
+                        "$openChequeCount open",
+                        "Received: ${data.openCheques.receivedCount} (${formatMetric(data.openCheques.receivedAmount,"MONEY")}) · Issued: ${data.openCheques.issuedCount} (${formatMetric(data.openCheques.issuedAmount,"MONEY")})",
+                    )
+                }
+                item{TextButton(onClick={navigate("/workspace/account/money/cheques")}){Text("Open Cheques →")}}
+                item{
+                    DashboardMetricCard(
+                        "ACTIVE LOANS",
+                        formatMetric(data.activeLoans.principal,"MONEY"),
+                        "${data.activeLoans.count} active ${if(data.activeLoans.count==1)"loan" else "loans"}",
+                    )
+                }
+                item{TextButton(onClick={navigate("/workspace/account/money/loans")}){Text("Manage Loans →")}}
+            }
             if(data?.visibility?.inventory==true){
                 item{Text("Inventory & Operations",style=MaterialTheme.typography.titleSmall,color=MaterialTheme.colorScheme.primary,fontWeight=FontWeight.Bold)}
                 item{DashboardMetricCard("INVENTORY",formatMetric(data.metrics.firstOrNull{it.key=="stockValue"}?.value?:"0","MONEY"),"${data.itemCount} tracked products · ${data.lowStockItems} low-stock warehouse positions with recorded movements")}
@@ -661,4 +681,63 @@ private fun utilityMode(path:String)=when{
     path.substringBefore("?").endsWith("/utilities/backup")->"backup"
     path.substringBefore("?").endsWith("/utilities/recycle-bin")->"recycle"
     else->null
+}
+
+@Composable
+private fun SalesTrendLineChart(points: List<com.salespunch360.mobile.data.AccountSalesTrend>) {
+    val lineColor = Color(0xFFE96912)
+    val gridColor = MaterialTheme.colorScheme.outlineVariant
+    val values = points.map { it.total.toFloatOrNull() ?: 0f }
+    val minValue = values.minOrNull() ?: 0f
+    val maxValue = values.maxOrNull() ?: 0f
+    val range = (maxValue - minValue).takeIf { it > 0f } ?: 1f
+
+    OutlinedCard(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            androidx.compose.foundation.Canvas(
+                Modifier
+                    .fillMaxWidth()
+                    .height(120.dp)
+            ) {
+                val padX = 12.dp.toPx()
+                val padY = 12.dp.toPx()
+                val chartW = (size.width - padX * 2).coerceAtLeast(1f)
+                val chartH = (size.height - padY * 2).coerceAtLeast(1f)
+                drawLine(
+                    color = gridColor,
+                    start = androidx.compose.ui.geometry.Offset(padX, size.height - padY),
+                    end = androidx.compose.ui.geometry.Offset(size.width - padX, size.height - padY),
+                    strokeWidth = 1.dp.toPx(),
+                )
+                val coords = values.mapIndexed { index, value ->
+                    val x = if (values.size <= 1) padX + chartW / 2f else padX + chartW * (index.toFloat() / (values.size - 1))
+                    val y = size.height - padY - ((value - minValue) / range) * chartH
+                    androidx.compose.ui.geometry.Offset(x, y)
+                }
+                if (coords.size >= 2) {
+                    val path = androidx.compose.ui.graphics.Path().apply {
+                        moveTo(coords.first().x, coords.first().y)
+                        coords.drop(1).forEach { lineTo(it.x, it.y) }
+                    }
+                    drawPath(
+                        path = path,
+                        color = lineColor,
+                        style = androidx.compose.ui.graphics.drawscope.Stroke(width = 2.5.dp.toPx()),
+                    )
+                }
+                coords.forEach { pt ->
+                    drawCircle(color = lineColor, radius = 4.dp.toPx(), center = pt)
+                }
+            }
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                points.forEach { point ->
+                    Text(
+                        point.month.takeLast(5),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
+        }
+    }
 }

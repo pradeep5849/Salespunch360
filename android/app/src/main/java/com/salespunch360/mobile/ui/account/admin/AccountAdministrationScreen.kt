@@ -673,15 +673,37 @@ private fun GeneralSettingsView(data:JsonElement,vm:AccountAdministrationViewMod
     val context=LocalContext.current
     val busy=vm.state.collectAsStateWithLifecycle().value.loading
     val current=data.jsonObject["settings"]?.jsonObject?:JsonObject(emptyMap())
-    var assetsEnabled by remember(data){mutableStateOf(data.jsonObject["modules"]?.jsonArray?.any{it.jsonPrimitive.content=="ASSETS"}?:true)}
+    val modules=data.jsonObject["modules"]?.jsonArray?.map{it.jsonPrimitive.content}.orEmpty()
+    val txDefaults=current["transactionDefaults"]?.jsonObject?:JsonObject(emptyMap())
+    val originalAssets=if(data.jsonObject["modules"]!=null)"ASSETS" in modules else true
+    val originalEstimate="QUOTATIONS_BOQ" in modules
+    val originalProforma="PROFORMA_INVOICE" in modules
+    val originalOrders="SALES_ORDER" in modules||"PURCHASE_ORDER" in modules
+    val originalChallan="DELIVERY_CHALLAN" in modules
+    val originalOtherIncome=txDefaults["otherIncomeEnabled"]?.jsonPrimitive?.booleanOrNull!=false
+    val originalPrintChallan=txDefaults["printAmountOnChallan"]?.jsonPrimitive?.booleanOrNull!=false
+
+    var assetsEnabled by remember(data){mutableStateOf(originalAssets)}
+    var estimateEnabled by remember(data){mutableStateOf(originalEstimate)}
+    var proformaEnabled by remember(data){mutableStateOf(originalProforma)}
+    var ordersEnabled by remember(data){mutableStateOf(originalOrders)}
+    var deliveryChallanEnabled by remember(data){mutableStateOf(originalChallan)}
+    var otherIncomeEnabled by remember(data){mutableStateOf(originalOtherIncome)}
+    var printAmountOnChallan by remember(data){mutableStateOf(originalPrintChallan)}
     var language by remember(current){mutableStateOf(current["appLanguage"]?.jsonPrimitive?.content?:"en")}
     var currency by remember(current){mutableStateOf(current["baseCurrency"]?.jsonPrimitive?.content?:"INR")}
     var decimals by remember(current){mutableStateOf(current["displayDecimalPlaces"]?.jsonPrimitive?.intOrNull?:2)}
     var dateFormat by remember(current){mutableStateOf(current["dateFormat"]?.jsonPrimitive?.content?:"DD/MM/YYYY")}
     var warning by remember(current){mutableStateOf(current["warnUnsavedChanges"]?.jsonPrimitive?.booleanOrNull?:true)}
     val appearance="STANDARD"
-    val originalAssets=data.jsonObject["modules"]?.jsonArray?.any{it.jsonPrimitive.content=="ASSETS"}?:true
-    val dirty=language!=(current["appLanguage"]?.jsonPrimitive?.content?:"en")||currency!=(current["baseCurrency"]?.jsonPrimitive?.content?:"INR")||decimals!=(current["displayDecimalPlaces"]?.jsonPrimitive?.intOrNull?:2)||dateFormat!=(current["dateFormat"]?.jsonPrimitive?.content?:"DD/MM/YYYY")||warning!=(current["warnUnsavedChanges"]?.jsonPrimitive?.booleanOrNull?:true)||assetsEnabled!=originalAssets
+    val dirty=language!=(current["appLanguage"]?.jsonPrimitive?.content?:"en")||
+        currency!=(current["baseCurrency"]?.jsonPrimitive?.content?:"INR")||
+        decimals!=(current["displayDecimalPlaces"]?.jsonPrimitive?.intOrNull?:2)||
+        dateFormat!=(current["dateFormat"]?.jsonPrimitive?.content?:"DD/MM/YYYY")||
+        warning!=(current["warnUnsavedChanges"]?.jsonPrimitive?.booleanOrNull?:true)||
+        assetsEnabled!=originalAssets||estimateEnabled!=originalEstimate||proformaEnabled!=originalProforma||
+        ordersEnabled!=originalOrders||deliveryChallanEnabled!=originalChallan||
+        otherIncomeEnabled!=originalOtherIncome||printAmountOnChallan!=originalPrintChallan
     var leaveTo by remember{mutableStateOf<String?>(null)}
     androidx.activity.compose.BackHandler(enabled=dirty&&warning){leaveTo="/workspace/account/settings"}
     fun open(path:String){if(dirty&&warning)leaveTo=path else navigate(path)}
@@ -694,13 +716,21 @@ private fun GeneralSettingsView(data:JsonElement,vm:AccountAdministrationViewMod
         item{ChoiceSetting("Date Format",dateFormat,listOf("DD/MM/YYYY","MM/DD/YYYY","YYYY-MM-DD").map{it to it},enabled=!busy){dateFormat=it}}
         item{SwitchRow(accountLabel("Show warning for unsaved changes"),warning,enabled=!busy){warning=it}}
         item{ListItem(headlineContent={Text(accountLabel("Theme"))},supportingContent={Text(accountLabel("Standard"))})}
-        item{SwitchRow(accountLabel("Fixed Assets"),assetsEnabled,enabled=!busy){assetsEnabled=it}}
         item{Text(accountLabel("Business & Data"),style=MaterialTheme.typography.titleMedium,fontWeight=FontWeight.Bold)}
         if(companyBranchUiEnabled||canAddCompanyBranches)item{ListItem(headlineContent={Text(accountLabel(if(companyBranchUiEnabled)"Multi-Branch Settings" else "Add Branch"))},trailingContent={Text(accountLabel("›"))},modifier=Modifier.clickable{open("/workspace/account/settings/multi-branch")})}
         item{ListItem(headlineContent={Text(accountLabel("Godown / Warehouse & Stock Transfer"))},trailingContent={Text(accountLabel("›"))},modifier=Modifier.clickable{open("/workspace/account/inventory/warehouses")})}
         item{ListItem(headlineContent={Text(accountLabel("Backup Settings"))},trailingContent={Text(accountLabel("›"))},modifier=Modifier.clickable{open("/workspace/account/settings/backup")})}
         item{Text(accountLabel("Security"),style=MaterialTheme.typography.titleMedium,fontWeight=FontWeight.Bold);ListItem(headlineContent={Text(accountLabel("Passcode / Fingerprint"))},supportingContent={Text(accountLabel("Managed by Android device security"))},trailingContent={Text(accountLabel("›"))},modifier=Modifier.clickable{context.startActivity(android.content.Intent(android.provider.Settings.ACTION_SECURITY_SETTINGS))})}
-        item{Button(enabled=!busy,onClick={vm.save("general",buildJsonObject{put("appLanguage",language);put("baseCurrency",currency);put("displayDecimalPlaces",decimals);put("dateFormat",dateFormat);put("warnUnsavedChanges",warning);put("appearance",appearance);put("fixedAssetsEnabled",assetsEnabled)})},modifier=Modifier.fillMaxWidth()){Text(accountLabel("Save General Settings"))}}
+        item{Text(accountLabel("More Transactions"),style=MaterialTheme.typography.titleMedium,fontWeight=FontWeight.Bold)}
+        item{SwitchRow(accountLabel("Estimate / Quotation"),estimateEnabled,enabled=!busy){estimateEnabled=it}}
+        item{SwitchRow(accountLabel("Proforma Invoice"),proformaEnabled,enabled=!busy){proformaEnabled=it}}
+        item{SwitchRow(accountLabel("Other Income"),otherIncomeEnabled,enabled=!busy){otherIncomeEnabled=it}}
+        item{SwitchRow(accountLabel("Sale / Purchase Order"),ordersEnabled,enabled=!busy){ordersEnabled=it}}
+        item{SwitchRow(accountLabel("Fixed Assets"),assetsEnabled,enabled=!busy){assetsEnabled=it}}
+        item{SwitchRow(accountLabel("Delivery Challan"),deliveryChallanEnabled,enabled=!busy){deliveryChallanEnabled=it}}
+        item{ListItem(headlineContent={Text(accountLabel("Goods Return on Delivery Challan"))},supportingContent={Text(accountLabel("Pending approval"))})}
+        item{SwitchRow(accountLabel("Print Amount on Challan"),printAmountOnChallan,enabled=!busy){printAmountOnChallan=it}}
+        item{Button(enabled=!busy,onClick={vm.save("general",buildJsonObject{put("appLanguage",language);put("baseCurrency",currency);put("displayDecimalPlaces",decimals);put("dateFormat",dateFormat);put("warnUnsavedChanges",warning);put("appearance",appearance);put("fixedAssetsEnabled",assetsEnabled);put("estimateEnabled",estimateEnabled);put("proformaEnabled",proformaEnabled);put("ordersEnabled",ordersEnabled);put("deliveryChallanEnabled",deliveryChallanEnabled);put("otherIncomeEnabled",otherIncomeEnabled);put("printAmountOnChallan",printAmountOnChallan)})},modifier=Modifier.fillMaxWidth()){Text(accountLabel("Save General Settings"))}}
     }
 }
 
