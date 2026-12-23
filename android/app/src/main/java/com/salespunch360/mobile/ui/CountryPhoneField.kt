@@ -89,7 +89,15 @@ fun splitPhoneByCountry(raw: String): Pair<CountryCallingCode, String> {
             return match to cleaned.removePrefix(match.dial)
         }
     }
-    return DEFAULT_COUNTRY to cleaned.removePrefix("+91").removePrefix("91")
+    if (cleaned.startsWith("+91")) {
+        return DEFAULT_COUNTRY to cleaned.removePrefix("+91")
+    }
+    val local = if (cleaned.length == 12 && cleaned.startsWith("91") && cleaned.all(Char::isDigit)) {
+        cleaned.drop(2)
+    } else {
+        cleaned
+    }
+    return DEFAULT_COUNTRY to local
 }
 
 fun normalizePhoneToE164(country: CountryCallingCode, localRaw: String): String {

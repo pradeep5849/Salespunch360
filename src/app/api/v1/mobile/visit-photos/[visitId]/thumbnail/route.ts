@@ -1,5 +1,6 @@
 import { db } from "@/lib/db";
 import { authenticateMobileSalesToken } from "@/lib/mobile/auth";
+import { mobileUnauthorized } from "@/lib/mobile/http";
 import { privateStorage } from "@/lib/storage";
 
 export async function GET(request: Request, { params }: { params: Promise<{ visitId: string }> }) {
@@ -27,7 +28,9 @@ export async function GET(request: Request, { params }: { params: Promise<{ visi
         "X-Content-Type-Options": "nosniff",
       },
     });
-  } catch {
+  } catch (error) {
+    const auth = mobileUnauthorized(error);
+    if (auth) return auth;
     return new Response("Not found", { status: 404 });
   }
 }

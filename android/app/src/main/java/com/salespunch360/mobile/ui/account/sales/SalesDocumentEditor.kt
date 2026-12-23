@@ -389,7 +389,7 @@ private fun DirectSaleInvoiceEditor(
                 item{TextButton(onClick={contactsPermission.launch(Manifest.permission.READ_CONTACTS)}){Text("Add party through contacts")}}
                 item{OutlinedTextField(customerGstin,{customerGstin=it.uppercase()},label={Text("GSTIN")},modifier=Modifier.fillMaxWidth())}
                 if(customerName.isNotBlank()){
-                    item{OutlinedTextField(customerPhone,{customerPhone=it},label={Text("Contact Number")},modifier=Modifier.fillMaxWidth())}
+                    item{com.salespunch360.mobile.ui.CountryPhoneField(value=customerPhone,onValueChange={customerPhone=it},label="Contact Number",modifier=Modifier.fillMaxWidth())}
                     item{
                         Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(10.dp)){
                             OutlinedTextField(

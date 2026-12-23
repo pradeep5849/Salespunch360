@@ -74,7 +74,11 @@ export function splitPhoneByCountry(raw: string): { code: string; local: string 
       return { code: match.code, local: cleaned.slice(match.dial.length) };
     }
   }
-  return { code: DEFAULT_COUNTRY.code, local: cleaned.replace(/^\+?91/, "") };
+  if (cleaned.startsWith("+91")) {
+    return { code: DEFAULT_COUNTRY.code, local: cleaned.slice(3) };
+  }
+  const local = /^91\d{10}$/.test(cleaned) ? cleaned.slice(2) : cleaned;
+  return { code: DEFAULT_COUNTRY.code, local };
 }
 
 export function normalizePhoneToE164(countryIso: string, localRaw: string): string {

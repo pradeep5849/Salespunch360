@@ -8,6 +8,7 @@ import {
 } from "@/app/actions/receipt-entry";
 import { createSaleCustomerAction } from "@/app/actions/account-masters";
 import { saveSettlementWithFeedback } from "@/app/actions/commercial";
+import { CountryPhoneField } from "@/components/country-phone-field";
 import {
   allocationForTarget,
   receiptCents,
@@ -857,10 +858,8 @@ export function ReceiptEntry(p: Props) {
             {dialog === "party" ? (
               <label>
                 Mobile number
-                <input
+                <CountryPhoneField
                   name="phone"
-                  type="tel"
-                  maxLength={30}
                   disabled={creating}
                 />
               </label>
