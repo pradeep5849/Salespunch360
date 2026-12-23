@@ -93,7 +93,7 @@ describe("company-wide onboarding gate (PL-022)", () => {
 
   it.each(["SALESPUNCH360", "SALESPUNCH360_ACCOUNT", "SALESPUNCH360_PLUS"] as const)(
     "enforces OnboardingRequiredError for %s until both requirements pass",
-    async (_edition) => {
+    async () => {
       calls.companyFindUnique.mockResolvedValueOnce(incompleteCompany);
       calls.userFindFirst.mockResolvedValueOnce({ emailVerifiedAt: null });
       await expect(assertCompanyOnboardingComplete("company-1")).rejects.toThrow(
