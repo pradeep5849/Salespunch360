@@ -203,4 +203,66 @@ class ParityViewModelScreenshotTest {
     @Test fun captureSubscription() = renderAndCapture("b9_vm_subscription", edition = "SALESPUNCH360_PLUS") {
         SubscriptionScreen()
     }
+
+    @Test fun captureAccountDashboard() = renderAndCapture("b2_vm_account_dashboard") {
+        com.salespunch360.mobile.ui.account.AccountDashboardScreen(
+            data = com.salespunch360.mobile.data.AccountDashboard(
+                title = "SalesPunch Demo Accounts",
+                period = "Dec 2026",
+                currentMonthSales = "485000.00",
+                previousMonthSales = "412000.00",
+                currentMonthExpenses = "92500.00",
+                salesGrowthPercent = "17.7",
+                salesTrend = listOf(
+                    com.salespunch360.mobile.data.AccountSalesTrend("Jul", "280000"),
+                    com.salespunch360.mobile.data.AccountSalesTrend("Aug", "345000"),
+                    com.salespunch360.mobile.data.AccountSalesTrend("Sep", "310000"),
+                    com.salespunch360.mobile.data.AccountSalesTrend("Oct", "398000"),
+                    com.salespunch360.mobile.data.AccountSalesTrend("Nov", "412000"),
+                    com.salespunch360.mobile.data.AccountSalesTrend("Dec", "485000"),
+                ),
+                metrics = listOf(
+                    com.salespunch360.mobile.data.AccountDashboardMetric("cashBank", "Cash & Bank", "645000.00", "MONEY"),
+                    com.salespunch360.mobile.data.AccountDashboardMetric("cash", "Cash", "45000.00", "MONEY"),
+                    com.salespunch360.mobile.data.AccountDashboardMetric("bank", "Bank", "600000.00", "MONEY"),
+                    com.salespunch360.mobile.data.AccountDashboardMetric("stockValue", "Stock Value", "820000.00", "MONEY"),
+                ),
+                itemCount = 42,
+                lowStockItems = 3,
+                openCheques = com.salespunch360.mobile.data.AccountDashboardCheques(
+                    receivedCount = 2,
+                    receivedAmount = "75000.00",
+                    issuedCount = 1,
+                    issuedAmount = "25000.00",
+                ),
+                activeLoans = com.salespunch360.mobile.data.AccountDashboardLoans(
+                    count = 2,
+                    principal = "1250000.00",
+                ),
+                visibility = com.salespunch360.mobile.data.AccountDashboardVisibility(
+                    sales = true,
+                    purchases = true,
+                    expenses = true,
+                    inventory = true,
+                ),
+                links = com.salespunch360.mobile.data.AccountDashboardLinks(
+                    cashBank = "/workspace/account/money",
+                    items = "/workspace/account/inventory",
+                    lowStock = "/workspace/account/inventory/low-stock",
+                ),
+            ),
+            branch = "Main Branch",
+            refreshing = false,
+            onRefresh = {},
+            padding = PaddingValues(0.dp),
+            navigate = {},
+        )
+    }
+
+    @Test fun captureGeneralSettings() = renderAndCapture("b2_vm_general_settings") {
+        com.salespunch360.mobile.ui.account.admin.AccountAdministrationScreen(
+            mode = "general",
+            padding = PaddingValues(0.dp),
+        )
+    }
 }

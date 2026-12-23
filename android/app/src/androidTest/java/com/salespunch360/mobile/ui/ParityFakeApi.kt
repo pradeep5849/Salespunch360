@@ -121,6 +121,7 @@ object ParityFakeApi {
         path == "api/v1/mobile/account/numbering-restart" -> """[]"""
         path == "api/v1/mobile/account/utilities/audit" -> """{"items":[],"page":1,"hasMore":false,"total":0}"""
         path.startsWith("api/v1/mobile/account/utilities/") -> """[]"""
+        path == "api/v1/mobile/account/settings" -> """{"settings":{"appLanguage":"en","baseCurrency":"INR","displayDecimalPlaces":2,"dateFormat":"DD/MM/YYYY","warnUnsavedChanges":true,"enabledModules":["QUOTATIONS_BOQ","PROFORMA_INVOICE","SALES_ORDER","PURCHASE_ORDER","ASSETS","DELIVERY_CHALLAN"],"transactionDefaults":{"otherIncomeEnabled":true,"printAmountOnChallan":true}}}"""
         path.startsWith("api/v1/mobile/account/settings/") -> """{"ok":true}"""
         path == "api/v1/mobile/account/quotations" -> """[]"""
         else -> """{}"""
@@ -235,7 +236,7 @@ object ParityFakeApi {
         }"""
     }
 
-    private fun targetsJson() = """{"targets":[],"options":[]}"""
+    private fun targetsJson() = """{"targets":[{"id":"t1","employeeId":"e1","employeeName":"Sridhara K","period":"2026-12","targetAmount":"250000.00","achievedAmount":"185000.00","metricType":"SALES"}],"options":[{"id":"e1","name":"Sridhara K"},{"id":"e2","name":"Sushmitha R"}]}"""
     private fun monthlyTargetsJson() = """{"month":"2026-12","rows":[{"employeeId":"e1","employeeName":"Sridhara K","targetVisits":40,"actualVisits":28,"targetLeads":15,"actualLeads":11}],"canEdit":true}"""
     private fun companyJson() = """{
       "company":{"id":"c1","name":"SalesPunch360 Sales Demo","timezone":"Asia/Kolkata","currencyCode":"INR"},

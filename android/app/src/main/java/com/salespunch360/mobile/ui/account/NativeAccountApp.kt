@@ -522,7 +522,7 @@ private fun openAccountPath(context:android.content.Context,href:String,navigate
 }
 
 @Composable
-private fun AccountDashboardScreen(
+internal fun AccountDashboardScreen(
     data:com.salespunch360.mobile.data.AccountDashboard?,
     branch:String?,
     refreshing:Boolean,
