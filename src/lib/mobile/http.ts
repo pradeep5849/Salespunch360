@@ -68,6 +68,16 @@ export const mobileAuthorizationFailure = (error: unknown) =>
     ? mobileJson({ error: "FORBIDDEN" }, 403)
     : null;
 export function mobileUnexpected(category: string, error: unknown) {
+  if (error instanceof OnboardingRequiredError)
+    return mobileJson(
+      {
+        error: error.code,
+        code: error.code,
+        message: error.message,
+        missing: error.missing,
+      },
+      403,
+    );
   if (isReportResultLimitError(error) && category.startsWith("MOBILE_ACCOUNT_REPORT"))
     return mobileJson({ error: REPORT_RESULT_LIMIT_EXCEEDED, message: REPORT_RESULT_LIMIT_MESSAGE }, 422);
   if (error instanceof Error && error.message === "NOT_FOUND" &&

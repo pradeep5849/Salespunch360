@@ -1,6 +1,7 @@
 "use client";
 import type {CustomFieldDefinition} from "@prisma/client";
 import {CustomFieldInput} from "@/components/account/custom-field-input";
+import {CountryPhoneField} from "@/components/country-phone-field";
 import { useState } from "react";
 import { useFormStatus } from "react-dom";
 import { createProjectAction } from "@/app/actions/projects";
@@ -26,7 +27,7 @@ export function ProjectForm({branches, managers, accountAdmin,customFields=[]}: 
       <label>Site name<input name="siteName" maxLength={240} /></label>
       <label>Site address<textarea name="siteAddress" maxLength={4000} /></label>
       <label>Site contact<input name="siteContactName" maxLength={160} /></label>
-      <label>Mobile number<input name="siteContactPhone" inputMode="tel" maxLength={30} /></label>
+      <label>Mobile number<CountryPhoneField name="siteContactPhone" /></label>
       <label>Start date<input type="date" name="startDate" /></label>
       {customFields.map(field=><CustomFieldInput key={field.id} field={field}/>)}
     </fieldset>

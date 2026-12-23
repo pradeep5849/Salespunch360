@@ -264,7 +264,7 @@ internal fun MoneyEditor(kind:String,data:JsonObject,selected:JsonObject?,saving
             }else if(identity){
                 item{OutlinedTextField(name,{name=it},label={Text("Owner / partner name")},enabled=!saving)}
                 item{PickText("Type",type,listOf("OWNER","PARTNER"),enabled=!saving){type=it}}
-                item{OutlinedTextField(phone,{phone=it},label={Text("Phone")},enabled=!saving)}
+                item{com.salespunch360.mobile.ui.CountryPhoneField(value=phone,onValueChange={phone=it},label="Phone",enabled=!saving)}
                 item{OutlinedTextField(email,{email=it},label={Text("Email")},enabled=!saving)}
                 item{OutlinedTextField(address,{address=it},label={Text("Address")},enabled=!saving)}
                 if(kind=="owner-setup"){

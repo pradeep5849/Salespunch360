@@ -187,7 +187,7 @@ private fun ProjectEditor(
                 item { OutlinedTextField(siteName, { siteName = it }, label = { Text("Site name") },enabled=!saving) }
                 item { OutlinedTextField(siteAddress, { siteAddress = it }, label = { Text("Site address") },enabled=!saving) }
                 item { OutlinedTextField(siteContactName, { siteContactName = it }, label = { Text("Site contact") },enabled=!saving) }
-                item { OutlinedTextField(siteContactPhone, { siteContactPhone = it }, label = { Text("Mobile number") },enabled=!saving) }
+                item { com.salespunch360.mobile.ui.CountryPhoneField(value = siteContactPhone, onValueChange = { siteContactPhone = it }, label = "Mobile number", enabled = !saving) }
                 item { OutlinedTextField(start, { start = it }, label = { Text("Start date") },enabled=!saving) }
                 items(customFields,key={it.str("fieldKey")}){field->
                     val key=field.str("fieldKey");val current=customValues[key].orEmpty()

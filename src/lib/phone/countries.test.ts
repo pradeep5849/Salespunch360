@@ -43,6 +43,14 @@ describe("international country code phone helpers (PL-022)", () => {
       code: "IN",
       local: "9876543210",
     });
+    expect(splitPhoneByCountry("9123456789")).toEqual({
+      code: "IN",
+      local: "9123456789",
+    });
+    expect(splitPhoneByCountry("919876543210")).toEqual({
+      code: "IN",
+      local: "9876543210",
+    });
     expect(splitPhoneByCountry("")).toEqual({ code: "IN", local: "" });
   });
 

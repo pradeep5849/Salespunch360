@@ -7,6 +7,7 @@ import { CustomFieldInput } from "@/components/account/custom-field-input";
 import { updateProjectAction } from "@/app/actions/projects";
 import { getProject, getProjectFormOptions } from "@/lib/account/projects";
 import { WorkspacePageHeader } from "@/components/workspace/workspace-page-header";
+import { CountryPhoneField } from "@/components/country-phone-field";
 const date = (value: Date | null) => value?.toISOString().slice(0, 10) ?? "";
 export default async function Page({
   params,
@@ -68,9 +69,8 @@ export default async function Page({
           </label>
           <label>
             Mobile number
-            <input
+            <CountryPhoneField
               name="siteContactPhone"
-              inputMode="tel"
               defaultValue={project.siteContactPhone ?? ""}
             />
           </label>

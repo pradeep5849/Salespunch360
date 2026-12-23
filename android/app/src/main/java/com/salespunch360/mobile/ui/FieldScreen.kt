@@ -174,7 +174,7 @@ fun FieldScreen(
        Text("Name",fontWeight=FontWeight.SemiBold,color=SalesInk)
        OutlinedTextField(name,{name=it},placeholder={Text("Name")},readOnly=linkedLeadId!=null,singleLine=true,modifier=Modifier.fillMaxWidth())
        Text("Phone",fontWeight=FontWeight.SemiBold,color=SalesInk)
-       OutlinedTextField(phone,{phone=it},placeholder={Text("Phone")},readOnly=linkedLeadId!=null,singleLine=true,modifier=Modifier.fillMaxWidth())
+       CountryPhoneField(value=phone,onValueChange={phone=it},editable=linkedLeadId==null,label="Phone",modifier=Modifier.fillMaxWidth())
       }
       "FOLLOW_UP"->{
        Text("Scheduled visit follow-up",fontWeight=FontWeight.SemiBold)
@@ -248,7 +248,7 @@ private fun PendingCheckoutCard(v:FieldVisit,busy:Boolean,addPhone:(String,Strin
    Text(formatFieldTime(v.checkedInAt),color=SalesMuted)
    Text(v.checkInAddress?:if(v.checkInLatitude!=null&&v.checkInLongitude!=null)"%.5f, %.5f".format(v.checkInLatitude,v.checkInLongitude) else "Captured visit location unavailable",style=MaterialTheme.typography.bodySmall,color=SalesMuted)
    if(v.leadId==null){
-    OutlinedTextField(phone,{phone=it},placeholder={Text("Add phone to create Lead")},singleLine=true,modifier=Modifier.fillMaxWidth())
+    CountryPhoneField(value=phone,onValueChange={phone=it},label="Add phone to create Lead",modifier=Modifier.fillMaxWidth())
     OutlinedButton({addPhone(v.id,phone.trim())},enabled=!busy&&phone.isNotBlank(),modifier=Modifier.fillMaxWidth()){Text("Add phone")}
    }
    Text("Outcome",fontWeight=FontWeight.SemiBold,color=SalesInk)

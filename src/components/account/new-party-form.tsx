@@ -8,6 +8,7 @@ import { saveNewAccountPartyAction } from "@/app/actions/account-masters";
 import { ActionFeedbackForm, AccountFieldError } from "./action-feedback-form";
 import { SavePendingFields, SaveSubmitButton } from "./save-feedback";
 import { CustomFieldInput } from "./custom-field-input";
+import { CountryPhoneField } from "@/components/country-phone-field";
 type Field = Pick<
   CustomFieldDefinition,
   "fieldKey" | "label" | "dataType" | "isRequired" | "options"
@@ -70,7 +71,7 @@ export function NewAccountPartyForm({
         </label>
         <label>
           Phone
-          <input name="phone" type="tel" maxLength={30} />
+          <CountryPhoneField name="phone" />
         </label>
         <label>
           Email

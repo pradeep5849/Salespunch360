@@ -92,28 +92,72 @@ describe("company-wide onboarding gate (PL-022)", () => {
   });
 
   it.each(["SALESPUNCH360", "SALESPUNCH360_ACCOUNT", "SALESPUNCH360_PLUS"] as const)(
-    "enforces OnboardingRequiredError for %s until both requirements pass",
+    "enforces all 4 onboarding conditions for %s",
     async () => {
+      // Condition 1: email not verified AND company setup incomplete -> LOCKED
       calls.companyFindUnique.mockResolvedValueOnce(incompleteCompany);
       calls.userFindFirst.mockResolvedValueOnce({ emailVerifiedAt: null });
-      await expect(assertCompanyOnboardingComplete("company-1")).rejects.toThrow(
-        OnboardingRequiredError,
-      );
+      await expect(assertCompanyOnboardingComplete("company-1")).rejects.toMatchObject({
+        code: "ONBOARDING_REQUIRED",
+        status: 403,
+        missing: ["EMAIL_VERIFICATION", "COMPANY_SETUP"],
+      });
 
+      // Condition 2: email verified BUT company setup incomplete -> LOCKED
+      calls.companyFindUnique.mockResolvedValueOnce(incompleteCompany);
+      calls.userFindFirst.mockResolvedValueOnce({
+        emailVerifiedAt: new Date("2026-12-23T00:00:00Z"),
+      });
+      await expect(assertCompanyOnboardingComplete("company-1")).rejects.toMatchObject({
+        code: "ONBOARDING_REQUIRED",
+        status: 403,
+        missing: ["COMPANY_SETUP"],
+      });
+
+      // Condition 3: company setup complete BUT email not verified -> LOCKED
       calls.companyFindUnique.mockResolvedValueOnce(completeCompany);
       calls.userFindFirst.mockResolvedValueOnce({ emailVerifiedAt: null });
-      await expect(assertCompanyOnboardingComplete("company-1")).rejects.toThrow(
-        OnboardingRequiredError,
-      );
+      await expect(assertCompanyOnboardingComplete("company-1")).rejects.toMatchObject({
+        code: "ONBOARDING_REQUIRED",
+        status: 403,
+        missing: ["EMAIL_VERIFICATION"],
+      });
 
+      // Condition 4: email verified AND company setup complete -> UNLOCKED
       calls.companyFindUnique.mockResolvedValueOnce(completeCompany);
       calls.userFindFirst.mockResolvedValueOnce({
         emailVerifiedAt: new Date("2026-12-23T00:00:00Z"),
       });
       await expect(getCompanyOnboardingStatus("company-1")).resolves.toMatchObject({
+        emailVerified: true,
+        companySetupComplete: true,
         unlocked: true,
         missing: [],
       });
+      calls.companyFindUnique.mockResolvedValueOnce(completeCompany);
+      calls.userFindFirst.mockResolvedValueOnce({
+        emailVerifiedAt: new Date("2026-12-23T00:00:00Z"),
+      });
+      await expect(assertCompanyOnboardingComplete("company-1")).resolves.toBeUndefined();
     },
   );
+
+  it("maps OnboardingRequiredError to HTTP 403 across mobileUnauthorized, mobileAuthorizationFailure, and mobileUnexpected", async () => {
+    const { mobileUnauthorized, mobileAuthorizationFailure, mobileUnexpected } = await import(
+      "@/lib/mobile/http"
+    );
+    const err = new OnboardingRequiredError(["EMAIL_VERIFICATION", "COMPANY_SETUP"]);
+    for (const response of [
+      mobileUnauthorized(err),
+      mobileAuthorizationFailure(err),
+      mobileUnexpected("MOBILE_LEADS", err),
+    ]) {
+      expect(response?.status).toBe(403);
+      await expect(response?.json()).resolves.toMatchObject({
+        error: "ONBOARDING_REQUIRED",
+        code: "ONBOARDING_REQUIRED",
+        missing: ["EMAIL_VERIFICATION", "COMPANY_SETUP"],
+      });
+    }
+  });
 });
