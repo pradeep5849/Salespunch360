@@ -108,7 +108,7 @@ fun CompanyProfileScreen(
                 OutlinedTextField(postal, { postal = it }, Modifier.fillMaxWidth(), label = { Text("Postal code") }, singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number))
                 OutlinedTextField(country, { country = it }, Modifier.fillMaxWidth(), label = { Text("Country") }, singleLine = true)
                 OutlinedTextField(contactName, { contactName = it }, Modifier.fillMaxWidth(), label = { Text("Primary contact name") }, singleLine = true)
-                CountryPhoneField(value = phone, onValueChange = { phone = it }, modifier = Modifier.fillMaxWidth(), enabled = editable && !saving, label = "Primary phone")
+                CountryPhoneField(value = phone, onValueChange = { phone = it }, modifier = Modifier.fillMaxWidth(), label = "Primary phone")
                 OutlinedTextField(
                     email,
                     { email = it },
@@ -119,7 +119,7 @@ fun CompanyProfileScreen(
                     isError = email.isNotBlank() && !emailValid,
                     supportingText = { if (email.isNotBlank() && !emailValid) Text("Enter a valid email address") },
                 )
-                CountryPhoneField(value = alternatePhone, onValueChange = { alternatePhone = it }, modifier = Modifier.fillMaxWidth(), enabled = editable && !saving, label = "Alternate phone (optional)")
+                CountryPhoneField(value = alternatePhone, onValueChange = { alternatePhone = it }, modifier = Modifier.fillMaxWidth(), label = "Alternate phone (optional)")
                 OutlinedTextField(website, { website = it }, Modifier.fillMaxWidth(), label = { Text("Website (optional)") }, singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri))
                 OutlinedTextField(gstin, { gstin = it.uppercase().take(15) }, Modifier.fillMaxWidth(), label = { Text("GSTIN (optional)") }, singleLine = true)
                 OutlinedTextField(pan, { pan = it.uppercase().take(10) }, Modifier.fillMaxWidth(), label = { Text("PAN (optional)") }, singleLine = true)
