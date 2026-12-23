@@ -1,8 +1,8 @@
 # Master Post-Launch Requirement Register (PL-001 to PL-022)
 
-Repository: `pradeep5849/Salespunch360` · Production: `https://www.salespunch360.com` · Android: `com.salespunch360.mobile` · Current Android Candidate: `0.9.3` (`versionCode 7`, Run `50724078688`, artifact `17404869761`)
+Repository: `pradeep5849/Salespunch360` · Production: `https://www.salespunch360.com` · Android: `com.salespunch360.mobile` · Current Android Testing APK: `0.9.4` (`versionCode 8`, APK-only — no AAB / no Play upload)
 
-Total approved post-launch requirements: **22**. Main baseline: `e12a0a8` (PR #426).
+Total approved post-launch requirements: **22**. Main baseline: `961c78b` (PR #427). Incomplete full page-parity verification and Hostinger production DB migration enum confirmation remain **OPEN**.
 
 > **Strict Classification Rule:** A merged PR or green CI does **not** close a requirement. Unfinished development, automated verification, and physical-device testing are separated below. **Firebase OTP remains OPEN** until the actual on-device failure code is identified and registration succeeds.
 
