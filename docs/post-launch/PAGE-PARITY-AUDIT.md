@@ -54,16 +54,16 @@ PR **#415** (`8bf6479`, 6/6 CI passed, **approved & merged**):
 - Landing page `"Start Free Trial"` pill wraps onto 3 lines at `390px`.
 - `/workspace/account/parties/customers` returns HTTP `404` (actual route is `/workspace/account/customers`).
 
-## Reconciled 9-Batch Coverage Summary (2026-12-21, PR #419 / #420)
+## Reconciled 9-Batch Coverage Summary (2026-12-23, through PR #427)
 
 | Metric | Web Routes (`page.tsx`) | Android Files (`.kt`) | Notes |
 |---|---|---|---|
 | Total applicable inventory | **195** | **56** | Excludes backend-only / internal routes |
-| Rendered screenshots captured | **18** (live demo: 1 desktop + 17 mobile) | **38** (12 static/AppTheme + 26 ViewModel-backed via `ParityFakeApi`) | Zero customer data touched; Plus Demo live Web login pending next gentle capture |
-| Visually inspected & compared | **18** | **37** (+1 added in PR #420: `b8_vm_asset_funding`) | Actual PNGs reviewed side by side |
-| Defects corrected & merged | **5** (#415, explicitly approved) | **7** (#416, #417, #418, #420: `MoneyEditor`, `LoginScreen`, `FullScreenDialog` 10 dialogs, `ExpenseEditor`/`AddExpenseItemScreen` nav insets, `DateField` single-line label, `PurchaseScreen` stray dots, `AssetFundingScreen` PL-009 + chevron) | All merged after green CI |
-| Emulator-verified | Live Web checked | **38** compiled & rendered on Android 35 emulator (`AppTheme`) | Remaining unpopulated mock JSON keys tracked for next `ParityFakeApi` pass |
-| Pending (real device / live E2E) | Plus Demo 2 live captures | PL-001 nav bars, PL-007 Privacy dialog, PL-016 dense GPS route, PL-017 telecaller punch, PL-018 lead assign/delete, PL-019 bank/UPI sale & reversal, PL-021/PL-022 live OTP + 11 prior deferred items | Separate from automated parity |
+| Rendered screenshots captured | **20** (live demo across Sales, Accounts & Plus editions) | **43** (12 static/`AppTheme` + 31 ViewModel-backed via `ParityFakeApi`, incl. `b2_vm_account_dashboard`, `b2_vm_account_dashboard_liquidity`, `b2_vm_general_settings`, `b2_vm_general_settings_more`, `b3_vm_challan_return_dialog`, and fixed `b9_vm_targets`) | Zero customer data touched; all 3 editions covered |
+| Visually inspected & compared | **20** | **40** (+3 new captures added in PR #427 inspected upon CI artifact download) | Actual PNGs reviewed side by side |
+| Defects corrected & merged | **6** (#415 visual fixes + #426 `src/app/pwa.css` mobile overlap fix) | **9** (#416, #417, #418, #420, #421: `MoneyEditor`, `LoginScreen`, `FullScreenDialog` 10 dialogs, `ExpenseEditor`/`AddExpenseItemScreen` nav insets, `DateField`, `PurchaseScreen`, `AssetFundingScreen`, `AccountSalesScreen`, `TeamAttendanceScreen`) | All merged after green CI |
+| Emulator-verified | Live Web checked | **43** compiled & rendered on Android 35 emulator (`AppTheme`) | `b9_vm_targets` DTO schema fixed in PR #427 |
+| Pending (real device / live E2E) | **0** live Web screenshots pending (production DB enum check awaits authorized Hostinger DB access) | PL-001 nav bars, PL-007 Privacy dialog, PL-010–015 live Challan Return/print/dashboard, PL-016 dense GPS route, PL-017 telecaller punch, PL-018 lead assign/delete, PL-019 bank/UPI sale & reversal, **PL-021/PL-022 live Firebase OTP `errorCode` capture**, plus **11 prior deferred physical-device items** | Separate from automated parity; consolidated checklist in [`ANDROID-RELEASE.md`](ANDROID-RELEASE.md) |
 
 ### New Defects Caught via `ParityViewModelScreenshotTest` (PR #419) & Fixed in PR #420
 1. **`DateField.kt` (`b9_vm_sales_reports.png`):** `From Date` wrapped onto 2 lines inside its `OutlinedTextField`, making it taller than `To Date` → added `maxLines = 1, overflow = TextOverflow.Ellipsis`.

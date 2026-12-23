@@ -2,7 +2,7 @@
 
 Repository: `pradeep5849/Salespunch360` · Production: `https://www.salespunch360.com` · Android: `com.salespunch360.mobile` · Current Android Candidate: `0.9.3` (`versionCode 7`, Run `50724078688`, artifact `17404869761`)
 
-Total approved post-launch requirements: **22**. Main baseline: `c3fe34f` (PR #424).
+Total approved post-launch requirements: **22**. Main baseline: `e12a0a8` (PR #426).
 
 > **Strict Classification Rule:** A merged PR or green CI does **not** close a requirement. Unfinished development, automated verification, and physical-device testing are separated below. **Firebase OTP remains OPEN** until the actual on-device failure code is identified and registration succeeds.
 

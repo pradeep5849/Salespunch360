@@ -121,7 +121,8 @@ object ParityFakeApi {
         path == "api/v1/mobile/account/numbering-restart" -> """[]"""
         path == "api/v1/mobile/account/utilities/audit" -> """{"items":[],"page":1,"hasMore":false,"total":0}"""
         path.startsWith("api/v1/mobile/account/utilities/") -> """[]"""
-        path == "api/v1/mobile/account/settings" -> """{"settings":{"appLanguage":"en","baseCurrency":"INR","displayDecimalPlaces":2,"dateFormat":"DD/MM/YYYY","warnUnsavedChanges":true,"enabledModules":["QUOTATIONS_BOQ","PROFORMA_INVOICE","SALES_ORDER","PURCHASE_ORDER","ASSETS","DELIVERY_CHALLAN"],"transactionDefaults":{"otherIncomeEnabled":true,"printAmountOnChallan":true}}}"""
+        path == "api/v1/mobile/account/settings" -> """{"modules":["QUOTATIONS_BOQ","PROFORMA_INVOICE","SALES_ORDER","PURCHASE_ORDER","ASSETS","DELIVERY_CHALLAN"],"settings":{"appLanguage":"en","baseCurrency":"INR","displayDecimalPlaces":2,"dateFormat":"DD/MM/YYYY","warnUnsavedChanges":true,"enabledModules":["QUOTATIONS_BOQ","PROFORMA_INVOICE","SALES_ORDER","PURCHASE_ORDER","ASSETS","DELIVERY_CHALLAN"],"transactionDefaults":{"otherIncomeEnabled":true,"printAmountOnChallan":true}}}"""
+        path == "api/v1/mobile/account/challan-returns" -> """{"sourceDocumentId":"dc1","documentNumber":"DC-0042","branchId":"b1","partyName":"Apex Trading Co.","warehouses":[{"id":"w1","name":"Main Godown","code":"MG","isDefault":true},{"id":"w2","name":"Secondary Warehouse","code":"SW","isDefault":false}],"lines":[{"sourceLineId":"dl1","productId":"it1","warehouseId":"w1","itemName":"Portland Cement 50kg","unitName":"Bag","unitSymbol":"bag","dispatchedQuantity":"20","alreadyReturnedQuantity":"4","alreadyInvoicedQuantity":"6","maxReturnableQuantity":"10","rate":"380.00","taxRate":"18.0000"},{"sourceLineId":"dl2","productId":"it2","warehouseId":"w1","itemName":"TMT Steel Bar 12mm","unitName":"Piece","unitSymbol":"pc","dispatchedQuantity":"50","alreadyReturnedQuantity":"0","alreadyInvoicedQuantity":"0","maxReturnableQuantity":"50","rate":"620.00","taxRate":"18.0000"}]}"""
         path.startsWith("api/v1/mobile/account/settings/") -> """{"ok":true}"""
         path == "api/v1/mobile/account/quotations" -> """[]"""
         else -> """{}"""
@@ -236,8 +237,42 @@ object ParityFakeApi {
         }"""
     }
 
-    private fun targetsJson() = """{"targets":[{"id":"t1","employeeId":"e1","employeeName":"Sridhara K","period":"2026-12","targetAmount":"250000.00","achievedAmount":"185000.00","metricType":"SALES"}],"options":[{"id":"e1","name":"Sridhara K"},{"id":"e2","name":"Sushmitha R"}]}"""
-    private fun monthlyTargetsJson() = """{"month":"2026-12","rows":[{"employeeId":"e1","employeeName":"Sridhara K","targetVisits":40,"actualVisits":28,"targetLeads":15,"actualLeads":11}],"canEdit":true}"""
+    private fun targetsJson() = """{
+      "targets":[
+        {
+          "id":"t1",
+          "assignedUserId":"e1",
+          "assignedUser":{"id":"e1","name":"Sridhara K","role":"SALES"},
+          "metric":"REVENUE",
+          "periodType":"MONTHLY",
+          "startDate":"2026-12-01",
+          "endDate":"2026-12-31",
+          "targetValue":"250000.00",
+          "currencyCode":"INR",
+          "version":1,
+          "actual":"185000.00",
+          "remaining":"65000.00",
+          "percentage":74.0,
+          "status":"IN_PROGRESS",
+          "targetScope":"BRANCH",
+          "actualScope":"BRANCH",
+          "comparisonAvailable":true,
+          "branchActuals":[{"branchId":"b1","branchName":"Main Branch","actual":"185000.00"}]
+        }
+      ],
+      "options":[
+        {"id":"e1","name":"Sridhara K","role":"SALES"},
+        {"id":"e2","name":"Sushmitha R","role":"MANAGER"}
+      ]
+    }"""
+    private fun monthlyTargetsJson() = """{
+      "month":{"startText":"2026-12-01","endText":"2026-12-31"},
+      "rows":[
+        {"id":"e1","name":"Sridhara K","salesRole":"SALES","leadTarget":15,"wonTarget":5,"created":11,"won":3,"hasTarget":true,"revision":"1","targetScope":"COMPANY","actualScope":"COMPANY","branchActuals":[]}
+      ],
+      "targetScope":"COMPANY",
+      "actualScope":"COMPANY"
+    }"""
     private fun companyJson() = """{
       "company":{"id":"c1","name":"SalesPunch360 Sales Demo","timezone":"Asia/Kolkata","currencyCode":"INR"},
       "entitlement":{"state":"ACTIVE","operationalWritesAllowed":true},

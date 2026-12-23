@@ -667,7 +667,7 @@ private fun PartySettingsView(
 }
 
 @Composable
-private fun GeneralSettingsView(data:JsonElement,vm:AccountAdministrationViewModel,navigate:(String)->Unit){
+internal fun GeneralSettingsView(data:JsonElement,vm:AccountAdministrationViewModel,navigate:(String)->Unit,initialScrollIndex:Int=0){
  val companyBranchUiEnabled=com.salespunch360.mobile.ui.LocalBranchUiEnabled.current
  val canAddCompanyBranches=com.salespunch360.mobile.ui.LocalCanAddBranches.current
     val context=LocalContext.current
@@ -708,7 +708,7 @@ private fun GeneralSettingsView(data:JsonElement,vm:AccountAdministrationViewMod
     androidx.activity.compose.BackHandler(enabled=dirty&&warning){leaveTo="/workspace/account/settings"}
     fun open(path:String){if(dirty&&warning)leaveTo=path else navigate(path)}
     if(leaveTo!=null)AlertDialog(onDismissRequest={leaveTo=null},title={Text(accountLabel("Unsaved changes"))},text={Text(accountLabel("Leave General Settings without saving your changes?"))},confirmButton={TextButton({val path=leaveTo!!;leaveTo=null;navigate(path)}){Text(accountLabel("Leave"))}},dismissButton={TextButton({leaveTo=null}){Text(accountLabel("Stay"))}})
-    LazyColumn(verticalArrangement=Arrangement.spacedBy(10.dp)){
+    LazyColumn(state=androidx.compose.foundation.lazy.rememberLazyListState(initialFirstVisibleItemIndex=initialScrollIndex),verticalArrangement=Arrangement.spacedBy(10.dp)){
         item{Text(accountLabel("Application"),style=MaterialTheme.typography.titleMedium,fontWeight=FontWeight.Bold)}
         item{ChoiceSetting("App Language",language,listOf("en" to "English","hi" to "Hindi"),enabled=!busy){language=it}}
         item{ChoiceSetting("Business Currency",currency,listOf("INR","USD","EUR","GBP","AED").map{it to it},enabled=!busy){currency=it}}
