@@ -5,8 +5,11 @@ import android.graphics.Bitmap
 import android.provider.MediaStore
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
@@ -326,5 +329,35 @@ class ParityViewModelScreenshotTest {
             onDismiss = {},
             onPrintReturn = {},
         )
+    }
+
+    @Test fun captureRegistrationProductExplanation() = renderAndCapture("b1_vm_registration_product") {
+        com.salespunch360.mobile.ui.NativeRegistrationScreen(
+            onBack = {},
+            onRegistered = {},
+        )
+    }
+
+    @Test fun captureOnboardingRequiredScreen() = renderAndCapture("b1_vm_onboarding_required") {
+        com.salespunch360.mobile.ui.OnboardingRequiredScreen(
+            companyName = "Acme Trading Pvt Ltd",
+            onboarding = com.salespunch360.mobile.data.OnboardingStatus(
+                emailVerified = false,
+                companySetupComplete = false,
+                unlocked = false,
+                missing = listOf("EMAIL_VERIFICATION", "COMPANY_SETUP"),
+            ),
+            onRefresh = {},
+            onLogout = {},
+        )
+    }
+
+    @Test fun captureCountryPhoneField() = renderAndCapture("b1_vm_country_phone_field") {
+        Column(modifier = androidx.compose.ui.Modifier.fillMaxWidth().padding(16.dp)) {
+            com.salespunch360.mobile.ui.CountryPhoneField(
+                value = "+919876543210",
+                onValueChange = {},
+            )
+        }
     }
 }

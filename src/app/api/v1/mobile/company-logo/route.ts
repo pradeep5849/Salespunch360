@@ -4,7 +4,7 @@ import { privateStorage } from "@/lib/storage";
 
 export async function GET(request: Request) {
   try {
-    const user = await authenticateMobileToken(request.headers.get("authorization"));
+    const user = await authenticateMobileToken(request.headers.get("authorization"), new Date(), false, true);
     const company = await db.company.findUnique({
       where: { id: user.companyId },
       select: { logoObjectKey: true },

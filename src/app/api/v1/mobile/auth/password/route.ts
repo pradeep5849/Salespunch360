@@ -7,7 +7,7 @@ import {replacePasswordAndRevoke} from '@/lib/auth/session-generation';
 
 export async function POST(request:Request){
  try{
-  const principal=await authenticateMobileToken(request.headers.get('authorization'));
+  const principal=await authenticateMobileToken(request.headers.get('authorization'),new Date(),false,true);
   const parsed=mobilePasswordSchema.safeParse(await request.json());if(!parsed.success)return mobileJson({error:'INVALID_INPUT'},400);
   const user=await db.user.findFirst({where:{id:principal.id,companyId:principal.companyId,isActive:true},select:{passwordHash:true}});
   if(!user||!await verifyPassword(user.passwordHash,parsed.data.currentPassword))return mobileJson({error:'CURRENT_PASSWORD_INCORRECT'},403);
