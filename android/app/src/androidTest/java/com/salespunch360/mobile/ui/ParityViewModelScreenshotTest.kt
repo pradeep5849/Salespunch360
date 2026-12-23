@@ -265,4 +265,66 @@ class ParityViewModelScreenshotTest {
             padding = PaddingValues(0.dp),
         )
     }
+
+    @Test fun captureGeneralSettingsMoreTransactions() = renderAndCapture("b2_vm_general_settings_more") {
+        val vm: com.salespunch360.mobile.AccountAdministrationViewModel = androidx.lifecycle.viewmodel.compose.viewModel()
+        val payload = kotlinx.serialization.json.Json.parseToJsonElement(
+            """{"modules":["QUOTATIONS_BOQ","PROFORMA_INVOICE","SALES_ORDER","PURCHASE_ORDER","ASSETS","DELIVERY_CHALLAN"],"settings":{"appLanguage":"en","baseCurrency":"INR","displayDecimalPlaces":2,"dateFormat":"DD/MM/YYYY","warnUnsavedChanges":true,"transactionDefaults":{"otherIncomeEnabled":true,"printAmountOnChallan":true}}}"""
+        )
+        com.salespunch360.mobile.ui.account.admin.GeneralSettingsView(
+            data = payload,
+            vm = vm,
+            navigate = {},
+            initialScrollIndex = 12,
+        )
+    }
+
+    @Test fun captureAccountDashboardLiquidity() = renderAndCapture("b2_vm_account_dashboard_liquidity") {
+        com.salespunch360.mobile.ui.account.AccountDashboardScreen(
+            data = com.salespunch360.mobile.data.AccountDashboard(
+                title = "SalesPunch Demo Accounts",
+                period = "Dec 2026",
+                currentMonthExpenses = "92500.00",
+                metrics = listOf(
+                    com.salespunch360.mobile.data.AccountDashboardMetric("cashBank", "Cash & Bank", "645000.00", "MONEY"),
+                    com.salespunch360.mobile.data.AccountDashboardMetric("cash", "Cash", "45000.00", "MONEY"),
+                    com.salespunch360.mobile.data.AccountDashboardMetric("bank", "Bank", "600000.00", "MONEY"),
+                    com.salespunch360.mobile.data.AccountDashboardMetric("stockValue", "Stock Value", "820000.00", "MONEY"),
+                ),
+                openCheques = com.salespunch360.mobile.data.AccountDashboardCheques(
+                    receivedCount = 2,
+                    receivedAmount = "75000.00",
+                    issuedCount = 1,
+                    issuedAmount = "25000.00",
+                ),
+                activeLoans = com.salespunch360.mobile.data.AccountDashboardLoans(
+                    count = 2,
+                    principal = "1250000.00",
+                ),
+                visibility = com.salespunch360.mobile.data.AccountDashboardVisibility(
+                    sales = false,
+                    purchases = true,
+                    expenses = true,
+                    inventory = true,
+                ),
+                links = com.salespunch360.mobile.data.AccountDashboardLinks(
+                    cashBank = "/workspace/account/money",
+                ),
+            ),
+            branch = "Main Branch",
+            refreshing = false,
+            onRefresh = {},
+            padding = PaddingValues(0.dp),
+            navigate = {},
+        )
+    }
+
+    @Test fun captureChallanReturnDialog() = renderAndCapture("b3_vm_challan_return_dialog") {
+        com.salespunch360.mobile.ui.account.sales.ChallanReturnDialog(
+            sourceDocumentId = "dc1",
+            documentNumber = "DC-0042",
+            onDismiss = {},
+            onPrintReturn = {},
+        )
+    }
 }

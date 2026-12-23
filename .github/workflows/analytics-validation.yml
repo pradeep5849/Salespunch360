@@ -13,6 +13,8 @@ on:
       - "src/app/workspace/billing/**"
       - "src/app/actions/register.ts"
       - "src/app/layout.tsx"
+      - "src/app/pwa.css"
+      - "src/app/pwa-install.tsx"
       - "src/lib/billing/service.ts"
       - "prisma/**"
       - "e2e/analytics-consent.spec.ts"
