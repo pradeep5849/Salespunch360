@@ -5,8 +5,13 @@ import { mobileJson, mobileUnauthorized, mobileUnexpected } from "@/lib/mobile/h
 import { consumeRateLimit } from "@/lib/security/request";
 
 async function principal(request: Request) {
-  const user = await authenticateMobileToken(request.headers.get("authorization"));
-  if (!mobileCan(user, "SALES_USER_ADMIN")) throw new Error("MOBILE_FORBIDDEN");
+  const user = await authenticateMobileToken(request.headers.get("authorization"), new Date(), false, true);
+  const allowed =
+    user.role === "COMPANY_ADMIN" ||
+    user.salesRole === "PRIMARY_ADMIN" ||
+    user.accountRole === "ACCOUNT_ADMIN" ||
+    mobileCan(user, "SALES_USER_ADMIN");
+  if (!allowed) throw new Error("MOBILE_FORBIDDEN");
   return user;
 }
 

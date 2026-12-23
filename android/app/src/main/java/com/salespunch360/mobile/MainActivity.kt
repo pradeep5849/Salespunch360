@@ -98,6 +98,13 @@ fun SalesPunchAppRoot(vm: MainViewModel = viewModel(), deepLink: String? = null)
             val canSwitch = data?.let { it.canSwitchWorkspace && validatedWorkspaces(it).size == 2 } == true
             if (data == null || state.workspace == null) {
                 LoadingScreen()
+            } else if (data.onboarding?.unlocked == false) {
+                OnboardingRequiredScreen(
+                    companyName = data.company.name,
+                    onboarding = data.onboarding,
+                    onRefresh = vm::validateSession,
+                    onLogout = vm::logout,
+                )
             } else when (state.workspace) {
                 Workspace.SALES -> {
                     if (data.user.salesRole == null) {

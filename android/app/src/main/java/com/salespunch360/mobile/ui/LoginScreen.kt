@@ -54,7 +54,7 @@ import kotlinx.coroutines.launch
 @OptIn(ExperimentalLayoutApi::class)
 @Composable fun LoginScreen(message:String?,submitting:Boolean,onEdit:()->Unit,onLogin:(String,String,Boolean)->Unit,onSignUp:()->Unit){
  var email by remember{mutableStateOf("")};var password by remember{mutableStateOf("")};var rememberMe by remember{mutableStateOf(false)};var visible by remember{mutableStateOf(false)};var attempted by remember{mutableStateOf(false)};val context=LocalContext.current;val passwordFocus=remember{FocusRequester()};val focus=LocalFocusManager.current;val keyboard=LocalSoftwareKeyboardController.current;val validEmail=Patterns.EMAIL_ADDRESS.matcher(email.trim()).matches()
- Column(Modifier.fillMaxSize().background(SalesPale).verticalScroll(rememberScrollState()).imePadding().navigationBarsPadding().padding(horizontal=16.dp,vertical=24.dp),horizontalAlignment=Alignment.CenterHorizontally){
+ Column(Modifier.fillMaxSize().background(SalesPale).statusBarsPadding().navigationBarsPadding().imePadding().verticalScroll(rememberScrollState()).padding(horizontal=16.dp,vertical=24.dp),horizontalAlignment=Alignment.CenterHorizontally){
  Surface(shape=RoundedCornerShape(18.dp),border=BorderStroke(1.dp,SalesLine),color=Color.White,modifier=Modifier.fillMaxWidth()){Column(Modifier.fillMaxWidth().padding(24.dp),horizontalAlignment=Alignment.CenterHorizontally){
   Image(painter=painterResource(R.drawable.salespunch360_logo),contentDescription="SalesPunch360 — Track. Punch. Perform.",modifier=Modifier.fillMaxWidth().heightIn(max=150.dp),contentScale=ContentScale.Fit);Spacer(Modifier.height(12.dp));Text("Field force management, simplified",textAlign=TextAlign.Center,color=SalesMuted,fontWeight=FontWeight.SemiBold);Spacer(Modifier.height(28.dp));Text("Welcome Back!",style=MaterialTheme.typography.headlineLarge,fontWeight=FontWeight.Bold,color=SalesNavy,textAlign=TextAlign.Center);Text("Sign in to continue",color=SalesMuted);Spacer(Modifier.height(24.dp))
   OutlinedTextField(email,{email=it;onEdit()},Modifier.fillMaxWidth(),label={Text("Email")},placeholder={Text("Email")},singleLine=true,isError=attempted&&!validEmail,supportingText={if(attempted&&!validEmail)Text("Enter a valid email address")},keyboardOptions=KeyboardOptions(keyboardType=KeyboardType.Email,imeAction=ImeAction.Next),keyboardActions=KeyboardActions(onNext={passwordFocus.requestFocus()}),enabled=!submitting)
@@ -112,7 +112,7 @@ import kotlinx.coroutines.launch
  val logoPicker=rememberLauncherForActivityResult(ActivityResultContracts.GetContent()){uri->if(uri!=null)scope.launch{try{val selected=withContext(Dispatchers.IO){val mime=context.contentResolver.getType(uri).orEmpty();require(mime in listOf("image/jpeg","image/png","image/webp"));val bytes=context.contentResolver.openInputStream(uri)?.use{input->val output=java.io.ByteArrayOutputStream();val buffer=ByteArray(8192);var count:Int;while(input.read(buffer).also{count=it}!=-1){require(output.size()+count<=5*1024*1024);output.write(buffer,0,count)};output.toByteArray()}?:throw java.io.IOException("Image unavailable");require(bytes.isNotEmpty());RegistrationLogo(bytes,mime)};logo=selected;logoUri=uri;message=null}catch(_:Exception){message="Choose a JPEG, PNG or WebP image up to 5 MB."}}}
  val validCompany=company.trim().length>=2;val validName=name.trim().length>=2;val validEmail=Patterns.EMAIL_ADDRESS.matcher(email.trim()).matches();val strongPassword=password.length>=12&&password.any(Char::isLowerCase)&&password.any(Char::isUpperCase)&&password.any(Char::isDigit);val passwordsMatch=password==confirm&&confirm.isNotEmpty();val fieldsEntered=company.isNotBlank()&&name.isNotBlank()&&email.isNotBlank()&&password.isNotBlank()&&confirm.isNotBlank()
  fun edit(){message=null}
- Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).imePadding().navigationBarsPadding().padding(24.dp),verticalArrangement=Arrangement.spacedBy(12.dp)){
+ Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().imePadding().verticalScroll(rememberScrollState()).padding(horizontal=24.dp,vertical=16.dp),verticalArrangement=Arrangement.spacedBy(12.dp)){
   TextButton(onClick={if(!submitting)onBack()},contentPadding=PaddingValues(0.dp),enabled=!submitting){Text("← Back")}
   Text("Create your workspace",style=MaterialTheme.typography.headlineSmall,fontWeight=FontWeight.Bold);Text("Start your SalesPunch360 free trial.")
   Text("Choose product",style=MaterialTheme.typography.titleMedium)
@@ -122,6 +122,32 @@ import kotlinx.coroutines.launch
     "SALESPUNCH360_ACCOUNT" to "Account",
     "SALESPUNCH360_PLUS" to "Plus",
    ).forEach{(value,label)->FilterChip(selected=product==value,onClick={product=value;edit()},label={Text(label)},enabled=!submitting)}
+  }
+  val (editionTitle, editionBadge, editionFeatures) = when (product) {
+   "SALESPUNCH360_ACCOUNT" -> Triple(
+    "SalesPunch360 Account — Fixed yearly package",
+    "Account & Business Management",
+    listOf("1 Account Admin, 1 Accountant, 1 Project Manager & 1 Data Entry", "Sales, purchases, GST, inventory, expenses & cash/bank", "Add another complete package anytime as you grow", "Free trial — no credit card required"),
+   )
+   "SALESPUNCH360_PLUS" -> Triple(
+    "SalesPunch360 Plus — No separate surcharge",
+    "Field Sales + Account Management",
+    listOf("Combines Sales seats with complete Account package capacity", "Single unified workspace & subscription", "Switch smoothly between Sales and Account modules", "Free trial — no credit card required"),
+   )
+   else -> Triple(
+    "SalesPunch360 — Role-based seats",
+    "Field Sales & CRM",
+    listOf("Primary Admin included", "Additional Admin, Manager & Sales seats", "Leads, follow-ups, visits & team attendance", "Free trial — no credit card required"),
+   )
+  }
+  OutlinedCard(Modifier.fillMaxWidth()) {
+   Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+    Text(editionTitle, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+    Text(editionBadge, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
+    editionFeatures.forEach { feature ->
+     Text("• $feature", style = MaterialTheme.typography.bodySmall)
+    }
+   }
   }
   OutlinedTextField(company,{company=it;edit()},Modifier.fillMaxWidth(),label={Text("Company name")},singleLine=true,enabled=!submitting,isError=attempted&&!validCompany,supportingText={if(attempted&&!validCompany)Text("Enter at least 2 characters")})
   Text("Company logo (optional)");logoUri?.let{AsyncImage(model=it,contentDescription="Company logo preview",modifier=Modifier.size(96.dp))};Row{TextButton({logoPicker.launch("image/*")},enabled=!submitting){Text("Choose logo")};if(logo!=null)TextButton({logo=null;logoUri=null},enabled=!submitting){Text("Remove logo")}};Text("JPEG, PNG or WebP · maximum 5 MB",style=MaterialTheme.typography.bodySmall)

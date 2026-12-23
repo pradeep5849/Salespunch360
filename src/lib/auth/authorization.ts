@@ -5,6 +5,9 @@ import { db } from "@/lib/db";
 import { requiresFirstUsePhoneVerification } from "./first-use-phone-policy";
 import { canAccessAccountWorkspace, canAccessSalesWorkspace } from "./workspace-policy";
 import { canUsePermission, canUsePermissionForMutation, type Permission } from "./permissions";
+import { getCompanyOnboardingStatus, OnboardingRequiredError } from "./onboarding-gate";
+
+export { OnboardingRequiredError };
 
 export class AuthorizationError extends Error {
   constructor() { super("Not authorized"); this.name = "AuthorizationError"; }
@@ -25,6 +28,15 @@ async function enforceFirstUsePhoneGate(user: AuthenticatedUser, mutation: boole
   if (requiresFirstUsePhoneVerification(state)) {
     if (mutation) throw new AuthorizationError();
     redirect("/verify-mobile");
+  }
+}
+
+async function enforceCompanyOnboardingGate(user: AuthenticatedUser, mutation: boolean) {
+  if (!user.companyId || user.role === "SUPER_ADMIN") return;
+  const status = await getCompanyOnboardingStatus(user.companyId);
+  if (!status.unlocked) {
+    if (mutation) throw new OnboardingRequiredError(status.missing);
+    redirect("/workspace/onboarding");
   }
 }
 
@@ -75,6 +87,12 @@ export async function requireTenantUser() {
   return { ...user, companyId: user.companyId };
 }
 
+export async function requireTenantUserForMutation() {
+  const user = await requireUserForMutation();
+  if (user.role === "SUPER_ADMIN" || !user.companyId) throw new AuthorizationError();
+  return { ...user, companyId: user.companyId };
+}
+
 /** Build server-derived filters for every company-owned query; never accepts a browser tenant ID. */
 export async function tenantWhere(where: Prisma.UserWhereInput = {}): Promise<Prisma.UserWhereInput> {
   const { companyId } = await requireTenantUser();
@@ -91,6 +109,7 @@ export async function requireSalesWorkspace() {
   if (!user.companyId) throw new AuthorizationError();
   const company = await db.company.findUnique({ where: { id: user.companyId }, select: { productEdition: true } });
   if (!company || !canAccessSalesWorkspace(user, company.productEdition)) throw new AuthorizationError();
+  await enforceCompanyOnboardingGate(user, false);
   return { ...user, companyId: user.companyId };
 }
 
@@ -100,6 +119,7 @@ export async function requireSalesWorkspaceForMutation() {
   if (!user.companyId) throw new AuthorizationError();
   const company = await db.company.findUnique({ where: { id: user.companyId }, select: { productEdition: true } });
   if (!company || !canAccessSalesWorkspace(user, company.productEdition)) throw new AuthorizationError();
+  await enforceCompanyOnboardingGate(user, true);
   return { ...user, companyId: user.companyId };
 }
 
@@ -109,6 +129,7 @@ export async function requireAccountWorkspace() {
   if (!user.companyId) throw new AuthorizationError();
   const company = await db.company.findUnique({ where: { id: user.companyId }, select: { productEdition: true } });
   if (!company || !canAccessAccountWorkspace(user, company.productEdition)) throw new AuthorizationError();
+  await enforceCompanyOnboardingGate(user, false);
   return { ...user, companyId: user.companyId };
 }
 
@@ -118,6 +139,7 @@ export async function requireAccountWorkspaceForMutation() {
   if (!user.companyId) throw new AuthorizationError();
   const company = await db.company.findUnique({ where: { id: user.companyId }, select: { productEdition: true } });
   if (!company || !canAccessAccountWorkspace(user, company.productEdition)) throw new AuthorizationError();
+  await enforceCompanyOnboardingGate(user, true);
   return { ...user, companyId: user.companyId };
 }
 

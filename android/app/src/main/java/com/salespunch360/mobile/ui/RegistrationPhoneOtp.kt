@@ -77,9 +77,14 @@ internal fun RegistrationPhoneOtp(
             }, { error -> if (active && currentPhone == requested) fail(error) })
         }.onFailure { error -> fail(error) }
     }
-    OutlinedTextField(phone, { onProof(null); onPhoneChange(it) }, Modifier.fillMaxWidth(),
-        label = { Text("Mobile number with country code") }, singleLine = true,
-        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone), enabled = enabled && !busy && editablePhone)
+    CountryPhoneField(
+        value = phone,
+        onValueChange = { onProof(null); onPhoneChange(it) },
+        modifier = Modifier.fillMaxWidth(),
+        enabled = enabled && !busy,
+        editable = editablePhone,
+        label = "Enter mobile number",
+    )
     if (verified) Text("Mobile number verified", color = MaterialTheme.colorScheme.primary)
     else {
         Button(onClick = {

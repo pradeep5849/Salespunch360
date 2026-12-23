@@ -7,6 +7,7 @@ import { register, type RegistrationState } from "@/app/actions/register";
 import { sendFirebasePhoneCode, confirmFirebasePhoneCode } from "@/lib/auth/firebase-web-client";
 import type { ConfirmationResult } from "firebase/auth";
 import { CountryPhoneField } from "@/components/country-phone-field";
+import { EDITION_OPTIONS, EDITION_SUMMARIES } from "@/lib/product/edition-summary";
 
 const initialState: RegistrationState = {};
 function FieldError({ errors, name }: { errors?: string[]; name: string }) {
@@ -67,15 +68,6 @@ export function RegistrationForm({
       ? `${name}-error`
       : undefined,
   });
-  const productOptions: Array<{
-    value: "SALESPUNCH360" | "SALESPUNCH360_ACCOUNT" | "SALESPUNCH360_PLUS";
-    title: string;
-    subtitle: string;
-  }> = [
-    { value: "SALESPUNCH360", title: "SalesPunch360", subtitle: "Field Sales & CRM" },
-    { value: "SALESPUNCH360_ACCOUNT", title: "SalesPunch360 Account", subtitle: "Account & Business Management" },
-    { value: "SALESPUNCH360_PLUS", title: "SalesPunch360 Plus", subtitle: "Field Sales + Account Management" },
-  ];
   return (
     <form
       onReset={(event) => event.preventDefault()}
@@ -101,7 +93,7 @@ export function RegistrationForm({
           aria-required="true"
           {...attrs("productEdition")}
         >
-          {productOptions.map((option) => {
+          {EDITION_OPTIONS.map((option) => {
             const selected = productEdition === option.value;
             return (
               <button
@@ -118,6 +110,38 @@ export function RegistrationForm({
             );
           })}
         </div>
+        {(() => {
+          const active = EDITION_SUMMARIES[productEdition];
+          return (
+            <div
+              className="edition-explanation"
+              aria-live="polite"
+              style={{
+                marginTop: 12,
+                padding: "12px 14px",
+                borderRadius: 10,
+                border: "1px solid #bfdbfe",
+                background: "#f8fafc",
+                fontSize: 13,
+                lineHeight: 1.45,
+                color: "#1e293b",
+              }}
+            >
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, marginBottom: 4 }}>
+                <strong>{active.title} — {active.subtitle}</strong>
+                <span style={{ fontSize: 11, fontWeight: 600, color: "#1d4ed8", background: "#dbeafe", padding: "2px 8px", borderRadius: 999 }}>
+                  {active.badge}
+                </span>
+              </div>
+              <p style={{ margin: "0 0 6px", color: "#475569" }}>{active.summary}</p>
+              <ul style={{ margin: 0, paddingLeft: 18, display: "grid", gap: 2 }}>
+                {active.features.map((feature) => (
+                  <li key={feature}>{feature}</li>
+                ))}
+              </ul>
+            </div>
+          );
+        })()}
         <FieldError
           name="productEdition"
           errors={state.fieldErrors?.productEdition}

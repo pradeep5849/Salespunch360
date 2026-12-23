@@ -9,6 +9,7 @@ import { randomUUID } from "node:crypto";
 import { logEvent } from "@/lib/logging";
 import { OperationalBranchError } from "@/lib/branches/operational-scope";
 import { AuthorizationError } from "@/lib/auth/authorization";
+import { OnboardingRequiredError } from "@/lib/auth/onboarding-gate";
 import { isReportResultLimitError, REPORT_RESULT_LIMIT_EXCEEDED, REPORT_RESULT_LIMIT_MESSAGE } from "@/lib/account/reports/errors";
 export const mobileJson = (body: unknown, status = 200) =>
   NextResponse.json(body, { status, headers: { "Cache-Control": "no-store" } });
@@ -24,7 +25,17 @@ export const mobileError = (status = 401) =>
   );
 
 export const mobileUnauthorized = (error: unknown) =>
-  error instanceof Error && error.message === "MOBILE_PHONE_VERIFICATION_REQUIRED"
+  error instanceof OnboardingRequiredError
+    ? mobileJson(
+        {
+          error: error.code,
+          code: error.code,
+          message: error.message,
+          missing: error.missing,
+        },
+        403,
+      )
+    : error instanceof Error && error.message === "MOBILE_PHONE_VERIFICATION_REQUIRED"
     ? mobileJson({ error: "PHONE_VERIFICATION_REQUIRED" }, 403)
     : error instanceof Error && error.message === "MOBILE_UNAUTHORIZED"
     ? mobileJson({ error: "UNAUTHORIZED" }, 401)
@@ -39,7 +50,17 @@ export const mobileBranchFailure = (error: unknown) =>
       )
     : null;
 export const mobileAuthorizationFailure = (error: unknown) =>
-  error instanceof AuthorizationError ||
+  error instanceof OnboardingRequiredError
+    ? mobileJson(
+        {
+          error: error.code,
+          code: error.code,
+          message: error.message,
+          missing: error.missing,
+        },
+        403,
+      )
+    : error instanceof AuthorizationError ||
   (error instanceof Error &&
     (error.message === "NOT_AUTHORIZED" ||
       error.message === "Not authorized" ||
