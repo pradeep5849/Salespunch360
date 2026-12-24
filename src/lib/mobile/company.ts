@@ -10,16 +10,16 @@ import { cashfreeAvailable, cashfreeConfig } from "@/lib/billing/cashfree-config
 import { processCompanyLogo } from "@/lib/company/logo";
 import { profileComplete } from "@/lib/company/profile";
 import { lockBillingCompany } from "@/lib/billing/company-lock";
-import { mobileCan, type MobilePrincipal } from "./auth";
+import { mobileCan, type MobileAppPrincipal, type MobilePrincipal } from "./auth";
 
 export class MobileCompanyError extends Error {
   constructor(public code: string, public status = 400) { super(code); }
 }
 
-function admin(principal: MobilePrincipal & { role?: string | null; accountRole?: string | null }) {
-  const isAccountAdmin =
-    principal.role === "COMPANY_ADMIN" ||
-    principal.accountRole === "ACCOUNT_ADMIN";
+function admin(principal: MobileAppPrincipal | MobilePrincipal) {
+  const role = "role" in principal ? principal.role : null;
+  const accountRole = "accountRole" in principal ? principal.accountRole : null;
+  const isAccountAdmin = role === "COMPANY_ADMIN" || accountRole === "ACCOUNT_ADMIN";
   if (!isAccountAdmin && !mobileCan(principal, "SALES_SETTINGS")) {
     throw new MobileCompanyError("FORBIDDEN", 403);
   }
@@ -62,7 +62,7 @@ const settingsSelect = {
   customerCheckInGeofenceRadiusMeters: true, travelRatePerKm: true,
 } as const;
 
-export async function mobileCompanyContext(principal: MobilePrincipal) {
+export async function mobileCompanyContext(principal: MobileAppPrincipal | MobilePrincipal) {
   const companyId = admin(principal);
   const [company, entitlement, prices] = await Promise.all([
     db.company.findUnique({ where: { id: companyId }, select: settingsSelect }),
@@ -84,7 +84,7 @@ export async function mobileCompanyContext(principal: MobilePrincipal) {
   };
 }
 
-export async function mobileUpdateCompany(principal: MobilePrincipal, raw: unknown) {
+export async function mobileUpdateCompany(principal: MobileAppPrincipal | MobilePrincipal, raw: unknown) {
   const companyId = admin(principal);
   if (!raw || typeof raw !== "object") throw new MobileCompanyError("INVALID_INPUT");
   const input = raw as Record<string, unknown>;
