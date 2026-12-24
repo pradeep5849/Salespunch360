@@ -82,4 +82,19 @@ class OnboardingAndPhoneTest {
         assertNull(validatePhoneForCountry(india, "9876543210"))
         assertNotNull(validatePhoneForCountry(india, "98765"))
     }
+
+    @Test
+    fun denseGpsRouteSamplingBoundsRenderedPointsAndPreservesEndpoints() {
+        val dense = (0 until 5000).map { i ->
+            com.salespunch360.mobile.ui.NativeMapPoint(
+                latitude = 12.90 + i * 0.0001,
+                longitude = 77.50 + i * 0.0001,
+            )
+        }
+        val sampled = com.salespunch360.mobile.ui.sampleRouteSegments(listOf(dense))
+        assertEquals(1, sampled.size)
+        assertTrue(sampled[0].size <= 900)
+        assertEquals(dense.first(), sampled[0].first())
+        assertEquals(dense.last(), sampled[0].last())
+    }
 }

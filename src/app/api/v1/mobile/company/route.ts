@@ -1,9 +1,17 @@
-import { authenticateMobileSalesToken } from "@/lib/mobile/auth";
+import { getCompanyOnboardingStatus, OnboardingRequiredError } from "@/lib/auth/onboarding-gate";
+import { authenticateMobileToken } from "@/lib/mobile/auth";
 import { mobileCompanyContext, mobileUpdateCompany, MobileCompanyError } from "@/lib/mobile/company";
 import { mobileBranchFailure, mobileJson, mobileUnauthorized, mobileUnexpected } from "@/lib/mobile/http";
 import { ZodError } from "zod";
 
-const principal = (request: Request) => authenticateMobileSalesToken(request.headers.get("authorization"));
+async function principal(request: Request) {
+  const user = await authenticateMobileToken(request.headers.get("authorization"), new Date(), false, true);
+  const status = await getCompanyOnboardingStatus(user.companyId);
+  if (!status.emailVerified) {
+    throw new OnboardingRequiredError(["EMAIL_VERIFICATION"]);
+  }
+  return user;
+}
 function failure(error: unknown) {
   if (error instanceof MobileCompanyError) return mobileJson({ error: error.code }, error.status);
   const expected = mobileUnauthorized(error) ?? mobileBranchFailure(error);

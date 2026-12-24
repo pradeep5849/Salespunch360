@@ -8,7 +8,6 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.salespunch360.mobile.data.ApiClient
@@ -17,6 +16,14 @@ import com.salespunch360.mobile.data.SecureSession
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 
+/**
+ * Strict sequential company onboarding (PL-022) for all three editions:
+ * - Step 2 (!emailVerified): Email Verification ONLY. Company setup and all
+ *   business operations remain hidden and blocked until email is verified.
+ * - Step 3 (emailVerified && !companySetupComplete): Company Setup screen ONLY.
+ *   Reuses native CompanyProfileScreen and calls [onRefresh] once saved.
+ * - Step 4 (both complete): Caller automatically transitions to normal dashboard.
+ */
 @Composable
 internal fun OnboardingRequiredScreen(
     companyName: String,
@@ -24,8 +31,56 @@ internal fun OnboardingRequiredScreen(
     onRefresh: () -> Unit,
     onLogout: () -> Unit,
 ) {
+    if (!onboarding.emailVerified) {
+        EmailVerificationStep(
+            companyName = companyName,
+            onCheckStatus = onRefresh,
+            onLogout = onLogout,
+        )
+    } else {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .statusBarsPadding()
+                .navigationBarsPadding()
+                .imePadding(),
+        ) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp, vertical = 12.dp),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        "Complete Company Setup",
+                        style = MaterialTheme.typography.titleLarge,
+                        fontWeight = FontWeight.Bold,
+                    )
+                    Text(
+                        "Email verified. Save required company details to unlock $companyName.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                TextButton(onClick = onLogout) { Text("Sign out") }
+            }
+            HorizontalDivider()
+            Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
+                CompanyProfileScreen(onComplete = onRefresh)
+            }
+        }
+    }
+}
+
+@Composable
+private fun EmailVerificationStep(
+    companyName: String,
+    onCheckStatus: () -> Unit,
+    onLogout: () -> Unit,
+) {
     val context = LocalContext.current
-    val uriHandler = LocalUriHandler.current
     val scope = rememberCoroutineScope()
     var sending by remember { mutableStateOf(false) }
     var feedback by remember { mutableStateOf<String?>(null) }
@@ -42,110 +97,56 @@ internal fun OnboardingRequiredScreen(
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         Text(
-            "Complete setup to unlock $companyName",
+            "Verify your email address",
             style = MaterialTheme.typography.headlineSmall,
             fontWeight = FontWeight.Bold,
         )
         Text(
-            "Leads, employees, sales, purchases, expenses, inventory, parties, cash, bank, and accounting remain locked until BOTH requirements below are completed.",
+            "Before setting up $companyName or accessing any business operations, please verify your administrator email address.",
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
 
         OutlinedCard(Modifier.fillMaxWidth()) {
-            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Row(
-                    Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Text(
-                        "1. Verify email address",
-                        modifier = Modifier.weight(1f),
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.SemiBold,
-                    )
-                    Text(
-                        if (onboarding.emailVerified) "Done" else "Pending",
-                        maxLines = 1,
-                        softWrap = false,
-                        color = if (onboarding.emailVerified) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
-                        fontWeight = FontWeight.Bold,
-                    )
-                }
+            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Text(
-                    if (onboarding.emailVerified) "Administrator email is verified."
-                    else "Click the verification link sent to your registered email address.",
+                    "Click the verification link sent to your registered email address. Once verified, tap Check Verification Status to continue to company setup.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
-                if (!onboarding.emailVerified) {
-                    Button(
-                        enabled = !sending,
-                        onClick = {
-                            sending = true; feedback = null; error = null
-                            scope.launch {
-                                try {
-                                    val session = SecureSession(context.applicationContext)
-                                    ApiClient(session, session.token()).resendOnboardingEmail()
-                                    feedback = "Verification email sent. Check your inbox and tap Refresh status."
-                                } catch (e: CancellationException) {
-                                    throw e
-                                } catch (_: Exception) {
-                                    error = "Could not resend verification email. Please try again later."
-                                } finally {
-                                    sending = false
-                                }
-                            }
-                        },
-                    ) { Text(if (sending) "Sending…" else "Resend verification email") }
-                }
-            }
-        }
-
-        OutlinedCard(Modifier.fillMaxWidth()) {
-            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Row(
-                    Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Text(
-                        "2. Complete company details",
-                        modifier = Modifier.weight(1f),
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.SemiBold,
-                    )
-                    Text(
-                        if (onboarding.companySetupComplete) "Done" else "Pending",
-                        maxLines = 1,
-                        softWrap = false,
-                        color = if (onboarding.companySetupComplete) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
-                        fontWeight = FontWeight.Bold,
-                    )
-                }
-                Text(
-                    if (onboarding.companySetupComplete) "Required company address and contact details are saved."
-                    else "Add your business address, city, state, postal code, country, contact name, phone, and email.",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-                OutlinedButton(
+                Button(
+                    modifier = Modifier.fillMaxWidth(),
+                    enabled = !sending,
                     onClick = {
-                        runCatching { uriHandler.openUri("https://www.salespunch360.com/workspace/company-profile") }
+                        sending = true; feedback = null; error = null
+                        scope.launch {
+                            try {
+                                val session = SecureSession(context.applicationContext)
+                                ApiClient(session, session.token()).resendOnboardingEmail()
+                                feedback = "Verification email sent. Check your inbox and tap Check Verification Status."
+                            } catch (e: CancellationException) {
+                                throw e
+                            } catch (_: Exception) {
+                                error = "Could not resend verification email. Please try again later."
+                            } finally {
+                                sending = false
+                            }
+                        }
                     },
-                ) {
-                    Text(if (onboarding.companySetupComplete) "Review company details" else "Complete company details")
-                }
+                ) { Text(if (sending) "Sending…" else "Resend Verification Email") }
+                OutlinedButton(
+                    modifier = Modifier.fillMaxWidth(),
+                    onClick = onCheckStatus,
+                ) { Text("Check Verification Status") }
             }
         }
 
         feedback?.let { Text(it, color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.bodySmall) }
         error?.let { Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall) }
 
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            Button(onClick = onRefresh, modifier = Modifier.weight(1f)) { Text("Refresh status") }
-            OutlinedButton(onClick = onLogout, modifier = Modifier.weight(1f)) { Text("Sign out") }
-        }
+        TextButton(
+            onClick = onLogout,
+            modifier = Modifier.align(Alignment.CenterHorizontally),
+        ) { Text("Sign out") }
     }
 }

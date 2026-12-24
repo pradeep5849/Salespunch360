@@ -20,7 +20,7 @@ export async function POST(request: Request) {
   }
   let principal;
   try {
-    principal = await authenticateMobileToken(request.headers.get("authorization"), new Date(), true);
+    principal = await authenticateMobileToken(request.headers.get("authorization"), new Date(), true, true);
   } catch {
     return NextResponse.json({ error: "UNAUTHORIZED" }, { status: 401 });
   }

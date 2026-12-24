@@ -160,4 +160,25 @@ describe("company-wide onboarding gate (PL-022)", () => {
       });
     }
   });
+
+  it("allows login/phone-status endpoints during pending onboarding and enforces sequential email-before-company gate", async () => {
+    const fs = await import("node:fs");
+    const path = await import("node:path");
+    const read = (rel: string) => fs.readFileSync(path.join(process.cwd(), rel), "utf8");
+
+    // Login -> firstUsePhoneStatus() must NEVER fail with 503/401 when onboarding is pending
+    for (const route of [
+      "src/app/api/v1/mobile/auth/verify-phone/route.ts",
+      "src/app/api/v1/mobile/auth/verify-phone/reserve/route.ts",
+      "src/app/api/v1/mobile/phone-otp/confirm/route.ts",
+    ]) {
+      expect(read(route)).toContain("authenticateMobileToken(request.headers.get(\"authorization\"), new Date(), true, true)");
+    }
+
+    // Company setup API and Web page/action must require email verification first (sequential Step 2 -> Step 3)
+    expect(read("src/app/api/v1/mobile/company/route.ts")).toContain('throw new OnboardingRequiredError(["EMAIL_VERIFICATION"])');
+    expect(read("src/app/workspace/company-profile/page.tsx")).toContain('if(!onboarding.emailVerified)redirect("/workspace/onboarding")');
+    expect(read("src/app/actions/company-profile.ts")).toContain('if(!status.emailVerified)throw new Error("EMAIL_VERIFICATION_REQUIRED")');
+    expect(read("src/app/workspace/onboarding/page.tsx")).toContain('if (status.emailVerified && !status.companySetupComplete)');
+  });
 });
