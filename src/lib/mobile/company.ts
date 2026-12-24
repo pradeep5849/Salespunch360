@@ -16,8 +16,13 @@ export class MobileCompanyError extends Error {
   constructor(public code: string, public status = 400) { super(code); }
 }
 
-function admin(principal: MobilePrincipal) {
-  if (!mobileCan(principal, "SALES_SETTINGS")) throw new MobileCompanyError("FORBIDDEN", 403);
+function admin(principal: MobilePrincipal & { role?: string | null; accountRole?: string | null }) {
+  const isAccountAdmin =
+    principal.role === "COMPANY_ADMIN" ||
+    principal.accountRole === "ACCOUNT_ADMIN";
+  if (!isAccountAdmin && !mobileCan(principal, "SALES_SETTINGS")) {
+    throw new MobileCompanyError("FORBIDDEN", 403);
+  }
   return principal.companyId;
 }
 

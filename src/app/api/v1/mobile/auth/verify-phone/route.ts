@@ -5,7 +5,7 @@ import { db } from "@/lib/db";
 
 export async function GET(request: Request) {
   try {
-    const principal = await authenticateMobileToken(request.headers.get("authorization"), new Date(), true);
+    const principal = await authenticateMobileToken(request.headers.get("authorization"), new Date(), true, true);
     const user = await db.user.findUnique({
       where: { id: principal.id },
       select: { id: true, role: true, companyId: true, phone: true, phoneVerifiedAt: true },
