@@ -84,6 +84,30 @@ class CompanyProfileViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
+    fun changePrimaryMobile(
+        phone: String,
+        idToken: String,
+        onSuccess: (String) -> Unit,
+        onError: (String) -> Unit,
+    ) {
+        viewModelScope.launch {
+            try {
+                val updatedPhone = client.changePrimaryMobile(phone, idToken)
+                val refreshed = runCatching { client.load() }.getOrNull()
+                    ?: _state.value.profile?.copy(primaryPhone = updatedPhone, primaryPhoneVerified = true)
+                _state.value = _state.value.copy(
+                    loading = false,
+                    profile = refreshed,
+                    message = "Primary mobile number updated and verified ($updatedPhone).",
+                    error = null,
+                )
+                onSuccess(updatedPhone)
+            } catch (e: Exception) {
+                onError(changeMobileMessage(e))
+            }
+        }
+    }
+
     private fun readLogo(uri: Uri): LogoUpload {
         val resolver = getApplication<Application>().contentResolver
         val rawType = resolver.getType(uri)?.lowercase()
@@ -109,7 +133,19 @@ class CompanyProfileViewModel(app: Application) : AndroidViewModel(app) {
         return LogoUpload(output.toByteArray(), mimeType)
     }
 
+    private fun changeMobileMessage(e: Exception) = when {
+        (e as? ApiException)?.code == "PHONE_IN_USE" -> "This mobile number is already registered with another account."
+        (e as? ApiException)?.code == "SAME_PHONE_NUMBER" -> "Enter a different mobile number from your current number."
+        (e as? ApiException)?.code == "EMAIL_VERIFICATION_REQUIRED" -> "Verify your email address before changing your mobile number."
+        (e as? ApiException)?.code == "INVALID_PHONE_NUMBER" -> "Enter a valid mobile number with country code."
+        (e as? ApiException)?.code in setOf("INVALID_PHONE_PROOF", "PHONE_PROOF_REPLAYED") -> "OTP verification expired or invalid. Please request a new OTP."
+        (e as? ApiException)?.code in setOf("FORBIDDEN", "UNAUTHORIZED") -> "You are not authorized to change this mobile number."
+        e is IOException -> "You're offline. Reconnect and try again."
+        else -> "Unable to update mobile number right now. Please try again."
+    }
+
     private fun message(e: Exception) = when {
+        (e as? ApiException)?.code == "PRIMARY_PHONE_LOCKED" -> "Primary mobile number is verified and locked. Use Change Mobile Number to update it."
         (e as? ApiException)?.code == "TEAM_STRUCTURE_CONFLICT" -> "Remove active Managers and resolve paid or pending Manager capacity before switching to Sales only. Your entered company details have been kept."
         (e as? ApiException)?.code == "INVALID_INPUT" -> "Check the required company details and try again."
         (e as? ApiException)?.code == "LOGO_INVALID" || e is IllegalArgumentException -> "Choose a JPG, PNG or WebP company logo up to 5 MB."

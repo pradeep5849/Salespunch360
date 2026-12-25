@@ -56,5 +56,5 @@ export async function verifyFirebasePhoneProof(idToken: string, expectedPhone: s
     throw new Error("INVALID_PHONE_PROOF");
   }
 
-  return { firebaseUid: decoded.uid, phoneNumber: expectedPhone, verifiedAt: new Date() };
+  return { firebaseUid: decoded.uid, phoneNumber: expectedPhone, verifiedAt: new Date(), authTime };
 }

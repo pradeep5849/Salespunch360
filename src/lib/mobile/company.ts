@@ -40,7 +40,7 @@ const companyProfileSchema = z.object({
   postalCode: z.string().trim().min(3).max(20),
   country: z.string().trim().min(2).max(120),
   primaryContactName: z.string().trim().min(2).max(120),
-  primaryPhone: z.string().trim().min(5).max(30),
+  primaryPhone: z.string().trim().max(30).optional().transform(value => value || undefined),
   contactEmail: z.string().trim().email().max(320).transform(value => value.toLowerCase()),
   alternatePhone: optionalText(30),
   website: z.preprocess(value=>typeof value==="string"&&value.trim()===""?null:value,z.string().trim().url().max(300).nullable().optional()),
@@ -60,6 +60,12 @@ const settingsSelect = {
   attendanceGeofenceEnabled: true, attendanceReferenceLatitude: true, attendanceReferenceLongitude: true,
   attendanceGeofenceRadiusMeters: true, customerCheckInGeofenceEnabled: true,
   customerCheckInGeofenceRadiusMeters: true, travelRatePerKm: true,
+  users: {
+    where: { OR: [{ salesRole: "PRIMARY_ADMIN" as const }, { role: "COMPANY_ADMIN" as const }] },
+    orderBy: { createdAt: "asc" as const },
+    select: { phone: true, phoneVerifiedAt: true },
+    take: 1,
+  },
 } as const;
 
 export async function mobileCompanyContext(principal: MobileAppPrincipal | MobilePrincipal) {
@@ -70,12 +76,17 @@ export async function mobileCompanyContext(principal: MobileAppPrincipal | Mobil
     currentPrices(),
   ]);
   if (!company) throw new MobileCompanyError("NOT_FOUND", 404);
-  const { logoObjectKey, ...companyFields } = company;
+  const { logoObjectKey, users, ...companyFields } = company;
+  const owner = Array.isArray(users) ? users[0] : undefined;
+  const verifiedPrimaryPhone = owner?.phone && owner.phoneVerifiedAt ? owner.phone : null;
+  const effectivePrimaryPhone = verifiedPrimaryPhone ?? companyFields.primaryPhone;
   return {
     company: {
       ...companyFields,
+      primaryPhone: effectivePrimaryPhone,
+      primaryPhoneVerified: Boolean(verifiedPrimaryPhone),
       hasLogo: Boolean(logoObjectKey),
-      profileComplete: profileComplete(company as unknown as Record<string, unknown>),
+      profileComplete: profileComplete({ ...companyFields, primaryPhone: effectivePrimaryPhone } as unknown as Record<string, unknown>),
     },
     entitlement,
     prices,
@@ -112,8 +123,24 @@ export async function mobileUpdateCompany(principal: MobileAppPrincipal | Mobile
         const now=new Date(),[activeManagers,pendingManagerOrder,activeManagerSubscription]=await Promise.all([tx.user.count({where:{companyId,salesRole:"MANAGER",isActive:true,salesAccessActive:true}}),tx.billingOrder.findFirst({where:{companyId,status:"PENDING",managerSeats:{gt:0},OR:[{expiresAt:null},{expiresAt:{gt:now}}]},select:{id:true}}),tx.companySubscription.findFirst({where:{companyId,status:"ACTIVE",managerSeats:{gt:0},endsAt:{gt:now}},select:{id:true}})]);
         if(activeManagers>0||pendingManagerOrder||activeManagerSubscription)throw new MobileCompanyError("TEAM_STRUCTURE_CONFLICT",409);
       }
+      const owner = typeof tx.user.findFirst === "function"
+        ? await tx.user.findFirst({
+          where: { companyId, OR: [{ salesRole: "PRIMARY_ADMIN" }, { role: "COMPANY_ADMIN" }] },
+          orderBy: { createdAt: "asc" },
+          select: { phone: true, phoneVerifiedAt: true },
+        })
+        : null;
+      const verifiedPrimaryPhone = owner?.phone && owner.phoneVerifiedAt ? owner.phone : null;
+      if (verifiedPrimaryPhone && data.primaryPhone && data.primaryPhone !== verifiedPrimaryPhone) {
+        throw new MobileCompanyError("PRIMARY_PHONE_LOCKED", 403);
+      }
+      const resolvedPrimaryPhone = verifiedPrimaryPhone ?? data.primaryPhone ?? "";
+      if (resolvedPrimaryPhone.length < 5) {
+        throw new MobileCompanyError("INVALID_INPUT", 400);
+      }
       await tx.company.updateMany({ where: { id: companyId }, data: {
         ...data,
+        primaryPhone: resolvedPrimaryPhone,
         addressLine2: data.addressLine2 ?? null,
         locality: data.locality ?? null,
         alternatePhone: data.alternatePhone ?? null,
@@ -133,7 +160,7 @@ export async function mobileUpdateCompany(principal: MobileAppPrincipal | Mobile
           state: data.state,
           postalCode: data.postalCode,
           country: data.country,
-          phone: data.primaryPhone,
+          phone: resolvedPrimaryPhone,
           email: data.contactEmail,
           gstin: data.gstin ?? null,
         },

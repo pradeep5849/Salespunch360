@@ -36,11 +36,16 @@ export function CountryPhoneField({
   const [touched, setTouched] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
-  const country = findCountryByIso(countryCode);
+  const controlledLocked = disabled && value !== undefined;
+  const lockedParsed = controlledLocked ? splitPhoneByCountry(value) : null;
+  const activeCountryCode = lockedParsed ? lockedParsed.code : countryCode;
+  const activeLocal = lockedParsed ? lockedParsed.local : local;
+
+  const country = findCountryByIso(activeCountryCode);
   const filtered = filterCountries(search);
-  const e164 = normalizePhoneToE164(countryCode, local);
-  const validation = validatePhoneForCountry(countryCode, local);
-  const showError = touched && local.length > 0 && !validation.valid;
+  const e164 = normalizePhoneToE164(activeCountryCode, activeLocal);
+  const validation = validatePhoneForCountry(activeCountryCode, activeLocal);
+  const showError = !disabled && touched && activeLocal.length > 0 && !validation.valid;
 
   useEffect(() => {
     if (!open) return;
@@ -90,8 +95,8 @@ export function CountryPhoneField({
             minHeight: 42,
             borderRadius: 8,
             border: "1px solid #cbd5e1",
-            background: "#fff",
-            color: "#0f172a",
+            background: disabled ? "#f8fafc" : "#fff",
+            color: disabled ? "#475569" : "#0f172a",
             fontWeight: 600,
             fontSize: 14,
             whiteSpace: "nowrap",
@@ -101,7 +106,7 @@ export function CountryPhoneField({
         >
           <span aria-hidden="true">{country.flag}</span>
           <span>{country.dial}</span>
-          <span aria-hidden="true" style={{ fontSize: 10, color: "#64748b" }}>▼</span>
+          {!disabled && <span aria-hidden="true" style={{ fontSize: 10, color: "#64748b" }}>▼</span>}
         </button>
         <input
           id={id}
@@ -111,12 +116,12 @@ export function CountryPhoneField({
           aria-label="Mobile number"
           aria-invalid={showError || undefined}
           disabled={disabled}
-          value={local}
+          value={activeLocal}
           onBlur={() => setTouched(true)}
-          onChange={(event) => update(countryCode, event.target.value)}
+          onChange={(event) => update(activeCountryCode, event.target.value)}
           placeholder={placeholder ?? "Enter mobile number"}
           required={required}
-          style={{ minWidth: 0, flex: 1 }}
+          style={{ minWidth: 0, flex: 1, background: disabled ? "#f8fafc" : undefined }}
         />
         <input type="hidden" name={name} value={value === undefined ? e164 : value} />
       </div>

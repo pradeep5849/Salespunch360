@@ -27,6 +27,7 @@ data class CompanyProfile(
     val country: String? = null,
     val primaryContactName: String? = null,
     val primaryPhone: String? = null,
+    val primaryPhoneVerified: Boolean = false,
     val contactEmail: String? = null,
     val alternatePhone: String? = null,
     val website: String? = null,
@@ -64,6 +65,8 @@ data class CompanyProfileUpdate(
 
 @Serializable private data class CompanyProfileEnvelope(val company: CompanyProfile)
 @Serializable private data class CompanyProfilePatch(val section: String, val data: CompanyProfileUpdate)
+@Serializable private data class ChangeMobileRequest(val phone: String, val idToken: String)
+@Serializable private data class ChangeMobileResponse(val verified: Boolean = false, val primaryPhone: String)
 
 class CompanyProfileClient(private val session: SecureSession) {
     private val json = Json { ignoreUnknownKeys = true }
@@ -89,7 +92,10 @@ class CompanyProfileClient(private val session: SecureSession) {
             .url(BuildConfig.API_BASE_URL + path)
             .header("Accept", "application/json")
         requestToken?.let { builder.header("Authorization", "Bearer $it") }
-        if (method == "PATCH") builder.patch((body ?: "{}").toRequestBody(media))
+        when (method) {
+            "PATCH" -> builder.patch((body ?: "{}").toRequestBody(media))
+            "POST" -> builder.post((body ?: "{}").toRequestBody(media))
+        }
         http.newCall(builder.build()).execute().use { response ->
             val raw = response.body?.string() ?: "{}"
             if (!response.isSuccessful) throw error(raw, response.code, requestToken)
@@ -106,6 +112,15 @@ class CompanyProfileClient(private val session: SecureSession) {
         json.decodeFromString<CompanyProfileEnvelope>(
             call("PATCH", json.encodeToString(CompanyProfilePatch(section = "profile", data = update)))
         ).company
+
+    suspend fun changePrimaryMobile(phone: String, idToken: String): String =
+        json.decodeFromString<ChangeMobileResponse>(
+            call(
+                method = "POST",
+                body = json.encodeToString(ChangeMobileRequest(phone = phone, idToken = idToken)),
+                path = "api/v1/mobile/auth/change-mobile",
+            )
+        ).primaryPhone
 
     suspend fun uploadLogo(bytes: ByteArray, mimeType: String): CompanyProfile = withContext(Dispatchers.IO) {
         if (bytes.isEmpty() || bytes.size > MAX_LOGO_BYTES) throw ApiException(400, "LOGO_INVALID")
