@@ -66,7 +66,7 @@ const settingsSelect = {
     select: { phone: true, phoneVerifiedAt: true },
     take: 1,
   },
-} as const;
+} satisfies Prisma.CompanySelect;
 
 export async function mobileCompanyContext(principal: MobileAppPrincipal | MobilePrincipal) {
   const companyId = admin(principal);
