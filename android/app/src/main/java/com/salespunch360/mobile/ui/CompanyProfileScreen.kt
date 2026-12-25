@@ -4,18 +4,25 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -58,6 +65,7 @@ fun CompanyProfileScreen(
     var registration by remember(profile.registrationNumber) { mutableStateOf(profile.registrationNumber.orEmpty()) }
     var description by remember(profile.description) { mutableStateOf(profile.description.orEmpty()) }
     var structure by remember(profile.teamStructure) { mutableStateOf(profile.teamStructure) }
+    var showChangeMobile by remember { mutableStateOf(false) }
 
     val logoPicker = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri ->
         uri?.let(vm::uploadLogo)
@@ -108,7 +116,42 @@ fun CompanyProfileScreen(
                 OutlinedTextField(postal, { postal = it }, Modifier.fillMaxWidth(), label = { Text("Postal code") }, singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number))
                 OutlinedTextField(country, { country = it }, Modifier.fillMaxWidth(), label = { Text("Country") }, singleLine = true)
                 OutlinedTextField(contactName, { contactName = it }, Modifier.fillMaxWidth(), label = { Text("Primary contact name") }, singleLine = true)
-                CountryPhoneField(value = phone, onValueChange = { phone = it }, modifier = Modifier.fillMaxWidth(), label = "Primary phone")
+                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    CountryPhoneField(
+                        value = phone,
+                        onValueChange = {},
+                        modifier = Modifier.fillMaxWidth(),
+                        enabled = false,
+                        editable = false,
+                        label = "Primary mobile number",
+                    )
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        if (profile.primaryPhoneVerified) {
+                            Text(
+                                "✓ Verified",
+                                style = MaterialTheme.typography.labelMedium,
+                                fontWeight = FontWeight.SemiBold,
+                                color = MaterialTheme.colorScheme.primary,
+                            )
+                            Text(
+                                "|",
+                                style = MaterialTheme.typography.labelMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                        TextButton(
+                            onClick = { showChangeMobile = true },
+                            enabled = !state.saving && !state.uploadingLogo,
+                            contentPadding = PaddingValues(horizontal = 4.dp, vertical = 0.dp),
+                        ) {
+                            Text("Change Mobile Number", style = MaterialTheme.typography.labelMedium)
+                        }
+                    }
+                }
                 OutlinedTextField(
                     email,
                     { email = it },
@@ -177,4 +220,110 @@ fun CompanyProfileScreen(
             }
         }
     }
+
+    if (showChangeMobile) {
+        ChangeMobileDialog(
+            currentPhone = phone,
+            onDismiss = { showChangeMobile = false },
+            onSubmit = { newPhone, idToken, onDone, onFail ->
+                vm.changePrimaryMobile(
+                    phone = newPhone,
+                    idToken = idToken,
+                    onSuccess = { updated ->
+                        phone = updated
+                        onDone()
+                    },
+                    onError = onFail,
+                )
+            },
+        )
+    }
+}
+
+@Composable
+private fun ChangeMobileDialog(
+    currentPhone: String,
+    onDismiss: () -> Unit,
+    onSubmit: (newPhone: String, idToken: String, onDone: () -> Unit, onFail: (String) -> Unit) -> Unit,
+) {
+    var newPhone by remember { mutableStateOf("") }
+    var proof by remember { mutableStateOf<String?>(null) }
+    var submitting by remember { mutableStateOf(false) }
+    var error by remember { mutableStateOf<String?>(null) }
+
+    AlertDialog(
+        onDismissRequest = { if (!submitting) onDismiss() },
+        title = { Text("Change Mobile Number") },
+        text = {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .imePadding()
+                    .verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Text(
+                    "Current mobile number: ${currentPhone.ifBlank { "Not set" }}",
+                    style = MaterialTheme.typography.bodySmall,
+                    fontWeight = FontWeight.Medium,
+                )
+                Text(
+                    "An OTP will be sent to your new mobile number only. Your email and password login will not change.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                RegistrationPhoneOtp(
+                    phone = newPhone,
+                    onPhoneChange = {
+                        newPhone = it
+                        proof = null
+                        error = null
+                    },
+                    onProof = { proof = it },
+                    enabled = !submitting,
+                    editablePhone = true,
+                ) { candidate, allowed, failed ->
+                    val (country, local) = splitPhoneByCountry(candidate)
+                    val validationError = validatePhoneForCountry(country, local)
+                    when {
+                        validationError != null -> failed(validationError)
+                        candidate.trim() == currentPhone.trim() -> failed("Enter a different mobile number from your current number.")
+                        else -> allowed()
+                    }
+                }
+                error?.let {
+                    Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(
+                enabled = proof != null && !submitting && Regex("^\\+[1-9]\\d{6,14}$").matches(newPhone),
+                onClick = {
+                    val token = proof ?: return@TextButton
+                    submitting = true
+                    error = null
+                    onSubmit(
+                        newPhone,
+                        token,
+                        {
+                            submitting = false
+                            onDismiss()
+                        },
+                        { errMsg ->
+                            submitting = false
+                            error = errMsg
+                        },
+                    )
+                },
+            ) {
+                Text(if (submitting) "Updating…" else "Update Mobile Number")
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss, enabled = !submitting) {
+                Text("Cancel")
+            }
+        },
+    )
 }

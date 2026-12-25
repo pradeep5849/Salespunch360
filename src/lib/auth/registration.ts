@@ -43,13 +43,14 @@ export async function registerCompany(input: RegistrationInput, logo?: Buffer) {
         trialStartedAt,
         trialEndsAt,
         primaryContactName: data.adminName,
+        primaryPhone: phoneProof?.phoneNumber ?? null,
         contactEmail: data.adminEmail,
         accountSettings: data.productEdition === "SALESPUNCH360" ? undefined : { create: { baseCurrency: "INR", businessType: BusinessType.OTHER_MIXED, enabledModules: recommendedModulesForBusinessType(BusinessType.OTHER_MIXED) } },
         ledgerAccounts: data.productEdition === "SALESPUNCH360" ? undefined : { create: DEFAULT_LEDGER_ACCOUNTS },
       },
     });
     await tx.branch.create({
-      data: { name: "Head Office", code: "HO", isPrimary: true, isActive: true, companyId: company.id },
+      data: { name: "Head Office", code: "HO", isPrimary: true, isActive: true, companyId: company.id, phone: phoneProof?.phoneNumber ?? null },
     });
     const user = await tx.user.create({
       data: {

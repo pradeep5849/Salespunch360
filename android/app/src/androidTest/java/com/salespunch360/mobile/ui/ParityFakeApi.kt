@@ -274,7 +274,7 @@ object ParityFakeApi {
       "actualScope":"COMPANY"
     }"""
     private fun companyJson() = """{
-      "company":{"id":"c1","name":"SalesPunch360 Sales Demo","timezone":"Asia/Kolkata","currencyCode":"INR"},
+      "company":{"id":"c1","name":"SalesPunch360 Sales Demo","addressLine1":"42 MG Road","city":"Pune","state":"Maharashtra","postalCode":"411001","country":"India","primaryContactName":"Aarav Sharma","primaryPhone":"+919876543210","primaryPhoneVerified":true,"contactEmail":"owner@salespunch360.com","timezone":"Asia/Kolkata","currencyCode":"INR","profileComplete":true},
       "entitlement":{"state":"ACTIVE","operationalWritesAllowed":true},
       "prices":[],
       "paymentProvider":"CASHFREE",

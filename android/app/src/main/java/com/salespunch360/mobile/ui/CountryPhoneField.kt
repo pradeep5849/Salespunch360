@@ -160,7 +160,9 @@ fun CountryPhoneField(
                 modifier = Modifier.heightIn(min = 56.dp),
             ) {
                 Text("${selectedCountry.flag} ${selectedCountry.dial}", fontSize = 14.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
-                Icon(Icons.Default.ArrowDropDown, contentDescription = "Select country code", modifier = Modifier.size(18.dp))
+                if (editable) {
+                    Icon(Icons.Default.ArrowDropDown, contentDescription = "Select country code", modifier = Modifier.size(18.dp))
+                }
             }
             OutlinedTextField(
                 value = localNumber,
