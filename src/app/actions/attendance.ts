@@ -35,7 +35,27 @@ export async function updateOperationsAction(formData: FormData) {
   try {
     await updateCompanyOperations({ attendanceEnabled: formData.get("attendanceEnabled") === "on", gpsTrackingEnabled: formData.get("gpsTrackingEnabled") === "on", checkoutRequiredBeforeNextCheckIn: formData.get("checkoutRequiredBeforeNextCheckIn") === "on" });
   } catch { return {saveError:"OPERATIONS_SAVE_FAILED"}; }
+  revalidatePath("/workspace");
   revalidatePath("/workspace/settings");
   revalidatePath("/workspace/attendance");
+  revalidatePath("/workspace/reports/gps");
   return {saved:true};
+}
+
+export async function updateOperationsSettingsAction(input: { attendanceEnabled: boolean; gpsTrackingEnabled: boolean; checkoutRequiredBeforeNextCheckIn: boolean }) {
+  try {
+    await updateCompanyOperations(input);
+    revalidatePath("/workspace");
+    revalidatePath("/workspace/settings");
+    revalidatePath("/workspace/attendance");
+    revalidatePath("/workspace/reports/gps");
+    return {
+      ok: true as const,
+      attendanceEnabled: input.attendanceEnabled,
+      gpsTrackingEnabled: input.gpsTrackingEnabled,
+      checkoutRequiredBeforeNextCheckIn: input.checkoutRequiredBeforeNextCheckIn,
+    };
+  } catch {
+    return { ok: false as const, error: "Operational settings could not be saved. Check your permissions and try again." };
+  }
 }
