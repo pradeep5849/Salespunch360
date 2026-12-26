@@ -147,6 +147,8 @@ class Batch1RenderingTest {
         compose.onNodeWithContentDescription("Open tax settings").performClick()
         compose.onNodeWithText("Tax settings").assertIsDisplayed()
         compose.onNodeWithText("GST rate (%)").assertIsDisplayed()
+        compose.onNodeWithText("GST rate (%)").performTextClearance()
+        compose.onNodeWithText("GST rate (%)").performTextInput("18")
         compose.onNodeWithText("CESS rate (%)").assertIsDisplayed()
         compose.onNodeWithText("State of supply code").assertIsDisplayed()
         compose.onNodeWithText("Done").performClick()
