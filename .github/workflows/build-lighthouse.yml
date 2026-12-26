@@ -60,6 +60,7 @@ jobs:
       - name: Migration-gated production build
         env:
           NODE_ENV: production
+          NODE_OPTIONS: --max-old-space-size=4096
         run: npm run build
       - name: Audit the local production server
         env:
