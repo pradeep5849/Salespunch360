@@ -147,14 +147,15 @@ class Batch1RenderingTest {
         compose.onNodeWithContentDescription("Open tax settings").performClick()
         compose.onNodeWithText("Tax settings").assertIsDisplayed()
         compose.onNodeWithText("GST rate (%)").assertIsDisplayed()
+        compose.onNodeWithText("GST rate (%)").performTextClearance()
+        compose.onNodeWithText("GST rate (%)").performTextInput("18")
         compose.onNodeWithText("CESS rate (%)").assertIsDisplayed()
         compose.onNodeWithText("State of supply code").assertIsDisplayed()
         compose.onNodeWithText("Done").performClick()
 
-        // Invalid date displays inline error and disables Save.
-        compose.onNodeWithText("Date (YYYY-MM-DD)").performTextClearance()
-        compose.onNodeWithText("Date (YYYY-MM-DD)").performTextInput("2026-02-30")
-        compose.onNodeWithText("Enter a valid date (YYYY-MM-DD).").assertIsDisplayed()
+        // Calendar DateField is rendered instead of manual YYYY-MM-DD text entry, and Save stays disabled without valid lines.
+        compose.onNodeWithText("Date").assertIsDisplayed()
+        compose.onNodeWithContentDescription("Select date").assertExists()
         compose.onNodeWithText("Save").assertIsNotEnabled()
 
         // Dirty back now prompts discard confirmation.
@@ -196,8 +197,8 @@ class Batch1RenderingTest {
         compose.onNodeWithText("Interest rate (%)").assertIsDisplayed()
         list.performScrollToNode(hasText("Loan principal"))
         compose.onNodeWithText("Loan principal").assertIsDisplayed()
-        list.performScrollToNode(hasText("Date (YYYY-MM-DD)"))
-        compose.onNodeWithText("Date (YYYY-MM-DD)").assertIsDisplayed()
+        list.performScrollToNode(hasText("Date"))
+        compose.onNodeWithText("Date").assertIsDisplayed()
         list.performScrollToNode(hasText("Principal exceeds remaining balance."))
         compose.onNodeWithText("Principal exceeds remaining balance.").assertIsDisplayed()
 

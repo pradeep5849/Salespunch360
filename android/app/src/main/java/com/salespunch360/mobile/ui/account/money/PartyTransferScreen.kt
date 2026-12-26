@@ -46,7 +46,7 @@ fun PartyTransferScreen(padding:PaddingValues,navigate:(String)->Unit,onBack:()-
   if(loading||saving)item{LinearProgressIndicator(Modifier.fillMaxWidth())}
   error?.let{message->item{Text(message,color=MaterialTheme.colorScheme.error)}}
   if(pending!=null)item{Button({save(pendingSaveNew)},enabled=!saving){Text("Retry same request")};TextButton({scope.launch{try{val row=api.partyTransfer(key);navigate("/workspace/account/money/party-transfers/"+row.str("id"))}catch(e:kotlinx.coroutines.CancellationException){throw e}catch(e:Exception){error="Saved result is not available yet. Retry the same request."}}},enabled=!saving){Text("View saved result")}}
-  item{OutlinedTextField(date,{date=it},label={Text("Date (YYYY-MM-DD)")},enabled=editable)}
+  item{com.salespunch360.mobile.ui.DateField("Date",date,{date=it},enabled=editable,modifier=Modifier.fillMaxWidth())}
   item{ChequeSelect("Firm",branch,options?.array("branches").orEmpty().map{it.jsonObject.str("id") to it.jsonObject.str("name")},editable){branch=it;account="";receivedParty="";paidParty=""}}
   item{ChequeSelect("Cash / Bank",account,options?.array("accounts").orEmpty().filter{it.jsonObject.str("branchId").isBlank()||it.jsonObject.str("branchId")==branch}.map{it.jsonObject.str("id") to it.jsonObject.str("name")},editable){account=it}}
   for(direction in if(receivedFirst)listOf("received","paid")else listOf("paid","received"))item{

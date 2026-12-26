@@ -1,4 +1,5 @@
 import {BranchPresentationProvider} from "@/components/workspace/branch-presentation";
+import {ActionFeedbackProvider} from "@/components/ui/action-feedback";
 import {branchUiEnabled} from "@/lib/branches/presentation";
 import "../globals.css";
 import "../functional-polish.css";
@@ -17,7 +18,7 @@ export default async function WorkspaceLayout({ children }: { children: React.Re
     webWorkspaceContext(user),
   ]);
   const presentation = salesHeaderPresentation(user.salesRole, user.managerType, user.designation);
-  const wrap=(content:React.ReactNode)=><BranchPresentationProvider enabled={branchUiEnabled(company?._count?.branches)} canAdd={user.salesRole==="PRIMARY_ADMIN"}>{content}</BranchPresentationProvider>;
+  const wrap=(content:React.ReactNode)=><ActionFeedbackProvider><BranchPresentationProvider enabled={branchUiEnabled(company?._count?.branches)} canAdd={user.salesRole==="PRIMARY_ADMIN"}>{content}</BranchPresentationProvider></ActionFeedbackProvider>;
   if (!company || !workspace?.canAccessSales || !presentation) return wrap(children);
   const notificationCount = await db.salesNotification.count({where:{companyId:user.companyId!,recipientUserId:user.id,readAt:null}});
   const navigation = salesHeaderCapabilities(user, company.productEdition);

@@ -83,7 +83,7 @@ import kotlinx.serialization.json.*
     if(accountOffset>0)TextButton({accountOffset=(accountOffset-25).coerceAtLeast(0);destination="";vm.entryOptions(row.str("branchId"),"ALL",accountOffset)},enabled=!state.optionsLoading&&!state.saving){Text("Previous accounts")}
     if(state.entryOptions["hasMore"]?.jsonPrimitive?.booleanOrNull==true)TextButton({accountOffset+=25;destination="";vm.entryOptions(row.str("branchId"),"ALL",accountOffset)},enabled=!state.optionsLoading&&!state.saving){Text("More accounts")}
    }
-   OutlinedTextField(date,{date=it},label={Text("Action date (YYYY-MM-DD)")},singleLine=true,enabled=!state.saving)
+   com.salespunch360.mobile.ui.DateField("Action date",date,{date=it},enabled=!state.saving,modifier=Modifier.fillMaxWidth())
    if(selectedAction!="CLOSE")OutlinedTextField(reason,{reason=it.take(500)},label={Text("Reason")},enabled=!state.saving)
    state.error?.let{Text(it,color=MaterialTheme.colorScheme.error,modifier=Modifier.semantics{liveRegion=LiveRegionMode.Assertive})}
   }},confirmButton={TextButton({vm.action(row,selectedAction,date,reason,requestKey,destination.takeIf{selectedAction=="CLOSE"},description){selected=null}},enabled=!state.saving&&runCatching{java.time.LocalDate.parse(date)}.isSuccess&&(if(selectedAction=="CLOSE")destination.isNotBlank()&&!state.optionsLoading else reason.isNotBlank())){Text(if(state.saving)"Saving…"else if(selectedAction=="REOPEN")"Yes"else"Confirm")}},dismissButton={TextButton({selected=null},enabled=!state.saving){Text("Cancel")}})

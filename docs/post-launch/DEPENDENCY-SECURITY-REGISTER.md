@@ -43,3 +43,10 @@ Repository: `pradeep5849/Salespunch360` · Production: `https://www.salespunch36
 | `firebase` / `firebase-admin` | `12.19.0` / `14.5.1` | 0 advisories (transitive `re2js` & `glob` patched via overrides) | Retained |
 | `minimatch` | `11.0.27` (upgraded from `11.0.10` in overrides) | 0 advisories; required by `glob@15.0.15` (`^11.0.27`) | Updated alongside `glob` |
 | Node.js runtime | `22.x` (`v22.23.5` VM / `v22.24.0` CI) | Active LTS; satisfies all patched package engines (`>=20.0.0`, `20 \|\| >=22`) | Retained |
+
+
+## Post-Launch Corrections Dependency Impact Check (2026-12-26 — PRs #438, #439, #440)
+
+- **New npm / Gradle Dependencies Introduced:** **0** (all 11 corrections C01–C11 were implemented using existing framework primitives, Material 3 Compose components, Prisma, Zod, and native browser/Android APIs).
+- **Security Posture:** Zero new advisories introduced; all 15 remediated Hostinger advisories from PR #437 (`7530d5b`) remain patched (`nodemailer@11.3.0`, `re2js@2.13.1`, `glob@15.0.15`, `minimatch@11.0.27`, `flatted@3.6.1`).
+- **Auth & Tenant Security Controls Added (PR #438):** C01 `PRIMARY_EMAIL_LOCKED` server-side enforcement; C02 SHA-256 `(userId, newEmail, code)` bound verification token with rate limiting, advisory lock, replay prevention, and Serializable atomic update; C08 no password logging/analytics exposure.

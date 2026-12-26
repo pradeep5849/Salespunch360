@@ -41,7 +41,7 @@ import com.salespunch360.mobile.ui.account.sales.SelectField
  if(s.action in listOf("ISSUE","RETURN"))item{SelectField("Warehouse",s.warehouseId,s.warehouses.filter{it.str("branchId")==branch}.map{it.str("id") to it.str("name")}){v->vm.update{it.copy(warehouseId=v)}}}
  item{OutlinedTextField(s.quantity,{v->vm.update{it.copy(quantity=v)}},enabled=!s.saving,label={Text("Quantity")},modifier=Modifier.fillMaxWidth())}
  }
- item{OutlinedTextField(s.movementDate,{v->vm.update{it.copy(movementDate=v)}},enabled=!s.saving,label={Text("Effective date (YYYY-MM-DD)")},modifier=Modifier.fillMaxWidth())}
+ item{com.salespunch360.mobile.ui.DateField("Effective date",s.movementDate,{v->vm.update{it.copy(movementDate=v)}},enabled=!s.saving,modifier=Modifier.fillMaxWidth())}
  if(s.action in listOf("RETURN","TRANSFER","REVERSE"))item{OutlinedTextField(s.reason,{v->vm.update{it.copy(reason=v)}},enabled=!s.saving,label={Text("Reason")},modifier=Modifier.fillMaxWidth())}
  if(s.action!="REVERSE")item{OutlinedTextField(s.notes,{v->vm.update{it.copy(notes=v)}},enabled=!s.saving,label={Text("Notes")},modifier=Modifier.fillMaxWidth())}
  item{Button(vm::post,enabled=!s.saving&&!s.loading,modifier=Modifier.fillMaxWidth()){Text(if(s.saving)"Posting…" else "Post movement")}}

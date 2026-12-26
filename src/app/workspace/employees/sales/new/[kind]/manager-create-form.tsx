@@ -1,8 +1,10 @@
 "use client";
 import { CountryPhoneField } from "@/components/country-phone-field";
+import { CalendarDatePicker } from "@/components/ui/calendar-date-picker";
+import { PasswordConfirmFields } from "@/components/ui/password-field";
 
 import Link from "next/link";
-import { useActionState, useEffect } from "react";
+import { useActionState, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { manageEmployee } from "@/app/actions/employees";
 
@@ -10,6 +12,7 @@ type Branch = { id: string; name: string; code: string };
 
 export function ManagerCreateForm({ branches }: { branches: Branch[] }) {
   const [state, formAction, pending] = useActionState(manageEmployee, {});
+  const [passwordsValid, setPasswordsValid] = useState(false);
   const router = useRouter();
   const fieldError = (name: string) => state.fieldErrors?.[name]?.[0];
 
@@ -53,7 +56,7 @@ export function ManagerCreateForm({ branches }: { branches: Branch[] }) {
       </label>
       <label>
         Date of Joining
-        <input name="dateOfJoining" type="date" />
+        <CalendarDatePicker name="dateOfJoining" ariaLabel="Date of Joining" disabled={pending} />
         {fieldError("dateOfJoining") ? <span className="form-error">{fieldError("dateOfJoining")}</span> : null}
       </label>
       <label data-branch-ui>
@@ -82,19 +85,12 @@ export function ManagerCreateForm({ branches }: { branches: Branch[] }) {
         </select>
         {fieldError("managerType") ? <span className="form-error">{fieldError("managerType")}</span> : null}
       </label>
-      <label>
-        Password
-        <input name="password" type="password" minLength={12} required />
-        {fieldError("password") ? <span className="form-error">{fieldError("password")}</span> : null}
-      </label>
-      <label>
-        Confirm password
-        <input name="confirmPassword" type="password" minLength={12} required />
-        {fieldError("confirmPassword") ? <span className="form-error">{fieldError("confirmPassword")}</span> : null}
-      </label>
+      <PasswordConfirmFields disabled={pending} onValidityChange={setPasswordsValid} />
+      {fieldError("password") ? <span className="form-error">{fieldError("password")}</span> : null}
+      {fieldError("confirmPassword") ? <span className="form-error">{fieldError("confirmPassword")}</span> : null}
 
       <div>
-        <button type="submit" disabled={pending}>{pending ? "Saving..." : "Save"}</button>{" "}
+        <button type="submit" disabled={pending || !passwordsValid}>{pending ? "Saving..." : "Save"}</button>{" "}
         <Link href="/workspace/employees">Cancel</Link>
       </div>
     </form>

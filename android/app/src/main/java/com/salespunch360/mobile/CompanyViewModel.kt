@@ -72,9 +72,12 @@ class CompanyViewModel(app: Application) : AndroidViewModel(app) {
     val updated = block()
     _state.value = CompanyState(context = updated, loading = false, saving = false, message = successText, isError = false)
     CompanySettingsEvents.notifyChanged()
+    com.salespunch360.mobile.ui.AppFeedback.showSuccess(successText)
     onResult(true)
    } catch (e: Exception) {
-    _state.value = _state.value.copy(saving = false, message = error(e), isError = true)
+    val err = error(e)
+    _state.value = _state.value.copy(saving = false, message = err, isError = true)
+    com.salespunch360.mobile.ui.AppFeedback.showError(err)
     onResult(false)
    }
   }

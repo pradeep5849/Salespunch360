@@ -46,7 +46,7 @@ fun PartyTransferDetailScreen(id:String,padding:PaddingValues,onBack:()->Unit,ca
    item{Text("Pass-through: "+accountMoney(row.str("passThroughAmount")));Text("Commission — Other Income: "+accountMoney(row.str("commissionAmount")));if(row.str("notes").isNotBlank())Text(row.str("notes"))}
    if(canReverse&&row.str("status")=="POSTED")item{
     Text("Reverse entire transfer",style=MaterialTheme.typography.titleMedium);Text("Both cash movements and commission are reversed. Original history is retained.")
-    OutlinedTextField(reversalDate,{reversalDate=it},label={Text("Reversal date (YYYY-MM-DD)")},enabled=!loading&&pending==null)
+    com.salespunch360.mobile.ui.DateField("Reversal date",reversalDate,{reversalDate=it},enabled=!loading&&pending==null,modifier=Modifier.fillMaxWidth())
     OutlinedTextField(reason,{reason=it.take(1000)},label={Text("Reversal reason")},enabled=!loading&&pending==null)
     Button({if(!loading){val request=pending?.let{Json.parseToJsonElement(it).jsonObject}?:buildJsonObject{put("requestKey",java.util.UUID.randomUUID().toString());put("entryDate",reversalDate);put("reason",reason)};pending=request.toString();loading=true;error=null;scope.launch{try{api.reversePartyTransfer(id,request);data=api.partyTransfer(id);pending=null}catch(e:kotlinx.coroutines.CancellationException){throw e}catch(e:Exception){error=(e as? ApiException)?.serverMessage?:"Reversal not confirmed. Retry the same request.";if(e is ApiException&&e.status==400)pending=null}finally{loading=false}}}},enabled=!loading&&reason.trim().length>=3){Text(if(pending==null)"Reverse transfer"else"Retry same reversal")}
    }

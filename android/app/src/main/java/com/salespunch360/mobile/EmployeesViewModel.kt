@@ -70,11 +70,11 @@ class EmployeesViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
-    fun createTelecaller(request:com.salespunch360.mobile.data.CreateTelecallerRequest,onSuccess:()->Unit)=mutate("Telecaller created.",onSuccess){api.createTelecaller(request)}
+    fun createTelecaller(request:com.salespunch360.mobile.data.CreateTelecallerRequest,onSuccess:()->Unit)=mutate("Telecaller created successfully.",onSuccess){api.createTelecaller(request)}
 
-    fun create(request: CreateEmployeeRequest, onSuccess: () -> Unit) = mutate("Employee created.",onSuccess) { api.createEmployee(request) }
-    fun edit(request:EditEmployeeRequest,onSuccess:()->Unit)=mutate("Employee updated.",onSuccess){api.editEmployee(request)}
-    fun changeRole(request:ChangeEmployeeRoleRequest,onSuccess:()->Unit)=mutate("Employee role updated.",onSuccess){api.changeEmployeeRole(request)}
+    fun create(request: CreateEmployeeRequest, onSuccess: () -> Unit) = mutate("User created successfully.",onSuccess) { api.createEmployee(request) }
+    fun edit(request:EditEmployeeRequest,onSuccess:()->Unit)=mutate("User details saved successfully.",onSuccess){api.editEmployee(request)}
+    fun changeRole(request:ChangeEmployeeRoleRequest,onSuccess:()->Unit)=mutate("User role updated successfully.",onSuccess){api.changeEmployeeRole(request)}
 
     fun resetDevice(employee:Employee,onSuccess:()->Unit){
         if(_state.value.mutating)return
@@ -82,7 +82,9 @@ class EmployeesViewModel(app: Application) : AndroidViewModel(app) {
             _state.value=_state.value.copy(mutating=true,error=null,notice=null)
             try{
                 deviceAdmin.reset(employee.id)
-                _state.value=_state.value.copy(mutating=false,notice="${employee.name}'s registered mobile device was reset.")
+                val msg="${employee.name}'s registered mobile device was reset."
+                _state.value=_state.value.copy(mutating=false,notice=msg)
+                com.salespunch360.mobile.ui.AppFeedback.showSuccess(msg)
                 onSuccess()
             }catch(e:Exception){
                 val message=when(e){
@@ -95,6 +97,7 @@ class EmployeesViewModel(app: Application) : AndroidViewModel(app) {
                     else->"The registered device couldn't be reset."
                 }
                 _state.value=_state.value.copy(mutating=false,error=message)
+                com.salespunch360.mobile.ui.AppFeedback.showError(message)
             }
         }
     }
@@ -106,10 +109,13 @@ class EmployeesViewModel(app: Application) : AndroidViewModel(app) {
             try {
                 block();val context=api.employees()
                 _state.value=EmployeesState(loading=false,context=context,notice=notice,emailVerified=_state.value.emailVerified?:true,companyProfileComplete=_state.value.companyProfileComplete?:true)
+                com.salespunch360.mobile.ui.AppFeedback.showSuccess(notice)
                 onSuccess()
             } catch (e: Exception) {
                 val code=(e as? ApiException)?.code
-                _state.value=_state.value.copy(mutating=false,emailVerified=if(code=="EMAIL_VERIFICATION_REQUIRED")false else _state.value.emailVerified,companyProfileComplete=if(code=="COMPANY_PROFILE_REQUIRED")false else _state.value.companyProfileComplete,error=message(e))
+                val err=message(e)
+                _state.value=_state.value.copy(mutating=false,emailVerified=if(code=="EMAIL_VERIFICATION_REQUIRED")false else _state.value.emailVerified,companyProfileComplete=if(code=="COMPANY_PROFILE_REQUIRED")false else _state.value.companyProfileComplete,error=err)
+                com.salespunch360.mobile.ui.AppFeedback.showError(err)
             }
         }
     }
@@ -127,8 +133,16 @@ class EmployeesViewModel(app: Application) : AndroidViewModel(app) {
         if (_state.value.mutating) return
         viewModelScope.launch {
             _state.value = _state.value.copy(mutating=true,error=null,notice=null)
-            try {api.setEmployeeActive(employee.id,active);_state.value=_state.value.copy(loading=false,context=api.employees(),mutating=false,notice=if(active)"${employee.name} reactivated." else "${employee.name} deactivated.")}
-            catch (e: Exception) {_state.value=_state.value.copy(mutating=false,error=message(e))}
+            try {
+                api.setEmployeeActive(employee.id,active)
+                val msg=if(active)"${employee.name} reactivated successfully." else "${employee.name} deactivated successfully."
+                _state.value=_state.value.copy(loading=false,context=api.employees(),mutating=false,notice=msg)
+                com.salespunch360.mobile.ui.AppFeedback.showSuccess(msg)
+            } catch (e: Exception) {
+                val err=message(e)
+                _state.value=_state.value.copy(mutating=false,error=err)
+                com.salespunch360.mobile.ui.AppFeedback.showError(err)
+            }
         }
     }
 

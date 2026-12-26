@@ -195,7 +195,7 @@ private fun ProjectEditor(
                     if(field.str("dataType") in listOf("SELECT","BOOLEAN")){
                         val choices=if(field.str("dataType")=="BOOLEAN")listOf("true" to "Yes","false" to "No")else field.array("options").map{it.jsonPrimitive.content to it.jsonPrimitive.content}
                         Pick(label,current,choices.map{(id,name)->buildJsonObject{put("id",id);put("name",name)}},enabled=!saving){customValues=customValues+(key to it)}
-                    }else OutlinedTextField(current,{customValues=customValues+(key to it)},label={Text(if(field.str("dataType")=="DATE")"$label (YYYY-MM-DD)"else label)},enabled=!saving,singleLine=field.str("dataType")!="TEXTAREA",isError=field["isRequired"]?.jsonPrimitive?.booleanOrNull==true&&current.isBlank())
+                    }else if(field.str("dataType")=="DATE")com.salespunch360.mobile.ui.DateField(label,current,{customValues=customValues+(key to it)},enabled=!saving,allowClear=field["isRequired"]?.jsonPrimitive?.booleanOrNull!=true,modifier=Modifier.fillMaxWidth())else OutlinedTextField(current,{customValues=customValues+(key to it)},label={Text(label)},enabled=!saving,singleLine=field.str("dataType")!="TEXTAREA",isError=field["isRequired"]?.jsonPrimitive?.booleanOrNull==true&&current.isBlank())
                 }
                 if (edit) {
                     item {

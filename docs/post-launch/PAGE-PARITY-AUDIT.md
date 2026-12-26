@@ -71,3 +71,18 @@ PR **#415** (`8bf6479`, 6/6 CI passed, **approved & merged**):
 3. **`AssetFundingScreen.kt` (PL-009 + PL-003):** Added mobile route `POST /api/v1/mobile/account/money/owner-asset-contribution` (reusing `postOwnerAssetContributionForActor`), `ApiClient.contributeOwnerAsset`, expandable **Contribute Asset (Non-Cash)** card in `AssetFundingScreen.kt`, and `trailingIcon` + `fillMaxWidth()` on `FundingSourcePicker`.
 
 
+
+
+---
+
+### Post-Launch 11 Corrections Parity Update (2026-12-26 — PRs #438, #439, #440)
+- **Web–Android Parity Preserved & Expanded:**
+  - **C01–C02:** Verified Email Lock & Change Email modal/dialog implemented identically across Web (`profile-form.tsx`, `change-email-modal.tsx`) and Android (`CompanyProfileScreen.kt`).
+  - **C03:** Visual Team Structure hierarchy cards (`With Managers` vs `Without Managers`) aligned on Web (`team-structure-cards.tsx`) and Android (`CompanyProfileScreen.kt`).
+  - **C04:** Privacy Choices removed from Billing & Subscription and placed in Operational Settings & Account General Settings on both Web and Android.
+  - **C05–C06:** `Primary Admin — Included` / `Additional Admin` and `Primary Account Admin — Included` / `Additional Account Admin` aligned on Web and Android.
+  - **C07:** Timezone-safe Calendar Date Picker (`CalendarDatePicker` on Web, upgraded `DateField.kt` on Android) applied across Add/Edit User, Sales, Purchases, Expenses, Receipts, Payments, Money, Cheques, Inventory, Projects, Assets, Financial Years, and Reports.
+  - **C08:** Independent Password Visibility (`PasswordField`) + immediate mismatch indication aligned across Login, Registration, Add/Edit User, Telecaller, Account Admin, and Change Password on Web and Android.
+  - **C09:** Global Save & Action Feedback (`ActionFeedbackProvider` on Web, `AppFeedback` + `AppFeedbackSnackbarHost` on Android) + `ApiClient` `encodeDefaults = true` fix for Edit User `Save Details`.
+  - **C10–C11:** Locked Operational Settings (`Edit / Save / Cancel`), GPS-only Office Location capture, independent Customer Check-in Geofence, and Dashboard Live Tracking GPS sync & empty states aligned on Web and Android.
+- **Physical-Device Verification Status:** Pending next approved testing APK (current APK remains `0.9.61` / `versionCode 11`).

@@ -586,7 +586,7 @@ private fun DirectSaleInvoiceEditor(
             if(options.transactionPreference("billingName",true))item{OutlinedTextField(draft.billingName,{if(it.length<=240)onDraft(draft.copy(billingName=it))},enabled=!saving,label={Text("Billing Name (Optional)")},modifier=Modifier.fillMaxWidth())}
             if(options.transactionPreference("customerPoDetails")){
                 item{OutlinedTextField(draft.customerPoNumber,{if(it.length<=100)onDraft(draft.copy(customerPoNumber=it))},enabled=!saving,label={Text("Customer PO Number")},modifier=Modifier.fillMaxWidth())}
-                item{OutlinedTextField(draft.customerPoDate,{onDraft(draft.copy(customerPoDate=it))},enabled=!saving,label={Text("Customer PO Date (YYYY-MM-DD)")},modifier=Modifier.fillMaxWidth())}
+                item{com.salespunch360.mobile.ui.DateField("Customer PO Date",draft.customerPoDate,{onDraft(draft.copy(customerPoDate=it))},enabled=!saving,allowClear=true,modifier=Modifier.fillMaxWidth())}
             }
             if(options.transactionPreference("transactionTime"))item{OutlinedTextField(draft.transactionTime,{onDraft(draft.copy(transactionTime=it))},enabled=!saving,label={Text("Transaction Time (HH:mm)")},modifier=Modifier.fillMaxWidth())}
             if(options.transactionPreference("ewayBillNumber"))item{OutlinedTextField(draft.ewayBillNumber,{if(it.length<=12&&it.all(Char::isDigit))onDraft(draft.copy(ewayBillNumber=it))},enabled=!saving,label={Text("E-Way Bill No.")},modifier=Modifier.fillMaxWidth())}
@@ -595,7 +595,7 @@ private fun DirectSaleInvoiceEditor(
             if(draft.editingSourceId.isNotBlank())item{SaleSavedFiles(draft.editingSourceId)}
             item{SaleCreationFiles(draft.attachmentFiles,saving,{files->onDraft(latestDraft.copy(attachmentFiles=files))},{readingAttachments=it})}
             if(options.transactionPreference("termsEnabled",true))item{OutlinedTextField(draft.notes,{if(it.length<=5000)onDraft(draft.copy(notes=it))},enabled=!saving,label={Text("Terms & Conditions")},minLines=2,modifier=Modifier.fillMaxWidth())}
-            item{OutlinedTextField(draft.dueDate,{onDraft(draft.copy(dueDate=it))},enabled=!saving,label={Text("Due date (YYYY-MM-DD)")},modifier=Modifier.fillMaxWidth())}
+            item{com.salespunch360.mobile.ui.DateField("Due date",draft.dueDate,{onDraft(draft.copy(dueDate=it))},enabled=!saving,allowClear=true,modifier=Modifier.fillMaxWidth())}
             if(options.transactionPreference("itemCount"))item{Text("Total Qty: ${draft.lines.sumOf{it.quantity.toDoubleOrNull()?:0.0}}")}
             if(draft.sourceSalesOrderId.isBlank())item{OutlinedButton(onClick={addItemPage=true},modifier=Modifier.fillMaxWidth()){Text("+ Add Items (Optional)")}}
             if(draft.sourceSalesOrderId.isNotBlank())item{Text("From order ${draft.orderNumber}. Nothing is saved until Save.")}
@@ -640,7 +640,7 @@ private fun DirectSaleInvoiceEditor(
             }
             if(draft.paymentType=="CHEQUE"&&draft.editingSourceId.isBlank()){
                 item{OutlinedTextField(draft.chequeNumber,{onDraft(draft.copy(chequeNumber=it.take(80)))},enabled=!saving,label={Text("Cheque number")},modifier=Modifier.fillMaxWidth())}
-                item{OutlinedTextField(draft.chequeDate,{onDraft(draft.copy(chequeDate=it))},enabled=!saving,label={Text("Cheque date (YYYY-MM-DD)")},modifier=Modifier.fillMaxWidth())}
+                item{com.salespunch360.mobile.ui.DateField("Cheque date",draft.chequeDate,{onDraft(draft.copy(chequeDate=it))},enabled=!saving,allowClear=true,modifier=Modifier.fillMaxWidth())}
                 item{Text("The invoice stays unpaid until this cheque is closed.")}
             }
             if(draft.editingSourceId.isBlank())item{OutlinedTextField(draft.paymentReference,{onDraft(draft.copy(paymentReference=it.take(160)))},enabled=!saving&&(cash||draft.receivedEnabled),label={Text("Payment Ref No.")},modifier=Modifier.fillMaxWidth())}

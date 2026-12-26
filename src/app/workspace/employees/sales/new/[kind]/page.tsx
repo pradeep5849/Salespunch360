@@ -1,4 +1,6 @@
 import { CountryPhoneField } from "@/components/country-phone-field";
+import { PasswordConfirmFields } from "@/components/ui/password-field";
+import { SaveSubmitButton } from "@/components/workspace/employee-feedback-form";
 import Link from "next/link";
 import { manageAdditionalAdmin } from "@/app/actions/additional-admins";
 import { getProductUserManagementContext } from "@/lib/users/product-user-management";
@@ -25,5 +27,5 @@ export default async function Page({params}:{params:Promise<{kind:string}>}) {
   const employeeContext=await getEmployeeManagementContext(),managers=employeeContext.employees.filter(user=>user.salesRole==="MANAGER"&&user.isActive&&user.salesAccessActive).map(user=>({id:user.id,name:user.name}));
   if(manager)return <main className="employees-shell"><section className="employees-content"><h1>Add Manager</h1><ManagerCreateForm branches={ctx.branches}/></section></main>;
   if(!additional)return <main className="employees-shell"><section className="employees-content"><h1>Add Sales Employee</h1><SalesCreateForm branches={ctx.branches} managers={managers} managersEnabled={employeeContext.teamStructure!=="SALES_ONLY"}/></section></main>;
-  return <main className="employees-shell"><section className="employees-content"><h1>Add Additional Admin</h1><form action={manageAdditionalAdmin as never} className="employee-form"><input type="hidden" name="returnTo" value="/workspace/employees"/><input type="hidden" name="operation" value="create"/><label>Name<input name="name" required/></label><label>Email<input name="email" type="email" required/></label><label>Phone<CountryPhoneField name="phone"/></label><label>Password<input name="password" type="password" minLength={12} required/></label><label>Confirm password<input name="confirmPassword" type="password" minLength={12} required/></label><button>Save</button> <Link href="/workspace/employees">Cancel</Link></form></section></main>;
+  return <main className="employees-shell"><section className="employees-content"><h1>Add Additional Admin</h1><form action={manageAdditionalAdmin as never} className="employee-form"><input type="hidden" name="returnTo" value="/workspace/employees"/><input type="hidden" name="operation" value="create"/><label>Name<input name="name" required/></label><label>Email<input name="email" type="email" required/></label><label>Phone<CountryPhoneField name="phone"/></label><PasswordConfirmFields/><SaveSubmitButton>Save</SaveSubmitButton> <Link href="/workspace/employees">Cancel</Link></form></section></main>;
 }

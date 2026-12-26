@@ -64,7 +64,7 @@ import kotlinx.serialization.json.*
   if(!edit)item{Option("Branch",get("branchId"),o.array("branches")){put("branchId",it);put("purchaseDocumentId","");put("purchaseDocumentLineId","")}}
   item{OutlinedTextField(get("hsnCode"),{put("hsnCode",it)},label={Text("HSN code (4, 6, or 8 digits)")},enabled=!saving)}
   if(o.array("hsnCodes").isNotEmpty())item{TextOption("Used company HSN codes",get("hsnCode"),o.array("hsnCodes").map{it.jsonPrimitive.content}){put("hsnCode",it)}}
-  item{OutlinedTextField(get("purchaseDate"),{put("purchaseDate",it)},label={Text("Purchase date (YYYY-MM-DD) *")},enabled=!saving)}
+  item{com.salespunch360.mobile.ui.DateField("Purchase date *",get("purchaseDate"),{put("purchaseDate",it)},enabled=!saving,modifier=Modifier.fillMaxWidth())}
   item{Option("Vendor",get("vendorId"),listOf(buildJsonObject{put("id","");put("name","None")})+o.array("vendors")){put("vendorId",it);put("purchaseDocumentId","");put("purchaseDocumentLineId","")}}
   item{Option("Posted purchase bill",get("purchaseDocumentId"),listOf(buildJsonObject{put("id","");put("name","None")})+purchases.map{JsonObject(it+mapOf("name" to JsonPrimitive("${it.str("documentNumber")} · ${it.str("partyName")}")))} ){put("purchaseDocumentId",it);put("purchaseDocumentLineId","")}}
   item{Option("Purchase line",get("purchaseDocumentLineId"),listOf(buildJsonObject{put("id","");put("name","None")})+(purchase?.array("lines")?.map{val l=it.jsonObject;JsonObject(l+mapOf("name" to JsonPrimitive("${l.str("itemName")} · ${accountMoney(l.str("taxableAmount"))}")))}?:emptyList())){put("purchaseDocumentLineId",it)}}
@@ -84,7 +84,7 @@ import kotlinx.serialization.json.*
      OutlinedTextField(choices.firstOrNull{it.first==current}?.second.orEmpty(),{},readOnly=true,enabled=!saving,label={Text(label)},modifier=Modifier.menuAnchor(MenuAnchorType.PrimaryNotEditable))
      ExposedDropdownMenu(open,{open=false}){(listOf("" to "Select")+choices).forEach{(value,text)->DropdownMenuItem({Text(text)},{customValues[key]=value;open=false})}}
     }
-   }else OutlinedTextField(current,{customValues[key]=it},enabled=!saving,label={Text(if(field.str("dataType")=="DATE")"$label (YYYY-MM-DD)"else label)},singleLine=field.str("dataType")!="TEXTAREA",isError=field["isRequired"]?.jsonPrimitive?.booleanOrNull==true&&current.isBlank())
+   }else if(field.str("dataType")=="DATE")com.salespunch360.mobile.ui.DateField(label,current,{customValues[key]=it},enabled=!saving,allowClear=field["isRequired"]?.jsonPrimitive?.booleanOrNull!=true,modifier=Modifier.fillMaxWidth())else OutlinedTextField(current,{customValues[key]=it},enabled=!saving,label={Text(label)},singleLine=field.str("dataType")!="TEXTAREA",isError=field["isRequired"]?.jsonPrimitive?.booleanOrNull==true&&current.isBlank())
   }
   if(o["nextOffset"]?.jsonPrimitive?.intOrNull != null)item{OutlinedButton(moreOptions,enabled=!saving){Text("Load more asset options")}}
   error?.let{item{Text(it,color=MaterialTheme.colorScheme.error)}}
