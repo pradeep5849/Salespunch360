@@ -41,7 +41,7 @@ const companyProfileSchema = z.object({
   country: z.string().trim().min(2).max(120),
   primaryContactName: z.string().trim().min(2).max(120),
   primaryPhone: z.string().trim().max(30).optional().transform(value => value || undefined),
-  contactEmail: z.string().trim().email().max(320).transform(value => value.toLowerCase()),
+  contactEmail: z.string().trim().email().max(320).transform(value => value.toLowerCase()).optional(),
   alternatePhone: optionalText(30),
   website: z.preprocess(value=>typeof value==="string"&&value.trim()===""?null:value,z.string().trim().url().max(300).nullable().optional()),
   gstin: z.preprocess(value=>typeof value==="string"&&value.trim()===""?null:value,z.string().trim().toUpperCase().regex(/^\d{2}[A-Z]{5}\d{4}[A-Z][1-9A-Z]Z[0-9A-Z]$/).nullable().optional()),
@@ -63,7 +63,7 @@ const settingsSelect = {
   users: {
     where: { OR: [{ salesRole: "PRIMARY_ADMIN" as const }, { role: "COMPANY_ADMIN" as const }] },
     orderBy: { createdAt: "asc" as const },
-    select: { phone: true, phoneVerifiedAt: true },
+    select: { phone: true, phoneVerifiedAt: true, email: true, emailVerifiedAt: true },
     take: 1,
   },
 } satisfies Prisma.CompanySelect;
@@ -79,14 +79,18 @@ export async function mobileCompanyContext(principal: MobileAppPrincipal | Mobil
   const { logoObjectKey, users, ...companyFields } = company;
   const owner = Array.isArray(users) ? users[0] : undefined;
   const verifiedPrimaryPhone = owner?.phone && owner.phoneVerifiedAt ? owner.phone : null;
+  const verifiedPrimaryEmail = owner?.email && owner.emailVerifiedAt ? owner.email.toLowerCase() : null;
   const effectivePrimaryPhone = verifiedPrimaryPhone ?? companyFields.primaryPhone;
+  const effectiveContactEmail = verifiedPrimaryEmail ?? companyFields.contactEmail;
   return {
     company: {
       ...companyFields,
       primaryPhone: effectivePrimaryPhone,
       primaryPhoneVerified: Boolean(verifiedPrimaryPhone),
+      contactEmail: effectiveContactEmail,
+      contactEmailVerified: Boolean(verifiedPrimaryEmail),
       hasLogo: Boolean(logoObjectKey),
-      profileComplete: profileComplete({ ...companyFields, primaryPhone: effectivePrimaryPhone } as unknown as Record<string, unknown>),
+      profileComplete: profileComplete({ ...companyFields, primaryPhone: effectivePrimaryPhone, contactEmail: effectiveContactEmail } as unknown as Record<string, unknown>),
     },
     entitlement,
     prices,
@@ -127,7 +131,7 @@ export async function mobileUpdateCompany(principal: MobileAppPrincipal | Mobile
         ? await tx.user.findFirst({
           where: { companyId, OR: [{ salesRole: "PRIMARY_ADMIN" }, { role: "COMPANY_ADMIN" }] },
           orderBy: { createdAt: "asc" },
-          select: { phone: true, phoneVerifiedAt: true },
+          select: { phone: true, phoneVerifiedAt: true, email: true, emailVerifiedAt: true },
         })
         : null;
       const verifiedPrimaryPhone = owner?.phone && owner.phoneVerifiedAt ? owner.phone : null;
@@ -138,9 +142,18 @@ export async function mobileUpdateCompany(principal: MobileAppPrincipal | Mobile
       if (resolvedPrimaryPhone.length < 5) {
         throw new MobileCompanyError("INVALID_INPUT", 400);
       }
+      const verifiedPrimaryEmail = owner?.email && owner.emailVerifiedAt ? owner.email.toLowerCase() : null;
+      if (verifiedPrimaryEmail && data.contactEmail && data.contactEmail.toLowerCase() !== verifiedPrimaryEmail) {
+        throw new MobileCompanyError("PRIMARY_EMAIL_LOCKED", 403);
+      }
+      const resolvedContactEmail = verifiedPrimaryEmail ?? data.contactEmail ?? "";
+      if (!resolvedContactEmail) {
+        throw new MobileCompanyError("INVALID_INPUT", 400);
+      }
       await tx.company.updateMany({ where: { id: companyId }, data: {
         ...data,
         primaryPhone: resolvedPrimaryPhone,
+        contactEmail: resolvedContactEmail,
         addressLine2: data.addressLine2 ?? null,
         locality: data.locality ?? null,
         alternatePhone: data.alternatePhone ?? null,
@@ -161,7 +174,7 @@ export async function mobileUpdateCompany(principal: MobileAppPrincipal | Mobile
           postalCode: data.postalCode,
           country: data.country,
           phone: resolvedPrimaryPhone,
-          email: data.contactEmail,
+          email: resolvedContactEmail,
           gstin: data.gstin ?? null,
         },
       });

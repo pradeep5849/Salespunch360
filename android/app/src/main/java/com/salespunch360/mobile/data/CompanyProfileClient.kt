@@ -29,6 +29,7 @@ data class CompanyProfile(
     val primaryPhone: String? = null,
     val primaryPhoneVerified: Boolean = false,
     val contactEmail: String? = null,
+    val contactEmailVerified: Boolean = false,
     val alternatePhone: String? = null,
     val website: String? = null,
     val gstin: String? = null,
@@ -67,6 +68,9 @@ data class CompanyProfileUpdate(
 @Serializable private data class CompanyProfilePatch(val section: String, val data: CompanyProfileUpdate)
 @Serializable private data class ChangeMobileRequest(val phone: String, val idToken: String)
 @Serializable private data class ChangeMobileResponse(val verified: Boolean = false, val primaryPhone: String)
+@Serializable private data class ChangeEmailRequestBody(val email: String)
+@Serializable private data class ChangeEmailConfirmBody(val email: String, val code: String)
+@Serializable private data class ChangeEmailConfirmResponse(val verified: Boolean = false, val contactEmail: String)
 
 class CompanyProfileClient(private val session: SecureSession) {
     private val json = Json { ignoreUnknownKeys = true }
@@ -121,6 +125,23 @@ class CompanyProfileClient(private val session: SecureSession) {
                 path = "api/v1/mobile/auth/change-mobile",
             )
         ).primaryPhone
+
+    suspend fun requestPrimaryEmailChange(email: String) {
+        call(
+            method = "POST",
+            body = json.encodeToString(ChangeEmailRequestBody(email = email)),
+            path = "api/v1/mobile/auth/change-email/request",
+        )
+    }
+
+    suspend fun confirmPrimaryEmailChange(email: String, code: String): String =
+        json.decodeFromString<ChangeEmailConfirmResponse>(
+            call(
+                method = "POST",
+                body = json.encodeToString(ChangeEmailConfirmBody(email = email, code = code)),
+                path = "api/v1/mobile/auth/change-email/confirm",
+            )
+        ).contactEmail
 
     suspend fun uploadLogo(bytes: ByteArray, mimeType: String): CompanyProfile = withContext(Dispatchers.IO) {
         if (bytes.isEmpty() || bytes.size > MAX_LOGO_BYTES) throw ApiException(400, "LOGO_INVALID")

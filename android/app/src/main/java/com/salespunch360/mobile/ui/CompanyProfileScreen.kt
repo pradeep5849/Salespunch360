@@ -66,6 +66,7 @@ fun CompanyProfileScreen(
     var description by remember(profile.description) { mutableStateOf(profile.description.orEmpty()) }
     var structure by remember(profile.teamStructure) { mutableStateOf(profile.teamStructure) }
     var showChangeMobile by remember { mutableStateOf(false) }
+    var showChangeEmail by remember { mutableStateOf(false) }
 
     val logoPicker = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri ->
         uri?.let(vm::uploadLogo)
@@ -152,28 +153,53 @@ fun CompanyProfileScreen(
                         }
                     }
                 }
-                OutlinedTextField(
-                    email,
-                    { email = it },
-                    Modifier.fillMaxWidth(),
-                    label = { Text("Contact email") },
-                    singleLine = true,
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
-                    isError = email.isNotBlank() && !emailValid,
-                    supportingText = { if (email.isNotBlank() && !emailValid) Text("Enter a valid email address") },
-                )
+                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    OutlinedTextField(
+                        value = email,
+                        onValueChange = {},
+                        modifier = Modifier.fillMaxWidth(),
+                        label = { Text("Company contact email") },
+                        singleLine = true,
+                        enabled = false,
+                        readOnly = true,
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
+                    )
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        if (profile.contactEmailVerified) {
+                            Text(
+                                "✓ Verified",
+                                style = MaterialTheme.typography.labelMedium,
+                                fontWeight = FontWeight.SemiBold,
+                                color = MaterialTheme.colorScheme.primary,
+                            )
+                            Text(
+                                "|",
+                                style = MaterialTheme.typography.labelMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                        TextButton(
+                            onClick = { showChangeEmail = true },
+                            enabled = !state.saving && !state.uploadingLogo,
+                            contentPadding = PaddingValues(horizontal = 4.dp, vertical = 0.dp),
+                        ) {
+                            Text("Change Email Address", style = MaterialTheme.typography.labelMedium)
+                        }
+                    }
+                }
                 CountryPhoneField(value = alternatePhone, onValueChange = { alternatePhone = it }, modifier = Modifier.fillMaxWidth(), label = "Alternate phone (optional)")
                 OutlinedTextField(website, { website = it }, Modifier.fillMaxWidth(), label = { Text("Website (optional)") }, singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri))
                 OutlinedTextField(gstin, { gstin = it.uppercase().take(15) }, Modifier.fillMaxWidth(), label = { Text("GSTIN (optional)") }, singleLine = true)
                 OutlinedTextField(pan, { pan = it.uppercase().take(10) }, Modifier.fillMaxWidth(), label = { Text("PAN (optional)") }, singleLine = true)
                 OutlinedTextField(registration, { registration = it }, Modifier.fillMaxWidth(), label = { Text("Registration number (optional)") }, singleLine = true)
-                Text("Sales Team Structure", style = MaterialTheme.typography.titleMedium)
-                SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
-                    listOf(TeamStructure.MANAGERS_AND_SALES to "Admin → Managers → Sales", TeamStructure.SALES_ONLY to "Admin → Sales").forEachIndexed { index, (value, label) ->
-                        SegmentedButton(selected = structure == value, onClick = { structure = value }, shape = SegmentedButtonDefaults.itemShape(index, 2)) { Text(label) }
-                    }
-                }
-                Text(if (structure == TeamStructure.SALES_ONLY) "Manager creation and assignment are disabled." else "Managers can supervise Sales employees.", style = MaterialTheme.typography.bodySmall)
+                TeamStructureSelectorCards(
+                    selected = structure,
+                    onSelect = { structure = it },
+                )
                 OutlinedTextField(description, { description = it.take(2000) }, Modifier.fillMaxWidth(), label = { Text("Company description (optional)") }, minLines = 3)
                 Button(
                     onClick = {
@@ -238,6 +264,251 @@ fun CompanyProfileScreen(
             },
         )
     }
+
+    if (showChangeEmail) {
+        ChangeEmailDialog(
+            currentEmail = email,
+            onDismiss = { showChangeEmail = false },
+            onRequestCode = { candidate, onSent, onFail ->
+                vm.requestPrimaryEmailChange(candidate, onSent, onFail)
+            },
+            onConfirmCode = { candidate, code, onDone, onFail ->
+                vm.confirmPrimaryEmailChange(
+                    email = candidate,
+                    code = code,
+                    onSuccess = { updated ->
+                        email = updated
+                        onDone()
+                    },
+                    onError = onFail,
+                )
+            },
+        )
+    }
+}
+
+@Composable
+internal fun TeamStructureSelectorCards(
+    selected: TeamStructure,
+    onSelect: (TeamStructure) -> Unit,
+) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text("Sales Team Structure", style = MaterialTheme.typography.titleMedium)
+        TeamStructureCard(
+            title = "Option A: With Managers",
+            levels = listOf("Admin", "Managers", "Sales Employees"),
+            description = "Managers supervise Sales Employees, review reports, and manage assigned territories.",
+            selected = selected == TeamStructure.MANAGERS_AND_SALES,
+            onClick = { onSelect(TeamStructure.MANAGERS_AND_SALES) },
+        )
+        TeamStructureCard(
+            title = "Option B: Without Managers",
+            levels = listOf("Admin", "Sales Employees"),
+            description = "Sales Employees report directly to Admin with a flat team structure.",
+            selected = selected == TeamStructure.SALES_ONLY,
+            onClick = { onSelect(TeamStructure.SALES_ONLY) },
+        )
+    }
+}
+
+@Composable
+private fun TeamStructureCard(
+    title: String,
+    levels: List<String>,
+    description: String,
+    selected: Boolean,
+    onClick: () -> Unit,
+) {
+    OutlinedCard(
+        onClick = onClick,
+        modifier = Modifier.fillMaxWidth(),
+        border = androidx.compose.foundation.BorderStroke(
+            width = if (selected) 2.dp else 1.dp,
+            color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant,
+        ),
+        colors = CardDefaults.outlinedCardColors(
+            containerColor = if (selected) MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.25f) else MaterialTheme.colorScheme.surface,
+        ),
+    ) {
+        Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(
+                Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                if (selected) {
+                    Text(
+                        "✓ Selected",
+                        style = MaterialTheme.typography.labelSmall,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.primary,
+                    )
+                }
+            }
+            Surface(
+                shape = MaterialTheme.shapes.small,
+                color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f),
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Column(
+                    modifier = Modifier.padding(vertical = 8.dp, horizontal = 12.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(2.dp),
+                ) {
+                    levels.forEachIndexed { idx, level ->
+                        Text(level, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold)
+                        if (idx < levels.lastIndex) {
+                            Text("│", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                    }
+                }
+            }
+            Text(description, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+    }
+}
+
+@Composable
+private fun ChangeEmailDialog(
+    currentEmail: String,
+    onDismiss: () -> Unit,
+    onRequestCode: (email: String, onSent: () -> Unit, onFail: (String) -> Unit) -> Unit,
+    onConfirmCode: (email: String, code: String, onDone: () -> Unit, onFail: (String) -> Unit) -> Unit,
+) {
+    var newEmail by remember { mutableStateOf("") }
+    var codeSent by remember { mutableStateOf(false) }
+    var code by remember { mutableStateOf("") }
+    var busy by remember { mutableStateOf(false) }
+    var info by remember { mutableStateOf<String?>(null) }
+    var error by remember { mutableStateOf<String?>(null) }
+
+    val trimmed = newEmail.trim().lowercase()
+    val emailValid = android.util.Patterns.EMAIL_ADDRESS.matcher(trimmed).matches()
+    val isDifferent = emailValid && trimmed != currentEmail.trim().lowercase()
+
+    AlertDialog(
+        onDismissRequest = { if (!busy) onDismiss() },
+        title = { Text("Change Email Address") },
+        text = {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .imePadding()
+                    .verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Text(
+                    "Current verified email: ${currentEmail.ifBlank { "Not set" }}",
+                    style = MaterialTheme.typography.bodySmall,
+                    fontWeight = FontWeight.Medium,
+                )
+                Text(
+                    "A 6-digit verification code will be sent to your new email address. Once verified, your login email and company contact email will update together.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                OutlinedTextField(
+                    value = newEmail,
+                    onValueChange = {
+                        newEmail = it
+                        if (codeSent) {
+                            codeSent = false
+                            code = ""
+                            info = null
+                        }
+                        error = null
+                    },
+                    label = { Text("New email address") },
+                    singleLine = true,
+                    enabled = !busy,
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
+                    modifier = Modifier.fillMaxWidth(),
+                )
+                if (!codeSent) {
+                    Button(
+                        onClick = {
+                            busy = true; error = null; info = null
+                            onRequestCode(
+                                trimmed,
+                                {
+                                    busy = false
+                                    codeSent = true
+                                    info = "Verification code sent to $trimmed."
+                                },
+                                { msg ->
+                                    busy = false
+                                    error = msg
+                                },
+                            )
+                        },
+                        enabled = !busy && isDifferent,
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        Text(if (busy) "Sending…" else "Send Verification Code")
+                    }
+                } else {
+                    OutlinedTextField(
+                        value = code,
+                        onValueChange = { code = it.filter(Char::isDigit).take(6); error = null },
+                        label = { Text("6-digit verification code") },
+                        singleLine = true,
+                        enabled = !busy,
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                    TextButton(
+                        onClick = {
+                            busy = true; error = null
+                            onRequestCode(
+                                trimmed,
+                                {
+                                    busy = false
+                                    info = "New verification code sent to $trimmed."
+                                },
+                                { msg ->
+                                    busy = false
+                                    error = msg
+                                },
+                            )
+                        },
+                        enabled = !busy,
+                    ) {
+                        Text("Resend Code")
+                    }
+                }
+                info?.let { Text(it, color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.bodySmall) }
+                error?.let { Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall) }
+            }
+        },
+        confirmButton = {
+            TextButton(
+                enabled = codeSent && code.length == 6 && !busy,
+                onClick = {
+                    busy = true; error = null
+                    onConfirmCode(
+                        trimmed,
+                        code,
+                        {
+                            busy = false
+                            onDismiss()
+                        },
+                        { msg ->
+                            busy = false
+                            error = msg
+                        },
+                    )
+                },
+            ) {
+                Text(if (busy) "Verifying…" else "Verify & Update")
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss, enabled = !busy) {
+                Text("Cancel")
+            }
+        },
+    )
 }
 
 @Composable

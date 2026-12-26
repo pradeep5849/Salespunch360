@@ -731,6 +731,7 @@ internal fun GeneralSettingsView(data:JsonElement,vm:AccountAdministrationViewMo
         item{ListItem(headlineContent={Text(accountLabel("Goods Return on Delivery Challan"))},supportingContent={Text(accountLabel("Available on posted Delivery Challan detail screens"))})}
         item{SwitchRow(accountLabel("Print Amount on Challan"),printAmountOnChallan,enabled=!busy){printAmountOnChallan=it}}
         item{Button(enabled=!busy,onClick={vm.save("general",buildJsonObject{put("appLanguage",language);put("baseCurrency",currency);put("displayDecimalPlaces",decimals);put("dateFormat",dateFormat);put("warnUnsavedChanges",warning);put("appearance",appearance);put("fixedAssetsEnabled",assetsEnabled);put("estimateEnabled",estimateEnabled);put("proformaEnabled",proformaEnabled);put("ordersEnabled",ordersEnabled);put("deliveryChallanEnabled",deliveryChallanEnabled);put("otherIncomeEnabled",otherIncomeEnabled);put("printAmountOnChallan",printAmountOnChallan)})},modifier=Modifier.fillMaxWidth()){Text(accountLabel("Save General Settings"))}}
+        item{Text(accountLabel("Privacy Preferences"),style=MaterialTheme.typography.titleMedium,fontWeight=FontWeight.Bold);com.salespunch360.mobile.ui.SettingsPrivacyChoicesSection()}
     }
 }
 

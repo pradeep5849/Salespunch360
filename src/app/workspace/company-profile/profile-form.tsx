@@ -4,14 +4,16 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { replaceCompanyLogo, saveCompanyProfile } from "@/app/actions/company-profile";
 import { CountryPhoneField } from "@/components/country-phone-field";
+import { ChangeEmailModal } from "@/components/workspace/change-email-modal";
 import { ChangeMobileModal } from "@/components/workspace/change-mobile-modal";
 import { CompanyIdentityLogo } from "@/components/workspace/company-identity-logo";
+import { TeamStructureCards } from "@/components/workspace/team-structure-cards";
 import type { CompanyProfileDto } from "@/lib/company/profile";
 import type { ProductEdition } from "@prisma/client";
 
 type TextProfileField = Exclude<
   keyof CompanyProfileDto,
-  "hasLogo" | "logoVersion" | "teamStructure" | "description" | "enabledModules" | "primaryBranch" | "primaryPhone" | "primaryPhoneVerified" | "alternatePhone"
+  "hasLogo" | "logoVersion" | "teamStructure" | "description" | "enabledModules" | "primaryBranch" | "primaryPhone" | "primaryPhoneVerified" | "contactEmail" | "contactEmailVerified" | "alternatePhone"
 >;
 
 const beforePhoneFields: [TextProfileField, string, boolean][] = [
@@ -37,12 +39,17 @@ export function ProfileForm({ profile, edition, editable }: { profile: CompanyPr
   const [state, action, pending] = useActionState(saveCompanyProfile, {});
   const [logoState, logoAction, logoPending] = useActionState(replaceCompanyLogo, {});
   const [overriddenPhone, setOverriddenPhone] = useState<string | null>(null);
+  const [overriddenEmail, setOverriddenEmail] = useState<string | null>(null);
   const [changeModalOpen, setChangeModalOpen] = useState(false);
+  const [changeEmailOpen, setChangeEmailOpen] = useState(false);
   const [phoneNotice, setPhoneNotice] = useState("");
+  const [emailNotice, setEmailNotice] = useState("");
   const router = useRouter();
   const returnHref = edition === "SALESPUNCH360_ACCOUNT" ? "/workspace/account" : "/workspace";
   const primaryPhone = overriddenPhone ?? profile.primaryPhone ?? "";
   const primaryPhoneVerified = Boolean(overriddenPhone) || profile.primaryPhoneVerified;
+  const contactEmail = overriddenEmail ?? profile.contactEmail ?? "";
+  const contactEmailVerified = Boolean(overriddenEmail) || profile.contactEmailVerified;
 
   useEffect(() => {
     if (!state.success) return;
@@ -142,11 +149,55 @@ export function ProfileForm({ profile, edition, editable }: { profile: CompanyPr
               {state.fieldErrors?.primaryPhone && <span className="field-error">{state.fieldErrors.primaryPhone[0]}</span>}
             </div>
 
-            <label className="field">
-              Company contact email
-              <input name="contactEmail" defaultValue={profile.contactEmail ?? ""} required type="email" />
+            <div className="field">
+              <span>Company contact email</span>
+              <input
+                type="email"
+                value={contactEmail}
+                disabled={true}
+                aria-label="Company contact email"
+                style={{ background: "#f8fafc", color: "#475569", cursor: "not-allowed" }}
+              />
+              <input type="hidden" name="contactEmail" value={contactEmail} />
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 8,
+                  marginTop: 4,
+                  fontSize: 12,
+                  flexWrap: "wrap",
+                }}
+              >
+                {contactEmailVerified && (
+                  <span style={{ color: "#15803d", fontWeight: 600 }}>✓ Verified</span>
+                )}
+                {contactEmailVerified && editable && <span aria-hidden="true" style={{ color: "#94a3b8" }}>|</span>}
+                {editable && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setEmailNotice("");
+                      setChangeEmailOpen(true);
+                    }}
+                    style={{
+                      background: "transparent",
+                      border: 0,
+                      padding: 0,
+                      color: "#1d4ed8",
+                      fontWeight: 600,
+                      fontSize: 12,
+                      cursor: "pointer",
+                      textDecoration: "underline",
+                    }}
+                  >
+                    Change Email Address
+                  </button>
+                )}
+              </div>
+              {emailNotice && <span className="form-success" role="status">{emailNotice}</span>}
               {state.fieldErrors?.contactEmail && <span className="field-error">{state.fieldErrors.contactEmail[0]}</span>}
-            </label>
+            </div>
 
             <div className="field">
               <span>Alternate mobile number (optional)</span>
@@ -174,13 +225,11 @@ export function ProfileForm({ profile, edition, editable }: { profile: CompanyPr
 
             {edition !== "SALESPUNCH360_ACCOUNT" ? (
               <>
-                <label className="field full">
-                  Sales Team Structure
-                  <select className="team-structure-select" name="teamStructure" defaultValue={profile.teamStructure ?? "MANAGERS_AND_SALES"} required>
-                    <option value="MANAGERS_AND_SALES">Admin → Managers → Sales Team</option>
-                    <option value="SALES_ONLY">Admin → Sales Team</option>
-                  </select>
-                </label>
+                <TeamStructureCards
+                  name="teamStructure"
+                  defaultValue={profile.teamStructure ?? "MANAGERS_AND_SALES"}
+                  disabled={!editable}
+                />
                 <label className="field full">
                   Company description
                   <textarea name="description" defaultValue={profile.description ?? ""} maxLength={2000} />
@@ -211,6 +260,19 @@ export function ProfileForm({ profile, edition, editable }: { profile: CompanyPr
           onChanged={(updatedPhone) => {
             setOverriddenPhone(updatedPhone);
             setPhoneNotice(`Primary mobile number updated and verified (${updatedPhone}).`);
+            router.refresh();
+          }}
+        />
+      )}
+
+      {changeEmailOpen && (
+        <ChangeEmailModal
+          currentEmail={contactEmail}
+          open={changeEmailOpen}
+          onClose={() => setChangeEmailOpen(false)}
+          onChanged={(updatedEmail) => {
+            setOverriddenEmail(updatedEmail);
+            setEmailNotice(`Email address updated and verified (${updatedEmail}).`);
             router.refresh();
           }}
         />
