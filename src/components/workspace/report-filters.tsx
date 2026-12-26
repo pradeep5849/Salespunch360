@@ -1,5 +1,6 @@
 "use client";
 import { usePathname, useSearchParams } from "next/navigation";
+import { CalendarDatePicker } from "@/components/ui/calendar-date-picker";
 import { ReportEmployeeSelect, ReportForm } from "./report-session";
 export function Filters({
   filters,
@@ -32,16 +33,23 @@ export function Filters({
     <ReportForm className="report-filters">
       <label>
         From Date
-        <input
-          type="date"
+        <CalendarDatePicker
           name="start"
           required
+          allowClear={false}
           defaultValue={filters.startText}
+          ariaLabel="From Date"
         />
       </label>
       <label>
         To Date
-        <input type="date" name="end" required defaultValue={filters.endText} />
+        <CalendarDatePicker
+          name="end"
+          required
+          allowClear={false}
+          defaultValue={filters.endText}
+          ariaLabel="To Date"
+        />
       </label>
       {showEmployee && <ReportEmployeeSelect type={type} selected={selected} />}{" "}
       {children}

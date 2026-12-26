@@ -16,13 +16,14 @@ import kotlinx.coroutines.launch
 @Composable fun ChangePasswordScreen(){
  val context=LocalContext.current;val api=remember{ApiClient(SecureSession(context))};val scope=rememberCoroutineScope()
  var current by remember{mutableStateOf("")};var password by remember{mutableStateOf("")};var confirm by remember{mutableStateOf("")};var busy by remember{mutableStateOf(false)};var message by remember{mutableStateOf<String?>(null)}
+ val mismatch=confirm.isNotEmpty()&&password!=confirm
  val valid=password.length>=12&&password.any(Char::isLowerCase)&&password.any(Char::isUpperCase)&&password.any(Char::isDigit)&&password==confirm
  Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),verticalArrangement=Arrangement.spacedBy(12.dp)){
   Text("Change password",style=MaterialTheme.typography.headlineSmall);Text("Use at least 12 characters with upper-case, lower-case and a number.")
-  OutlinedTextField(current,{current=it;message=null},Modifier.fillMaxWidth(),label={Text("Current password")},visualTransformation=PasswordVisualTransformation(),singleLine=true)
-  OutlinedTextField(password,{password=it;message=null},Modifier.fillMaxWidth(),label={Text("New password")},visualTransformation=PasswordVisualTransformation(),singleLine=true)
-  OutlinedTextField(confirm,{confirm=it;message=null},Modifier.fillMaxWidth(),label={Text("Confirm new password")},visualTransformation=PasswordVisualTransformation(),singleLine=true,isError=confirm.isNotEmpty()&&password!=confirm)
+  PasswordField(value=current,onValueChange={current=it;message=null},label="Current password",enabled=!busy)
+  PasswordField(value=password,onValueChange={password=it;message=null},label="New password",enabled=!busy)
+  PasswordField(value=confirm,onValueChange={confirm=it;message=null},label="Confirm new password",enabled=!busy,errorMessage=if(mismatch)"Passwords do not match." else null)
   message?.let{ContentCard("Password",it)}
-  Button({scope.launch{busy=true;message=try{api.changePassword(current,password,confirm);current="";password="";confirm="";"Password changed. For your security, sign in again on your next session."}catch(_:Exception){"Password could not be changed. Check your current password and try again."};busy=false}},Modifier.fillMaxWidth(),enabled=!busy&&current.isNotBlank()&&valid){Text(if(busy)"Saving…" else "Change password")}
+  Button({scope.launch{busy=true;message=try{api.changePassword(current,password,confirm);current="";password="";confirm="";val ok="Password changed successfully. For your security, sign in again on your next session.";AppFeedback.showSuccess(ok);ok}catch(_:Exception){val err="Password could not be changed. Check your current password and try again.";AppFeedback.showError(err);err};busy=false}},Modifier.fillMaxWidth(),enabled=!busy&&current.isNotBlank()&&valid){Text(if(busy)"Saving…" else "Change password")}
  }
 }

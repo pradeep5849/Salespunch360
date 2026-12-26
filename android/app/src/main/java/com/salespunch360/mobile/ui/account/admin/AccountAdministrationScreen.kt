@@ -480,7 +480,7 @@ private fun UserView(data:JsonElement,vm:AccountAdministrationViewModel,busy:Boo
    Column(verticalArrangement=Arrangement.spacedBy(8.dp)){
     OutlinedTextField(name,{name=it},label={Text("Name")},enabled=!busy)
     OutlinedTextField(email,{email=it},label={Text("Email")},enabled=!busy)
-    OutlinedTextField(password,{password=it},label={Text("Temporary password")},visualTransformation=PasswordVisualTransformation(),keyboardOptions=KeyboardOptions(keyboardType=KeyboardType.Password),singleLine=true,enabled=!busy)
+    com.salespunch360.mobile.ui.PasswordField(value=password,onValueChange={password=it},label="Temporary password",enabled=!busy)
     SelectField("Account role",role,accountUserRoles){if(!busy)role=it}
     AccountUserBranches(branches,scope,{scope=it},selected,busy)
     Button({vm.saveUser(buildJsonObject{put("name",name.trim());put("email",email.trim());put("password",password);put("confirmPassword",password);put("accountRole",role);put("branchAccessScope",scope);putJsonArray("branchIds"){if(scope=="SELECTED_BRANCHES")selected.forEach{add(it)}}})},enabled=!busy&&name.isNotBlank()&&email.isNotBlank()&&password.isNotBlank()&&(scope=="ALL_BRANCHES"||selected.isNotEmpty())){Text("Create Account user")}

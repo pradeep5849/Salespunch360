@@ -69,7 +69,7 @@ fun AssetFundingScreen(padding:PaddingValues,query:String,onBack:()->Unit) {
                 TextButton({submit(envelope("CONFIRM",buildJsonObject{put("assetId",assetId);put("branchId",asset.str("branchId"));put("expectedPurchaseValue",asset.str("purchaseValue"));put("confirmed",false);put("reason",reason);put("requestKey",java.util.UUID.randomUUID().toString())}))},enabled=editable&&reason.trim().length>=3){Text("Clear classification")}
             }}
             item{FundingSourcePicker(contributionId,sources,editable){contributionId=it}}
-            item{OutlinedTextField(amount,{amount=it},label={Text("Owner-funded amount")},enabled=editable);OutlinedTextField(date,{date=it},label={Text("Allocation date (YYYY-MM-DD)")},enabled=editable)}
+            item{OutlinedTextField(amount,{amount=it},label={Text("Owner-funded amount")},enabled=editable);com.salespunch360.mobile.ui.DateField("Allocation date",date,{date=it},enabled=editable,modifier=Modifier.fillMaxWidth())}
             item{Button({submit(envelope("ALLOCATE",buildJsonObject{put("branchId",asset.str("branchId"));put("assetId",assetId);put("ownerFinancialAccountId",source!!.str("ownerFinancialAccountId"));put("contributionTransactionId",contributionId);put("amount",amount);put("allocationDate",date);put("expectedPurchaseValue",asset.str("purchaseValue"));put("confirmCompanyRemainder",true);put("requestKey",java.util.UUID.randomUUID().toString())}))},enabled=editable&&confirmed&&source!=null&&amount.toBigDecimalOrNull()?.signum()==1&&date.isNotBlank()){Text("Allocate existing contribution")}}
             items(asset.array("fundings")){entry->val row=entry.jsonObject
                 Column{

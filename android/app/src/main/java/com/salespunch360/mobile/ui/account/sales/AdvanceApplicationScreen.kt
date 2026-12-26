@@ -52,7 +52,7 @@ fun AdvanceApplicationScreen(padding: PaddingValues,duplicateId:String?=null, in
         if(state.type=="APPLY_ADVANCE")item{SelectField("Unused advance",state.advanceId,state.advances.filter{it.branchId==state.branchId&&it.customerId==state.customerId&&it.projectId==state.projectId}.map{it.id to "${it.number} · remaining ${accountMoney(it.remaining)}"}){value->vm.update{it.copy(advanceId=value)}}}
         item { OutlinedTextField(state.amount, { value -> vm.update { it.copy(amount = value) } }, label = { Text("Amount") }, modifier = Modifier.fillMaxWidth()) }
         if(state.type=="CUSTOMER_RECEIPT"&&state.discountEnabled&&!state.multipleLinks)item{OutlinedTextField(state.discountAmount,{value->vm.update{it.copy(discountAmount=value)}},label={Text("Payment Discount")},supportingText={Text("Cash received plus discount settles the invoice.")},modifier=Modifier.fillMaxWidth())}
-        item { OutlinedTextField(state.date, { value -> vm.update { it.copy(date = value) } }, label = { Text("Receipt date (YYYY-MM-DD)") }, modifier = Modifier.fillMaxWidth()) }
+        item { com.salespunch360.mobile.ui.DateField("Receipt date", state.date, { value -> vm.update { it.copy(date = value) } }, modifier = Modifier.fillMaxWidth()) }
         if(state.type!="APPLY_ADVANCE")item { SelectField("Payment method", state.mode, listOf("CASH" to "Cash", "BANK" to "Bank", "CHEQUE" to "Cheque")) { value -> vm.update { it.copy(mode = value) } } }
         if(state.type!="APPLY_ADVANCE"&&state.mode=="CHEQUE"){
             item{OutlinedTextField(state.chequeNumber,{value->vm.update{it.copy(chequeNumber=value)}},label={Text("Cheque number")})}

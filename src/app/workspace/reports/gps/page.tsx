@@ -1,4 +1,5 @@
 import {ReportForm,ReportEmployeeSelect,ReportResults} from "@/components/workspace/report-session";
+import {CalendarDatePicker} from "@/components/ui/calendar-date-picker";
 import {wasReportGenerated,requireReportDates} from "@/lib/reports/request";
 import {selectedEmployeeIds} from "@/lib/reports/selection";
 import {reportActor} from "@/lib/reports/scope";
@@ -20,7 +21,7 @@ const names:Record<GpsTimelineEvent["type"],string>={
 export default async function Page({searchParams}:{searchParams:Promise<SearchParams>}){
  const raw=await searchParams;
  const actor=await reportActor(),selected=selectedEmployeeIds(raw);
- const controls=<ReportForm className="report-filters gps-daily-filters">{actor.salesRole!=="SALES"&&<ReportEmployeeSelect type="gps" selected={selected}/>}<label>Date<input type="date" name="date" defaultValue={typeof raw.date==="string"?raw.date:""} required/></label></ReportForm>;
+ const controls=<ReportForm className="report-filters gps-daily-filters">{actor.salesRole!=="SALES"&&<ReportEmployeeSelect type="gps" selected={selected}/>}<label>Date<CalendarDatePicker name="date" defaultValue={typeof raw.date==="string"?raw.date:""} required allowClear={false} ariaLabel="GPS report date"/></label></ReportForm>;
  if(!wasReportGenerated(raw))return <main className="reports-content"><ReportHeader title="GPS Report" description="Select employees and a calendar date to generate the report."/>{controls}</main>;
  requireReportDates(raw,true);
  const r=await gpsReport(raw,actor);

@@ -149,11 +149,10 @@ fun ChallanReturnDialog(
                         fontSize = 13.sp,
                     )
                 }
-                OutlinedTextField(
+                com.salespunch360.mobile.ui.DateField(
+                    label = "Return Date",
                     value = returnDate,
-                    onValueChange = { returnDate = it },
-                    label = { Text("Return Date (YYYY-MM-DD)") },
-                    singleLine = true,
+                    onValue = { returnDate = it },
                     modifier = Modifier.fillMaxWidth(),
                 )
                 OutlinedTextField(

@@ -121,6 +121,7 @@ fun NativeAccountAuthenticatedApp(
     BackHandler(enabled=state.selectedPath!=ACCOUNT_HOME){vm.back()}
     val rootChrome=bottom.any{it.path==state.selectedPath}
 
+    val feedbackHostState = com.salespunch360.mobile.ui.rememberAppFeedbackSnackbarHostState()
     androidx.compose.runtime.CompositionLocalProvider(LocalAccountDisplayPreferences provides AccountDisplayPreferences.from(account?.displayPreferences)){
     Scaffold(
         containerColor=Color(0xFFF7F8FC),
@@ -176,7 +177,12 @@ fun NativeAccountAuthenticatedApp(
             )
         }},
         bottomBar={if(rootChrome)AccountBottomBar(bottom,state.selectedPath,vm::select)},
-        snackbarHost={state.error?.let{Snackbar{Row{Text(it,Modifier.weight(1f));TextButton(onClick=vm::retry){Text("Retry")}}}}}
+        snackbarHost={
+            Column {
+                com.salespunch360.mobile.ui.AppFeedbackSnackbarHost(feedbackHostState)
+                state.error?.let{Snackbar{Row{Text(it,Modifier.weight(1f));TextButton(onClick=vm::retry){Text("Retry")}}}}
+            }
+        }
     ){padding->
         val sales=salesType(state.selectedPath)
         val purchase=nativePurchaseType(state.selectedPath)

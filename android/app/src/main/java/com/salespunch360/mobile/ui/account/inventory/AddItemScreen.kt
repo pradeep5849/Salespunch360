@@ -264,7 +264,7 @@ fun AddItemScreen(
                         OutlinedTextField(choices.firstOrNull{it.first==value}?.second.orEmpty(),{},readOnly=true,enabled=!s.saving,label={Text(label)},modifier=Modifier.fillMaxWidth().menuAnchor(MenuAnchorType.PrimaryNotEditable))
                         ExposedDropdownMenu(open,{open=false}){(listOf("" to "Select")+choices).forEach{(key,text)->DropdownMenuItem({Text(text)},{customValues=customValues+(field.fieldKey to key);open=false})}}
                     }
-                }else OutlinedTextField(value,{customValues=customValues+(field.fieldKey to it)},enabled=!s.saving,label={Text(if(field.dataType=="DATE")"$label (YYYY-MM-DD)"else label)},singleLine=field.dataType!="TEXTAREA",isError=field.isRequired&&value.isBlank(),modifier=Modifier.fillMaxWidth().padding(horizontal=16.dp))
+                }else if(field.dataType=="DATE")com.salespunch360.mobile.ui.DateField(label,value,{customValues=customValues+(field.fieldKey to it)},enabled=!s.saving,allowClear=!field.isRequired,modifier=Modifier.fillMaxWidth().padding(horizontal=16.dp))else OutlinedTextField(value,{customValues=customValues+(field.fieldKey to it)},enabled=!s.saving,label={Text(label)},singleLine=field.dataType!="TEXTAREA",isError=field.isRequired&&value.isBlank(),modifier=Modifier.fillMaxWidth().padding(horizontal=16.dp))
             }
             item{
                 Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(16.dp)){

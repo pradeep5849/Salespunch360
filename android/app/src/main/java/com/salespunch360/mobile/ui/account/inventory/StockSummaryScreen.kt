@@ -87,7 +87,7 @@ import kotlinx.serialization.json.*
    }
   }
   item{OutlinedTextField(state.filters["q"].orEmpty(),{vm.filter("q",it)},label={Text("Search stock")},modifier=Modifier.fillMaxWidth())}
-  item{OutlinedTextField(state.filters["asOf"].orEmpty(),{vm.filter("asOf",it)},label={Text("Stock as-of date (YYYY-MM-DD)")},supportingText={Text("Leave blank for current stock.")},modifier=Modifier.fillMaxWidth())}
+  item{com.salespunch360.mobile.ui.DateField("Stock as-of date",state.filters["asOf"].orEmpty(),{vm.filter("asOf",it)},allowClear=true,modifier=Modifier.fillMaxWidth())}
   item{
    FlowRow(horizontalArrangement=Arrangement.spacedBy(8.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
     OutlinedButton(onClick={

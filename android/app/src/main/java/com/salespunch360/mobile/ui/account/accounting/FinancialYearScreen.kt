@@ -148,7 +148,7 @@ private fun FinancialDialog(
                         Text("Current lock: ${if(currentLock.isBlank()) "Not set" else accountDate(currentLock)}")
                         Text("Posting and corrections through the selected date will be blocked. This lock cannot be moved backward.")
                         Row { Checkbox(confirmed,{confirmed=it}); Text("I confirm the selected year and lock date.") }
-                        OutlinedTextField(to, { to = it; confirmed = false }, enabled = !busy, label = { Text("Lock through (YYYY-MM-DD)") }, isError = to.isNotBlank() && !validLockDate)
+                        com.salespunch360.mobile.ui.DateField("Lock through", to, { to = it; confirmed = false }, enabled = !busy, modifier = Modifier.fillMaxWidth())
                         OutlinedTextField(reason, { reason = it }, label = { Text("Reason") })
                     }
                     else -> {

@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { CalendarDatePicker } from "@/components/ui/calendar-date-picker";
 import {
   reportPeriodBounds,
   type ReportPeriod,
@@ -42,29 +43,31 @@ export function ReportDateRange({
       </label>
       <label>
         From
-        <input
+        <CalendarDatePicker
           name="from"
-          type="date"
           value={from}
           max={to || undefined}
           required
-          onChange={(event) => {
+          allowClear={false}
+          ariaLabel="From date"
+          onChange={(next) => {
             setPeriod("CUSTOM");
-            setFrom(event.target.value);
+            setFrom(next);
           }}
         />
       </label>
       <label>
         To / As of
-        <input
+        <CalendarDatePicker
           name="to"
-          type="date"
           value={to}
           min={from || undefined}
           required
-          onChange={(event) => {
+          allowClear={false}
+          ariaLabel="To date"
+          onChange={(next) => {
             setPeriod("CUSTOM");
-            setTo(event.target.value);
+            setTo(next);
           }}
         />
       </label>

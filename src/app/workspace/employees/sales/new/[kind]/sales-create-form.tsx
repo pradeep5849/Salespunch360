@@ -1,8 +1,10 @@
 "use client";
 import { CountryPhoneField } from "@/components/country-phone-field";
+import { CalendarDatePicker } from "@/components/ui/calendar-date-picker";
+import { PasswordConfirmFields } from "@/components/ui/password-field";
 
 import Link from "next/link";
-import { useActionState, useEffect } from "react";
+import { useActionState, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { manageEmployee } from "@/app/actions/employees";
 
@@ -11,6 +13,7 @@ type Manager = { id: string; name: string };
 
 export function SalesCreateForm({ branches, managers, managersEnabled }: { branches: Branch[]; managers: Manager[]; managersEnabled: boolean }) {
   const [state, formAction, pending] = useActionState(manageEmployee, {});
+  const [passwordsValid, setPasswordsValid] = useState(false);
   const router = useRouter();
   const fieldError = (name: string) => state.fieldErrors?.[name]?.[0];
 
@@ -30,7 +33,7 @@ export function SalesCreateForm({ branches, managers, managersEnabled }: { branc
     <label>Phone<CountryPhoneField name="phone"/>{fieldError("phone")&&<span className="form-error">{fieldError("phone")}</span>}</label>
     <label>Employee code<input name="employeeCode"/>{fieldError("employeeCode")&&<span className="form-error">{fieldError("employeeCode")}</span>}</label>
     <label>Designation<input name="designation"/>{fieldError("designation")&&<span className="form-error">{fieldError("designation")}</span>}</label>
-    <label>Date of Joining<input name="dateOfJoining" type="date"/>{fieldError("dateOfJoining")&&<span className="form-error">{fieldError("dateOfJoining")}</span>}</label>
+    <label>Date of Joining<CalendarDatePicker name="dateOfJoining" ariaLabel="Date of Joining" disabled={pending}/>{fieldError("dateOfJoining")&&<span className="form-error">{fieldError("dateOfJoining")}</span>}</label>
     <label data-branch-ui>Branch scope<select name="branchAccessScope" defaultValue="ALL_BRANCHES"><option value="ALL_BRANCHES">All Branches</option><option value="SELECTED_BRANCHES">Selected Branches</option></select>{fieldError("branchAccessScope")&&<span className="form-error">{fieldError("branchAccessScope")}</span>}</label>
     <fieldset data-branch-ui><legend>Selected Branches</legend>{branches.length?branches.map(branch=><label key={branch.id} data-branch-ui><input type="checkbox" name="branchIds" value={branch.id}/>{branch.name} ({branch.code})</label>):<p className="muted" data-branch-ui>No branches configured.</p>}{fieldError("branchIds")&&<span className="form-error">{fieldError("branchIds")}</span>}</fieldset>
     {managersEnabled&&<label>Assigned Manager<select name="managerId" defaultValue=""><option value="">No manager</option>{managers.map(item=><option key={item.id} value={item.id}>{item.name}</option>)}</select>{fieldError("managerId")&&<span className="form-error">{fieldError("managerId")}</span>}</label>}
@@ -40,8 +43,9 @@ export function SalesCreateForm({ branches, managers, managersEnabled }: { branc
       <label>Expense approval<select name="travelApprovalMode" defaultValue="MANUAL"><option value="MANUAL">Manual — Admin approves each day</option><option value="AUTO">Auto — approve calculated daily expense automatically</option></select></label>
       <p className="muted">Distance uses validated GPS movement while attendance is active. Each attendance session is calculated separately.</p>
     </fieldset>
-    <label>Password<input name="password" type="password" minLength={12} required/>{fieldError("password")&&<span className="form-error">{fieldError("password")}</span>}</label>
-    <label>Confirm password<input name="confirmPassword" type="password" minLength={12} required/>{fieldError("confirmPassword")&&<span className="form-error">{fieldError("confirmPassword")}</span>}</label>
-    <div><button type="submit" disabled={pending||Boolean(state.createdEmployeeId)}>{pending?"Saving...":"Save"}</button>{" "}<Link href="/workspace/employees">Cancel</Link></div>
+    <PasswordConfirmFields disabled={pending} onValidityChange={setPasswordsValid} />
+    {fieldError("password")&&<span className="form-error">{fieldError("password")}</span>}
+    {fieldError("confirmPassword")&&<span className="form-error">{fieldError("confirmPassword")}</span>}
+    <div><button type="submit" disabled={pending||!passwordsValid||Boolean(state.createdEmployeeId)}>{pending?"Saving...":"Save"}</button>{" "}<Link href="/workspace/employees">Cancel</Link></div>
   </form>;
 }

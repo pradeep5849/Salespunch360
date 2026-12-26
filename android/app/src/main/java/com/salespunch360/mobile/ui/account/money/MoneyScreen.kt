@@ -60,7 +60,7 @@ fun MoneyScreen(initialMode:String,padding:PaddingValues,vm:AccountMoneyViewMode
         title={Text("Reverse owner transaction")},
         text={Column(verticalArrangement=Arrangement.spacedBy(8.dp)){
             Text("A dated reversal restores its bank/cash and owner ledger effects. The original stays in history.")
-            OutlinedTextField(correctionDate,{correctionDate=it},label={Text("Correction date (YYYY-MM-DD)")},enabled=!correctionBusy,isError=!validOwnerCorrectionDate(correctionDate))
+            com.salespunch360.mobile.ui.DateField("Correction date",correctionDate,{correctionDate=it},enabled=!correctionBusy,modifier=Modifier.fillMaxWidth())
             OutlinedTextField(correctionReason,{correctionReason=it.take(1000)},label={Text("Reason")},enabled=!correctionBusy)
             correctionError?.let{Text(it,color=MaterialTheme.colorScheme.error,modifier=Modifier.semantics{liveRegion=LiveRegionMode.Assertive})}
             if(correctionBusy)LinearProgressIndicator(Modifier.fillMaxWidth())
@@ -134,8 +134,8 @@ fun MoneyScreen(initialMode:String,padding:PaddingValues,vm:AccountMoneyViewMode
             title = { Text(if(s.historyIsLoan) s.history?.get("loan")?.jsonObject?.let{it.str("displayName").ifBlank{it.str("lender")}}?:"Loan statement" else s.history?.get(if(s.historyIsAccount)"account" else "owner")?.jsonObject?.str("name") ?: "Owner history") },
             text = {
                 Column {
-                    if(!s.historyIsLoan){OutlinedTextField(s.historyFrom, { vm.historyDates(it, s.historyTo) }, label = { Text("From (YYYY-MM-DD)") }, enabled = !s.historyLoading)
-                    OutlinedTextField(s.historyTo, { vm.historyDates(s.historyFrom, it) }, label = { Text("To (YYYY-MM-DD)") }, enabled = !s.historyLoading)
+                    if(!s.historyIsLoan){com.salespunch360.mobile.ui.DateField("From", s.historyFrom, { vm.historyDates(it, s.historyTo) }, enabled = !s.historyLoading, allowClear = true, modifier = Modifier.fillMaxWidth())
+                    com.salespunch360.mobile.ui.DateField("To", s.historyTo, { vm.historyDates(s.historyFrom, it) }, enabled = !s.historyLoading, allowClear = true, modifier = Modifier.fillMaxWidth())
                     TextButton({ vm.loadOwnerHistory(0) }, enabled = !s.historyLoading) { Text("Apply dates") }}
                     if (s.historyLoading) LinearProgressIndicator(Modifier.fillMaxWidth())
                     s.historyError?.let { Text(it, color = MaterialTheme.colorScheme.error);TextButton({vm.loadOwnerHistory(s.historyOffset)},enabled=!s.historyLoading){Text("Retry statement")}}
@@ -250,7 +250,7 @@ internal fun MoneyEditor(kind:String,data:JsonObject,selected:JsonObject?,saving
             if(kind=="loan-operations"){
                 item{Text("Cancellation reverses an untouched receipt. Archiving requires zero posted principal and preserves history.")}
                 item{PickText("Loan action",loanAction,if(loanArchived)listOf("RESTORE")else if(selected?.str("status")=="CANCELLED")listOf("ARCHIVE")else if(selected?.str("status")=="PAID_OFF")listOf("TOP_UP","ARCHIVE")else listOf("TOP_UP","CANCEL","ARCHIVE"),enabled=!saving){loanAction=it}}
-                item{OutlinedTextField(date,{date=it},label={Text("Transaction date (YYYY-MM-DD)")},enabled=!saving)}
+                item{com.salespunch360.mobile.ui.DateField("Transaction date",date,{date=it},enabled=!saving,modifier=Modifier.fillMaxWidth())}
                 if(loanAction=="TOP_UP"){
                     item{Pick("Receive into account",source,accounts,enabled=!saving){source=it}}
                     item{OutlinedTextField(amount,{amount=it},label={Text("Top-up amount")},enabled=!saving)}
@@ -277,7 +277,7 @@ internal fun MoneyEditor(kind:String,data:JsonObject,selected:JsonObject?,saving
                 item{PickText("Adjustment",direction,listOf("ADD","REDUCE"),enabled=!saving){direction=it}}
                 item{Pick("Offset ledger",offsetLedger,data["adjustmentOptions"]?.jsonObject?.array("ledgers").orEmpty(),enabled=!saving){offsetLedger=it}}
                 item{OutlinedTextField(amount,{amount=it},label={Text("Amount")},enabled=!saving)}
-                item{OutlinedTextField(date,{date=it},label={Text("Date (YYYY-MM-DD)")},enabled=!saving)}
+                item{com.salespunch360.mobile.ui.DateField("Date",date,{date=it},enabled=!saving,modifier=Modifier.fillMaxWidth())}
                 item{OutlinedTextField(adjustmentReason,{adjustmentReason=it},label={Text("Reason")},enabled=!saving)}
             }else if(kind=="accounts"){
                 item{OutlinedTextField(name,{name=it},label={Text("Account name")},enabled=!saving)}
@@ -296,7 +296,7 @@ internal fun MoneyEditor(kind:String,data:JsonObject,selected:JsonObject?,saving
                 if(selected==null){
                     item{Pick("Branch (optional)",branch,data.array("branches"),enabled=!saving){branch=it}}
                     item{OutlinedTextField(amount,{amount=it},label={Text("Starting balance (optional)")},enabled=!saving)}
-                    item{OutlinedTextField(date,{date=it},label={Text("As on date (YYYY-MM-DD)")},enabled=!saving)}
+                    item{com.salespunch360.mobile.ui.DateField("As on date",date,{date=it},enabled=!saving,modifier=Modifier.fillMaxWidth())}
                     if(branch.isBlank())item{Pick("Opening journal branch",openingBranch,data.array("branches"),enabled=!saving){openingBranch=it}}
                     item{Text("A non-zero starting balance posts against Opening Balance Equity.")}
                 }
@@ -342,7 +342,7 @@ internal fun MoneyEditor(kind:String,data:JsonObject,selected:JsonObject?,saving
                     item{Text("Payment total: "+(loanPaymentTotal(paymentPrincipal,paymentInterest,charges)?.let{accountMoney(it)}?:"Enter valid amounts"),modifier=Modifier.semantics{liveRegion=LiveRegionMode.Polite})}
                 }
                 if(kind!="loan-payments"||!chargeOnly)item{OutlinedTextField(amount,{amount=it},label={Text(when(kind){"loan-payments"->"Principal paid";"loans"->"Loan principal";else->"Amount"})},enabled=!saving)}
-                item{OutlinedTextField(date,{date=it},label={Text("Date (YYYY-MM-DD)")},enabled=!saving)}
+                item{com.salespunch360.mobile.ui.DateField("Date",date,{date=it},enabled=!saving,modifier=Modifier.fillMaxWidth())}
                 if(kind=="transfers")item{TextButton(enabled=!saving&&!transferImageLoading,onClick={imagePicker.launch("image/*")}){Text(if(transferImageLoading)"Reading image…" else "Add image (optional)")};transferImage?.let{image->Text(image.str("name"));TextButton(enabled=!saving,onClick={transferImage=null}){Text("Remove image")}};transferImageError?.let{Text(it,color=MaterialTheme.colorScheme.error);TextButton(enabled=!saving,onClick={transferImageError=null;transferImage=null}){Text("Remove image")}};Text("PNG, JPEG or WebP up to 5 MB.")}
                 if(kind=="transfers")item{OutlinedTextField(transferDescription,{if(it.length<=2000)transferDescription=it},label={Text("Description")},enabled=!saving)}
                 item{OutlinedTextField(reference,{reference=it},label={Text("Reference")},enabled=!saving)}

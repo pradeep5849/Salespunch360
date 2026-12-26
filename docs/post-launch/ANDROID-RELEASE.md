@@ -44,3 +44,13 @@
 10. Bluetooth/OS system PDF print & share intent handoff to real WhatsApp/SMS/print apps.
 11. Low-RAM physical device memory profiling (OSMDroid tile cache & streaming upload check).
 
+
+
+---
+
+## Post-0.9.61 Corrections Merged to `main` (No New APK Built Yet — Version Held at `0.9.61` / `versionCode 11`)
+
+- **PR #438 (`f0398a7`):** C01 Verified Email Lock, C02 Change Email Address (`ChangeEmailDialog` + atomic backend), C03 Sales Team Structure hierarchy cards, C04 Privacy Choices moved from Billing to Operational Settings & Account General Settings, C05/C06 Primary Admin / Primary Account Admin Included + Additional Admin / Additional Account Admin seat labels.
+- **PR #439 (`ed48afd`):** C10 Operational Settings persistence (`Double?` coordinates, `ApiClient` `encodeDefaults = true`, decoupled `office_geofence` / `office_location` / `customer_geofence` / `travel` updates, locked `Edit / Save / Cancel` controls, GPS-only `Load Current Location` office coordinates), C11 Dashboard GPS synchronization (`CompanySettingsEvents` + `LaunchedEffect` reload + Live Track empty states). Passed `Targeted validation` (`web`, `migration`, `android`), `Production build Lighthouse`, and `Android rendering validation` (emulator instrumentation).
+- **PR #440 (Wave 3):** C07 Global `DateField` calendar picker applied across Add/Edit User and 20+ Android Account/Sales/Inventory/Money/Report screens; C08 reusable `PasswordField` with independent eye toggles & immediate mismatch indication; C09 global `AppFeedback` + `AppFeedbackSnackbarHost` in `AppShell` & `NativeAccountApp` plus inline dialog errors and confirmed action-specific feedback on Edit User (`Save Details`, `Save Role`, `Travel Expense`) and Operational Settings.
+- **Release Hold:** Per instructions, `versionName` (`0.9.61`), `versionCode` (`11`), package ID (`com.salespunch360.mobile`), and signing configuration remain unchanged. No APK/AAB generated and nothing uploaded to Google Play Console. All 11 corrections remain **pending physical-device verification** until the next approved testing APK is generated and tested.

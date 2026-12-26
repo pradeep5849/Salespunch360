@@ -52,8 +52,10 @@ fun AuthenticatedApp(data:Bootstrap,message:String?,dismiss:()->Unit,attendance:
     BackHandler(profilePage==null&&salesPage!=null){salesPage=null}
     BackHandler(profilePage==null&&salesPage==null&&selected!=0){selected=0}
     fun salesNavigate(destination:String){when(destination){"Create Lead"->{salesPage="Create Lead";selected=1};"Check-ins"->{salesPage="Check-ins";selected=1};"Leads"->{salesPage=null;selected=2};"Attendance","Follow-ups","Targets","Reports"->{salesPage=destination;selected=destinations.lastIndex};"More"->{salesPage=null;selected=destinations.lastIndex}}}
+    val feedbackHostState = rememberAppFeedbackSnackbarHostState()
     Scaffold(
         containerColor=SalesPale,
+        snackbarHost={ AppFeedbackSnackbarHost(feedbackHostState) },
         topBar={
             TopAppBar(
                 colors=TopAppBarDefaults.topAppBarColors(containerColor=Color.White),
