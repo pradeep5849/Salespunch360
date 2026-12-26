@@ -2,7 +2,7 @@
 
 Repository: `pradeep5849/Salespunch360` · Production: `https://www.salespunch360.com` · Android: `com.salespunch360.mobile` · Current Android Testing APK: `0.9.61` (`versionCode 11`, APK-only — no AAB / no Play upload)
 
-Total approved post-launch requirements: **22**. Main baseline: `d690b2e` (PR #435). Incomplete full page-parity verification and Hostinger production DB migration enum confirmation remain **OPEN**.
+Total approved post-launch requirements: **22**. Main baseline: `965ce75` (PR #436) + Dependency Security Remediation PR #437 ([`DEPENDENCY-SECURITY-REGISTER.md`](DEPENDENCY-SECURITY-REGISTER.md)). Incomplete full page-parity verification and Hostinger production DB migration enum confirmation remain **OPEN**.
 
 > **Strict Classification Rule:** A merged PR or green CI does **not** close a requirement. Unfinished development, automated verification, and physical-device testing are separated below. **Firebase OTP remains OPEN** until the actual on-device failure code is identified and registration succeeds.
 

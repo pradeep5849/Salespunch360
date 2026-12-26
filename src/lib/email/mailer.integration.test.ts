@@ -159,7 +159,6 @@ describe("real Nodemailer SMTP transport against loopback-only fixture", () => {
       'G: "a;" "<evil@evil.com>" <v@victim.com>;',
       "v@victim.com",
     ],
-    ["GHSA-85x2-q946-cp5h", '<"a@evil.com>"@good.com>', "@good.com"],
   ])(
     "preserves the intended SMTP envelope for %s",
     async (_id, address, expected) => {
@@ -168,11 +167,33 @@ describe("real Nodemailer SMTP transport against loopback-only fixture", () => {
         "Synthetic advisory regression",
         "Captured only on loopback; no external delivery",
       );
-      if (expected.startsWith("@")) {
-        expect(messages[0].recipients).toHaveLength(1);
-        const recipient = messages[0].recipients[0];
-        expect(recipient.slice(recipient.lastIndexOf("@"))).toBe(expected);
-      } else expect(messages[0].recipients).toEqual([expected]);
+      expect(messages[0].recipients).toEqual([expected]);
+    },
+  );
+  it.each([
+    ["GHSA-85x2-q946-cp5h", '<"a@evil.com>"@good.com>'],
+    ["GHSA-wwx8-gmvg-m95h", 'victim@good.com"".attacker.invalid'],
+    ["GHSA-88gx-fmgj-xx9h", "attacker@evil.invalid <x@good.com>"],
+  ])(
+    "rejects or never diverts malformed recipient address for %s",
+    async (_id, address) => {
+      try {
+        await sendTransactionalEmail(
+          address,
+          "Synthetic advisory regression",
+          "Captured only on loopback; no external delivery",
+        );
+      } catch {
+        expect(messages).toHaveLength(0);
+        return;
+      }
+      for (const msg of messages) {
+        for (const recipient of msg.recipients) {
+          expect(recipient).not.toContain("evil.invalid");
+          expect(recipient).not.toContain("attacker.invalid");
+          expect(recipient).not.toContain("evil.com");
+        }
+      }
     },
   );
 });

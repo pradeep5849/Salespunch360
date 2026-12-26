@@ -1,6 +1,6 @@
 # Page-by-Page Web–Android Parity Audit Register
 
-Master reference: Existing **Web UI** (`https://www.salespunch360.com`), except where explicitly approved redesigns in `docs/post-launch/UI-REFERENCES.html` apply to both platforms.
+Master reference: Existing **Web UI** (`https://www.salespunch360.com`), except where explicitly approved redesigns in `docs/post-launch/UI-REFERENCES.html` apply to both platforms. *(Dependency security remediation PR #437 introduces no UI or Android parity changes; see [`DEPENDENCY-SECURITY-REGISTER.md`](DEPENDENCY-SECURITY-REGISTER.md).)*
 
 | Module / Screen | Web Master Path | Android Path | Parity Status | PR / Commit | Verification / Remaining Dependency |
 |---|---|---|---|---|---|
