@@ -44,16 +44,16 @@ export async function updateOperationsAction(formData: FormData) {
 
 export async function updateOperationsSettingsAction(input: { attendanceEnabled: boolean; gpsTrackingEnabled: boolean; checkoutRequiredBeforeNextCheckIn: boolean }) {
   try {
-    const saved = await updateCompanyOperations(input);
+    await updateCompanyOperations(input);
     revalidatePath("/workspace");
     revalidatePath("/workspace/settings");
     revalidatePath("/workspace/attendance");
     revalidatePath("/workspace/reports/gps");
     return {
       ok: true as const,
-      attendanceEnabled: saved.attendanceEnabled,
-      gpsTrackingEnabled: saved.gpsTrackingEnabled,
-      checkoutRequiredBeforeNextCheckIn: saved.checkoutRequiredBeforeNextCheckIn,
+      attendanceEnabled: input.attendanceEnabled,
+      gpsTrackingEnabled: input.gpsTrackingEnabled,
+      checkoutRequiredBeforeNextCheckIn: input.checkoutRequiredBeforeNextCheckIn,
     };
   } catch {
     return { ok: false as const, error: "Operational settings could not be saved. Check your permissions and try again." };
