@@ -45,7 +45,7 @@ fun ChequeEntryDialog(state:ChequeState, vm:ChequeViewModel, legacy:JsonObject?,
                 if(accountOffset>0)TextButton({accountOffset=(accountOffset-25).coerceAtLeast(0);bank="";vm.entryOptions(branch,"BANK",accountOffset)},enabled=!state.optionsLoading&&!state.saving){Text("Previous accounts")}
                 if(state.entryOptions["hasMore"]?.jsonPrimitive?.booleanOrNull==true)TextButton({accountOffset+=25;bank="";vm.entryOptions(branch,"BANK",accountOffset)},enabled=!state.optionsLoading&&!state.saving){Text("More accounts")}
                 OutlinedTextField(number,{number=it.take(80)},label={Text("Cheque number")},enabled=!state.saving)
-                com.salespunch360.mobile.ui.DateField("Cheque date",date,{date=it},enabled=!state.saving,modifier=Modifier.fillMaxWidth())
+                com.salespunch360.mobile.ui.DateField("Cheque date",date,{date=it},enabled=!state.saving)
             }else Text("Original party: ${legacy.str("partyName")}. Confirm the original party and amount; payment stays pending until closure.")
             OutlinedTextField(query,{query=it.take(160)},label={Text("Search party")},enabled=!state.saving&&!state.partiesLoading)
             TextButton({partyOffset=0;party="";vm.parties(branch,direction,query)},enabled=!state.saving&&!state.partiesLoading&&branch.isNotBlank()){Text("Find parties")}
