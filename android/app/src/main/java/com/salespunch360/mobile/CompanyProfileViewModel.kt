@@ -108,6 +108,45 @@ class CompanyProfileViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
+    fun requestPrimaryEmailChange(
+        email: String,
+        onSent: () -> Unit,
+        onError: (String) -> Unit,
+    ) {
+        viewModelScope.launch {
+            try {
+                client.requestPrimaryEmailChange(email)
+                onSent()
+            } catch (e: Exception) {
+                onError(changeEmailMessage(e))
+            }
+        }
+    }
+
+    fun confirmPrimaryEmailChange(
+        email: String,
+        code: String,
+        onSuccess: (String) -> Unit,
+        onError: (String) -> Unit,
+    ) {
+        viewModelScope.launch {
+            try {
+                val updatedEmail = client.confirmPrimaryEmailChange(email, code)
+                val refreshed = runCatching { client.load() }.getOrNull()
+                    ?: _state.value.profile?.copy(contactEmail = updatedEmail, contactEmailVerified = true)
+                _state.value = _state.value.copy(
+                    loading = false,
+                    profile = refreshed,
+                    message = "Email address updated and verified ($updatedEmail).",
+                    error = null,
+                )
+                onSuccess(updatedEmail)
+            } catch (e: Exception) {
+                onError(changeEmailMessage(e))
+            }
+        }
+    }
+
     private fun readLogo(uri: Uri): LogoUpload {
         val resolver = getApplication<Application>().contentResolver
         val rawType = resolver.getType(uri)?.lowercase()
@@ -144,8 +183,22 @@ class CompanyProfileViewModel(app: Application) : AndroidViewModel(app) {
         else -> "Unable to update mobile number right now. Please try again."
     }
 
+    private fun changeEmailMessage(e: Exception) = when {
+        (e as? ApiException)?.code == "EMAIL_IN_USE" -> "This email address is already registered with another account."
+        (e as? ApiException)?.code == "SAME_EMAIL" -> "Enter a different email address from your current email."
+        (e as? ApiException)?.code == "INVALID_EMAIL" -> "Enter a valid email address."
+        (e as? ApiException)?.code == "INVALID_OR_EXPIRED_CODE" -> "Verification code is invalid or expired. Please check or request a new code."
+        (e as? ApiException)?.code == "EMAIL_VERIFICATION_REQUIRED" -> "Verify your current email address before changing your email."
+        (e as? ApiException)?.code == "RATE_LIMITED" -> "Too many attempts. Wait a few minutes and try again."
+        (e as? ApiException)?.code == "EMAIL_DELIVERY_UNAVAILABLE" -> "Unable to send verification email right now. Please try again."
+        (e as? ApiException)?.code in setOf("FORBIDDEN", "UNAUTHORIZED") -> "You are not authorized to change this email address."
+        e is IOException -> "You're offline. Reconnect and try again."
+        else -> "Unable to update email address right now. Please try again."
+    }
+
     private fun message(e: Exception) = when {
         (e as? ApiException)?.code == "PRIMARY_PHONE_LOCKED" -> "Primary mobile number is verified and locked. Use Change Mobile Number to update it."
+        (e as? ApiException)?.code == "PRIMARY_EMAIL_LOCKED" -> "Email address is verified and locked. Use Change Email Address to update it."
         (e as? ApiException)?.code == "TEAM_STRUCTURE_CONFLICT" -> "Remove active Managers and resolve paid or pending Manager capacity before switching to Sales only. Your entered company details have been kept."
         (e as? ApiException)?.code == "INVALID_INPUT" -> "Check the required company details and try again."
         (e as? ApiException)?.code == "LOGO_INVALID" || e is IllegalArgumentException -> "Choose a JPG, PNG or WebP company logo up to 5 MB."
