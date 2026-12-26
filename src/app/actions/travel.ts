@@ -10,6 +10,20 @@ export async function updateCompanyTravelRateAction(formData:FormData){
  revalidatePath("/workspace/settings");
  revalidatePath("/workspace/reports/expenses");
 }
+
+export async function updateCompanyTravelRateLockedAction(rate:string){
+ try{
+  await mutationGuard("travel-rate",20);
+  const company=await updateCompanyTravelRate(rate);
+  revalidatePath("/workspace/settings");
+  revalidatePath("/workspace/reports/expenses");
+  return {ok:true as const,travelRatePerKm:company.travelRatePerKm?.toString()??rate};
+ }catch(error){
+  const code=error instanceof Error?error.message:"";
+  const message=code==="INVALID_RATE"?"Enter a valid travel rate between 0 and 100,000.":code==="NOT_AUTHORIZED"||code==="Not authorized"?"You do not have permission to update the company travel rate.":code==="RATE_LIMITED"?"Too many attempts. Wait one minute and retry.":"Travel allowance rate could not be saved.";
+  return {ok:false as const,error:message};
+ }
+}
 export async function updateEmployeeTravelSettingsAction(formData:FormData){
  const returnTo=String(formData.get("returnTo")??"");
  const safeReturnTo=/^\/workspace\/employees\/sales\/edit\/[0-9a-f-]+$/.test(returnTo)?returnTo:"/workspace/employees";

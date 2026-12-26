@@ -3,7 +3,8 @@ import { Prisma } from "@prisma/client";
 import { z } from "zod";
 import { db } from "@/lib/db";
 import { companyOperationsSchema } from "@/lib/attendance/validation";
-import { geofenceSettingsSchema } from "@/lib/geofence/validation";
+import { customerGeofenceSchema, geofenceSettingsSchema, officeGeofenceSchema, officeLocationSchema } from "@/lib/geofence/validation";
+import { reconcileEmployeeTravelHistory } from "@/lib/travel/daily-snapshot";
 import { effectiveEntitlement } from "@/lib/billing/entitlement";
 import { currentPrices } from "@/lib/billing/service";
 import { cashfreeAvailable, cashfreeConfig } from "@/lib/billing/cashfree-config";
@@ -116,9 +117,61 @@ export async function mobileUpdateCompany(principal: MobileAppPrincipal | Mobile
       attendanceGeofenceRadiusMeters: data.attendanceGeofenceRadiusMeters ?? null,
       customerCheckInGeofenceRadiusMeters: data.customerCheckInGeofenceRadiusMeters ?? null,
     } });
+  } else if (input.section === "office_geofence") {
+    const data = officeGeofenceSchema.parse(input.data);
+    const existing = await db.company.findUnique({
+      where: { id: companyId },
+      select: { attendanceReferenceLatitude: true, attendanceReferenceLongitude: true },
+    });
+    if (data.attendanceGeofenceEnabled && (existing?.attendanceReferenceLatitude == null || existing?.attendanceReferenceLongitude == null)) {
+      throw new MobileCompanyError("OFFICE_LOCATION_REQUIRED", 400);
+    }
+    await db.company.updateMany({
+      where: { id: companyId },
+      data: {
+        attendanceGeofenceEnabled: data.attendanceGeofenceEnabled,
+        ...(data.attendanceGeofenceRadiusMeters !== undefined ? { attendanceGeofenceRadiusMeters: data.attendanceGeofenceRadiusMeters } : {}),
+      },
+    });
+  } else if (input.section === "office_location") {
+    const data = officeLocationSchema.parse(input.data);
+    await db.company.updateMany({
+      where: { id: companyId },
+      data: {
+        attendanceReferenceLatitude: data.attendanceReferenceLatitude,
+        attendanceReferenceLongitude: data.attendanceReferenceLongitude,
+      },
+    });
+  } else if (input.section === "customer_geofence") {
+    const data = customerGeofenceSchema.parse(input.data);
+    await db.company.updateMany({
+      where: { id: companyId },
+      data: {
+        customerCheckInGeofenceEnabled: data.customerCheckInGeofenceEnabled,
+        ...(data.customerCheckInGeofenceRadiusMeters !== undefined ? { customerCheckInGeofenceRadiusMeters: data.customerCheckInGeofenceRadiusMeters } : {}),
+      },
+    });
   } else if (input.section === "travel") {
     const data = z.object({travelRatePerKm:z.coerce.number().finite().min(0).max(100000)}).strict().parse(input.data);
-    await db.company.updateMany({where:{id:companyId},data:{travelRatePerKm:new Prisma.Decimal(data.travelRatePerKm.toFixed(2))}});
+    const rate = new Prisma.Decimal(data.travelRatePerKm.toFixed(2));
+    if (typeof db.$transaction === "function") {
+      await db.$transaction(async tx => {
+        const employees = typeof tx.user?.findMany === "function"
+          ? await tx.user.findMany({ where: { companyId, travelAllowanceEnabled: true, travelRatePerKm: null }, select: { id: true }, orderBy: { id: "asc" } })
+          : [];
+        for (const employee of employees) {
+          if (typeof tx.$queryRaw === "function") {
+            await tx.$queryRaw`SELECT "id" FROM "users" WHERE "id"=${employee.id}::uuid AND "companyId"=${companyId}::uuid FOR UPDATE`;
+          }
+        }
+        await tx.company.updateMany({ where: { id: companyId }, data: { travelRatePerKm: rate } });
+        for (const employee of employees) {
+          await reconcileEmployeeTravelHistory(tx, companyId, employee.id);
+        }
+      }, { timeout: 120000 });
+    } else {
+      await db.company.updateMany({where:{id:companyId},data:{travelRatePerKm:rate}});
+    }
   } else if (input.section === "profile") {
     const data = companyProfileSchema.parse(input.data);
     await db.$transaction(async tx => {

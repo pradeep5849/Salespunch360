@@ -25,7 +25,18 @@ class DashboardViewModel(application: Application) : AndroidViewModel(applicatio
     private val _state = MutableStateFlow(DashboardTrackingState())
     val state: StateFlow<DashboardTrackingState> = _state.asStateFlow()
 
-    init { load() }
+    init {
+        load()
+        viewModelScope.launch {
+            var seen = CompanySettingsEvents.version.value
+            CompanySettingsEvents.version.collect { v ->
+                if (v != seen) {
+                    seen = v
+                    load()
+                }
+            }
+        }
+    }
 
     fun load(checkEmployee: String? = _state.value.selectedCheckEmployeeId) {
         if (_state.value.loading) return

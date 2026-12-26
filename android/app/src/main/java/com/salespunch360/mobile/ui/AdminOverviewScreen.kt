@@ -38,6 +38,7 @@ fun AdminOverviewScreen(
     val context = LocalContext.current
     val token = remember { SecureSession(context).token() }
     var menu by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) { vm.load() }
 
     LazyColumn(
         Modifier.fillMaxSize().padding(16.dp),

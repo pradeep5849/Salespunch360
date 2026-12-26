@@ -73,7 +73,16 @@ fun LiveTrackingCard(vm: DashboardViewModel = viewModel()) {
 
             if (state.gpsTrackingEnabled == false) {
                 Text(
-                    "GPS tracking is disabled in Company Settings.",
+                    "GPS tracking is disabled in Operational Settings.",
+                    color = SalesMuted,
+                    style = MaterialTheme.typography.bodySmall,
+                )
+                return@Column
+            }
+
+            if (state.gpsTrackingEnabled == true && salesEmployees.isEmpty() && !state.loading) {
+                Text(
+                    "GPS tracking is enabled, but no eligible Sales employees are available yet.",
                     color = SalesMuted,
                     style = MaterialTheme.typography.bodySmall,
                 )
@@ -95,7 +104,7 @@ fun LiveTrackingCard(vm: DashboardViewModel = viewModel()) {
                 ) {
                     Text(
                         selectedEmployee?.name
-                            ?: if (salesEmployees.isEmpty()) "No Sales users available" else "Select user",
+                            ?: if (salesEmployees.isEmpty()) "No eligible Sales employees" else "Select user",
                         modifier = Modifier.weight(1f),
                     )
                     Icon(Icons.Default.ArrowDropDown, contentDescription = "Select user")
