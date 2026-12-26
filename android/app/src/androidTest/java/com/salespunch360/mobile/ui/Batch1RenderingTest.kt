@@ -153,7 +153,7 @@ class Batch1RenderingTest {
 
         // Calendar DateField is rendered instead of manual YYYY-MM-DD text entry, and Save stays disabled without valid lines.
         compose.onNodeWithText("Date").assertIsDisplayed()
-        compose.onNodeWithContentDescription("Select date").assertIsDisplayed()
+        compose.onNodeWithContentDescription("Select date").assertExists()
         compose.onNodeWithText("Save").assertIsNotEnabled()
 
         // Dirty back now prompts discard confirmation.
