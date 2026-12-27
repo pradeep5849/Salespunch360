@@ -1,4 +1,5 @@
 package com.salespunch360.mobile
+import com.salespunch360.mobile.ui.mirrorActionFeedback
 
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
@@ -23,7 +24,7 @@ data class AdministrationState(
 class AccountAdministrationViewModel(app: Application) : AndroidViewModel(app) {
     private val api = ApiClient(SecureSession(app))
     private val _state = MutableStateFlow(AdministrationState())
-    val state = _state.asStateFlow()
+    val state = _state.asStateFlow();init{mirrorActionFeedback(_state,message={it.message},error={it.error})}
 
     private var contextQuery=""
     private var notificationOffset=0

@@ -4,6 +4,7 @@ import {transferModeChoices,type MoneyTransferMode} from "@/lib/account/money-tr
 import { useState,useRef } from "react";
 import { saveMoneyTransferAction } from "@/app/actions/money";
 import { ActionFeedbackForm, AccountFieldError, useAccountFieldError } from "./action-feedback-form";
+import { CalendarDatePicker } from "@/components/ui/calendar-date-picker";
 import { SavePendingFields, SaveSubmitButton } from "./save-feedback";
 type Account = {
   id: string;
@@ -173,10 +174,9 @@ export function MoneyTransferForm({
           Transfer date
           <TransferFieldWrap name="transferDate">
             {(a11y) => (
-              <input
+              <CalendarDatePicker
                 name="transferDate"
                 aria-label="Transfer date"
-                type="date"
                 defaultValue={today}
                 required
                 {...a11y}

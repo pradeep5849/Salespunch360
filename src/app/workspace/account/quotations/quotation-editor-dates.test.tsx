@@ -41,8 +41,8 @@ it.each(["America/Los_Angeles", "Asia/Kolkata"])("retains saved issue and validi
     ...initial, validUntil: "2026-11-05",
   }} lockIdentity />);
 
-  expect(edit).toMatch(/type="date"[^>]*value="2026-10-12"/);
-  expect(edit).toMatch(/type="date"[^>]*value="2026-11-03"/);
-  expect(revision).toMatch(/type="date"[^>]*value="2026-10-12"/);
-  expect(revision).toMatch(/type="date"[^>]*value="2026-11-05"/);
+  expect(edit).toContain("12 Oct 2026");
+  expect(edit).toContain("03 Nov 2026");
+  expect(revision).toContain("12 Oct 2026");
+  expect(revision).toContain("05 Nov 2026");
 });

@@ -1,3 +1,6 @@
+import { ConfirmedActionForm } from "@/components/ui/confirmed-action-form";
+import { SaveSubmitButton } from "@/components/account/save-feedback";
+import { CalendarDatePicker } from "@/components/ui/calendar-date-picker";
 import {BranchOnly} from "@/components/workspace/branch-presentation";
 import {OrderProgress} from "@/components/account/order-progress";
 import {Money,AccountTimestamp} from "@/components/account/account-ui";
@@ -145,12 +148,12 @@ export default async function Page({
           {x.financial.paymentStatus}
         </p>
       )}
-      {controls.canConfirmSalesOrder&&<form action={confirmSalesOrderAction}><input type="hidden" name="id" value={x.id}/><button>Confirm Sale Order</button><p>Confirmation closes the linked estimate. No accounting entry is posted for an order.</p></form>}
+      {controls.canConfirmSalesOrder&&<ConfirmedActionForm action={confirmSalesOrderAction} successMessage="Sale order confirmed"><input type="hidden" name="id" value={x.id}/><SaveSubmitButton pendingLabel="Working…">Confirm Sale Order</SaveSubmitButton><p>Confirmation closes the linked estimate. No accounting entry is posted for an order.</p></ConfirmedActionForm>}
       {controls.canConfirmPurchaseOrder && x.status === "DRAFT" && x.type === "PURCHASE_ORDER" && (
-        <form action={finalizeCommercialAction}>
+        <ConfirmedActionForm action={finalizeCommercialAction} successMessage="Purchase order issued">
           <input type="hidden" name="id" value={x.id} />
-          <button>Finalize / Issue Purchase Order</button>
-        </form>
+          <SaveSubmitButton pendingLabel="Working…">Finalize / Issue Purchase Order</SaveSubmitButton>
+        </ConfirmedActionForm>
       )}
       {controls.canPost && x.status === "DRAFT" &&
         [
@@ -159,10 +162,10 @@ export default async function Page({
           "PURCHASE_BILL",
           "DEBIT_NOTE",
         ].includes(x.type) && (
-          <form action={postCommercialAction}>
+          <ConfirmedActionForm action={postCommercialAction} successMessage="Document posted">
             <input type="hidden" name="id" value={x.id} />
-            <button>Post / Issue</button>
-          </form>
+            <SaveSubmitButton pendingLabel="Working…">Post / Issue</SaveSubmitButton>
+          </ConfirmedActionForm>
         )}
       {challanReturnOptions && (
         <ChallanReturnPanel
@@ -222,7 +225,7 @@ export default async function Page({
           <section>
             <h2>Apply advance</h2>
             {controls.advances.map((a) => (
-              <form action={applyAdvanceAction} key={a.id}>
+              <ConfirmedActionForm action={applyAdvanceAction} key={a.id} successMessage="Advance applied">
                 <input type="hidden" name="advanceId" value={a.id} />
                 <input type="hidden" name="documentId" value={x.id} />
                 <input
@@ -247,21 +250,16 @@ export default async function Page({
                 </label>
                 <label>
                   Application date{" "}
-                  <input
-                    name="applicationDate"
-                    type="date"
-                    defaultValue={today}
-                    required
-                  />
+                  <CalendarDatePicker name="applicationDate" defaultValue={today} required />
                 </label>
-                <button>Apply Advance</button>
-              </form>
+                <SaveSubmitButton pendingLabel="Working…">Apply Advance</SaveSubmitButton>
+              </ConfirmedActionForm>
             ))}
           </section>
         )}
       <h2>Reminders</h2>
       {controls.canRemind && (
-        <form action={saveReminderAction}>
+        <ConfirmedActionForm action={saveReminderAction} successMessage="Reminder created">
           <input type="hidden" name="documentId" value={x.id} />
           <label>
             Reminder date/time{" "}
@@ -275,8 +273,8 @@ export default async function Page({
               required
             />
           </label>
-          <button>Create Reminder</button>
-        </form>
+          <SaveSubmitButton pendingLabel="Working…">Create Reminder</SaveSubmitButton>
+        </ConfirmedActionForm>
       )}
       {x.reminders.map((r) => (
         <div key={r.id}>
@@ -285,15 +283,15 @@ export default async function Page({
             {r.sentAt && <> · Sent <AccountTimestamp value={r.sentAt}/></>}
           </p>
           {controls.canRemind && r.status === "PENDING" && (
-            <form action={reminderStatusAction}>
+            <ConfirmedActionForm action={reminderStatusAction} successMessage="Reminder updated">
               <input type="hidden" name="id" value={r.id} />
-              <button name="status" value="SENT">
+              <SaveSubmitButton pendingLabel="Working…" name="status" value="SENT">
                 Mark Sent
-              </button>
-              <button name="status" value="DISMISSED">
+              </SaveSubmitButton>
+              <SaveSubmitButton pendingLabel="Working…" name="status" value="DISMISSED">
                 Dismiss
-              </button>
-            </form>
+              </SaveSubmitButton>
+            </ConfirmedActionForm>
           )}
         </div>
       ))}

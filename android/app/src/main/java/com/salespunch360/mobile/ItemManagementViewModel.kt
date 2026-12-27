@@ -1,4 +1,5 @@
 package com.salespunch360.mobile
+import com.salespunch360.mobile.ui.mirrorActionFeedback
 
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
@@ -40,7 +41,7 @@ class ItemManagementViewModel @JvmOverloads constructor(
     private val api: ApiClient = ApiClient(SecureSession(app)),
 ): AndroidViewModel(app) {
     private val _state=MutableStateFlow(ItemManagementState())
-    val state:StateFlow<ItemManagementState> = _state
+    val state:StateFlow<ItemManagementState> = _state;init{mirrorActionFeedback(_state,message={it.message},error={it.error})}
     private var assignmentJob:Job?=null
     private var assignmentGeneration=0L
     private var loadJob:Job?=null

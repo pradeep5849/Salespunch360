@@ -1,4 +1,5 @@
 "use client";
+import { CalendarDatePicker } from "@/components/ui/calendar-date-picker";
 import {validUnitConversionRate} from "@/lib/account/unit-conversion-rate";
 import {saveItemPhotoAction} from "@/app/actions/item-photos";
 import {trapDialogFocus} from "@/components/account/dialog-keyboard";
@@ -661,11 +662,7 @@ export function AddItemEditor({
                 <div className="form-grid">
                   <label>
                     As of Date
-                    <input
-                      type="date"
-                      value={openingDate}
-                      onChange={(e) => setOpeningDate(e.target.value)}
-                    />
+                    <CalendarDatePicker value={openingDate} onChange={(__dateVal) => setOpeningDate(__dateVal)} />
                   </label>
                   <label>
                     At Price/Unit{" "}

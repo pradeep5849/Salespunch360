@@ -2,6 +2,7 @@
 import { useId, useRef, useState, useEffect } from "react";
 import { useFormStatus } from "react-dom";
 import { saveChequeFinancialAction } from "@/app/actions/money";
+import { CalendarDatePicker } from "@/components/ui/calendar-date-picker";
 import {useChequeSuccess} from "./cheque-feedback-provider";
 import {trapDialogFocus} from "./dialog-keyboard";
 import { ActionFeedbackForm, AccountFieldError, useAccountActionFeedback, useAccountFieldError } from "./action-feedback-form";
@@ -135,7 +136,7 @@ export function ChequeFinancialActionForm({
               <label>
                 Action date
                 <ChequeFieldWrap name="actionDate">
-                  {(a11y) => <input name="actionDate" type="date" required {...a11y} />}
+                  {(a11y) => <CalendarDatePicker name="actionDate" aria-label="Action date" required {...a11y} />}
                 </ChequeFieldWrap>
               </label>
               <label>
@@ -153,7 +154,7 @@ export function ChequeFinancialActionForm({
           <label>
             Action date
             <ChequeFieldWrap name="actionDate">
-              {(a11y) => <input name="actionDate" type="date" required {...a11y} />}
+              {(a11y) => <CalendarDatePicker name="actionDate" aria-label="Action date" required {...a11y} />}
             </ChequeFieldWrap>
           </label>
           {action === "CLOSE" ? (

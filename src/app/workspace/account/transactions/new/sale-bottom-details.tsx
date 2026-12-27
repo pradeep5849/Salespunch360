@@ -1,4 +1,5 @@
 "use client";
+import { CalendarDatePicker } from "@/components/ui/calendar-date-picker";
 import Link from "next/link";
 import type {SaleEditInitial} from "@/lib/account/sale-edit-initial";
 import { GST_STATES } from "@/lib/account/gst-states";
@@ -40,7 +41,7 @@ export function useSaleBottomDetails({recordedPayments,advanceBalance=0,subtotal
    <div className={styles.row}><label className={styles.checkLabel}><input type="checkbox" checked={cashSale||receivedEnabled} disabled={cashSale||editMode} onChange={e=>toggleReceived(e.target.checked)}/><span>Received</span></label><label className={styles.moneyInput}><AccountCurrencySymbol/><input type="number" step="0.01" min="0" max={remaining} value={cashSale?remaining.toFixed(2):received} disabled={cashSale||editMode||!receivedEnabled} onChange={e=>setReceived(e.target.value)}/></label></div>
    <div className={`${styles.row} ${styles.balance}`}><strong>Balance Due</strong><strong><Money value={balanceDue}/></strong></div>
    <div className={styles.payment}><span>Payment Type</span><select aria-label="Payment Type" disabled={editMode} value={paymentType} onChange={e=>setPaymentType(e.target.value)}><option value="CASH">💵 Cash</option><option value="BANK">Bank</option><option value="CHEQUE">Cheque</option><option value="UPI">UPI</option><option value="CARD">Card</option></select></div>
-   {paymentType==="CHEQUE"&&!editMode&&<><label>Cheque number<input value={chequeNumber} onChange={event=>setChequeNumber(event.target.value)} maxLength={80} required={receivedAmount>0}/></label><label>Cheque date<input type="date" value={chequeDate} onChange={event=>setChequeDate(event.target.value)} required={receivedAmount>0}/></label><p>The invoice stays unpaid until this cheque is closed.</p></>}
+   {paymentType==="CHEQUE"&&!editMode&&<><label>Cheque number<input value={chequeNumber} onChange={event=>setChequeNumber(event.target.value)} maxLength={80} required={receivedAmount>0}/></label><label>Cheque date<CalendarDatePicker value={chequeDate} onChange={(__dateVal) => setChequeDate(__dateVal)} required={receivedAmount>0} /></label><p>The invoice stays unpaid until this cheque is closed.</p></>}
    {!editMode&&<label className={styles.reference}>Payment Ref No.<input aria-label="Payment Ref No." maxLength={160} value={paymentReference} disabled={receivedAmount<=0} onChange={event=>setPaymentReference(event.target.value)}/></label>}
    {editMode&&<p>Save invoice changes first, then record any new payment from Sale Details.</p>}
    </>}

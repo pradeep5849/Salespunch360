@@ -139,8 +139,8 @@ private fun FinancialDialog(
                 when (kind) {
                     "financial-years" -> {
                         OutlinedTextField(name, { name = it }, label = { Text("Name") })
-                        OutlinedTextField(from, { from = it }, label = { Text("Start date") })
-                        OutlinedTextField(to, { to = it }, label = { Text("End date") })
+                        com.salespunch360.mobile.ui.DateField("Start date", from, { from = it }, enabled = !busy, modifier = Modifier.fillMaxWidth())
+                        com.salespunch360.mobile.ui.DateField("End date", to, { to = it }, enabled = !busy, modifier = Modifier.fillMaxWidth())
                     }
                     "period-locks" -> {
                         Option("Financial year", year, years) { year = it; confirmed = false }

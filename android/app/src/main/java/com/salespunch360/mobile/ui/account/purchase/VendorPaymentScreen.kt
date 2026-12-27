@@ -41,11 +41,11 @@ fun VendorPaymentScreen(padding: PaddingValues,duplicateId:String?=null, initial
         if(state.type!="VENDOR_ADVANCE"&&!state.multipleLinks)item{SelectField("Opening balance",state.openingId,state.openings.filter{it.branchId==state.branchId&&it.vendorId==state.vendorId}.map{it.id to "${it.date} · ${accountMoney(it.outstanding)}"}){id->val opening=state.openings.first{it.id==id};vm.edit{it.copy(openingId=id,billId="",amount=opening.outstanding,linkAmount=opening.outstanding)}}}
         if(state.type!="VENDOR_ADVANCE"&&!state.multipleLinks)item{OutlinedTextField(state.linkAmount,{value->vm.edit{it.copy(linkAmount=value)}},label={Text("Link amount")})}
         item { OutlinedTextField(state.amount, { value -> vm.edit { it.copy(amount = value) } }, label = { Text("Amount") }) }
-        item { OutlinedTextField(state.date, { value -> vm.edit { it.copy(date = value) } }, label = { Text("Payment date") }) }
+        item { com.salespunch360.mobile.ui.DateField("Payment date", state.date, { value -> vm.edit { it.copy(date = value) } }, modifier = Modifier.fillMaxWidth()) }
         item { SelectField("Method", state.mode, listOf("CASH" to "Cash", "BANK" to "Bank", "CHEQUE" to "Cheque")) { value -> vm.edit { it.copy(mode = value) } } }
         if(state.mode=="CHEQUE"){
             item{OutlinedTextField(state.chequeNumber,{value->vm.edit{it.copy(chequeNumber=value)}},label={Text("Cheque number")})}
-            item{OutlinedTextField(state.chequeDate,{value->vm.edit{it.copy(chequeDate=value)}},label={Text("Cheque date")})}
+            item{com.salespunch360.mobile.ui.DateField("Cheque date",state.chequeDate,{value->vm.edit{it.copy(chequeDate=value)}},allowClear=true,modifier=Modifier.fillMaxWidth())}
             item{Text("Pending until cleared. Linked amounts and cash are posted together at clearance.")}
         }
         item { SelectField("Money account", state.accountId, state.accounts.filter { it.branchId == null || it.branchId == state.branchId }.map { it.id to it.name }) { value -> vm.edit { it.copy(accountId = value) } } }

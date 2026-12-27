@@ -1,4 +1,5 @@
 "use client";
+import { CalendarDatePicker } from "@/components/ui/calendar-date-picker";
 import { useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { saveProductPriceAction } from "@/app/actions/inventory";
@@ -99,11 +100,11 @@ export function ProductPriceForm({
         {fields.rate && <p role="alert">{fields.rate}</p>}
         <label>
           Effective from
-          <input type="date" name="effectiveFrom" />
+          <CalendarDatePicker name="effectiveFrom" />
         </label>
         <label>
           Effective to
-          <input type="date" name="effectiveTo" />
+          <CalendarDatePicker name="effectiveTo" />
         </label>
         <button>{pending ? "Saving…" : "Add price"}</button>
       </fieldset>

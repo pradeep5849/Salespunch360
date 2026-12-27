@@ -35,8 +35,12 @@ export type CalendarDatePickerProps = {
   max?: string;
   required?: boolean;
   disabled?: boolean;
+  readOnly?: boolean;
   placeholder?: string;
   ariaLabel?: string;
+  "aria-label"?: string;
+  "aria-invalid"?: boolean | "true" | "false";
+  "aria-describedby"?: string;
   allowClear?: boolean;
   className?: string;
 };
@@ -57,11 +61,17 @@ export function CalendarDatePicker({
   max,
   required,
   disabled,
+  readOnly,
   placeholder = "Select date",
   ariaLabel,
+  "aria-label": ariaLabelProp,
+  "aria-invalid": ariaInvalid,
+  "aria-describedby": ariaDescribedBy,
   allowClear = true,
   className,
 }: CalendarDatePickerProps) {
+  const effectiveDisabled = Boolean(disabled || readOnly);
+  const resolvedAriaLabel = ariaLabel ?? ariaLabelProp ?? placeholder;
   const autoId = useId();
   const inputId = id ?? autoId;
   const isControlled = value !== undefined;
@@ -103,7 +113,7 @@ export function CalendarDatePicker({
   };
 
   const openPicker = () => {
-    if (disabled) return;
+    if (effectiveDisabled) return;
     const base = parseIsoDate(current) ?? today;
     setViewYear(base.y);
     setViewMonth(base.m);
@@ -135,15 +145,18 @@ export function CalendarDatePicker({
           name={name}
           value={current}
           required={required}
+          aria-invalid={ariaInvalid}
         />
       )}
       <button
         id={inputId}
         type="button"
-        disabled={disabled}
-        aria-label={ariaLabel ?? placeholder}
+        disabled={effectiveDisabled}
+        aria-label={resolvedAriaLabel}
+        aria-describedby={ariaDescribedBy}
         aria-expanded={open}
         aria-haspopup="dialog"
+        data-invalid={ariaInvalid ? "true" : undefined}
         onClick={openPicker}
         style={{
           width: "100%",
@@ -155,11 +168,11 @@ export function CalendarDatePicker({
           padding: "8px 12px",
           borderRadius: 10,
           border: "1px solid #cbd5e1",
-          background: disabled ? "#f1f5f9" : "#ffffff",
+          background: effectiveDisabled ? "#f1f5f9" : "#ffffff",
           color: current ? "#0f172a" : "#64748b",
           fontSize: "0.95rem",
           textAlign: "left",
-          cursor: disabled ? "not-allowed" : "pointer",
+          cursor: effectiveDisabled ? "not-allowed" : "pointer",
         }}
       >
         <span>{current ? formatDisplayDate(current) : placeholder}</span>

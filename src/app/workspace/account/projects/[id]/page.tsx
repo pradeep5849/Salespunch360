@@ -1,3 +1,6 @@
+import { ConfirmedActionForm } from "@/components/ui/confirmed-action-form";
+import { SaveSubmitButton } from "@/components/account/save-feedback";
+import { CalendarDatePicker } from "@/components/ui/calendar-date-picker";
 import { archiveProjectAction } from "@/app/actions/account-finalization";
 import {AccountTimestamp} from "@/components/account/account-ui";
 import {AccountDate, ClientMoney} from "@/components/account/display-preferences";
@@ -146,7 +149,7 @@ export default async function Page({
           ))}
         </ul>
         {mutable && (
-          <form action={addProjectMemberAction}>
+          <ConfirmedActionForm action={addProjectMemberAction} successMessage="Team member added">
             <input type="hidden" name="projectId" value={id} />
             <label>
               Team member
@@ -160,8 +163,8 @@ export default async function Page({
               </select>
             </label>
             <input type="hidden" name="role" value="MEMBER" />
-            <button>Add team member</button>
-          </form>
+            <SaveSubmitButton pendingLabel="Working…">Add team member</SaveSubmitButton>
+          </ConfirmedActionForm>
         )}
 
         <details className="account-card"><summary>Additional / historical work records</summary>
@@ -180,7 +183,7 @@ export default async function Page({
           totalPages={project.history.pages.boqs}
         />
         {mutable && (
-          <form action={linkBoqAction}>
+          <ConfirmedActionForm action={linkBoqAction} successMessage="BOQ linked">
             <input type="hidden" name="projectId" value={id} />
             <label>
               Compatible BOQ
@@ -193,8 +196,8 @@ export default async function Page({
                 ))}
               </select>
             </label>
-            <button>Link BOQ</button>
-          </form>
+            <SaveSubmitButton pendingLabel="Working…">Link BOQ</SaveSubmitButton>
+          </ConfirmedActionForm>
         )}
 
         <h2>Budget</h2>
@@ -221,11 +224,11 @@ export default async function Page({
 
         <h2>Milestones</h2>
         {project.milestones.map((milestone) => (
-          <form
+          <ConfirmedActionForm
             key={milestone.id}
             action={mutable ? updateMilestoneAction : undefined}
             className="stack"
-          >
+           successMessage="Milestone updated">
             <input type="hidden" name="projectId" value={id} />
             <input type="hidden" name="milestoneId" value={milestone.id} />
             <input
@@ -239,18 +242,8 @@ export default async function Page({
               defaultValue={milestone.description ?? ""}
               disabled={!mutable}
             />
-            <input
-              type="date"
-              name="startDate"
-              defaultValue={date(milestone.startDate)}
-              disabled={!mutable}
-            />
-            <input
-              type="date"
-              name="dueDate"
-              defaultValue={date(milestone.dueDate)}
-              disabled={!mutable}
-            />
+            <CalendarDatePicker name="startDate" defaultValue={date(milestone.startDate)} disabled={!mutable} />
+            <CalendarDatePicker name="dueDate" defaultValue={date(milestone.dueDate)} disabled={!mutable} />
             <select
               name="status"
               defaultValue={milestone.status}
@@ -262,25 +255,25 @@ export default async function Page({
                 ),
               )}
             </select>
-            {mutable && <button>Update milestone</button>}
-          </form>
+            {mutable && <SaveSubmitButton pendingLabel="Working…">Update milestone</SaveSubmitButton>}
+          </ConfirmedActionForm>
         ))}
         {mutable && (
-          <form action={addMilestoneAction}>
+          <ConfirmedActionForm action={addMilestoneAction} successMessage="Milestone added">
             <input type="hidden" name="projectId" value={id} />
             <input name="title" required />
-            <input type="date" name="dueDate" />
-            <button>Add milestone</button>
-          </form>
+            <CalendarDatePicker name="dueDate" />
+            <SaveSubmitButton pendingLabel="Working…">Add milestone</SaveSubmitButton>
+          </ConfirmedActionForm>
         )}
 
         <h2>Task history</h2>
         {project.tasks.map((task) => (
-          <form
+          <ConfirmedActionForm
             key={task.id}
             action={mutable ? updateTaskAction : undefined}
             className="stack"
-          >
+           successMessage="Task updated">
             <input type="hidden" name="projectId" value={id} />
             <input type="hidden" name="taskId" value={task.id} />
             <input
@@ -318,12 +311,7 @@ export default async function Page({
                 </option>
               ))}
             </select>
-            <input
-              type="date"
-              name="dueDate"
-              defaultValue={date(task.dueDate)}
-              disabled={!mutable}
-            />
+            <CalendarDatePicker name="dueDate" defaultValue={date(task.dueDate)} disabled={!mutable} />
             <select
               name="priority"
               defaultValue={task.priority}
@@ -344,11 +332,11 @@ export default async function Page({
                 ),
               )}
             </select>
-            {mutable && <button>Update task</button>}
-          </form>
+            {mutable && <SaveSubmitButton pendingLabel="Working…">Update task</SaveSubmitButton>}
+          </ConfirmedActionForm>
         ))}
         {mutable && (
-          <form action={addTaskAction}>
+          <ConfirmedActionForm action={addTaskAction} successMessage="Task added">
             <input type="hidden" name="projectId" value={id} />
             <input name="title" required />
             <select name="assigneeUserId">
@@ -359,8 +347,8 @@ export default async function Page({
                 </option>
               ))}
             </select>
-            <button>Add task</button>
-          </form>
+            <SaveSubmitButton pendingLabel="Working…">Add task</SaveSubmitButton>
+          </ConfirmedActionForm>
         )}
         <HistoryPages
           id={id}
@@ -387,11 +375,11 @@ export default async function Page({
           totalPages={project.history.pages.documents}
         />
         {mutable && (
-          <form action={addProjectDocumentAction}>
+          <ConfirmedActionForm action={addProjectDocumentAction} successMessage="Document uploaded">
             <input type="hidden" name="projectId" value={id} />
             <input type="file" name="file" required />
-            <button>Upload private document</button>
-          </form>
+            <SaveSubmitButton pendingLabel="Working…">Upload private document</SaveSubmitButton>
+          </ConfirmedActionForm>
         )}
 
         <h2>Recent project expenses</h2>
@@ -442,11 +430,11 @@ export default async function Page({
         )}
 
         {actor.accountRole === "ACCOUNT_ADMIN" && (
-          <form action={archiveProjectAction}>
+          <ConfirmedActionForm action={archiveProjectAction} successMessage="Project moved to Recycle Bin">
             <input type="hidden" name="projectId" value={id} />
             <p>Restore within seven days. Once scheduled cleanup is enabled, unlinked records are permanently deleted; linked history is retained.</p>
-            <button type="submit">Move project to Recycle Bin</button>
-          </form>
+            <SaveSubmitButton pendingLabel="Working…">Move project to Recycle Bin</SaveSubmitButton>
+          </ConfirmedActionForm>
         )}
         <h2>Audit history</h2>
         <ul>

@@ -117,8 +117,8 @@ fun AccountReportsScreen(initial: String?, padding: PaddingValues, vm: AccountRe
         var periodOpen by remember{mutableStateOf(false)}
         Box{TextButton(onClick={periodOpen=true}){Text("Choose report period")};DropdownMenu(expanded=periodOpen,onDismissRequest={periodOpen=false}){listOf("TODAY" to "Today","THIS_MONTH" to "This month","LAST_MONTH" to "Last month","FINANCIAL_YEAR" to "Financial year").forEach{(key,label)->DropdownMenuItem(text={Text(label)},onClick={val range=com.salespunch360.mobile.account.accountReportPeriodBounds(key);vm.dates(range.first.toString(),range.second.toString());periodOpen=false})}}}
         Row {
-            OutlinedTextField(state.from, { vm.dates(it, state.to) }, label = { Text("From") }, modifier = Modifier.weight(1f))
-            OutlinedTextField(state.to, { vm.dates(state.from, it) }, label = { Text("To / as of") }, modifier = Modifier.weight(1f))
+            com.salespunch360.mobile.ui.DateField("From", state.from, { vm.dates(it, state.to) }, modifier = Modifier.weight(1f))
+            com.salespunch360.mobile.ui.DateField("To / as of", state.to, { vm.dates(state.from, it) }, modifier = Modifier.weight(1f))
         }
         }else Text("Lifetime to date; date filters do not apply.")
         Row {

@@ -1,3 +1,5 @@
+import { ConfirmedActionForm } from "@/components/ui/confirmed-action-form";
+import { SaveSubmitButton } from "@/components/account/save-feedback";
 import {ListPagination} from "@/components/workspace/list-pagination";
 import Link from "next/link";
 import {
@@ -23,9 +25,9 @@ export default async function SalesNotificationsPage({searchParams}:{searchParam
           <p>Updates that need your attention, newest first.</p>
         </div>
         {unreadCount > 0 && (
-          <form action={markAllSalesNotificationsReadAction}>
-            <button className="button secondary">Mark all as read</button>
-          </form>
+          <ConfirmedActionForm action={markAllSalesNotificationsReadAction} successMessage="All notifications marked as read">
+            <SaveSubmitButton pendingLabel="Working…" className="button secondary">Mark all as read</SaveSubmitButton>
+          </ConfirmedActionForm>
         )}
       </div>
       <section className="card">
@@ -56,7 +58,7 @@ export default async function SalesNotificationsPage({searchParams}:{searchParam
                     {when(item.createdAt)}
                   </time>
                 </div>
-                <form action={markSalesNotificationReadAction}>
+                <ConfirmedActionForm action={markSalesNotificationReadAction} successMessage="Notification marked as read">
                   <input type="hidden" name="id" value={item.id} />
                   {item.navigationTarget ? (
                     <Link
@@ -67,9 +69,9 @@ export default async function SalesNotificationsPage({searchParams}:{searchParam
                     </Link>
                   ) : null}
                   {!item.readAt && (
-                    <button className="button secondary">Mark read</button>
+                    <SaveSubmitButton pendingLabel="Working…" className="button secondary">Mark read</SaveSubmitButton>
                   )}
-                </form>
+                </ConfirmedActionForm>
               </article>
             ))}
           </div>

@@ -1,4 +1,5 @@
 import type { CustomFieldDefinition } from "@prisma/client";
+import { CalendarDatePicker } from "@/components/ui/calendar-date-picker";
 type Definition = Pick<
   CustomFieldDefinition,
   "fieldKey" | "label" | "dataType" | "isRequired" | "options"
@@ -48,16 +49,14 @@ export function CustomFieldInput({
     );
   else if (field.dataType === "TEXTAREA")
     control = <textarea {...props} maxLength={10000} />;
+  else if (field.dataType === "DATE")
+    control = <CalendarDatePicker {...props} />;
   else
     control = (
       <input
         {...props}
         type={
-          field.dataType === "DATE"
-            ? "date"
-            : ["NUMBER", "DECIMAL"].includes(field.dataType)
-              ? "number"
-              : "text"
+          ["NUMBER", "DECIMAL"].includes(field.dataType) ? "number" : "text"
         }
         step={
           field.dataType === "DECIMAL"

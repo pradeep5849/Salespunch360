@@ -91,6 +91,7 @@ export function SaveSubmitButton({
   name,
   value,
   disabled = false,
+  style,
 }: {
   children: React.ReactNode;
   pendingLabel?: string;
@@ -98,6 +99,7 @@ export function SaveSubmitButton({
   name?: string;
   value?: string;
   disabled?: boolean;
+  style?: React.CSSProperties;
 }) {
   const { pending } = useFormStatus();
   return (
@@ -106,6 +108,7 @@ export function SaveSubmitButton({
       name={name}
       value={value}
       className={className}
+      style={style}
       disabled={pending || disabled}
       aria-disabled={pending || disabled}
     >

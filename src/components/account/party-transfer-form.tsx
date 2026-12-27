@@ -1,4 +1,5 @@
 "use client";
+import { CalendarDatePicker } from "@/components/ui/calendar-date-picker";
 import {useState} from "react";
 import {ClientMoney} from "./display-preferences";
 import {useRouter} from "next/navigation";
@@ -26,7 +27,7 @@ export function PartyTransferForm({options,requestKey,today}:{options:Options;re
  }
  return <form onSubmit={event=>{event.preventDefault();void save(false)}} className="account-form stack">
   <fieldset disabled={busy} style={{border:0,padding:0,display:"grid",gap:"1rem",minWidth:0}}>
-   <label>Date<input aria-label="Transfer date" type="date" value={date} onChange={event=>setDate(event.target.value)} required/></label>
+   <label>Date<CalendarDatePicker aria-label="Transfer date" value={date} onChange={(__dateVal) => setDate(__dateVal)} required /></label>
    <label data-branch-ui>Firm<select aria-label="Firm" value={branch} onChange={event=>{setBranch(event.target.value);setReceivedParty("");setPaidParty("");setAccount("")}} required>{options.branches.map(row=><option key={row.id} value={row.id}>{row.name}</option>)}</select></label>
    <label>Cash / Bank<select aria-label="Cash / Bank" value={account} onChange={event=>setAccount(event.target.value)} required><option value="">Select account</option>{options.accounts.filter(row=>!row.branchId||row.branchId===branch).map(row=><option key={row.id} value={row.id}>{row.name}</option>)}</select></label>
    {(receivedFirst?["received","paid"]:["paid","received"]).map((direction,index)=><section key={direction} aria-label={direction==="received"?"Received from party":"Paid to party"}>

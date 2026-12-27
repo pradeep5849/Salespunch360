@@ -1,4 +1,5 @@
 package com.salespunch360.mobile
+import com.salespunch360.mobile.ui.mirrorActionFeedback
 
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
@@ -11,7 +12,7 @@ import kotlinx.coroutines.launch
 
 data class BranchesState(val loading:Boolean=true,val saving:Boolean=false,val branches:List<BranchDetails> = emptyList(),val message:String?=null)
 class BranchesViewModel(app:Application):AndroidViewModel(app){
- private val api=ApiClient(SecureSession(app));private val _state=MutableStateFlow(BranchesState());val state:StateFlow<BranchesState> = _state
+ private val api=ApiClient(SecureSession(app));private val _state=MutableStateFlow(BranchesState());val state:StateFlow<BranchesState> = _state;init{mirrorActionFeedback(_state,message={it.message})}
  init{load()}
  fun clearMessage(){_state.value=_state.value.copy(message=null)}
  fun load()=viewModelScope.launch{_state.value=_state.value.copy(loading=true,message=null);_state.value=try{BranchesState(loading=false,branches=api.branches())}catch(e:Exception){_state.value.copy(loading=false,message=message(e))}}

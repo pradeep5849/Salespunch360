@@ -1,4 +1,5 @@
 "use client";
+import { CalendarDatePicker } from "@/components/ui/calendar-date-picker";
 import { useDisplayPreferences } from "@/components/account/display-preferences";
 import {
   formatMoney,
@@ -302,12 +303,7 @@ export function LegacyMoneyForm({
         <p>Receipt/payment number is assigned by the server after saving.</p>
         <label>
           Date
-          <input
-            type="date"
-            value={date}
-            onChange={(event) => setDate(event.target.value)}
-            required
-          />
+          <CalendarDatePicker value={date} onChange={(__dateVal) => setDate(__dateVal)} required />
         </label>
         <label data-branch-ui>
           Branch
@@ -431,12 +427,7 @@ export function LegacyMoneyForm({
             </label>
             <label>
               Cheque date
-              <input
-                type="date"
-                value={chequeDate}
-                onChange={(event) => setChequeDate(event.target.value)}
-                required
-              />
+              <CalendarDatePicker value={chequeDate} onChange={(__dateVal) => setChequeDate(__dateVal)} required />
             </label>
             <p>
               The payment stays pending until the cheque is cleared. No cash or

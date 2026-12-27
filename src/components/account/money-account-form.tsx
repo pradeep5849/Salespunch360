@@ -1,4 +1,5 @@
 "use client";
+import { CalendarDatePicker } from "@/components/ui/calendar-date-picker";
 import { useEffect, useRef, useState } from "react";
 import { useFormStatus } from "react-dom";
 import { saveMoneyAccountAction,saveMoneyAccountMetadataAction } from "@/app/actions/money";
@@ -159,7 +160,7 @@ export function MoneyAccountForm({
         />
         <label>
           As on date
-          <input type="date" name="openingDate" aria-label="As on date" />
+          <CalendarDatePicker name="openingDate" aria-label="As on date" />
           <AccountFieldError name="openingDate" />
         </label>
         <Choice

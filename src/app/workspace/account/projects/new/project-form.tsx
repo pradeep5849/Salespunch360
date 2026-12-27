@@ -1,4 +1,5 @@
 "use client";
+import { CalendarDatePicker } from "@/components/ui/calendar-date-picker";
 import type {CustomFieldDefinition} from "@prisma/client";
 import {CustomFieldInput} from "@/components/account/custom-field-input";
 import {CountryPhoneField} from "@/components/country-phone-field";
@@ -28,7 +29,7 @@ export function ProjectForm({branches, managers, accountAdmin,customFields=[]}: 
       <label>Site address<textarea name="siteAddress" maxLength={4000} /></label>
       <label>Site contact<input name="siteContactName" maxLength={160} /></label>
       <label>Mobile number<CountryPhoneField name="siteContactPhone" /></label>
-      <label>Start date<input type="date" name="startDate" /></label>
+      <label>Start date<CalendarDatePicker name="startDate" /></label>
       {customFields.map(field=><CustomFieldInput key={field.id} field={field}/>)}
     </fieldset>
     <p>Status: Active</p><Save />

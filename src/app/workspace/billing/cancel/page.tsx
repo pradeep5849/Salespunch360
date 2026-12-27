@@ -1,3 +1,5 @@
+import { ConfirmedActionForm } from "@/components/ui/confirmed-action-form";
+import { SaveSubmitButton } from "@/components/account/save-feedback";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { billingOrderForCurrentCompany } from "@/lib/billing/service";
@@ -33,7 +35,7 @@ export default async function Page({
               safe reconciliation. A captured or unresolved payment cannot be
               cancelled here.
             </p>
-            <form action={cancelPendingOrderAction} style={{display:"grid",gap:16}}>
+            <ConfirmedActionForm action={cancelPendingOrderAction} style={{display:"grid",gap:16}} successMessage="Order cancelled">
               <input type="hidden" name="orderId" value={order.id} />
               <label>
                 <input
@@ -45,8 +47,8 @@ export default async function Page({
                 I confirm cancellation of this unpaid order. Do not pay against
                 it after cancellation.
               </label>
-              <button type="submit" style={{background:"#b91c1c",color:"#fff",border:0,borderRadius:8,padding:"12px 16px",fontWeight:600,minHeight:44}}>Confirm cancellation</button>
-            </form>
+              <SaveSubmitButton pendingLabel="Working…" style={{background:"#b91c1c",color:"#fff",border:0,borderRadius:8,padding:"12px 16px",fontWeight:600,minHeight:44}}>Confirm cancellation</SaveSubmitButton>
+            </ConfirmedActionForm>
           </>
         ) : (
           <p>

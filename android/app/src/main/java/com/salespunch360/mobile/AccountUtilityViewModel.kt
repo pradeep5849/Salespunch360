@@ -1,4 +1,5 @@
 package com.salespunch360.mobile
+import com.salespunch360.mobile.ui.mirrorActionFeedback
 
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
@@ -36,7 +37,7 @@ class AccountUtilityViewModel @JvmOverloads constructor(
     private val api: ApiClient = ApiClient(SecureSession(app)),
 ) : AndroidViewModel(app) {
     private val _state = MutableStateFlow(UtilityState())
-    val state = _state.asStateFlow()
+    val state = _state.asStateFlow();init{mirrorActionFeedback(_state,message={it.message},error={it.error})}
 
     fun setRecycleQuery(value:String){_state.value=_state.value.copy(recycleQuery=value.take(160))}
     fun setRecycleType(value:String){_state.value=_state.value.copy(recycleType=value)}

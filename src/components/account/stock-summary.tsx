@@ -1,4 +1,5 @@
 "use client";
+import { CalendarDatePicker } from "@/components/ui/calendar-date-picker";
 import Link from "next/link";
 import {
   stockDecimalCompare,
@@ -230,12 +231,7 @@ export function StockSummary({
           />{" "}
           Show stock as on date
         </label>
-        <input
-          aria-label="Stock as-of date"
-          name="asOf"
-          type="date"
-          defaultValue={asOf || new Date().toISOString().slice(0, 10)}
-        />
+        <CalendarDatePicker aria-label="Stock as-of date" name="asOf" defaultValue={asOf || new Date().toISOString().slice(0, 10)} />
         <button>Apply</button>
       </form>
       <button

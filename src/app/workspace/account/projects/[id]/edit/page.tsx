@@ -1,3 +1,4 @@
+import { CalendarDatePicker } from "@/components/ui/calendar-date-picker";
 import {
   ActionFeedbackForm,
   AccountFieldError,
@@ -76,11 +77,7 @@ export default async function Page({
           </label>
           <label>
             Start date
-            <input
-              type="date"
-              name="startDate"
-              defaultValue={date(project.startDate)}
-            />
+            <CalendarDatePicker name="startDate" defaultValue={date(project.startDate)} />
           </label>
           <label>
             Project value

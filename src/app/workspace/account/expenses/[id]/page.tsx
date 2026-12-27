@@ -1,3 +1,4 @@
+import { CalendarDatePicker } from "@/components/ui/calendar-date-picker";
 import { AccountDate } from "@/components/account/display-preferences";
 import { Money, AccountUtcTimestamp } from "@/components/account/account-ui";
 import Link from "next/link";
@@ -109,12 +110,7 @@ export default async function Page({
               <input type="hidden" name="requestKey" value={randomUUID()} />
               <label>
                 Payment date
-                <input
-                  type="date"
-                  name="paymentDate"
-                  required
-                  defaultValue={indiaDateText()}
-                />
+                <CalendarDatePicker name="paymentDate" required defaultValue={indiaDateText()} />
               </label>
               <label>
                 Paid from
@@ -170,7 +166,7 @@ export default async function Page({
               <SavePendingFields>
                 <label>
                   Reversal date
-                  <input type="date" name="entryDate" required />
+                  <CalendarDatePicker name="entryDate" required />
                 </label>
                 <label>
                   Reversal reason

@@ -1,3 +1,4 @@
+import { CalendarDatePicker } from "@/components/ui/calendar-date-picker";
 import {OwnerCorrectionForm} from "@/components/account/owner-correction-form";
 import {reportCalendarDate} from "@/lib/account/reports/dates";
 import { AccountDate } from "@/components/account/display-preferences";
@@ -81,11 +82,11 @@ export default async function Page({
           {q.branchId?<input type="hidden" name="branchId" value={q.branchId}/>:q.scope?<input type="hidden" name="scope" value={q.scope}/>:null}
           <label>
             From
-            <input type="date" name="from" defaultValue={q.from} />
+            <CalendarDatePicker name="from" defaultValue={q.from} />
           </label>
           <label>
             To
-            <input type="date" name="to" defaultValue={q.to} />
+            <CalendarDatePicker name="to" defaultValue={q.to} />
           </label>
           <button>Apply dates</button>
           <Link href={`/workspace/account/money/capital/${id}?${scopeParams}`}>

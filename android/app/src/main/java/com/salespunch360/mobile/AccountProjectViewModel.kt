@@ -1,4 +1,5 @@
 package com.salespunch360.mobile
+import com.salespunch360.mobile.ui.mirrorActionFeedback
 
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
@@ -26,7 +27,7 @@ data class ProjectState(
 class AccountProjectViewModel(app: Application) : AndroidViewModel(app) {
     private val api = ApiClient(SecureSession(app))
     private val _state = MutableStateFlow(ProjectState())
-    val state: StateFlow<ProjectState> = _state
+    val state: StateFlow<ProjectState> = _state;init{mirrorActionFeedback(_state,error={it.error},saving={it.saving},defaultSuccess="Saved successfully.")}
     private var listJob: Job? = null
     private var detailGeneration = 0
     private var initialRouteKey: String? = null

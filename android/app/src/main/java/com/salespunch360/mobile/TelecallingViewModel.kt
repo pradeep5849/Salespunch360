@@ -1,4 +1,5 @@
 package com.salespunch360.mobile
+import com.salespunch360.mobile.ui.mirrorActionFeedback
 
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
@@ -31,7 +32,7 @@ data class TelecallingState(
 class TelecallingViewModel(app: Application) : AndroidViewModel(app) {
     private val api = TelecallingClient(SecureSession(app))
     private val _state = MutableStateFlow(TelecallingState())
-    val state: StateFlow<TelecallingState> = _state
+    val state: StateFlow<TelecallingState> = _state;init{mirrorActionFeedback(_state,message={it.message})}
 
     init { refresh(search = false) }
     fun setQuery(value: String) { _state.value = _state.value.copy(query = value.take(100)) }

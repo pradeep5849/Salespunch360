@@ -1,3 +1,4 @@
+import { CalendarDatePicker } from "@/components/ui/calendar-date-picker";
 import {authorizedAccountBranches,canUseCompanyConsolidation} from "@/lib/account/branch-context";
 import {SaveFeedbackForm} from "@/components/account/save-feedback";
 import {StockMovementForm} from "@/components/account/stock-movement-form";
@@ -296,12 +297,8 @@ export default async function Page({
             placeholder="Batch number"
             required
           />
-          <input
-            aria-label="Manufactured date"
-            name="manufacturedDate"
-            type="date"
-          />
-          <input aria-label="Expiry date" name="expiryDate" type="date" />
+          <CalendarDatePicker aria-label="Manufactured date" name="manufacturedDate" />
+          <CalendarDatePicker aria-label="Expiry date" name="expiryDate" />
           <button>Create batch</button>
         </form>
         <form action={serialAction} className="stack">
@@ -312,7 +309,7 @@ export default async function Page({
             placeholder="Serial number"
             required
           />
-          <input aria-label="Expiry date" name="expiryDate" type="date" />
+          <CalendarDatePicker aria-label="Expiry date" name="expiryDate" />
           <button>Register serial</button>
         </form>
         {batches.map((x) => (
@@ -351,7 +348,7 @@ export default async function Page({
             {canUseCompanyConsolidation({...a,companyId:a.companyId!})&&<option value="all">Company consolidated</option>}
             {branches.map(branch=><option key={branch.id} value={branch.id}>{branch.name}</option>)}
           </select></label>}
-          <label>As of<input type="date" name="asOf" defaultValue={query.asOf}/></label><button>Apply stock filters</button>
+          <label>As of<CalendarDatePicker name="asOf" defaultValue={query.asOf} /></label><button>Apply stock filters</button>
         </form>
         <p>
           <span data-branch-ui>{scoped.context.mode === "COMPANY"
@@ -433,12 +430,7 @@ export default async function Page({
             defaultValue="0"
           />
         )}
-        <input
-          aria-label="Movement date"
-          name="movementDate"
-          type="date"
-          required
-        />
+        <CalendarDatePicker aria-label="Movement date" name="movementDate" required />
         <select aria-label="Batch" name="batchId">
           <option value="">No batch</option>
           {o.batches.map((x) => (

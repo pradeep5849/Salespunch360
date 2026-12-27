@@ -1,4 +1,5 @@
 package com.salespunch360.mobile
+import com.salespunch360.mobile.ui.mirrorActionFeedback
 
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
@@ -13,7 +14,7 @@ import kotlinx.coroutines.Job
 
 data class CustomerAdminState(val loading:Boolean=true,val saving:Boolean=false,val context:CustomerAdminContext?=null,val message:String?=null,val query:String="",val loadingMore:Boolean=false)
 class CustomerAdminViewModel(app:Application):AndroidViewModel(app){
- private val api=ApiClient(SecureSession(app));private val _state=MutableStateFlow(CustomerAdminState());val state:StateFlow<CustomerAdminState> = _state
+ private val api=ApiClient(SecureSession(app));private val _state=MutableStateFlow(CustomerAdminState());val state:StateFlow<CustomerAdminState> = _state;init{mirrorActionFeedback(_state,message={it.message})}
  private var loadJob:Job?=null;private var moreJob:Job?=null
  init{load()}
  fun setQuery(value:String){_state.value=_state.value.copy(query=value)}

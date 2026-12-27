@@ -75,14 +75,14 @@ PR **#415** (`8bf6479`, 6/6 CI passed, **approved & merged**):
 
 ---
 
-### Post-Launch 11 Corrections Parity Update (2026-12-26 — PRs #438, #439, #440)
+### Post-Launch 11 Corrections Parity Update (2026-12-27 — PRs #438, #439, #440, #441)
 - **Web–Android Parity Preserved & Expanded:**
   - **C01–C02:** Verified Email Lock & Change Email modal/dialog implemented identically across Web (`profile-form.tsx`, `change-email-modal.tsx`) and Android (`CompanyProfileScreen.kt`).
   - **C03:** Visual Team Structure hierarchy cards (`With Managers` vs `Without Managers`) aligned on Web (`team-structure-cards.tsx`) and Android (`CompanyProfileScreen.kt`).
   - **C04:** Privacy Choices removed from Billing & Subscription and placed in Operational Settings & Account General Settings on both Web and Android.
   - **C05–C06:** `Primary Admin — Included` / `Additional Admin` and `Primary Account Admin — Included` / `Additional Account Admin` aligned on Web and Android.
-  - **C07:** Timezone-safe Calendar Date Picker (`CalendarDatePicker` on Web, upgraded `DateField.kt` on Android) applied across Add/Edit User, Sales, Purchases, Expenses, Receipts, Payments, Money, Cheques, Inventory, Projects, Assets, Financial Years, and Reports.
+  - **C07:** **100%** date-only field coverage: `CalendarDatePicker` on Web (all 42+ TSX files + `CustomFieldInput` `DATE`) and `DateField.kt` on Android (including final 7 screens in PR #441). Zero manual date-only inputs remain.
   - **C08:** Independent Password Visibility (`PasswordField`) + immediate mismatch indication aligned across Login, Registration, Add/Edit User, Telecaller, Account Admin, and Change Password on Web and Android.
-  - **C09:** Global Save & Action Feedback (`ActionFeedbackProvider` on Web, `AppFeedback` + `AppFeedbackSnackbarHost` on Android) + `ApiClient` `encodeDefaults = true` fix for Edit User `Save Details`.
+  - **C09:** Global Save & Action Feedback: `ActionFeedbackProvider` + `ConfirmedActionForm` + `SaveSubmitButton` on Web (including 10 server-action files in PR #441) and `AppFeedback` + `mirrorActionFeedback` across 26+ mutation ViewModels on Android.
   - **C10–C11:** Locked Operational Settings (`Edit / Save / Cancel`), GPS-only Office Location capture, independent Customer Check-in Geofence, and Dashboard Live Tracking GPS sync & empty states aligned on Web and Android.
 - **Physical-Device Verification Status:** Pending next approved testing APK (current APK remains `0.9.61` / `versionCode 11`).
