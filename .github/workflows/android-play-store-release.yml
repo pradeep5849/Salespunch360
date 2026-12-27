@@ -2,9 +2,35 @@ name: Android Play Store Release Build
 
 on:
   workflow_dispatch:
+    inputs:
+      mode:
+        description: "Release action (verify-only checks WIF auth & versionCode; publish-production builds, uploads AAB, and submits for review)"
+        required: true
+        default: "verify-only"
+        type: choice
+        options:
+          - verify-only
+          - build-only
+          - publish-production
+      expected_version_name:
+        description: "Expected Android versionName"
+        required: true
+        default: "0.9.62"
+        type: string
+      expected_version_code:
+        description: "Expected Android versionCode (must be unused in Google Play)"
+        required: true
+        default: "12"
+        type: string
+      release_notes:
+        description: "Google Play en-US release notes (max 500 chars)"
+        required: false
+        default: "SalesPunch360 0.9.62: Post-launch improvements including verified email lock, change email, global calendar date picker, independent password visibility, global save feedback, locked operational settings, GPS dashboard sync, and security updates."
+        type: string
 
 permissions:
   contents: read
+  id-token: write
 
 concurrency:
   group: android-play-store-release
@@ -25,7 +51,45 @@ jobs:
       - name: Check out requested revision
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
+      - name: Verify Gradle version matches release inputs
+        shell: bash
+        env:
+          EXPECTED_VERSION_NAME: ${{ inputs.expected_version_name }}
+          EXPECTED_VERSION_CODE: ${{ inputs.expected_version_code }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os, pathlib, re
+          text = pathlib.Path("android/app/build.gradle.kts").read_text()
+          m_code = re.search(r'\bversionCode\s*=\s*(\d+)', text)
+          m_name = re.search(r'\bversionName\s*=\s*"([^"]+)"', text)
+          m_pkg = re.search(r'\bapplicationId\s*=\s*"([^"]+)"', text)
+          assert m_pkg and m_pkg.group(1) == "com.salespunch360.mobile", "Unexpected applicationId"
+          assert m_code and m_code.group(1) == os.environ["EXPECTED_VERSION_CODE"], f"versionCode mismatch: {m_code and m_code.group(1)}"
+          assert m_name and m_name.group(1) == os.environ["EXPECTED_VERSION_NAME"], f"versionName mismatch: {m_name and m_name.group(1)}"
+          print(f"Verified Gradle config: {m_pkg.group(1)} v{m_name.group(1)} ({m_code.group(1)})")
+          PY
+
+      - name: Authenticate to Google Cloud via Workload Identity Federation
+        id: gcp_auth
+        uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77 # v3.1.0
+        with:
+          workload_identity_provider: "projects/410233931276/locations/global/workloadIdentityPools/salespunch360-github/providers/github-actions"
+          service_account: "salespunch360-play-publisher@salespunch360-ee059.iam.gserviceaccount.com"
+          token_format: "access_token"
+          access_token_lifetime: "600s"
+          access_token_scopes: "https://www.googleapis.com/auth/androidpublisher"
+
+      - name: Verify Google Play access and versionCode availability
+        shell: bash
+        env:
+          PLAY_ACCESS_TOKEN: ${{ steps.gcp_auth.outputs.access_token }}
+          PLAY_PACKAGE_NAME: "com.salespunch360.mobile"
+          EXPECTED_VERSION_CODE: ${{ inputs.expected_version_code }}
+        run: python3 scripts/android-signing/google-play-publisher.py verify
+
       - name: Set up Java 17
+        if: inputs.mode != 'verify-only'
         uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: temurin
@@ -33,14 +97,17 @@ jobs:
           cache: gradle
 
       - name: Set up Android SDK
+        if: inputs.mode != 'verify-only'
         uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4
         with:
           packages: "platform-tools"
 
       - name: Install Android SDK packages
+        if: inputs.mode != 'verify-only'
         run: sdkmanager "platform-tools" "platforms;android-36" "build-tools;36.0.0"
 
       - name: Validate permanent keystore, both passwords and pinned fingerprints
+        if: inputs.mode != 'verify-only'
         env:
           ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
@@ -49,6 +116,7 @@ jobs:
         run: python3 scripts/android-signing/permanent-apk.py prepare
 
       - name: Inject Firebase configuration
+        if: inputs.mode != 'verify-only'
         shell: bash
         env:
           FIREBASE_GOOGLE_SERVICES_JSON_BASE64: ${{ secrets.FIREBASE_GOOGLE_SERVICES_JSON_BASE64 }}
@@ -63,14 +131,17 @@ jobs:
           test -s android/app/google-services.json
 
       - name: Run Android unit tests and lint
+        if: inputs.mode != 'verify-only'
         working-directory: android
         run: ./gradlew --no-daemon -PplayDistribution=true testReleaseUnitTest lintRelease
 
       - name: Build unsigned release APK
+        if: inputs.mode != 'verify-only'
         working-directory: android
         run: ./gradlew --no-daemon -PplayDistribution=true assembleRelease bundleRelease
 
       - name: Zip-align, permanently sign, and verify release APK
+        if: inputs.mode != 'verify-only'
         env:
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
@@ -78,6 +149,7 @@ jobs:
         run: python3 scripts/android-signing/permanent-apk.py sign
 
       - name: Sign and verify Play Store bundle
+        if: inputs.mode != 'verify-only'
         shell: bash
         env:
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
@@ -101,6 +173,7 @@ jobs:
           PY
 
       - name: Attribute development endpoint references to DEX classes
+        if: inputs.mode != 'verify-only'
         shell: bash
         run: |
           set -euo pipefail
@@ -135,6 +208,7 @@ jobs:
           PY
 
       - name: Verify production connection and network security
+        if: inputs.mode != 'verify-only'
         shell: bash
         run: |
           set -euo pipefail
@@ -214,7 +288,17 @@ jobs:
             exit 1
           fi
 
+      - name: Generate SHA256 checksums and artifact summary
+        if: inputs.mode != 'verify-only'
+        shell: bash
+        run: |
+          set -euo pipefail
+          sha256sum SalesPunch360-play-release.aab SalesPunch360-production-test.apk SalesPunch360-production-test-certificate.txt > SalesPunch360-play-release.sha256
+          cat SalesPunch360-play-release.sha256
+          ls -lh SalesPunch360-play-release.aab SalesPunch360-production-test.apk
+
       - name: Upload Play release artifacts
+        if: inputs.mode != 'verify-only'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: SalesPunch360-play-release
@@ -222,8 +306,33 @@ jobs:
             SalesPunch360-play-release.aab
             SalesPunch360-production-test.apk
             SalesPunch360-production-test-certificate.txt
+            SalesPunch360-play-release.sha256
           if-no-files-found: error
-          retention-days: 7
+          retention-days: 90
+
+      - name: Mint fresh Google Cloud WIF access token for Play publish
+        id: gcp_publish_auth
+        if: inputs.mode == 'publish-production'
+        uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77 # v3.1.0
+        with:
+          workload_identity_provider: "projects/410233931276/locations/global/workloadIdentityPools/salespunch360-github/providers/github-actions"
+          service_account: "salespunch360-play-publisher@salespunch360-ee059.iam.gserviceaccount.com"
+          token_format: "access_token"
+          access_token_lifetime: "600s"
+          access_token_scopes: "https://www.googleapis.com/auth/androidpublisher"
+
+      - name: Upload signed AAB to Google Play production and submit for review
+        if: inputs.mode == 'publish-production'
+        shell: bash
+        env:
+          PLAY_ACCESS_TOKEN: ${{ steps.gcp_publish_auth.outputs.access_token }}
+          PLAY_PACKAGE_NAME: "com.salespunch360.mobile"
+          EXPECTED_VERSION_NAME: ${{ inputs.expected_version_name }}
+          EXPECTED_VERSION_CODE: ${{ inputs.expected_version_code }}
+          PLAY_AAB_PATH: "SalesPunch360-play-release.aab"
+          PLAY_RELEASE_NOTES: ${{ inputs.release_notes }}
+          PLAY_TRACK: "production"
+        run: python3 scripts/android-signing/google-play-publisher.py publish
 
       - name: Remove signing material and Firebase configuration
         if: always()
