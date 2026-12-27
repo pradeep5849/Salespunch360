@@ -1,4 +1,5 @@
 "use client";
+import { CalendarDatePicker } from "@/components/ui/calendar-date-picker";
 import { useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { contributeOwnerAssetAction } from "@/app/actions/owner-identity";
@@ -123,13 +124,7 @@ export function OwnerAssetContributionForm({
         </label>
         <label>
           Contribution Date
-          <input
-            name="contributionDate"
-            type="date"
-            defaultValue={new Date().toISOString().slice(0, 10)}
-            required
-            disabled={pending}
-          />
+          <CalendarDatePicker name="contributionDate" defaultValue={new Date().toISOString().slice(0, 10)} required disabled={pending} />
         </label>
         <label>
           Description (optional)

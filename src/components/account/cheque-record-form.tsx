@@ -2,6 +2,7 @@
 import { useId, useRef, useState } from "react";
 import { saveChequeAction, searchChequeParties } from "@/app/actions/money";
 import { ActionFeedbackForm, AccountFieldError, useAccountFieldError } from "./action-feedback-form";
+import { CalendarDatePicker } from "@/components/ui/calendar-date-picker";
 import { SaveSubmitButton,SavePendingFields } from "./save-feedback";
 function RecordFieldWrap({
   name,
@@ -125,7 +126,7 @@ export function ChequeRecordForm({
         Cheque date
         <RecordFieldWrap name="chequeDate">
           {(a11y) => (
-            <input type="date" name="chequeDate" value={date} onChange={event=>setDate(event.target.value)} required {...a11y} />
+            <CalendarDatePicker name="chequeDate" aria-label="Cheque date" value={date} onChange={setDate} required {...a11y} />
           )}
         </RecordFieldWrap>
       </label>

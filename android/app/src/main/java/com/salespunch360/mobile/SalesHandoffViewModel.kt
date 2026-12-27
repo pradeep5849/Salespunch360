@@ -1,4 +1,5 @@
 package com.salespunch360.mobile
+import com.salespunch360.mobile.ui.mirrorActionFeedback
 
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
@@ -20,7 +21,7 @@ data class SalesHandoffState(
 class SalesHandoffViewModel(app: Application) : AndroidViewModel(app) {
     private val api = TelecallingClient(SecureSession(app))
     private val _state = MutableStateFlow(SalesHandoffState())
-    val state: StateFlow<SalesHandoffState> = _state
+    val state: StateFlow<SalesHandoffState> = _state;init{mirrorActionFeedback(_state,message={it.message})}
 
     init { refresh() }
 

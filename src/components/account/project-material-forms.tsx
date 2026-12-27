@@ -1,5 +1,6 @@
 "use client";
 import { useDisplayPreferences } from "./display-preferences";
+import { CalendarDatePicker } from "@/components/ui/calendar-date-picker";
 import {
   formatMoney,
   formatCalendarDate,
@@ -402,9 +403,9 @@ export function ProjectMaterialForms({ context: c }: { context: Context }) {
             )}
             <label>
               Effective date
-              <input
-                type="date"
+              <CalendarDatePicker
                 name="movementDate"
+                aria-label="Effective date"
                 defaultValue={new Date().toISOString().slice(0, 10)}
                 required
                 onChange={change}

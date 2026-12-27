@@ -1,3 +1,4 @@
+import { CalendarDatePicker } from "@/components/ui/calendar-date-picker";
 import {MoneyAccountMetadataForm} from "@/components/account/money-account-form";
 import { randomUUID } from "node:crypto";
 import { canUsePermission } from "@/lib/auth/permissions";
@@ -74,11 +75,11 @@ export default async function Page({
           />
           <label>
             From
-            <input name="from" type="date" defaultValue={data.from ?? ""} />
+            <CalendarDatePicker name="from" defaultValue={data.from ?? ""} />
           </label>
           <label>
             To
-            <input name="to" type="date" defaultValue={data.to ?? ""} />
+            <CalendarDatePicker name="to" defaultValue={data.to ?? ""} />
           </label>
           <button type="submit">Apply dates</button>
         </form>

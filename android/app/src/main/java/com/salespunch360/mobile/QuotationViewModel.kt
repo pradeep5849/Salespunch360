@@ -1,4 +1,5 @@
 package com.salespunch360.mobile
+import com.salespunch360.mobile.ui.mirrorActionFeedback
 
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
@@ -106,7 +107,7 @@ class QuotationViewModel @JvmOverloads constructor(
     private var itemReturnJob:Job?=null
 
     private val _state = MutableStateFlow(QuotationState())
-    val state: StateFlow<QuotationState> = _state
+    val state: StateFlow<QuotationState> = _state;init{mirrorActionFeedback(_state,message={it.message},error={it.error})}
 
     private var detailTarget:String?=null
     private var listJob:Job?=null

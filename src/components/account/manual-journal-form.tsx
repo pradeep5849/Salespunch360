@@ -2,6 +2,7 @@
 import { useState, type ComponentProps } from "react";
 import { accountingAction } from "@/app/actions/accounting";
 import { ActionFeedbackForm } from "./action-feedback-form";
+import { CalendarDatePicker } from "@/components/ui/calendar-date-picker";
 import { SaveSubmitButton } from "./save-feedback";
 function JournalInput({
   defaultValue = "",
@@ -98,7 +99,7 @@ export function ManualJournalForm({
       </label>
       <label>
         Date
-        <JournalInput type="date" name="entryDate" required />
+        <CalendarDatePicker name="entryDate" required />
       </label>
       <label>
         Reference

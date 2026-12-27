@@ -1,3 +1,4 @@
+import { CalendarDatePicker } from "@/components/ui/calendar-date-picker";
 import {ReportForm,ReportResults} from "@/components/workspace/report-session";
 import {loanStatementOptions} from "@/lib/account/reports/loan-statement";
 import {itemDiscountCategories} from "@/lib/account/reports/item-discount";
@@ -99,8 +100,8 @@ export default async function Page({
               Project profitability and budget-versus-actual figures are
               lifetime-to-date. Date filters do not apply.
             </p>
-          ) : report === "day-book" ? (<label>Date <input type="date" name="to" defaultValue={to} required/></label>) : ["stock-category","stock-summary","low-stock-summary","item-serial","item-batch"].includes(report) ? (
-            <label>As of <input type="date" name="to" defaultValue={to} required/></label>
+          ) : report === "day-book" ? (<label>Date <CalendarDatePicker name="to" defaultValue={to} required /></label>) : ["stock-category","stock-summary","low-stock-summary","item-serial","item-batch"].includes(report) ? (
+            <label>As of <CalendarDatePicker name="to" defaultValue={to} required /></label>
           ) : (
             <ReportDateRange initialFrom={from} initialTo={to} today={reportCalendarDate()}/>
 

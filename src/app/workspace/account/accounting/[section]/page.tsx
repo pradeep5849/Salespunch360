@@ -1,3 +1,4 @@
+import { CalendarDatePicker } from "@/components/ui/calendar-date-picker";
 import {OpeningPartyFields} from "@/components/account/opening-party-fields";
 import {AccountDate} from "@/components/account/display-preferences";
 import { ManualJournalForm } from "@/components/account/manual-journal-form";
@@ -180,11 +181,11 @@ export default async function Page({
             </label>
             <label>
               From
-              <input type="date" name="from" defaultValue={query.from} />
+              <CalendarDatePicker name="from" defaultValue={query.from} />
             </label>
             <label>
               To
-              <input type="date" name="to" defaultValue={query.to} />
+              <CalendarDatePicker name="to" defaultValue={query.to} />
             </label>
             <button>Apply filters</button>
           </form>
@@ -239,7 +240,7 @@ export default async function Page({
             </label>
             <label>
               Lock through date
-              <input name="lockedThrough" type="date" required />
+              <CalendarDatePicker name="lockedThrough" required />
             </label>
             <label>
               Reason

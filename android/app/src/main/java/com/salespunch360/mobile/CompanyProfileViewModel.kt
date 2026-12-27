@@ -1,4 +1,5 @@
 package com.salespunch360.mobile
+import com.salespunch360.mobile.ui.mirrorActionFeedback
 
 import android.app.Application
 import android.net.Uri
@@ -31,7 +32,7 @@ private data class LogoUpload(val bytes: ByteArray, val mimeType: String)
 class CompanyProfileViewModel(app: Application) : AndroidViewModel(app) {
     private val client = CompanyProfileClient(SecureSession(app))
     private val _state = MutableStateFlow(CompanyProfileState())
-    val state: StateFlow<CompanyProfileState> = _state
+    val state: StateFlow<CompanyProfileState> = _state;init{mirrorActionFeedback(_state,message={it.message},error={it.error})}
 
     init { load() }
 

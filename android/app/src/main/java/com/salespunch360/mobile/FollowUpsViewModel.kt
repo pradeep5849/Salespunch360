@@ -1,4 +1,5 @@
 package com.salespunch360.mobile
+import com.salespunch360.mobile.ui.mirrorActionFeedback
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
@@ -24,7 +25,7 @@ data class FollowUpsState(
     val leadId:String?=null,
 )
 class FollowUpsViewModel(app:Application):AndroidViewModel(app){
- private val session=SecureSession(app);private val api=ApiClient(session);private val mutations=FollowUpMutationClient(session);private val _state=MutableStateFlow(FollowUpsState(currentUserId=session.userId()));val state:StateFlow<FollowUpsState> = _state
+ private val session=SecureSession(app);private val api=ApiClient(session);private val mutations=FollowUpMutationClient(session);private val _state=MutableStateFlow(FollowUpsState(currentUserId=session.userId()));val state:StateFlow<FollowUpsState> = _state;init{mirrorActionFeedback(_state,message={it.message})}
  private var refreshJob:Job?=null;private var moreJob:Job?=null
  init{refresh()}
  fun openNotification(target:FollowUpNotificationTarget){_state.value=_state.value.copy(filter=target.status,leadId=target.leadId,employeeId=null,page=1,hasMore=false,tasks=emptyList());refresh()}

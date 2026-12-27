@@ -1,4 +1,5 @@
 "use client";
+import { CalendarDatePicker } from "@/components/ui/calendar-date-picker";
 import {useRef,useState} from "react";
 import {useRouter} from "next/navigation";
 
@@ -27,7 +28,7 @@ export function FollowUpForm({leadId,assignee,telecallers=[]}:{leadId:string;ass
   <input type="hidden" name="leadId" value={leadId}/><h2>+ Add Follow-up</h2><p>Lead owner: <strong>{assignee}</strong></p>
   <label>Follow-up type<select name="type" value={type} onChange={e=>{setType(e.target.value);if(e.target.value!=="CALL")setAssignment("SELF");}} required><option value="VISIT">Visit</option><option value="CALL">Call</option></select></label>
   {type==="CALL"&&<fieldset className="follow-up-assignment"><legend>Assign call to</legend><label><input type="radio" name="assignment" value="SELF" checked={assignment==="SELF"} onChange={()=>setAssignment("SELF")}/> Myself / lead owner</label><label><input type="radio" name="assignment" value="TELECALLER" checked={assignment==="TELECALLER"} onChange={()=>setAssignment("TELECALLER")} disabled={!telecallers.length}/> Telecaller</label>{assignment==="TELECALLER"&&<select aria-label="Telecaller" value={telecallerId} onChange={e=>setTelecallerId(e.target.value)} required><option value="">Choose Telecaller</option>{telecallers.map(t=><option key={t.id} value={t.id}>{t.name}</option>)}</select>}{!telecallers.length&&<small>No active paid Telecaller is available.</small>}</fieldset>}
-  <label>Due date<input type="date" name="dueDate" required/></label>
+  <label>Due date<CalendarDatePicker name="dueDate" required /></label>
   <label>Notes (optional)<textarea name="notes" maxLength={1900}/></label>
   <button disabled={pending}>{pending?"Adding…":"Add Follow-up"}</button>
   {error&&<p className="form-error" role="alert">{error}</p>}{success&&<p className="form-success" role="status">{success}</p>}

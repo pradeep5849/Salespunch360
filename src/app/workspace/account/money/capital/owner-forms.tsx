@@ -1,4 +1,5 @@
 "use client";
+import { CalendarDatePicker } from "@/components/ui/calendar-date-picker";
 import {Money} from "@/components/account/account-ui";
 import Link from "next/link";
 import { useRef, useState, useTransition } from "react";
@@ -405,13 +406,7 @@ export function OwnerForms({
           </label>
           <label>
             Date
-            <input
-              disabled={pending}
-              name="transactionDate"
-              type="date"
-              defaultValue={new Date().toISOString().slice(0, 10)}
-              required
-            />
+            <CalendarDatePicker disabled={pending} name="transactionDate" defaultValue={new Date().toISOString().slice(0, 10)} required />
           </label>
           <label>
             Reference

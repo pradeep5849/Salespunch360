@@ -1,4 +1,5 @@
 "use client";
+import { CalendarDatePicker } from "@/components/ui/calendar-date-picker";
 
 import { useState } from "react";
 import Link from "next/link";
@@ -188,12 +189,7 @@ export function ChallanReturnPanel({
           </label>{" "}
           <label>
             Return Date{" "}
-            <input
-              type="date"
-              value={returnDate}
-              onChange={(e) => setReturnDate(e.target.value)}
-              required
-            />
+            <CalendarDatePicker value={returnDate} onChange={(__dateVal) => setReturnDate(__dateVal)} required />
           </label>{" "}
           <label>
             Reason{" "}

@@ -58,6 +58,6 @@ describe("definition-driven party inputs", () => {
           value="2026-10-09"
         />,
       ),
-    ).toContain('type="date"');
+    ).toMatch(/type="hidden"[^>]*name="custom_extra" value="2026-10-09"/);
   });
 });

@@ -1,4 +1,5 @@
 "use client";
+import { CalendarDatePicker } from "@/components/ui/calendar-date-picker";
 import { useState } from "react";
 import type { OwnerAssetFundingOptions } from "@/lib/account/owner-asset-funding";
 import {
@@ -121,12 +122,7 @@ export function OwnerAssetFundingForm({
             </label>
             <label>
               Allocation date
-              <input
-                required
-                name="allocationDate"
-                type="date"
-                defaultValue={today}
-              />
+              <CalendarDatePicker required name="allocationDate" defaultValue={today} />
             </label>
             <label>
               <input required type="checkbox" name="confirmCompanyRemainder" />

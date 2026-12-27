@@ -69,8 +69,8 @@ class LeadsViewModel(app:Application):AndroidViewModel(app){
   if(_state.value.busy)return
   _state.value=_state.value.copy(busy=true,message=null)
   viewModelScope.launch{
-   try{action()}catch(e:CancellationException){_state.value=_state.value.copy(busy=false);throw e}catch(e:Exception){_state.value=_state.value.copy(busy=false,message=if(e is ApiException&&e.code=="STALE")"This lead changed elsewhere. Your draft is kept here. Reload the latest version and review your changes." else apiMessage(e,"Could not confirm this change. Refresh before trying again."));return@launch}
-   _state.value=_state.value.copy(busy=false,message=success);onSaved()
+   try{action()}catch(e:CancellationException){_state.value=_state.value.copy(busy=false);throw e}catch(e:Exception){val err=if(e is ApiException&&e.code=="STALE")"This lead changed elsewhere. Your draft is kept here. Reload the latest version and review your changes." else apiMessage(e,"Could not confirm this change. Refresh before trying again.");_state.value=_state.value.copy(busy=false,message=err);com.salespunch360.mobile.ui.AppFeedback.showError(err);return@launch}
+   _state.value=_state.value.copy(busy=false,message=success);com.salespunch360.mobile.ui.AppFeedback.showSuccess(success);onSaved()
    refresh(savedNotice=success);requestedDetail?.let{open(it)}
    delay(2500);if(_state.value.message==success)_state.value=_state.value.copy(message=null)
   }

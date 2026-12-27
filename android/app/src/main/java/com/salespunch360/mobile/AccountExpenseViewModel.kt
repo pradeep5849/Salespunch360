@@ -1,4 +1,5 @@
 package com.salespunch360.mobile
+import com.salespunch360.mobile.ui.mirrorActionFeedback
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
@@ -14,7 +15,7 @@ class AccountExpenseViewModel @JvmOverloads constructor(
  app: Application,
  private val api: ApiClient = ApiClient(SecureSession(app)),
 ) : AndroidViewModel(app) {
- private val _state=MutableStateFlow(ExpenseState());val state:StateFlow<ExpenseState> = _state
+ private val _state=MutableStateFlow(ExpenseState());val state:StateFlow<ExpenseState> = _state;init{mirrorActionFeedback(_state,message={it.message},error={it.error})}
  private var loadJob:Job?=null;private var detailJob:Job?=null
  private var contextQuery=""
  init{refresh()}

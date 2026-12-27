@@ -1,3 +1,5 @@
+import { ConfirmedActionForm } from "@/components/ui/confirmed-action-form";
+import { SaveSubmitButton } from "@/components/account/save-feedback";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { requireTenantUser } from "@/lib/auth/authorization";
@@ -55,9 +57,9 @@ export default async function OnboardingPage() {
           Once verified, check your status to continue to company setup.
         </p>
         <div style={{ display: "flex", flexWrap: "wrap", gap: 12, alignItems: "center" }}>
-          <form action={resendVerificationEmailAction}>
-            <button type="submit">Resend Verification Email</button>
-          </form>
+          <ConfirmedActionForm action={resendVerificationEmailAction} successMessage="Verification email sent">
+            <SaveSubmitButton pendingLabel="Working…">Resend Verification Email</SaveSubmitButton>
+          </ConfirmedActionForm>
           <Link href="/workspace/onboarding">Check Verification Status</Link>
         </div>
       </section>

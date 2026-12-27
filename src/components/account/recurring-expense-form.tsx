@@ -1,5 +1,6 @@
 "use client";
 import { useId, useState, type ReactNode } from "react";
+import { CalendarDatePicker } from "@/components/ui/calendar-date-picker";
 import {
   ActionFeedbackForm,
   AccountFieldError,
@@ -117,7 +118,7 @@ export function RecurringExpenseForm({
           )}
         </ScheduleField>
         <ScheduleField name="nextDueDate" label="First due date">
-          {(field) => <input {...field} type="date" required />}
+          {(field) => <CalendarDatePicker {...field} required />}
         </ScheduleField>
         <ScheduleField name="amount" label="Amount">
           {(field) => (

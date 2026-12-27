@@ -1,4 +1,5 @@
 package com.salespunch360.mobile
+import com.salespunch360.mobile.ui.mirrorActionFeedback
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
@@ -10,7 +11,7 @@ import kotlinx.serialization.json.*
 
 data class ChequeState(val loading:Boolean=false,val saving:Boolean=false,val canClose:Boolean=false,val canCorrect:Boolean=false,val optionsLoading:Boolean=false,val partiesLoading:Boolean=false,val entryOptions:JsonObject=JsonObject(emptyMap()),val parties:List<JsonObject> = emptyList(),val partiesMore:Boolean=false,val q:String="",val tab:String="OPEN",val order:String="desc",val rows:List<JsonObject> = emptyList(),val total:Int=0,val nextOffset:Int?=null,val error:String?=null,val message:String?=null)
 class ChequeViewModel(app:Application):AndroidViewModel(app) {
- private val api=ApiClient(SecureSession(app));private val _state=MutableStateFlow(ChequeState());val state:StateFlow<ChequeState> = _state
+ private val api=ApiClient(SecureSession(app));private val _state=MutableStateFlow(ChequeState());val state:StateFlow<ChequeState> = _state;init{mirrorActionFeedback(_state,message={it.message},error={it.error})}
  private var contextQuery="";private var loadJob:Job?=null;private var generation=0
  fun context(query:String){contextQuery=query;clearEntryOptions();clearParties();load()}
  fun search(value:String){if(value.length>160)return;_state.value=_state.value.copy(q=value);load(debounce=true)}

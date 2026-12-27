@@ -2,6 +2,7 @@
 import { useDisplayPreferences } from "@/components/account/display-preferences";
 import { formatMoney } from "@/lib/account/display-preferences";
 import { AddExpenseItem } from "@/components/account/add-expense-item";
+import { CalendarDatePicker } from "@/components/ui/calendar-date-picker";
 import { useEffect, useRef, useState } from "react";
 import { useFormStatus } from "react-dom";
 import Link from "next/link";
@@ -255,9 +256,9 @@ export function ExpenseEditor({
           </div>
           <label>
             Transaction date
-            <input
-              type="date"
+            <CalendarDatePicker
               name="transactionDate"
+              aria-label="Transaction date"
               readOnly={!!x?.occurrenceKey}
               required
               defaultValue={

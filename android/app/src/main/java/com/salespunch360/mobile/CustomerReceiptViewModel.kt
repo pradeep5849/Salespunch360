@@ -1,4 +1,5 @@
 package com.salespunch360.mobile
+import com.salespunch360.mobile.ui.mirrorActionFeedback
 
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
@@ -68,7 +69,7 @@ class CustomerReceiptViewModel(app: Application) : AndroidViewModel(app) {
     private var initialRouteKey: Triple<String?, String?, String?>? = null
     private val api = ApiClient(SecureSession(app))
     private val _state = MutableStateFlow(ReceiptState())
-    val state: StateFlow<ReceiptState> = _state
+    val state: StateFlow<ReceiptState> = _state;init{mirrorActionFeedback(_state,message={it.message},error={it.error})}
 
     init {
         refresh()

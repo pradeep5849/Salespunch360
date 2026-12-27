@@ -1,3 +1,4 @@
+import { CalendarDatePicker } from "@/components/ui/calendar-date-picker";
 import Link from "next/link";
 import {ZodError} from "zod";
 import { AccountCard, AccountEmptyState, AccountPageHeader } from "@/components/account/account-shell";
@@ -12,7 +13,7 @@ export default async function Page({searchParams}:{searchParams:Promise<Record<s
  const {rows,nextCursor}=page;
  const next=new URLSearchParams({...filters,...(nextCursor?{cursor:nextCursor}:{})} as Record<string,string>);
  return <><AccountPageHeader title="Audit history" subtitle="Company-wide, append-only Account activity for all-branch Account Admins. Dates use the India business calendar."/>
- <form method="get"><label>From<input type="date" name="from" defaultValue={query.from}/></label><label>Through<input type="date" name="to" defaultValue={query.to}/></label><label>Event type<input name="eventType" defaultValue={query.eventType} placeholder="For example FINANCIAL_YEAR_CLOSED"/></label><label>Entity type<input name="entityType" defaultValue={query.entityType}/></label><label>Actor ID<input name="actorId" defaultValue={query.actorId}/></label><button>Filter history</button><Link href="/workspace/account/utilities/audit">Clear filters</Link></form>
+ <form method="get"><label>From<CalendarDatePicker name="from" defaultValue={query.from} /></label><label>Through<CalendarDatePicker name="to" defaultValue={query.to} /></label><label>Event type<input name="eventType" defaultValue={query.eventType} placeholder="For example FINANCIAL_YEAR_CLOSED"/></label><label>Entity type<input name="entityType" defaultValue={query.entityType}/></label><label>Actor ID<input name="actorId" defaultValue={query.actorId}/></label><button>Filter history</button><Link href="/workspace/account/utilities/audit">Clear filters</Link></form>
  <AccountCard>{rows.length?<ol>{rows.map(row=><li key={row.id}><strong>{row.eventType.replaceAll("_"," ")}</strong><p>{row.actor.name} · {formatIndiaDate(row.createdAt)} · {row.entityType} {row.entityId}</p><details><summary>Redacted event details</summary><pre style={{whiteSpace:"pre-wrap",overflowWrap:"anywhere"}}>{JSON.stringify(row.metadata,null,2)}</pre></details></li>)}</ol>:<AccountEmptyState title="No matching audit events" detail="Change the filters to see other recorded activity."/>}</AccountCard>
  {nextCursor&&<Link href={`/workspace/account/utilities/audit?${next}`}>Older events</Link>}</>;
 }

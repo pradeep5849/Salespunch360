@@ -1,4 +1,5 @@
 package com.salespunch360.mobile
+import com.salespunch360.mobile.ui.mirrorActionFeedback
 
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
@@ -36,7 +37,7 @@ class FieldViewModel(app:Application):AndroidViewModel(app){
     private val api=ApiClient(session)
     private val lookup=FieldLookupClient(session)
     private val _state=MutableStateFlow(FieldState())
-    val state:StateFlow<FieldState> = _state
+    val state:StateFlow<FieldState> = _state;init{mirrorActionFeedback(_state,message={it.message})}
     private var customerLookupJob:Job?=null
     private var followUpLookupJob:Job?=null
 

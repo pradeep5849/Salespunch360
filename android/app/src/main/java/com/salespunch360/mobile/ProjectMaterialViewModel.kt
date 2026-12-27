@@ -1,4 +1,5 @@
 package com.salespunch360.mobile
+import com.salespunch360.mobile.ui.mirrorActionFeedback
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
@@ -50,7 +51,7 @@ internal fun projectMaterialValidation(s:ProjectMaterialState):String?{
  return null
 }
 class ProjectMaterialViewModel(app:Application):AndroidViewModel(app){
- private val api=ApiClient(SecureSession(app));private val _state=MutableStateFlow(ProjectMaterialState());val state:StateFlow<ProjectMaterialState> = _state
+ private val api=ApiClient(SecureSession(app));private val _state=MutableStateFlow(ProjectMaterialState());val state:StateFlow<ProjectMaterialState> = _state;init{mirrorActionFeedback(_state,message={it.message},error={it.error})}
  private var generation=0
  private var initialRouteApplied=false
  fun initialRoute(projectId:String?){if(initialRouteApplied)return;initialRouteApplied=true;if(!projectId.isNullOrBlank()){_state.value=_state.value.copy(projectId=projectId);refresh(1,1)}}

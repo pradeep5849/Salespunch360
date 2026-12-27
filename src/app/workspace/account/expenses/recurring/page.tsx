@@ -1,3 +1,4 @@
+import { CalendarDatePicker } from "@/components/ui/calendar-date-picker";
 import { Money } from "@/components/account/account-ui";
 import { AccountDate } from "@/components/account/display-preferences";
 import Link from "next/link";
@@ -100,14 +101,9 @@ export default async function Page() {
                     </label>
                     <label>
                       Next due date
-                      <input
-                        name="nextDueDate"
-                        type="date"
-                        defaultValue={template.nextDueDate
+                      <CalendarDatePicker name="nextDueDate" defaultValue={template.nextDueDate
                           .toISOString()
-                          .slice(0, 10)}
-                        required
-                      />
+                          .slice(0, 10)} required />
                     </label>
                     <label>
                       Future bill amount

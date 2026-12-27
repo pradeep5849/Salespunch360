@@ -1,4 +1,5 @@
 package com.salespunch360.mobile
+import com.salespunch360.mobile.ui.mirrorActionFeedback
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
@@ -34,7 +35,7 @@ class AccountAddItemViewModel @JvmOverloads constructor(
     private val api:ApiClient=ApiClient(SecureSession(app)),
 ):AndroidViewModel(app){
     private val _state=MutableStateFlow(AddItemState())
-    val state=_state.asStateFlow()
+    val state=_state.asStateFlow();init{mirrorActionFeedback(_state,error={it.error},saving={it.saving},defaultSuccess="Saved successfully.")}
 
     private var pendingPhoto:Triple<String,String,Pair<String,ByteArray>>?=null
     fun retryPhoto(done:()->Unit,replacement:Pair<String,ByteArray>?=null)=viewModelScope.launch{

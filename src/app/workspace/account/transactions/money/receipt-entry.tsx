@@ -1,4 +1,5 @@
 "use client";
+import { CalendarDatePicker } from "@/components/ui/calendar-date-picker";
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import type { LegacyMoneyForm } from "./money-form";
@@ -348,12 +349,7 @@ export function ReceiptEntry(p: Props) {
             </div>
             <label>
               Date
-              <input
-                type="date"
-                required
-                value={date}
-                onChange={(e) => setDate(e.target.value)}
-              />
+              <CalendarDatePicker required value={date} onChange={(__dateVal) => setDate(__dateVal)} />
             </label>
           </div>
           {p.branches.length > 1 && (
@@ -557,12 +553,7 @@ export function ReceiptEntry(p: Props) {
               </label>
               <label>
                 Cheque date
-                <input
-                  type="date"
-                  required
-                  value={chequeDate}
-                  onChange={(event) => setChequeDate(event.target.value)}
-                />
+                <CalendarDatePicker required value={chequeDate} onChange={(__dateVal) => setChequeDate(__dateVal)} />
               </label>
               <p>The payment stays pending until the cheque is cleared.</p>
             </>

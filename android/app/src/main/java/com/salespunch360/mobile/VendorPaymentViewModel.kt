@@ -1,4 +1,5 @@
 package com.salespunch360.mobile
+import com.salespunch360.mobile.ui.mirrorActionFeedback
 
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
@@ -73,7 +74,7 @@ class VendorPaymentViewModel(app: Application) : AndroidViewModel(app) {
     private var initialRouteKey:String?=null
     private val api = ApiClient(SecureSession(app))
     private val _state = MutableStateFlow(VendorPaymentState())
-    val state: StateFlow<VendorPaymentState> = _state
+    val state: StateFlow<VendorPaymentState> = _state;init{mirrorActionFeedback(_state,message={it.message},error={it.error})}
 
     init {
         refresh()

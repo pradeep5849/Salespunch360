@@ -397,7 +397,7 @@ private fun DirectSaleInvoiceEditor(
                                 modifier=Modifier.weight(1f),
                                 trailingIcon={IconButton(onClick={partyHelp="OPENING"}){Text("ⓘ")}}
                             )
-                            OutlinedTextField(openingDate,{openingDate=it},label={Text("As of Date")},modifier=Modifier.weight(1f))
+                            com.salespunch360.mobile.ui.DateField("As of Date",openingDate,{openingDate=it},modifier=Modifier.weight(1f))
                         }
                     }
                     item{

@@ -2,8 +2,9 @@
 import {useId,useState} from "react";
 import {saveLoanTopUpAction,saveLoanLifecycleAction} from "@/app/actions/money";
 import {ActionFeedbackForm,AccountFieldError,useAccountFieldError} from "./action-feedback-form";
+import { CalendarDatePicker } from "@/components/ui/calendar-date-picker";
 import {SavePendingFields,SaveSubmitButton} from "./save-feedback";
-function Field({name,label,type="text"}:{name:string;label:string;type?:string}){const error=useAccountFieldError(name),errorId=useId();return <label>{label}<input aria-label={label} name={name} type={type} required aria-invalid={!!error} aria-describedby={error?errorId:undefined}/><AccountFieldError name={name} id={errorId}/></label>;}
+function Field({name,label,type="text"}:{name:string;label:string;type?:string}){const error=useAccountFieldError(name),errorId=useId();return <label>{label}{type==="date"?<CalendarDatePicker aria-label={label} name={name} required aria-invalid={!!error} aria-describedby={error?errorId:undefined}/>:<input aria-label={label} name={name} type={type} required aria-invalid={!!error} aria-describedby={error?errorId:undefined}/>}<AccountFieldError name={name} id={errorId}/></label>;}
 function SelectField({name,label,children}:{name:string;label:string;children:React.ReactNode}){const error=useAccountFieldError(name),errorId=useId();return <label>{label}<select aria-label={label} name={name} required defaultValue="" aria-invalid={!!error} aria-describedby={error?errorId:undefined}>{children}</select><AccountFieldError name={name} id={errorId}/></label>;}
 export function LoanLifecycleForms({loan,accounts,topUpKey,lifecycleKey}:{loan:{id:string;version:number;status:string;archived:boolean;received:boolean};accounts:{id:string;name:string}[];topUpKey:string;lifecycleKey:string}){
  const [receiptKey,setReceiptKey]=useState(topUpKey),[changeKey,setChangeKey]=useState(lifecycleKey);

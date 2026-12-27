@@ -50,3 +50,10 @@ Repository: `pradeep5849/Salespunch360` · Production: `https://www.salespunch36
 - **New npm / Gradle Dependencies Introduced:** **0** (all 11 corrections C01–C11 were implemented using existing framework primitives, Material 3 Compose components, Prisma, Zod, and native browser/Android APIs).
 - **Security Posture:** Zero new advisories introduced; all 15 remediated Hostinger advisories from PR #437 (`7530d5b`) remain patched (`nodemailer@11.3.0`, `re2js@2.13.1`, `glob@15.0.15`, `minimatch@11.0.27`, `flatted@3.6.1`).
 - **Auth & Tenant Security Controls Added (PR #438):** C01 `PRIMARY_EMAIL_LOCKED` server-side enforcement; C02 SHA-256 `(userId, newEmail, code)` bound verification token with rate limiting, advisory lock, replay prevention, and Serializable atomic update; C08 no password logging/analytics exposure.
+
+## Nodemailer 11.3.1 Follow-Up Security Patch (2026-12-27 — PR #441)
+
+| Advisory ID | Package | Severity | Previous Version | Patched Version | Dependency Type | Exposure | Remediation Method | Verification Evidence | PR / Commit | Remaining Risks |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `GHSA-7pv9-32cg-2c45` | `nodemailer` | High | `11.3.0` | `11.3.1` | Direct | Production | Upgraded `dependencies.nodemailer` to exact `11.3.1` (`npm install nodemailer@11.3.1 --save-exact`) | `npm ls nodemailer` = `11.3.1`; `npm audit` = 0 (all & prod); 31/31 email regression tests passed (`mailer.integration.test.ts`, `change-email.test.ts`, `email-verification.test.ts`, `actions/email-verification.test.ts`) | PR #441 | Hostinger dashboard re-scan refresh pending |
+| `GHSA-hx48-g5f7-gf47` | `nodemailer` | Moderate | `11.3.0` | `11.3.1` | Direct | Production | Upgraded `dependencies.nodemailer` to exact `11.3.1` (`npm install nodemailer@11.3.1 --save-exact`) | Same as above | PR #441 | Hostinger dashboard re-scan refresh pending |
