@@ -35,4 +35,22 @@ class LocationSyncEngineTest{
   try{engine.drain();fail()}catch(_:IOException){}
   assertEquals(1,queue.size)
  }
+ @Test fun retryAfter503ReplaysSameIdsAndAcknowledgesEachOnce()=runTest{
+  val queue=points(3)
+  val attempts=mutableListOf<List<String>>()
+  val acknowledged=mutableListOf<String>()
+  val engine=LocationSyncEngine({queue.toList()},{batch->
+   attempts.add(batch.map{it.id})
+   if(attempts.size==1)throw ApiException(503,null)
+   LocationBatchResponse(batch.map{LocationPointResult(it.id,true)},"ack")
+  },{p,_->acknowledged.add(p.id);queue.remove(p)},{_,_->fail()},{true})
+  val ids=queue.map{it.id}
+  try{engine.drain();fail()}catch(error:ApiException){assertEquals(503,error.status)}
+  assertEquals(ids,queue.map{it.id})
+  assertTrue(acknowledged.isEmpty())
+  assertTrue(engine.drain())
+  assertEquals(listOf(ids,ids),attempts)
+  assertEquals(ids,acknowledged)
+  assertTrue(queue.isEmpty())
+ }
 }
