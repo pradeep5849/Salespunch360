@@ -21,3 +21,17 @@ it('persists an explicit authorized branch and checks open attendance across the
 it('requires a branch for multi-branch starts and rejects foreign choices before writing',async()=>{await expect(mobileAttendanceAction(multi,'START',fresh())).rejects.toThrow('BRANCH_REQUIRED');await expect(mobileAttendanceAction(multi,'START',fresh(),'33333333-3333-4333-8333-333333333333')).rejects.toThrow('BRANCH_FORBIDDEN');expect(mocks.createAttendance).not.toHaveBeenCalled()});
 it('does not start a second attendance in another authorized branch',async()=>{mocks.findAttendance.mockResolvedValue({id:'open',branchId:branchA,startedAt:new Date()});await expect(mobileAttendanceAction(multi,'START',fresh(),branchB)).rejects.toThrow('ALREADY_OPEN');expect(mocks.createAttendance).not.toHaveBeenCalled()});
 it('end lookup remains bound to the selected persisted branch',async()=>{await expect(mobileAttendanceAction(multi,'END',undefined,branchB)).rejects.toThrow('NO_OPEN_ATTENDANCE');expect(mocks.findAttendance.mock.calls[0][0].where).toEqual({companyId:user.companyId,branchId:branchB,userId:user.id,endedAt:null})});
+
+it("keeps geofence checks for office checkout with Android nullable fields",async()=>{
+  mocks.company.mockResolvedValue({attendanceEnabled:true,gpsTrackingEnabled:false,attendanceGeofenceEnabled:true,
+    attendanceReferenceLatitude:0,attendanceReferenceLongitude:0,attendanceGeofenceRadiusMeters:50});
+  const employee={...user,designation:"Telecaller"};
+  const checkout=(location:unknown)=>{
+    const parsed=mobileAttendanceSchema.parse({action:"END",location,branchId:null});
+    return mobileAttendanceAction(employee,parsed.action,parsed.location,parsed.branchId);
+  };
+  const fix={...fresh(),capturedAt:new Date().toISOString(),clientPointId:null};
+  await expect(checkout(null)).rejects.toThrow("GEOFENCE_REQUIRED");
+  await expect(checkout({...fix,accuracyMeters:null})).rejects.toThrow("INSUFFICIENT_ACCURACY");
+  await expect(checkout({...fix,latitude:1})).rejects.toThrow("OUTSIDE_RADIUS");
+});

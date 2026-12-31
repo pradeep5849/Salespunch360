@@ -21,3 +21,14 @@ it.skipIf(!address)("morning stop saves 10km; evening stop updates the same row 
 it.skipIf(!address)("repeated recalculation and report reads do not double count or mutate the snapshot",async()=>{await client.$transaction(tx=>refreshStoppedTravelDay(tx,company,branch,employee,"2026-11-21"));const before=await client.dailyTravelApproval.findFirstOrThrow({where:{companyId:company}});const r=await expenseReport({start:"2026-11-21",end:"2026-11-21"},actor);expect(r.rows).toHaveLength(1);expect(r.rows[0].distanceMeters).toBe(before.distanceMeters);const after=await client.dailyTravelApproval.findFirstOrThrow({where:{companyId:company}});expect(after.updatedAt).toEqual(before.updatedAt);expect(after.amount.equals(new Prisma.Decimal(100))).toBe(true)});
 it.skipIf(!address)("late GPS after stop refreshes the day and duplicate upload does not write twice",async()=>{await client.company.update({where:{id:company},data:{gpsTrackingEnabled:true}});const point={clientPointId:randomUUID(),latitude:0,longitude:10000/6371000*180/Math.PI,accuracyMeters:5,capturedAt:new Date("2026-11-21T10:01Z")};expect(await mobileUploadPoint(actor,point)).toEqual({acknowledged:true,duplicate:false});const before=await client.dailyTravelApproval.findFirstOrThrow({where:{companyId:company}});expect(before.distanceMeters).toBe(20000);expect(await mobileUploadPoint(actor,point)).toEqual({acknowledged:true,duplicate:true});expect((await client.dailyTravelApproval.findFirstOrThrow({where:{companyId:company}})).updatedAt).toEqual(before.updatedAt)});
 it.skipIf(!address)("saved daily expense survives absent GPS and disabled travel eligibility",async()=>{await client.locationPoint.deleteMany({where:{companyId:company}});await client.user.update({where:{id:employee},data:{travelAllowanceEnabled:false}});const r=await expenseReport({start:"2026-11-21",end:"2026-11-21"},actor);expect(r.rows).toHaveLength(1);expect(r.rows[0].distanceMeters).toBe(20000);expect(r.rows[0].amount.toString()).toBe("100")});
+
+it.skipIf(!address)("serializes competing checkout requests for an existing attendance", async () => {
+  const session = await client.attendance.create({data:{
+    companyId:company, branchId:branch, userId:employee, startedAt:new Date("2026-11-21T10:01Z"),
+  }});
+  const results = await Promise.allSettled([1,2].map(() => mobileAttendanceAction(actor,"END",undefined,branch)));
+  expect(results.filter(r=>r.status==="fulfilled")).toHaveLength(1);
+  expect(results.find(r=>r.status==="rejected")?.reason.message).toBe("NO_OPEN_ATTENDANCE");
+  const stored = await client.attendance.findUniqueOrThrow({where:{id:session.id}});
+  expect(stored.endedAt).toEqual(new Date());
+});
