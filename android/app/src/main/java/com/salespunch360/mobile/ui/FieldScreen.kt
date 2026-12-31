@@ -1,5 +1,7 @@
 package com.salespunch360.mobile.ui
 
+import com.salespunch360.mobile.ui.components.CameraPermissionButton
+import com.salespunch360.mobile.ui.components.rememberCameraPermission
 import android.Manifest
 import android.content.pm.PackageManager
 import android.graphics.Bitmap
@@ -98,7 +100,7 @@ fun FieldScreen(
  val androidContext=LocalContext.current
  val scope=rememberCoroutineScope()
  val camera=rememberLauncherForActivityResult(ActivityResultContracts.TakePicturePreview()){bitmap->photo=bitmap?.let(::compressedBitmap)}
- val cameraPermission=rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()){if(it)camera.launch(null)else vm.locationError("Camera permission is required. Check-in photos must be taken with the camera.")}
+ val cameraPermission=rememberCameraPermission { camera.launch(null) }
  val permission=rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()){if(it[Manifest.permission.ACCESS_FINE_LOCATION]==true)permissionAction?.invoke()else{locationState="unavailable";vm.locationError("Precise location is required.")}}
 
  fun resetForm(nextType:String=type){type=nextType;subjectId=null;linkedLeadId=null;followUpTaskId=null;name="";phone="";notes="";photo=null}
@@ -204,9 +206,8 @@ fun FieldScreen(
       }.padding(18.dp),
       contentAlignment=Alignment.Center
      ){
-      Button({if(ContextCompat.checkSelfPermission(androidContext,Manifest.permission.CAMERA)==PackageManager.PERMISSION_GRANTED)camera.launch(null)else cameraPermission.launch(Manifest.permission.CAMERA)}){
-       Text(if(photo==null)"Take Photo" else "Retake Photo")
-      }
+      CameraPermissionButton(cameraPermission, if(photo==null)"Take Photo" else "Retake Photo",
+       "Allow camera access to take a live check-in photo.")
      }
      photo?.let{bytes->
       val preview=remember(bytes){decodeSampledBitmap(bytes,960,960)}
