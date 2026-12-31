@@ -35,6 +35,6 @@ For the same active session, WorkManager retries 503 with exponential backoff. T
 
 ## 2026-12-31 · Mobile checkout candidate
 
-Baseline main 6e01015 matched Hostinger deployment 01a2c585-8b29-7fd2-b0a2-72bafe441978. Health returned 200 and database reachable. Compatibility branch fix/mobile-attendance-null-fields passed 61 targeted tests including disposable PostgreSQL checkout and late GPS replay. The separate company error-contract case fails on baseline too. CI and deployment pending. Roll back by reverting the adapter change. No migration.
+Baseline main 6e01015 matched Hostinger deployment 01a2c585-8b29-7fd2-b0a2-72bafe441978. Health returned 200 and database reachable. PR #444 (fix/mobile-attendance-null-fields) passed 61 targeted tests including disposable PostgreSQL checkout and late GPS replay. The separate company error-contract case fails on baseline too. Track CI and deployment against PR #444 and its merged SHA. Roll back by reverting the adapter change. No migration.
 
 Runtime history available from Dec 30 06:00 UTC does not cover the Dec 29 incident. No edge request ID or status history available to establish failed request count or cause.

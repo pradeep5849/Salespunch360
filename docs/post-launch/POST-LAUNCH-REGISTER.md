@@ -75,3 +75,7 @@ Implemented across Web and Android for all three editions (`SalesPunch360`, `Sal
 Two open sessions were older than 24 hours. One matched 10:30 IST and 555 points. The other had GPS disabled and no points. Neither was edited. Only one failure was reported. No repeated non-null client point IDs were found within either session.
 
 The Play client emits a null batch-only ID inside an attendance fix. Main rejected that key before the transaction. Backend compatibility tested locally. Production rollout and employee confirmation remain pending.
+
+### Open · December 29 GPS batch HTTP 503
+
+Investigation deferred by owner. If the failure recurs, retain the edge request ID, timestamp with time zone and upstream status for correlation. Cause and failed upload count remain unknown. PR #444 leaves GPS behavior unchanged.
