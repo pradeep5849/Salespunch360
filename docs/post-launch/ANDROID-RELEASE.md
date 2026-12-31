@@ -60,3 +60,7 @@
   - Bumped `android/app/build.gradle.kts` to `versionName = "0.9.62"`, `versionCode = 12` (preserving `com.salespunch360.mobile`, permanent signing certificate, Firebase config, and upgrade compatibility).
   - **Physical-Device Testing Waiver:** Waived for `0.9.62` (`versionCode 12`) by repository owner; post-release testing will continue via the Google Play Store update.
   - Artifacts: Signed APK, signed AAB, certificate verification txt, and `SalesPunch360-play-release.sha256` (90-day retention).
+
+## 2026-12-31 · Compatibility check
+
+0.9.62 (12) unchanged. Isolated Kotlin serialization reproduced the null location metadata. Six JVM sync engine tests passed including HTTP 503 replay. No Android binary generated. Confirm installed version, tracking stop, Room queue drainage and refreshed attendance on a Play device after backend rollout.

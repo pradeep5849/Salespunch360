@@ -86,3 +86,7 @@ PR **#415** (`8bf6479`, 6/6 CI passed, **approved & merged**):
   - **C09:** Global Save & Action Feedback: `ActionFeedbackProvider` + `ConfirmedActionForm` + `SaveSubmitButton` on Web (including 10 server-action files in PR #441) and `AppFeedback` + `mirrorActionFeedback` across 26+ mutation ViewModels on Android.
   - **C10–C11:** Locked Operational Settings (`Edit / Save / Cancel`), GPS-only Office Location capture, independent Customer Check-in Geofence, and Dashboard Live Tracking GPS sync & empty states aligned on Web and Android.
 - **Physical-Device Verification Status:** Pending next approved testing APK (current APK remains `0.9.61` / `versionCode 11`).
+
+## 2026-12-31 · End Attendance
+
+Web submits a measurement without batch metadata. Play 0.9.62 encodes clientPointId as null. The mobile adapter accepts only null or absent metadata, then passes validated measurements to existing policy. Local tests cover geofence rejection, branch scope, competing checkout, bootstrap and travel. Cross-device status, dashboards and admin reports still require live verification.

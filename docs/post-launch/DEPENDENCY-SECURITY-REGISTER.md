@@ -63,3 +63,7 @@ Repository: `pradeep5849/Salespunch360` · Production: `https://www.salespunch36
 - Direct Nodemailer 11.3.1 → 11.4.1 for GHSA-vjpc-3v99-w874 and GHSA-66j7-cqp9-q65m (moderate).
 - Transitive glob 15.0.15 → 15.0.20 for GHSA-c239-qjhw-c3qg (low). Updated glob-specific minimatch overrides to 11.0.31 to satisfy the new dependency range.
 - Node 24 scratch checks: clean install with lifecycle scripts disabled, npm ls, 15 passing mailer and ExcelJS regression tests. Node 22 CI and post-deploy Hostinger rescan pending.
+
+## 2026-12-31 · PR #443 deployment verification
+
+Hostinger completed main 6e01015. Repository manifest, lock and deployed source lock confirm Nodemailer 11.4.1. Hostinger returned an empty Node vulnerability list. No additional upgrade applied. Production configuration tests enforce implicit TLS on port 465. Mail regression tests used local fixtures. Live delivery was not tested.

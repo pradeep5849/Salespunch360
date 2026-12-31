@@ -32,3 +32,9 @@
 Reported POST /api/v1/mobile/locations/batch returned 503 after 3.6 seconds at 13:57. Checked 08:27 UTC (13:57 IST) and 13:57 UTC. Next.js reported ready near both windows. No matching request or database failure appeared in the runtime log, and Hostinger returned no website error logs. Idle exits alone cannot identify the cause. Obtain the edge request ID, timestamp with zone and upstream status to correlate. On Dec 30 /api/health reported ready and database reachable. An unauthenticated empty batch returned 401.
 
 For the same active session, WorkManager retries 503 with exponential backoff. The engine retains pending IDs until acknowledgement or explicit terminal rejection. Server checks for duplicates under a user row lock before capture-age validation. Unseen samples older than 24 hours can expire. Six isolated JVM tests passed with data class fixtures, including replay after 503. Device, Room and authenticated production replay remain unverified. No Android runtime or version change.
+
+## 2026-12-31 · Mobile checkout candidate
+
+Baseline main 6e01015 matched Hostinger deployment 01a2c585-8b29-7fd2-b0a2-72bafe441978. Health returned 200 and database reachable. PR #444 (fix/mobile-attendance-null-fields) passed 61 targeted tests including disposable PostgreSQL checkout and late GPS replay. The separate company error-contract case fails on baseline too. Track CI and deployment against PR #444 and its merged SHA. Roll back by reverting the adapter change. No migration.
+
+Runtime history available from Dec 30 06:00 UTC does not cover the Dec 29 incident. No edge request ID or status history available to establish failed request count or cause.

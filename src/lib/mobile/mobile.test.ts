@@ -1,6 +1,7 @@
 import {beforeEach,describe,expect,it,vi} from 'vitest';
 const mocks=vi.hoisted(()=>({company:vi.fn(),branches:vi.fn(),attendance:vi.fn(),entitlement:vi.fn(),users:vi.fn(),userCount:vi.fn(),visits:vi.fn(),visitCount:vi.fn(),leadCount:vi.fn()}));
 vi.mock('@/lib/db',()=>({db:{branch:{findMany:mocks.branches},company:{findUnique:mocks.company},attendance:{findFirst:mocks.attendance},user:{findMany:mocks.users,count:mocks.userCount},customerVisit:{findMany:mocks.visits,count:mocks.visitCount},lead:{count:mocks.leadCount}}}));
+vi.mock("@/lib/auth/onboarding-gate",()=>({getCompanyOnboardingStatus:async()=>({unlocked:true,missing:[]})}));
 vi.mock('@/lib/billing/entitlement',()=>({effectiveEntitlement:mocks.entitlement}));
 import {isMobileSalesRole,mobileBootstrap,type MobilePrincipal} from './auth';
 import {mobileLoginSchema,mobilePasswordSchema,mobilePointSchema} from './validation';
