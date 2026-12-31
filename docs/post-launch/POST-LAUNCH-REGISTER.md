@@ -79,3 +79,11 @@ The Play client emits a null batch-only ID inside an attendance fix. Main reject
 ### Open · December 29 GPS batch HTTP 503
 
 Investigation deferred by owner. If the failure recurs, retain the edge request ID, timestamp with time zone and upstream status for correlation. Cause and failed upload count remain unknown. PR #444 leaves GPS behavior unchanged.
+
+## 2026-12-31 · Camera permission recovery — Android candidate
+
+Play 0.9.62 source declares CAMERA. Customer Check-in requested permission but routed denial to a dismiss-only message. The sales barcode scanner also lacked a recovery action.
+
+Both screens use the shared camera permission component. Take Photo requests access on first use. Allow Camera retries after a denial when Android permits a prompt. Open Settings takes the user to app permissions when further requests are blocked. Access is rechecked on return and resume. Check-in keeps live capture and the existing mandatory photo rules. No gallery picker was added.
+
+Six JVM permission tests passed locally. Device verification pending for first grant, retry, blocked access, return from settings with and without a grant, and barcode scanning. No release or version change.

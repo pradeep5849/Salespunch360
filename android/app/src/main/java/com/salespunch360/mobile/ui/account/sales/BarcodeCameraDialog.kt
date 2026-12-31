@@ -1,9 +1,8 @@
 package com.salespunch360.mobile.ui.account.sales
 
-import android.Manifest
-import android.content.pm.PackageManager
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
+import com.salespunch360.mobile.ui.components.CameraPermissionButton
+import com.salespunch360.mobile.ui.components.rememberCameraPermission
+import com.salespunch360.mobile.ui.components.CameraAccess
 import androidx.camera.core.CameraSelector
 import androidx.camera.core.ImageAnalysis
 import androidx.camera.core.Preview
@@ -29,11 +28,11 @@ fun BarcodeCameraDialog(onDetected:(String)->Unit,onClose:()->Unit){
  val context=LocalContext.current
  val lifecycle=LocalLifecycleOwner.current
  val detected by rememberUpdatedState(onDetected)
- var allowed by remember{mutableStateOf(ContextCompat.checkSelfPermission(context,Manifest.permission.CAMERA)==PackageManager.PERMISSION_GRANTED)}
+ val camera=rememberCameraPermission()
+ val allowed=camera.access==CameraAccess.GRANTED
  var message by remember{mutableStateOf<String?>(null)}
- val permission=rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()){granted->allowed=granted;if(!granted)message="Camera access was denied. Allow it in app settings or enter the barcode manually."}
  val view=remember{PreviewView(context)}
- LaunchedEffect(Unit){if(!allowed)permission.launch(Manifest.permission.CAMERA)}
+ LaunchedEffect(Unit){if(camera.access==CameraAccess.INITIAL)camera.request()}
  if(allowed)DisposableEffect(lifecycle,view){
   val stopped=AtomicBoolean(false)
   val found=AtomicBoolean(false)
@@ -57,7 +56,7 @@ fun BarcodeCameraDialog(onDetected:(String)->Unit,onClose:()->Unit){
  }
  Dialog(onDismissRequest=onClose){Surface(shape=MaterialTheme.shapes.large){Column(Modifier.padding(20.dp),verticalArrangement=Arrangement.spacedBy(12.dp)){
   Row{Text("Scan item barcode",style=MaterialTheme.typography.titleLarge,modifier=Modifier.weight(1f));TextButton(onClose){Text("Close")}}
-  if(message!=null)Text(message!!,color=MaterialTheme.colorScheme.error)else if(allowed){AndroidView(factory={view},modifier=Modifier.fillMaxWidth().height(320.dp));Text("Point the camera at the item barcode.")}else Text("Waiting for camera access…")
+  if(message!=null)Text(message!!,color=MaterialTheme.colorScheme.error)else if(allowed){AndroidView(factory={view},modifier=Modifier.fillMaxWidth().height(320.dp));Text("Point the camera at the item barcode.")}else CameraPermissionButton(camera,"Allow Camera","Allow camera access to scan an item barcode.")
   TextButton(onClose){Text("Use manual entry")}
  }}}
 }
