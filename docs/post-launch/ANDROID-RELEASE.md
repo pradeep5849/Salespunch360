@@ -63,4 +63,4 @@
 
 ## 2026-12-31 · Compatibility check
 
-0.9.62 (12) unchanged. Isolated Kotlin serialization reproduced the null location metadata. Six JVM sync engine tests passed including HTTP 503 replay. No Android binary generated. Confirm installed version, tracking stop, Room queue drainage and refreshed attendance on a Play device after backend rollout.
+0.9.62 (12) unchanged. Isolated Kotlin serialization reproduced the null location metadata. Six JVM sync engine tests passed including HTTP 503 replay. PR #444 used a temporary unsigned CI build only. The owner confirmed End Attendance worked on a physical device with the existing Play Store installation after the backend rollout. No app update was needed. This confirmation covers checkout only.

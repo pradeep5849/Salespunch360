@@ -70,11 +70,11 @@ Implemented across Web and Android for all three editions (`SalesPunch360`, `Sal
 - **Security Patch:** Upgraded `nodemailer` `11.3.0 → 11.3.1` (`--save-exact`) resolving `GHSA-7pv9-32cg-2c45` (High) and `GHSA-hx48-g5f7-gf47` (Moderate). `npm audit` = 0; 31/31 email regression tests passed.
 - **Release `0.9.62` (`versionCode 12`) & WIF Automation:** Configured keyless Google Play WIF release workflow (`android-play-store-release.yml` + `scripts/android-signing/google-play-publisher.py`). Physical testing for `0.9.62` waived by owner — ongoing testing will continue via the Google Play Store update.
 
-## 2026-12-31 · Android checkout investigation
+## 2026-12-31 · Android checkout · Closed
 
 Two open sessions were older than 24 hours. One matched 10:30 IST and 555 points. The other had GPS disabled and no points. Neither was edited. Only one failure was reported. No repeated non-null client point IDs were found within either session.
 
-The Play client emits a null batch-only ID inside an attendance fix. Main rejected that key before the transaction. Backend compatibility tested locally. Production rollout and employee confirmation remain pending.
+The Play client emits a null batch-only ID inside an attendance fix. Main rejected that key before the transaction. Hostinger deployed PR #444 (`31fc575`). The owner confirmed that End Attendance succeeded on a physical device using the existing Play Store app. Checkout is closed.
 
 ### Open · December 29 GPS batch HTTP 503
 

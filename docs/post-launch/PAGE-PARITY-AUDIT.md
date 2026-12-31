@@ -89,4 +89,4 @@ PR **#415** (`8bf6479`, 6/6 CI passed, **approved & merged**):
 
 ## 2026-12-31 · End Attendance
 
-Web submits a measurement without batch metadata. Play 0.9.62 encodes clientPointId as null. The mobile adapter accepts only null or absent metadata, then passes validated measurements to existing policy. Local tests cover geofence rejection, branch scope, competing checkout, bootstrap and travel. Cross-device status, dashboards and admin reports still require live verification.
+Web submits a measurement without batch metadata. Play 0.9.62 encodes clientPointId as null. The mobile adapter accepts only null or absent metadata, then passes validated measurements to existing policy. Local tests cover geofence rejection, branch scope, competing checkout, bootstrap and travel. The owner confirmed End Attendance on a physical device with the existing Play Store app after PR #444. Checkout is closed. Cross-device status, dashboards and admin reports were outside this confirmation.

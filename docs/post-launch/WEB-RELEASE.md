@@ -33,8 +33,8 @@ Reported POST /api/v1/mobile/locations/batch returned 503 after 3.6 seconds at 1
 
 For the same active session, WorkManager retries 503 with exponential backoff. The engine retains pending IDs until acknowledgement or explicit terminal rejection. Server checks for duplicates under a user row lock before capture-age validation. Unseen samples older than 24 hours can expire. Six isolated JVM tests passed with data class fixtures, including replay after 503. Device, Room and authenticated production replay remain unverified. No Android runtime or version change.
 
-## 2026-12-31 · Mobile checkout candidate
+## 2026-12-31 · Mobile checkout · Deployed and verified
 
-Baseline main 6e01015 matched Hostinger deployment 01a2c585-8b29-7fd2-b0a2-72bafe441978. Health returned 200 and database reachable. PR #444 (fix/mobile-attendance-null-fields) passed 61 targeted tests including disposable PostgreSQL checkout and late GPS replay. The separate company error-contract case fails on baseline too. Track CI and deployment against PR #444 and its merged SHA. Roll back by reverting the adapter change. No migration.
+Baseline main 6e01015 matched Hostinger deployment 01a2c585-8b29-7fd2-b0a2-72bafe441978. Health returned 200 and database reachable. PR #444 (fix/mobile-attendance-null-fields) passed 61 targeted tests including disposable PostgreSQL checkout and late GPS replay. The separate company error-contract case fails on baseline too. All six PR checks passed. Hostinger automatically deployed `31fc575` in build `01a2ca91-b65c-7239-a6c6-b61f8e00fafc`. Health returned HTTP 200 with the database reachable. The owner confirmed checkout on a physical Play Store device. Roll back by reverting the adapter change. No migration.
 
 Runtime history available from Dec 30 06:00 UTC does not cover the Dec 29 incident. No edge request ID or status history available to establish failed request count or cause.
