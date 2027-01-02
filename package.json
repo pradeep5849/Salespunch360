@@ -81,8 +81,8 @@
       "uuid": "11.1.1",
       "rimraf": {
         "glob": {
-          ".": "15.0.20",
-          "minimatch": "11.0.31"
+          ".": "15.0.21",
+          "minimatch": "11.0.33"
         }
       }
     },
@@ -101,8 +101,8 @@
     },
     "rimraf@>=4": {
       "glob": {
-        ".": "15.0.20",
-        "minimatch": "11.0.31"
+        ".": "15.0.21",
+        "minimatch": "11.0.33"
       }
     },
     "websocket-driver": "0.8.3",
@@ -111,24 +111,24 @@
     "@google-cloud/firestore-api": {
       "rimraf": {
         "glob": {
-          ".": "15.0.20",
-          "minimatch": "11.0.31"
+          ".": "15.0.21",
+          "minimatch": "11.0.33"
         }
       },
       "minimatch": "11.0.27",
       "glob": {
-        ".": "15.0.20",
-        "minimatch": "11.0.31"
+        ".": "15.0.21",
+        "minimatch": "11.0.33"
       }
     },
-    "glob@>=9 <15": "15.0.20",
+    "glob@>=9 <15": "15.0.21",
     "flatted": "3.6.1",
     "re2js": "2.13.1",
     "@fastify/busboy": "3.2.7",
     "archiver-utils": {
       "glob": {
-        ".": "15.0.20",
-        "minimatch": "11.0.31"
+        ".": "15.0.21",
+        "minimatch": "11.0.33"
       }
     },
     "semver@>=6 <6.3.2": "6.3.2"
