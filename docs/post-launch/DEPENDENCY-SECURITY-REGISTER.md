@@ -67,3 +67,9 @@ Repository: `pradeep5849/Salespunch360` · Production: `https://www.salespunch36
 ## 2026-12-31 · PR #443 deployment verification
 
 Hostinger completed main 6e01015. Repository manifest, lock and deployed source lock confirm Nodemailer 11.4.1. Hostinger returned an empty Node vulnerability list. No additional upgrade applied. Production configuration tests enforce implicit TLS on port 465. Mail regression tests used local fixtures. Live delivery was not tested.
+
+## 2027-01-02 · Hostinger glob security patch
+
+Hostinger reported low-severity [GHSA-wrmj-w8jm-xw4g](https://github.com/isaacs/node-glob/security/advisories/GHSA-wrmj-w8jm-xw4g) in transitive production glob 15.0.20. Updated overrides to the maintainer's first patched version 15.0.21 and required minimatch 11.0.33. The lock also resolves @isaacs/nonrecursive-glob-match 1.1.15. Node 22 is supported.
+
+Local clean install with scripts disabled resolved one glob version for ExcelJS and Firebase Admin. All four ExcelJS archive compatibility tests passed. With includeChildMatches disabled and the current directory matched, the old version omitted a requested sibling file. The patched version retained it and excluded descendants. Production clearance requires a post-merge Hostinger scan.
